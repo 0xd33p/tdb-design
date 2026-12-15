@@ -12,11 +12,11 @@ Add all components and overwrite generated files:
 bunx --bun shadcn@latest add --all --overwrite -y
 ```
 
-Keep the generated UI components out of Git by ensuring `.gitignore` contains:
+Keep the generated UI components tracked by Git by removing any ignore entry for them from `.gitignore`:
 
-```gitignore
-# Don't publish
-src/components/ui/*
+```diff
+-# Don't publish
+-src/components/ui/*
 ```
 
 Remove the unused namespace import from `src/components/ui/scroll-area.tsx`:

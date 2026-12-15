@@ -29,10 +29,6 @@ fi
 
 bunx --bun shadcn@latest add --all --overwrite -y
 
-if ! grep -qxF 'src/components/ui/*' .gitignore; then
-  printf "\n# Don't publish\nsrc/components/ui/*\n" >> .gitignore
-fi
-
 bun "$script_dir/../lib/strip-unused-react-import.ts" src/components/ui/scroll-area.tsx
 
 bun run lint

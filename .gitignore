@@ -23,8 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Don't publish
-src/components/ui/*
-
 *storybook.log
 storybook-static
+public/r
