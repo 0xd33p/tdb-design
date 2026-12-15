@@ -25,3 +25,6 @@ dist-ssr
 
 # Don't publish
 src/components/ui/*
+
+*storybook.log
+storybook-static
