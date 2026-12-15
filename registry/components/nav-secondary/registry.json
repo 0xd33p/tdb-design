@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "nav-secondary",
+      "type": "registry:component",
+      "title": "Nav Secondary",
+      "description": "Sidebar secondary navigation group.",
+      "categories": [
+        "application"
+      ],
+      "registryDependencies": [
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "nav-secondary.tsx",
+          "type": "registry:component",
+          "target": "@components/nav-secondary/nav-secondary.tsx"
+        }
+      ]
+    }
+  ]
+}

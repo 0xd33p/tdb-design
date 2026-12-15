@@ -1,0 +1,20 @@
+# Dashboard 01
+
+Edit only `data.json` to change the dashboard content. The components, schema and
+icons are fixed so the page keeps the design system tokens of the host project.
+
+`data.json` contains:
+
+- `brand`, `user`, `userMenu`: sidebar identity and account menu
+- `navMain`, `navDocuments`, `navSecondary`: sidebar navigation and actions
+- `header`: page header title
+- `cards`: summary cards
+- `chart`: chart title, series, ranges and data points
+- `table`: columns, rows, views, actions, labels and detail drawer
+
+`icons.tsx` maps the icon names in `data.json` to fixed lucide icons. The block
+uses semantic theme tokens only, so changing the host project's preset updates the
+page without editing the block.
+
+`dashboard-01.tsx` composes the reusable components installed as registry
+dependencies. Do not edit those component files when customizing a page.

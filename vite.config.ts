@@ -9,9 +9,16 @@ import { playwright } from '@vitest/browser-playwright'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
-    alias: {
-      '@': resolve(import.meta.dirname, './src'),
-    },
+    alias: [
+      {
+        find: /^@\/registry\//,
+        replacement: `${resolve(import.meta.dirname, './registry')}/`,
+      },
+      {
+        find: '@',
+        replacement: resolve(import.meta.dirname, './src'),
+      },
+    ],
   },
   test: {
     projects: [

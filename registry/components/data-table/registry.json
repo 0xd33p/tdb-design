@@ -1,0 +1,97 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "description": "Reusable data table with sorting, selection, reordering, column visibility, pagination, actions and a detail drawer.",
+      "categories": [
+        "application"
+      ],
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/modifiers",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@tanstack/react-table",
+        "lucide-react",
+        "recharts",
+        "sonner",
+        "zod"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "chart",
+        "checkbox",
+        "drawer",
+        "dropdown-menu",
+        "input",
+        "label",
+        "select",
+        "separator",
+        "table",
+        "tabs",
+        "sonner"
+      ],
+      "files": [
+        {
+          "path": "columns.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/columns.tsx"
+        },
+        {
+          "path": "data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/data-table.tsx"
+        },
+        {
+          "path": "draggable-row.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/draggable-row.tsx"
+        },
+        {
+          "path": "features.ts",
+          "type": "registry:component",
+          "target": "@components/data-table/features.ts"
+        },
+        {
+          "path": "schema.ts",
+          "type": "registry:component",
+          "target": "@components/data-table/schema.ts"
+        },
+        {
+          "path": "table-cells.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/table-cells.tsx"
+        },
+        {
+          "path": "table-data-section.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/table-data-section.tsx"
+        },
+        {
+          "path": "table-detail-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/table-detail-chart.tsx"
+        },
+        {
+          "path": "table-detail-drawer.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/table-detail-drawer.tsx"
+        },
+        {
+          "path": "table-pagination.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/table-pagination.tsx"
+        },
+        {
+          "path": "table-toolbar.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/table-toolbar.tsx"
+        }
+      ]
+    }
+  ]
+}

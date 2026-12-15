@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "nav-user",
+      "type": "registry:component",
+      "title": "Nav User",
+      "description": "Sidebar user menu with avatar and configurable menu items.",
+      "categories": [
+        "application"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "dropdown-menu",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "nav-user.tsx",
+          "type": "registry:component",
+          "target": "@components/nav-user/nav-user.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -20,18 +20,30 @@ const preview = definePreview({
   },
   initialGlobals: { mode: 'light', brand: 'rhea' },
   decorators: [
-    (Story, { globals }) => {
+    (Story, { globals, parameters }) => {
       const root = document.documentElement
       root.classList.toggle('dark', globals.mode === 'dark')
       root.dataset.brand = globals.brand
+      const fullscreen = parameters.layout === 'fullscreen'
       return (
-        <div className="bg-background text-foreground min-h-screen p-6">
+        <div
+          className={
+            fullscreen
+              ? 'bg-background text-foreground min-h-screen'
+              : 'bg-background text-foreground min-h-screen p-6'
+          }
+        >
           <Story />
         </div>
       )
     },
   ],
   parameters: {
+    options: {
+      storySort: {
+        order: ['Component', 'Block'],
+      },
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,

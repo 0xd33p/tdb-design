@@ -1,32 +1,95 @@
-# React + TypeScript + Vite
+# Kit Registry
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A shadcn registry organized with Component Driven layers: shadcn UI primitives,
+reusable composite components and assembled page blocks.
 
-Currently, two official plugins are available:
+## Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```text
+src/components/ui/                 # shadcn UI primitives
+registry/
+  components/                      # reusable composite components
+    app-sidebar/
+    chart-area-interactive/
+    data-table/
+    nav-documents/
+    nav-main/
+    nav-secondary/
+    nav-user/
+    section-cards/
+    site-header/
+  blocks/
+    dashboard-01/                  # page assembled from components
+      dashboard-01.tsx
+      data.json
+      schema.ts
+      icons.tsx
+      README.md
+registry.json                      # registry catalog
+scripts/check-registry.ts          # layering and token checks
+```
 
-## React Compiler
+Each registry item owns its `registry.json`, source files and internal Storybook
+story. Stories are never installed into consuming projects.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Storybook classification
 
-## Expanding the Oxlint configuration
+Stories are grouped by layer and intended use:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+```text
+Component > Application > Data Table > Default
+Component > Application > Section Cards > Default
+Block > Application > Dashboard > Dashboard 01
+```
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+The preset toolbar switches the CSS tokens used by every component and block.
+Components use semantic tokens only and do not hardcode presets or colors.
+
+## Install in another project
+
+Install a reusable component:
+
+```bash
+npx shadcn@latest add 0xd33p/kit-registry/data-table
+```
+
+Install the dashboard page with its components and shadcn UI dependencies:
+
+```bash
+npx shadcn@latest add 0xd33p/kit-registry/dashboard-01
+```
+
+Then render the installed block from your route:
+
+```tsx
+import { Dashboard01 } from "@/components/blocks/dashboard-01/dashboard-01"
+
+export function DashboardRoute() {
+  return <Dashboard01 />
 }
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Edit only `src/components/blocks/dashboard-01/data.json` to customize the page.
+Keep `components/`, `schema.ts` and `icons.tsx` unchanged.
+
+## Develop
+
+```bash
+bun install
+bun run dev
+bun run storybook
+```
+
+Verify changes:
+
+```bash
+bun run lint
+bunx tsc --noEmit -p tsconfig.app.json
+bun run check:registry
+bun run build
+bun run registry:build
+npx storybook tools test run
+```
+
+`bun run registry:build` writes static JSON files to `public/r/` for hosting the
+registry as a static endpoint.

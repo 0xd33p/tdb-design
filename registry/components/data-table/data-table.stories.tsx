@@ -1,0 +1,89 @@
+import { expect, screen } from "storybook/test"
+
+import preview from "../../../.storybook/preview"
+import type { DataTableData } from "./schema"
+import { DataTable } from "./data-table"
+
+const data: DataTableData = {
+  columns: [
+    { key: "name", header: "Document", cell: "detail", hideable: false },
+    { key: "category", header: "Category", cell: "badge" },
+    {
+      key: "status",
+      header: "Status",
+      cell: "status",
+      doneValues: ["Done"],
+    },
+    { key: "score", header: "Score", cell: "input", align: "right" },
+    {
+      key: "owner",
+      header: "Owner",
+      cell: "select",
+      placeholder: "Assign owner",
+      options: ["Eddie Lake", "Jamik Tashpulatov", "Emily Whalen"],
+    },
+  ],
+  rows: [
+    { id: 1, name: "Cover page", category: "Narrative", status: "Done", score: "18", owner: "Eddie Lake" },
+    { id: 2, name: "Executive summary", category: "Narrative", status: "In Process", score: "10", owner: "Assign owner" },
+    { id: 3, name: "Technical approach", category: "Planning", status: "Done", score: "27", owner: "Jamik Tashpulatov" },
+    { id: 4, name: "Design system", category: "Visual", status: "In Process", score: "2", owner: "Assign owner" },
+    { id: 5, name: "Release plan", category: "Planning", status: "Done", score: "14", owner: "Emily Whalen" },
+  ],
+  views: [
+    { value: "outline", label: "Outline" },
+    { value: "archive", label: "Archive", count: 2 },
+  ],
+  actions: [
+    { label: "Edit" },
+    { label: "Duplicate" },
+    { label: "Delete", destructive: true, separatorBefore: true },
+  ],
+  detail: {
+    description: "Showing total visitors for the last 6 months",
+    trend: "Trending up by 5.2% this month",
+    summary: "Visits across desktop and mobile for the current document.",
+    chart: {
+      xKey: "month",
+      series: [
+        { key: "mobile", label: "Mobile" },
+        { key: "desktop", label: "Desktop" },
+      ],
+      data: [
+        { month: "January", desktop: 186, mobile: 80 },
+        { month: "February", desktop: 305, mobile: 200 },
+        { month: "March", desktop: 237, mobile: 120 },
+      ],
+    },
+  },
+}
+
+const meta = preview.meta({
+  title: "Component/Application/Data Table",
+  component: DataTable,
+})
+
+export const Default = meta.story({
+  args: { data },
+  play: async ({ canvas, userEvent }) => {
+    const rowCheckbox = canvas.getAllByRole("checkbox")[1]
+    await userEvent.click(rowCheckbox)
+    expect(rowCheckbox).toBeChecked()
+    await userEvent.click(canvas.getByRole("button", { name: "Cover page" }))
+    expect(
+      await screen.findByText("Showing total visitors for the last 6 months"),
+    ).toBeVisible()
+  },
+})
+
+export const Empty = meta.story({
+  args: {
+    data: {
+      ...data,
+      rows: [],
+    },
+  },
+  play: async ({ canvas }) => {
+    expect(canvas.getByText("No results.")).toBeVisible()
+  },
+})

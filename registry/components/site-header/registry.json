@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "site-header",
+      "type": "registry:component",
+      "title": "Site Header",
+      "description": "Application header with sidebar trigger, title and optional actions.",
+      "categories": [
+        "application"
+      ],
+      "registryDependencies": [
+        "separator",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "site-header.tsx",
+          "type": "registry:component",
+          "target": "@components/site-header/site-header.tsx"
+        }
+      ]
+    }
+  ]
+}

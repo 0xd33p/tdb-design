@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "dashboard-01",
+      "type": "registry:block",
+      "title": "Dashboard 01",
+      "description": "Application dashboard page composed from reusable registry components.",
+      "categories": [
+        "application",
+        "dashboard"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "zod"
+      ],
+      "registryDependencies": [
+        "sidebar",
+        "0xd33p/kit-registry/app-sidebar",
+        "0xd33p/kit-registry/chart-area-interactive",
+        "0xd33p/kit-registry/data-table",
+        "0xd33p/kit-registry/section-cards",
+        "0xd33p/kit-registry/site-header"
+      ],
+      "files": [
+        {
+          "path": "dashboard-01.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/dashboard-01.tsx"
+        },
+        {
+          "path": "schema.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/schema.ts"
+        },
+        {
+          "path": "icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/icons.tsx"
+        },
+        {
+          "path": "data.json",
+          "type": "registry:file",
+          "target": "@components/blocks/dashboard-01/data.json"
+        },
+        {
+          "path": "README.md",
+          "type": "registry:file",
+          "target": "@components/blocks/dashboard-01/README.md"
+        }
+      ],
+      "docs": "Edit only data.json to change the dashboard content. Keep components, schema and icons unchanged."
+    }
+  ]
+}

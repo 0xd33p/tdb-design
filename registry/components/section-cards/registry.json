@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "section-cards",
+      "type": "registry:component",
+      "title": "Section Cards",
+      "description": "Summary metric cards driven by a list of items.",
+      "categories": [
+        "application"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "section-cards.tsx",
+          "type": "registry:component",
+          "target": "@components/section-cards/section-cards.tsx"
+        }
+      ]
+    }
+  ]
+}

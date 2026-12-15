@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "nav-main",
+      "type": "registry:component",
+      "title": "Nav Main",
+      "description": "Sidebar primary navigation with optional create and secondary actions.",
+      "categories": [
+        "application"
+      ],
+      "registryDependencies": [
+        "button",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "nav-main.tsx",
+          "type": "registry:component",
+          "target": "@components/nav-main/nav-main.tsx"
+        }
+      ]
+    }
+  ]
+}

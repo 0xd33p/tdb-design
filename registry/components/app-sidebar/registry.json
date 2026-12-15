@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "app-sidebar",
+      "type": "registry:component",
+      "title": "App Sidebar",
+      "description": "Application sidebar composing navigation groups and the user menu.",
+      "categories": [
+        "application"
+      ],
+      "registryDependencies": [
+        "sidebar",
+        "0xd33p/kit-registry/nav-documents",
+        "0xd33p/kit-registry/nav-main",
+        "0xd33p/kit-registry/nav-secondary",
+        "0xd33p/kit-registry/nav-user"
+      ],
+      "files": [
+        {
+          "path": "app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/app-sidebar/app-sidebar.tsx"
+        }
+      ]
+    }
+  ]
+}

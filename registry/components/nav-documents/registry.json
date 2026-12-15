@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "nav-documents",
+      "type": "registry:component",
+      "title": "Nav Documents",
+      "description": "Sidebar document list with an action menu.",
+      "categories": [
+        "application"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "dropdown-menu",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "nav-documents.tsx",
+          "type": "registry:component",
+          "target": "@components/nav-documents/nav-documents.tsx"
+        }
+      ]
+    }
+  ]
+}

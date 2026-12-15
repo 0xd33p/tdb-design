@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "kit-registry",
+  "homepage": "https://github.com/0xd33p/kit-registry",
+  "include": [
+    "registry/components/app-sidebar/registry.json",
+    "registry/components/chart-area-interactive/registry.json",
+    "registry/components/data-table/registry.json",
+    "registry/components/nav-documents/registry.json",
+    "registry/components/nav-main/registry.json",
+    "registry/components/nav-secondary/registry.json",
+    "registry/components/nav-user/registry.json",
+    "registry/components/section-cards/registry.json",
+    "registry/components/site-header/registry.json",
+    "registry/blocks/dashboard-01/registry.json"
+  ]
+}

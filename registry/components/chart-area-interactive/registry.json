@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "chart-area-interactive",
+      "type": "registry:component",
+      "title": "Chart Area Interactive",
+      "description": "Interactive stacked area chart with selectable date ranges.",
+      "categories": [
+        "application"
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "card",
+        "chart",
+        "select",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "chart-area-interactive.tsx",
+          "type": "registry:component",
+          "target": "@components/chart-area-interactive/chart-area-interactive.tsx"
+        }
+      ]
+    }
+  ]
+}
