@@ -3,9 +3,14 @@
 Create `registry/blocks/search-bar/search-bar.tsx`:
 
 ```tsx
-import { Search, X } from 'lucide-react'
-import { useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react'
-import { Button } from '@/components/ui/button'
+import { SearchIcon, X } from 'lucide-react'
+import {
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ChangeEvent,
+  type KeyboardEvent,
+} from 'react'
 import {
   InputGroup,
   InputGroupAddon,
@@ -14,12 +19,33 @@ import {
 } from '@/components/ui/input-group'
 import { cn } from '@/lib/utils'
 
+const MOBILE_QUERY = '(max-width: 639px)'
+
+function subscribeToMobile(callback: () => void) {
+  const mediaQuery = window.matchMedia(MOBILE_QUERY)
+  mediaQuery.addEventListener('change', callback)
+  return () => mediaQuery.removeEventListener('change', callback)
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia(MOBILE_QUERY).matches
+}
+
+function getServerSnapshot() {
+  return false
+}
+
 type SearchBarProps = {
   onSearch?: (value: string) => void
   debounceMs?: number
 }
 
 export function SearchBar({ onSearch, debounceMs = 300 }: SearchBarProps) {
+  const isMobile = useSyncExternalStore(
+    subscribeToMobile,
+    getMobileSnapshot,
+    getServerSnapshot,
+  )
   const [isOpen, setIsOpen] = useState(false)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
@@ -30,45 +56,52 @@ export function SearchBar({ onSearch, debounceMs = 300 }: SearchBarProps) {
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Escape' && isOpen) {
+    if (event.key === 'Escape' && isMobile) {
       setIsOpen(false)
     }
   }
 
+  const handleTriggerKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      setIsOpen(true)
+    }
+  }
+
   return (
-    <div className="flex w-full max-w-md items-center gap-2">
-      {!isOpen && (
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label="Mở tìm kiếm"
-          className="sm:hidden"
-          onClick={() => setIsOpen(true)}
-        >
-          <Search />
-        </Button>
+    <div
+      className={cn(
+        isMobile && !isOpen ? 'w-8' : 'w-full max-w-md',
+        isMobile && isOpen && 'animate-in fade-in slide-in-from-left-4 duration-200',
       )}
-      <div
-        ref={(node) => {
-          if (isOpen && node) {
-            node.querySelector('input')?.focus()
-          }
-        }}
-        className={cn('w-full', isOpen ? 'block' : 'hidden sm:block')}
-      >
-        <InputGroup>
+    >
+      {isMobile && !isOpen ? (
+        <InputGroup
+          role="button"
+          tabIndex={0}
+          aria-label="Mở tìm kiếm"
+          onClick={() => setIsOpen(true)}
+          onKeyDown={handleTriggerKeyDown}
+        >
           <InputGroupAddon>
-            <Search />
+            <SearchIcon />
           </InputGroupAddon>
+        </InputGroup>
+      ) : (
+        <InputGroup>
           <InputGroupInput
             type="search"
             placeholder="Tìm kiếm..."
             aria-label="Tìm kiếm"
+            autoFocus={isMobile}
+            className="[&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
             onChange={handleChange}
             onKeyDown={handleKeyDown}
           />
-          {isOpen && (
+          <InputGroupAddon>
+            <SearchIcon />
+          </InputGroupAddon>
+          {isMobile && (
             <InputGroupAddon align="inline-end">
               <InputGroupButton
                 aria-label="Đóng tìm kiếm"
@@ -79,7 +112,7 @@ export function SearchBar({ onSearch, debounceMs = 300 }: SearchBarProps) {
             </InputGroupAddon>
           )}
         </InputGroup>
-      </div>
+      )}
     </div>
   )
 }
