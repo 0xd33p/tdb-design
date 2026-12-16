@@ -14,6 +14,7 @@
 - Accept any repo changes you did not make as user work.
 - State your intent before taking any action.
 - Always use `tree` (excluding junk folders) and `codebase-memory-mcp` to get an overview before working on codebase changes.
+- Before each user request, restate your understanding and ask permission before acting.
 
 ## Quick commands
 
