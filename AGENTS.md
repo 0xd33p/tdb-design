@@ -13,6 +13,7 @@
 - Grade your own results; if they fall short, fix them before reporting a summary to the user.
 - Accept any repo changes you did not make as user work.
 - State your intent before taking any action.
+- Always use `tree` (excluding junk folders) and `codebase-memory-mcp` to get an overview before working on codebase changes.
 
 ## Quick commands
 
