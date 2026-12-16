@@ -10,6 +10,20 @@
 - Commit messages must follow `<icon> <action> <result> <related>` in sentence case (capitalize only the first word after the icon; keep proper nouns as-is) with an icon from `commitlint.config.ts` and at most 60 characters.
 - Never bypass git hooks with `--no-verify` or `LEFTHOOK=0`; fix the reported lint error instead.
 
+## Quick commands
+
+```sh
+bun install                         # install dependencies
+bun run dev                         # start Vite dev server
+bun run storybook                   # start Storybook on port 6006
+bun run lint                        # lint with oxlint
+bunx tsc --noEmit -p tsconfig.app.json  # typecheck app code
+bun run check:registry              # verify registry layering and tokens
+bun run build                       # typecheck and build the app
+bun run registry:build              # generate registry JSON into public/r
+npx storybook tools test run        # run Storybook story tests
+```
+
 ## Documentation
 
 - `.harness/`: directory containing AI-generated documentation files.
