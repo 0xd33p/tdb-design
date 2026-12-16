@@ -1,0 +1,227 @@
+import { expect, fireEvent, fn, screen, waitFor } from "storybook/test"
+import { PlusIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import preview from "../../../.storybook/preview"
+import { CreateIssueDialog } from "./create-issue-dialog"
+
+const meta = preview.meta({
+  title: "Component/Application/Create Issue Dialog",
+  component: CreateIssueDialog,
+  args: {
+    onSubmit: fn(),
+  },
+})
+
+export const Default = meta.story({
+  args: { defaultOpen: true },
+  play: async ({ args, userEvent }) => {
+    const submit = screen.getByRole("button", { name: "Create Issue" })
+    await expect(submit).toBeDisabled()
+
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Issue title" }),
+      "Fix login redirect",
+    )
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Issue description" }),
+      "Redirect back to the original page after sign in.",
+    )
+    await expect(submit).toBeEnabled()
+
+    await userEvent.click(screen.getByRole("button", { name: "Luyen Bui" }))
+    await expect(
+      screen.getByRole("button", { name: "Luyen Bui", pressed: true }),
+    ).toBeVisible()
+
+    await userEvent.click(screen.getByRole("button", { name: "Backlog" }))
+    const statusSearch = screen.getByRole("textbox", {
+      name: "Change status",
+    })
+    await userEvent.type(statusSearch, "prog")
+    await userEvent.click(
+      await screen.findByRole("button", { name: "In Progress" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "In Progress", expanded: false }),
+      ).toBeVisible(),
+    )
+
+    await userEvent.click(screen.getByRole("button", { name: "Priority" }))
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Urgent" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Urgent", expanded: false }),
+      ).toBeVisible(),
+    )
+
+    await userEvent.click(screen.getByRole("button", { name: "Project" }))
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Dự án đầu tiên" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", {
+          name: "Dự án đầu tiên",
+          expanded: false,
+        }),
+      ).toBeVisible(),
+    )
+
+    await userEvent.click(screen.getByRole("button", { name: "Labels" }))
+    await userEvent.click(
+      await screen.findByRole("checkbox", { name: "Feature" }),
+    )
+    await userEvent.click(screen.getByRole("checkbox", { name: "Bug" }))
+    await userEvent.click(screen.getByRole("button", { name: "2 labels" }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "2 labels", expanded: false }),
+      ).toBeVisible(),
+    )
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "More options" }),
+    )
+    await userEvent.hover(
+      await screen.findByRole("menuitem", { name: /Set due date/ }),
+    )
+    const tomorrowItem = await screen.findByRole("menuitem", {
+      name: /Tomorrow/,
+    })
+    await waitFor(() =>
+      expect(getComputedStyle(tomorrowItem).pointerEvents).toBe("auto"),
+    )
+    fireEvent.click(tomorrowItem)
+    await expect(
+      await screen.findByRole("button", { name: /Clear due date/ }),
+    ).toBeVisible()
+    await waitFor(() =>
+      expect(screen.queryByRole("menuitem", { name: /Tomorrow/ })).toBeNull(),
+    )
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "More options" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("menuitem", { name: /Add sub-issue/ }),
+    )
+    await userEvent.type(
+      await screen.findByRole("textbox", { name: "Sub-issue title" }),
+      "Rotate the provider token",
+    )
+    await expect(screen.getByText("Create sub-issue")).toBeVisible()
+
+    await userEvent.upload(
+      screen.getByLabelText("Attachments"),
+      new File(["log"], "trace.log", { type: "text/plain" }),
+    )
+    await expect(screen.getByText("trace.log")).toBeVisible()
+
+    await userEvent.click(screen.getByRole("switch", { name: "Create more" }))
+    await expect(
+      screen.getByRole("switch", { name: "Create more" }),
+    ).toBeChecked()
+
+    await userEvent.click(submit)
+    await expect(
+      screen.getByRole("textbox", { name: "Issue title" }),
+    ).toHaveValue("")
+    await expect(screen.getByRole("dialog")).toBeVisible()
+    const onSubmit = args.onSubmit as unknown as {
+      mock: {
+        calls: [
+          {
+            title: string
+            description: string
+            status: string
+            priority: string | null
+            assignee: string | null
+            project: string | null
+            labels: string[]
+            dueDate: Date | null
+            subIssues: { title: string }[]
+            createMore: boolean
+          },
+        ][]
+      }
+    }
+    const draft = onSubmit.mock.calls[0][0]
+    await expect(draft.title).toBe("Fix login redirect")
+    await expect(draft.description).toBe(
+      "Redirect back to the original page after sign in.",
+    )
+    await expect(draft.status).toBe("in-progress")
+    await expect(draft.priority).toBe("urgent")
+    await expect(draft.assignee).toBe("luyen-bui")
+    await expect(draft.project).toBe("first-project")
+    await expect([...draft.labels].sort()).toEqual(["bug", "feature"])
+    await expect(draft.dueDate).toBeInstanceOf(Date)
+    await expect(draft.subIssues).toHaveLength(1)
+    await expect(draft.subIssues[0].title).toBe("Rotate the provider token")
+    await expect(draft.createMore).toBe(true)
+  },
+})
+
+export const WithSubIssue = meta.story({
+  args: { defaultOpen: true, defaultLabels: ["feature", "bug"] },
+  play: async ({ userEvent }) => {
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "2 labels" })).toBeVisible(),
+    )
+    await userEvent.click(
+      screen.getByRole("button", { name: "More options" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("menuitem", { name: /Add sub-issue/ }),
+    )
+    await expect(await screen.findByText("Create sub-issue")).toBeVisible()
+  },
+})
+
+export const Expanded = meta.story({
+  args: { defaultOpen: true },
+  play: async ({ userEvent }) => {
+    await screen.findByRole("dialog")
+    await userEvent.click(
+      screen.getByRole("button", { name: "Expand editor" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Collapse editor" }),
+      ).toBeVisible(),
+    )
+    await userEvent.click(
+      screen.getByRole("button", { name: "Collapse editor" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Expand editor" }),
+      ).toBeVisible(),
+    )
+  },
+})
+
+export const WithTrigger = meta.story({
+  args: { defaultOpen: false },
+  render: (args) => (
+    <CreateIssueDialog
+      {...args}
+      trigger={
+        <Button>
+          <PlusIcon />
+          New issue
+        </Button>
+      }
+    />
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "New issue" }))
+    await waitFor(() => expect(screen.getByRole("dialog")).toBeVisible())
+    await userEvent.click(screen.getByRole("button", { name: "Close" }))
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+  },
+})

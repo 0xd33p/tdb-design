@@ -5,6 +5,7 @@
   "include": [
     "registry/components/app-sidebar/registry.json",
     "registry/components/chart-area-interactive/registry.json",
+    "registry/components/create-issue-dialog/registry.json",
     "registry/components/data-table/registry.json",
     "registry/components/nav-documents/registry.json",
     "registry/components/nav-main/registry.json",

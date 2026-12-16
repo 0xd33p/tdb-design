@@ -1,0 +1,111 @@
+import { CalendarIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { formatDueDate } from "../dates"
+import { IssueMoreMenu } from "./issue-more-menu"
+import { LabelsPicker } from "./labels-picker"
+import { AssigneePicker, ProjectPicker } from "./assignee-project-pickers"
+import { PriorityPicker, StatusPicker } from "./status-priority-pickers"
+import type { CreateIssueDialogOption, CreateIssueDialogPerson } from "../types"
+
+type IssueMetadataProps = {
+  status: string
+  priority: string
+  assignee: string | null
+  project: string
+  labels: string[]
+  dueDate: Date | null
+  recurring: boolean
+  statuses: CreateIssueDialogOption[]
+  priorities: CreateIssueDialogOption[]
+  projects: CreateIssueDialogOption[]
+  labelOptions: CreateIssueDialogOption[]
+  people: CreateIssueDialogPerson[]
+  teamName: string
+  onStatusChange: (value: string) => void
+  onPriorityChange: (value: string) => void
+  onAssigneeChange: (value: string | null) => void
+  onProjectChange: (value: string) => void
+  onLabelsChange: (value: string[]) => void
+  onDueDateChange: (value: Date | null) => void
+  onRecurringChange: (value: boolean) => void
+  onAddSubIssue?: () => void
+  onAddLink?: () => void
+}
+
+export function IssueMetadata({
+  status,
+  priority,
+  assignee,
+  project,
+  labels,
+  dueDate,
+  recurring,
+  statuses,
+  priorities,
+  projects,
+  labelOptions,
+  people,
+  teamName,
+  onStatusChange,
+  onPriorityChange,
+  onAssigneeChange,
+  onProjectChange,
+  onLabelsChange,
+  onDueDateChange,
+  onRecurringChange,
+  onAddSubIssue,
+  onAddLink,
+}: IssueMetadataProps) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <StatusPicker
+        status={status}
+        statuses={statuses}
+        onChange={onStatusChange}
+      />
+      <PriorityPicker
+        priority={priority}
+        priorities={priorities}
+        onChange={onPriorityChange}
+      />
+      <AssigneePicker
+        assignee={assignee}
+        people={people}
+        onChange={onAssigneeChange}
+      />
+      <ProjectPicker
+        teamName={teamName}
+        project={project}
+        projects={projects}
+        onChange={onProjectChange}
+      />
+      <LabelsPicker
+        labels={labels}
+        labelOptions={labelOptions}
+        onChange={onLabelsChange}
+      />
+      {dueDate ? (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="rounded-full"
+          aria-label={`Clear due date ${formatDueDate(dueDate)}`}
+          onClick={() => onDueDateChange(null)}
+        >
+          <CalendarIcon />
+          {formatDueDate(dueDate)}
+        </Button>
+      ) : null}
+      <IssueMoreMenu
+        dueDate={dueDate}
+        recurring={recurring}
+        onDueDateChange={onDueDateChange}
+        onRecurringChange={onRecurringChange}
+        onAddSubIssue={onAddSubIssue}
+        onAddLink={onAddLink}
+      />
+    </div>
+  )
+}

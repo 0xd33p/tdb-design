@@ -1,0 +1,132 @@
+import { useState } from "react"
+import { TagIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Separator } from "@/components/ui/separator"
+import {
+  IssuePicker,
+  PickerEmpty,
+  PickerGroupLabel,
+  PickerList,
+  PickerSearch,
+} from "./issue-menu"
+import { labelDotClassName } from "../label-colors"
+import type { CreateIssueDialogOption } from "../types"
+
+type LabelGroup = {
+  name: string
+  options: CreateIssueDialogOption[]
+}
+
+export function LabelsPicker({
+  labels,
+  labelOptions,
+  onChange,
+}: {
+  labels: string[]
+  labelOptions: CreateIssueDialogOption[]
+  onChange: (labels: string[]) => void
+}) {
+  const [query, setQuery] = useState("")
+  const selectedOptions = labels
+    .map((value) => labelOptions.find((option) => option.value === value))
+    .filter((option): option is CreateIssueDialogOption => Boolean(option))
+  const normalized = query.trim().toLowerCase()
+  const filtered = labelOptions.filter((option) =>
+    option.label.toLowerCase().includes(normalized),
+  )
+  const groups = filtered.reduce<LabelGroup[]>((result, option) => {
+    const name = option.group ?? "Workspace labels"
+    const group = result.find((candidate) => candidate.name === name)
+    if (group) {
+      group.options.push(option)
+    } else {
+      result.push({ name, options: [option] })
+    }
+    return result
+  }, [])
+
+  function toggleLabel(value: string, checked: boolean) {
+    onChange(
+      checked
+        ? [...labels, value]
+        : labels.filter((label) => label !== value),
+    )
+  }
+
+  return (
+    <IssuePicker
+      trigger={
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="rounded-full"
+        >
+          {selectedOptions.length > 0 ? (
+            <>
+              <span className="flex -space-x-1" aria-hidden="true">
+                {selectedOptions.map((option) => (
+                  <span
+                    key={option.value}
+                    className={`size-2.5 rounded-full ring-2 ring-background ${labelDotClassName(option.color)}`}
+                  />
+                ))}
+              </span>
+              {`${selectedOptions.length} ${selectedOptions.length === 1 ? "label" : "labels"}`}
+            </>
+          ) : (
+            <>
+              <TagIcon />
+              Labels
+            </>
+          )}
+        </Button>
+      }
+    >
+      {() => (
+        <>
+          <PickerSearch
+            label="Add labels"
+            placeholder="Add labels..."
+            shortcut="L"
+            value={query}
+            onChange={setQuery}
+          />
+          {groups.length === 0 ? (
+            <PickerEmpty>No labels found.</PickerEmpty>
+          ) : (
+            <PickerList>
+              {groups.map((group, index) => (
+                <div key={group.name} className="contents">
+                  {index > 0 ? <Separator className="my-1" /> : null}
+                  <PickerGroupLabel>{group.name}</PickerGroupLabel>
+                  {group.options.map((option) => (
+                    <label
+                      key={option.value}
+                      className="flex min-h-8 cursor-default items-center gap-2 rounded-xl px-2 py-1.5 text-sm select-none hover:bg-accent has-[:focus-visible]:bg-accent"
+                    >
+                      <Checkbox
+                        aria-label={option.label}
+                        checked={labels.includes(option.value)}
+                        onCheckedChange={(checked) =>
+                          toggleLabel(option.value, Boolean(checked))
+                        }
+                      />
+                      <span
+                        className={`size-2.5 shrink-0 rounded-full ${labelDotClassName(option.color)}`}
+                        aria-hidden="true"
+                      />
+                      <span className="flex-1 truncate">{option.label}</span>
+                    </label>
+                  ))}
+                </div>
+              ))}
+            </PickerList>
+          )}
+        </>
+      )}
+    </IssuePicker>
+  )
+}
