@@ -12,6 +12,7 @@
 - Before running tests, check the machine's RAM to choose a suitable test strategy and avoid crashes or freezes.
 - Grade your own results; if they fall short, fix them before reporting a summary to the user.
 - Accept any repo changes you did not make as user work.
+- State your intent before taking any action.
 
 ## Quick commands
 
