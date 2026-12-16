@@ -1,10 +1,13 @@
-import { cn } from "cn"
-import { Loader2Icon } from "lucide-react"
+import * as luma from './presets/luma/spinner'
+import * as lyra from './presets/lyra/spinner'
+import * as maia from './presets/maia/spinner'
+import * as mira from './presets/mira/spinner'
+import * as nova from './presets/nova/spinner'
+import * as rhea from './presets/rhea/spinner'
+import * as sera from './presets/sera/spinner'
+import * as vega from './presets/vega/spinner'
+import { createPresetProxy } from './preset-runtime'
 
-function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
-  return (
-    <Loader2Icon data-slot="spinner" role="status" aria-label="Loading" className={cn("size-4 animate-spin", className)} {...props} />
-  )
-}
+const preset = createPresetProxy({ luma, lyra, maia, mira, nova, rhea, sera, vega })
 
-export { Spinner }
+export const { Spinner } = preset

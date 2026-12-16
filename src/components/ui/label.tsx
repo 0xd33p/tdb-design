@@ -1,17 +1,15 @@
-import * as React from "react"
-import { cn } from "cn"
+"use client"
 
-function Label({ className, ...props }: React.ComponentProps<"label">) {
-  return (
-    <label
-      data-slot="label"
-      className={cn(
-        "flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
-        className
-      )}
-      {...props}
-    />
-  )
-}
+import * as luma from './presets/luma/label'
+import * as lyra from './presets/lyra/label'
+import * as maia from './presets/maia/label'
+import * as mira from './presets/mira/label'
+import * as nova from './presets/nova/label'
+import * as rhea from './presets/rhea/label'
+import * as sera from './presets/sera/label'
+import * as vega from './presets/vega/label'
+import { createPresetProxy } from './preset-runtime'
 
-export { Label }
+const preset = createPresetProxy({ luma, lyra, maia, mira, nova, rhea, sera, vega })
+
+export const { Label } = preset

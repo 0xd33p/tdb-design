@@ -1,49 +1,15 @@
 "use client"
 
-import { useTheme } from "next-themes"
-import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+import * as luma from './presets/luma/sonner'
+import * as lyra from './presets/lyra/sonner'
+import * as maia from './presets/maia/sonner'
+import * as mira from './presets/mira/sonner'
+import * as nova from './presets/nova/sonner'
+import * as rhea from './presets/rhea/sonner'
+import * as sera from './presets/sera/sonner'
+import * as vega from './presets/vega/sonner'
+import { createPresetProxy } from './preset-runtime'
 
-const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
+const preset = createPresetProxy({ luma, lyra, maia, mira, nova, rhea, sera, vega })
 
-  return (
-    <Sonner
-      theme={theme as ToasterProps["theme"]}
-      className="toaster group"
-      icons={{
-        success: (
-          <CircleCheckIcon className="size-4" />
-        ),
-        info: (
-          <InfoIcon className="size-4" />
-        ),
-        warning: (
-          <TriangleAlertIcon className="size-4" />
-        ),
-        error: (
-          <OctagonXIcon className="size-4" />
-        ),
-        loading: (
-          <Loader2Icon className="size-4 animate-spin" />
-        ),
-      }}
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
-        } as React.CSSProperties
-      }
-      toastOptions={{
-        classNames: {
-          toast: "cn-toast",
-        },
-      }}
-      {...props}
-    />
-  )
-}
-
-export { Toaster }
+export const { Toaster } = preset

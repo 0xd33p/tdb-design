@@ -6,7 +6,8 @@ reusable composite components and assembled page blocks.
 ## Structure
 
 ```text
-src/components/ui/                 # shadcn UI primitives
+src/components/ui/                 # shadcn UI primitives and preset wrappers
+  presets/                         # official component styles per shadcn preset
 registry/
   components/                      # reusable composite components
     app-sidebar/
@@ -37,13 +38,19 @@ story. Stories are never installed into consuming projects.
 Stories are grouped by layer and intended use:
 
 ```text
+Shadcn UI > button > Default
 Component > Application > Data Table > Default
 Component > Application > Section Cards > Default
 Block > Application > Dashboard > Dashboard 01
 ```
 
-The preset toolbar switches the CSS tokens used by every component and block.
-Components use semantic tokens only and do not hardcode presets or colors.
+The preset toolbar loads the official component style for each shadcn preset
+from `src/components/ui/presets/<preset>` with Lucide icons and Inter for every
+preset. The `luma`, `lyra`, `maia`, `mira`, `nova`, `rhea` and `vega` presets
+share the default neutral tokens, while `sera` uses the official taupe tokens.
+The preset folders are vendored shadcn output and only carry compatibility
+fixes for the repository sidebar and single-value slider behavior. Registry
+components use semantic tokens only and do not hardcode presets or colors.
 
 ## Install in another project
 
@@ -86,6 +93,7 @@ Verify changes:
 bun run lint
 bunx tsc --noEmit -p tsconfig.app.json
 bun run check:registry
+bun run check:presets
 bun run build
 bun run registry:build
 npx storybook tools test run

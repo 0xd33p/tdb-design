@@ -1,5 +1,6 @@
 import addonA11y from '@storybook/addon-a11y'
 import { definePreview } from '@storybook/react-vite'
+import { presetNames, setActivePreset } from '../src/components/ui/preset-runtime'
 import '../src/index.css'
 
 const preview = definePreview({
@@ -13,7 +14,7 @@ const preview = definePreview({
       description: 'Shadcn preset',
       toolbar: {
         icon: 'paintbrush',
-        items: ['luma', 'lyra', 'maia', 'mira', 'nova', 'rhea', 'sera', 'vega'],
+        items: [...presetNames],
         dynamicTitle: true,
       },
     },
@@ -24,9 +25,11 @@ const preview = definePreview({
       const root = document.documentElement
       root.classList.toggle('dark', globals.mode === 'dark')
       root.dataset.brand = globals.brand
+      setActivePreset(globals.brand)
       const fullscreen = parameters.layout === 'fullscreen'
       return (
         <div
+          key={globals.brand}
           className={
             fullscreen
               ? 'bg-background text-foreground min-h-screen'
@@ -41,7 +44,7 @@ const preview = definePreview({
   parameters: {
     options: {
       storySort: {
-        order: ['Component', 'Block'],
+        order: ['Shadcn UI', 'Component', 'Block'],
       },
     },
     controls: {
