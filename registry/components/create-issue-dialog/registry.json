@@ -100,6 +100,11 @@
           "target": "@components/create-issue-dialog/menu/status-priority-pickers.tsx"
         },
         {
+          "path": "sections/add-link-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/create-issue-dialog/sections/add-link-dialog.tsx"
+        },
+        {
           "path": "sections/issue-attachments.tsx",
           "type": "registry:component",
           "target": "@components/create-issue-dialog/sections/issue-attachments.tsx"

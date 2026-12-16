@@ -17,12 +17,17 @@ import {
   defaultTeamName,
 } from "./defaults"
 import { IssueMetadata } from "./menu/issue-metadata"
+import { AddLinkDialog } from "./sections/add-link-dialog"
 import { IssueAttachments } from "./sections/issue-attachments"
 import { IssueDraftFields } from "./sections/issue-draft-fields"
 import { IssueLinks } from "./sections/issue-links"
 import { IssueSuggestions } from "./sections/issue-suggestions"
 import { SubIssueEditor } from "./sections/sub-issue-editor"
-import type { CreateIssueDialogProps, SubIssueDraft } from "./types"
+import type {
+  CreateIssueDialogProps,
+  IssueLink,
+  SubIssueDraft,
+} from "./types"
 
 export type { CreateIssueDialogProps } from "./types"
 
@@ -39,6 +44,7 @@ export function CreateIssueDialog({
   people = defaultPeople,
   suggestions,
   teamName = defaultTeamName,
+  issueKey = "DIN-3",
   defaultStatus = "backlog",
   defaultPriority = "none",
   defaultAssignee = null,
@@ -58,9 +64,10 @@ export function CreateIssueDialog({
   const [labels, setLabels] = useState(defaultLabels)
   const [dueDate, setDueDate] = useState<Date | null>(null)
   const [recurring, setRecurring] = useState(false)
-  const [links, setLinks] = useState<string[]>([])
-  const [linkInputOpen, setLinkInputOpen] = useState(false)
+  const [links, setLinks] = useState<IssueLink[]>([])
+  const [linkDialogOpen, setLinkDialogOpen] = useState(false)
   const [linkValue, setLinkValue] = useState("")
+  const [linkTitle, setLinkTitle] = useState("")
   const [subIssues, setSubIssues] = useState<SubIssueDraft[]>([])
   const [attachments, setAttachments] = useState<File[]>([])
   const [createMore, setCreateMore] = useState(defaultCreateMore)
@@ -101,14 +108,19 @@ export function CreateIssueDialog({
     )
   }
 
-  function addLink() {
-    const trimmed = linkValue.trim()
-    if (!trimmed) {
-      return
+  function handleLinkDialogOpenChange(nextOpen: boolean) {
+    setLinkDialogOpen(nextOpen)
+    if (!nextOpen) {
+      setLinkValue("")
+      setLinkTitle("")
     }
-    setLinks((current) => [...current, trimmed])
+  }
+
+  function addLink(link: IssueLink) {
+    setLinks((current) => [...current, link])
     setLinkValue("")
-    setLinkInputOpen(false)
+    setLinkTitle("")
+    setLinkDialogOpen(false)
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -136,8 +148,9 @@ export function CreateIssueDialog({
     setDescription("")
     setAttachments([])
     setLinks([])
-    setLinkInputOpen(false)
+    setLinkDialogOpen(false)
     setLinkValue("")
+    setLinkTitle("")
     setSubIssues([])
     if (!createMore) {
       handleOpenChange(false)
@@ -196,16 +209,12 @@ export function CreateIssueDialog({
               onDueDateChange={setDueDate}
               onRecurringChange={setRecurring}
               onAddSubIssue={addSubIssue}
-              onAddLink={() => setLinkInputOpen(true)}
+              onAddLink={() => setLinkDialogOpen(true)}
             />
           </div>
 
           <IssueLinks
-            inputOpen={linkInputOpen}
-            value={linkValue}
             links={links}
-            onValueChange={setLinkValue}
-            onAdd={addLink}
             onRemove={(index) =>
               setLinks((current) =>
                 current.filter((_, itemIndex) => itemIndex !== index),
@@ -248,6 +257,16 @@ export function CreateIssueDialog({
             onCreateMoreChange={setCreateMore}
           />
         </form>
+        <AddLinkDialog
+          open={linkDialogOpen}
+          issueKey={issueKey}
+          url={linkValue}
+          title={linkTitle}
+          onOpenChange={handleLinkDialogOpenChange}
+          onUrlChange={setLinkValue}
+          onTitleChange={setLinkTitle}
+          onAdd={addLink}
+        />
       </DialogContent>
     </Dialog>
   )

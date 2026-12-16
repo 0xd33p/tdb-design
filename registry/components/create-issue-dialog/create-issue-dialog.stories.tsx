@@ -86,6 +86,36 @@ export const Default = meta.story({
     await userEvent.click(
       screen.getByRole("button", { name: "More options" }),
     )
+    await userEvent.click(
+      await screen.findByRole("menuitem", { name: /Add link/ }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("dialog", { name: "Add link to DIN-3" }),
+      ).toBeVisible(),
+    )
+    const addLinkButton = screen.getByRole("button", { name: "Add link" })
+    await expect(addLinkButton).toBeDisabled()
+    await userEvent.type(
+      screen.getByLabelText("URL"),
+      "https://linear.app/din/issue/DIN-3",
+    )
+    await userEvent.type(
+      screen.getByLabelText("Title (optional)"),
+      "Linear issue",
+    )
+    await expect(addLinkButton).toBeEnabled()
+    await userEvent.click(addLinkButton)
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("dialog", { name: "Add link to DIN-3" }),
+      ).toBeNull(),
+    )
+    await expect(screen.getByText("Linear issue")).toBeVisible()
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "More options" }),
+    )
     await userEvent.hover(
       await screen.findByRole("menuitem", { name: /Set due date/ }),
     )
@@ -143,6 +173,7 @@ export const Default = meta.story({
             project: string | null
             labels: string[]
             dueDate: Date | null
+            links: { url: string; title: string }[]
             subIssues: { title: string }[]
             createMore: boolean
           },
@@ -160,9 +191,51 @@ export const Default = meta.story({
     await expect(draft.project).toBe("first-project")
     await expect([...draft.labels].sort()).toEqual(["bug", "feature"])
     await expect(draft.dueDate).toBeInstanceOf(Date)
+    await expect(draft.links).toEqual([
+      {
+        url: "https://linear.app/din/issue/DIN-3",
+        title: "Linear issue",
+      },
+    ])
     await expect(draft.subIssues).toHaveLength(1)
     await expect(draft.subIssues[0].title).toBe("Rotate the provider token")
     await expect(draft.createMore).toBe(true)
+  },
+})
+
+export const AddLink = meta.story({
+  args: { defaultOpen: true },
+  play: async ({ userEvent }) => {
+    await userEvent.click(
+      screen.getByRole("button", { name: "More options" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("menuitem", { name: /Add link/ }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("dialog", { name: "Add link to DIN-3" }),
+      ).toBeVisible(),
+    )
+    await userEvent.type(
+      screen.getByLabelText("URL"),
+      "https://example.com/spec",
+    )
+    await userEvent.type(screen.getByLabelText("Title (optional)"), "Spec")
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }))
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("dialog", { name: "Add link to DIN-3" }),
+      ).toBeNull(),
+    )
+    await userEvent.click(
+      screen.getByRole("button", { name: "More options" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("menuitem", { name: /Add link/ }),
+    )
+    await expect(await screen.findByLabelText("URL")).toHaveValue("")
+    await expect(screen.getByLabelText("Title (optional)")).toHaveValue("")
   },
 })
 

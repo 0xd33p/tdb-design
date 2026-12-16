@@ -14,6 +14,11 @@ export type CreateIssueDialogPerson = {
   kind?: "person" | "bot"
 }
 
+export type IssueLink = {
+  url: string
+  title: string
+}
+
 export type SubIssueDraft = {
   id: number
   title: string
@@ -38,7 +43,7 @@ export type IssueDraft = {
   attachments: File[]
   dueDate: Date | null
   recurring: boolean
-  links: string[]
+  links: IssueLink[]
   subIssues: SubIssueDraft[]
   createMore: boolean
 }
@@ -56,6 +61,7 @@ export type CreateIssueDialogProps = {
   people?: CreateIssueDialogPerson[]
   suggestions?: CreateIssueDialogPerson[]
   teamName?: string
+  issueKey?: string
   defaultStatus?: string
   defaultPriority?: string
   defaultAssignee?: string | null
