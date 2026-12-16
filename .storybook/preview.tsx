@@ -1,6 +1,10 @@
 import addonA11y from '@storybook/addon-a11y'
 import { definePreview } from '@storybook/react-vite'
-import { presetNames, setActivePreset } from '../src/components/ui/preset-runtime'
+import {
+  defaultPreset,
+  presetNames,
+  setActivePreset,
+} from '../src/components/ui/preset-runtime'
 import '../src/index.css'
 
 const preview = definePreview({
@@ -19,7 +23,7 @@ const preview = definePreview({
       },
     },
   },
-  initialGlobals: { mode: 'light', brand: 'rhea' },
+  initialGlobals: { mode: 'light', brand: defaultPreset },
   decorators: [
     (Story, { globals, parameters }) => {
       const root = document.documentElement

@@ -46,11 +46,12 @@ Block > Application > Dashboard > Dashboard 01
 
 The preset toolbar loads the official component style for each shadcn preset
 from `src/components/ui/presets/<preset>` with Lucide icons and Inter for every
-preset. The `luma`, `lyra`, `maia`, `mira`, `nova`, `rhea` and `vega` presets
-share the default neutral tokens, while `sera` uses the official taupe tokens.
-The preset folders are vendored shadcn output and only carry compatibility
-fixes for the repository sidebar and single-value slider behavior. Registry
-components use semantic tokens only and do not hardcode presets or colors.
+preset. `mira` is the default preset. The `luma`, `lyra`, `maia`, `mira`, `nova`,
+`rhea` and `vega` presets share the default neutral tokens, while `sera` uses the
+official taupe tokens. The preset folders are vendored shadcn output and only
+carry compatibility fixes for the repository sidebar and single-value slider
+behavior. Registry components use semantic tokens only and do not hardcode
+presets or colors.
 
 ## Install in another project
 

@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   createPresetProxy,
+  defaultPreset,
   presetNames,
   setActivePreset,
   type PresetName,
@@ -28,7 +29,7 @@ const filesIn = (directory: string) =>
     .filter((file) => file.endsWith('.tsx'))
     .sort()
 
-const referenceFiles = filesIn('rhea')
+const referenceFiles = filesIn(defaultPreset)
 const buttonSources = new Set<string>()
 const forbiddenIcon = /(?:@hugeicons|@phosphor-icons|@tabler\/icons|remixicon)/
 const forbiddenFont = /from\s+["'](?:@fontsource|next\/font)/
@@ -40,7 +41,7 @@ for (const preset of presetNames) {
 
   const files = filesIn(preset)
   if (files.join(',') !== referenceFiles.join(',')) {
-    failures.push(`src/components/ui/presets/${preset} has different files from rhea`)
+    failures.push(`src/components/ui/presets/${preset} has different files from ${defaultPreset}`)
   }
 
   for (const file of files) {

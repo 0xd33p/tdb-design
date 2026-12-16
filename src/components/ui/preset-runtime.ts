@@ -11,9 +11,11 @@ export const presetNames = [
 
 export type PresetName = (typeof presetNames)[number]
 
+export const defaultPreset: PresetName = 'mira'
+
 const knownPresets = new Set<string>(presetNames)
 
-let activePreset: PresetName = 'rhea'
+let activePreset: PresetName = defaultPreset
 
 export function isPresetName(preset: string): preset is PresetName {
   return knownPresets.has(preset)

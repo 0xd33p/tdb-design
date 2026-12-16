@@ -18,13 +18,13 @@ for file in vite.config.ts src/index.css tsconfig.json tsconfig.app.json; do
   fi
 done
 
-if [[ -f components.json ]] && ! grep -q '"style": "base-rhea"' components.json; then
-  echo "components.json must use the base-rhea style; run this step in a fresh project" >&2
+if [[ -f components.json ]] && ! grep -q '"style": "base-mira"' components.json; then
+  echo "components.json must use the base-mira style; run this step in a fresh project" >&2
   exit 1
 fi
 
 if [[ ! -f components.json ]]; then
-  bunx --bun shadcn@latest init -t vite -b base -p rhea -y
+  bunx --bun shadcn@latest init -t vite -b base -p mira -y
 fi
 
 bunx --bun shadcn@latest add --all --overwrite -y
