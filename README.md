@@ -51,6 +51,7 @@ Shadcn UI > button > Default
 Component > Application > Data Table > Default
 Component > Application > Section Cards > Default
 Block > Application > Dashboard > Dashboard 01
+Block > Application > Sidebar > Sidebar 07
 ```
 
 The preset toolbar loads the official component style for each shadcn preset

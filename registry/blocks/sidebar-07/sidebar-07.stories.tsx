@@ -4,7 +4,7 @@ import preview from "../../../.storybook/preview"
 import { Sidebar07 } from "./sidebar-07"
 
 const meta = preview.meta({
-  title: "Block/Application/Sidebar 07",
+  title: "Block/Application/Sidebar",
   component: Sidebar07,
   parameters: {
     layout: "fullscreen",
