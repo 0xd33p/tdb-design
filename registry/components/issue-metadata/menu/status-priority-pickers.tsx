@@ -2,7 +2,7 @@ import { useState } from "react"
 import { EllipsisIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { PriorityIcon, StatusIcon } from "./issue-icons"
+import { PriorityIcon, StatusIcon } from "../issue-icons"
 import {
   IssuePicker,
   PickerEmpty,
@@ -11,7 +11,7 @@ import {
   PickerSearch,
 } from "./issue-menu"
 import { optionLabel } from "./option-label"
-import type { CreateIssueDialogOption } from "../types"
+import type { IssueOption } from "../types"
 
 export function StatusPicker({
   status,
@@ -19,7 +19,7 @@ export function StatusPicker({
   onChange,
 }: {
   status: string
-  statuses: CreateIssueDialogOption[]
+  statuses: IssueOption[]
   onChange: (value: string) => void
 }) {
   const [query, setQuery] = useState("")
@@ -83,7 +83,7 @@ export function PriorityPicker({
   onChange,
 }: {
   priority: string
-  priorities: CreateIssueDialogOption[]
+  priorities: IssueOption[]
   onChange: (value: string) => void
 }) {
   const [query, setQuery] = useState("")

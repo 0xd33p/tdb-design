@@ -1,6 +1,9 @@
-import type { CreateIssueDialogOption, CreateIssueDialogPerson } from "./types"
+import type {
+  IssueOption,
+  IssuePerson,
+} from "@/registry/components/issue-metadata/types"
 
-export const defaultStatuses: CreateIssueDialogOption[] = [
+export const defaultStatuses: IssueOption[] = [
   { value: "backlog", label: "Backlog" },
   { value: "todo", label: "Todo" },
   { value: "in-progress", label: "In Progress" },
@@ -8,7 +11,7 @@ export const defaultStatuses: CreateIssueDialogOption[] = [
   { value: "canceled", label: "Canceled" },
 ]
 
-export const defaultPriorities: CreateIssueDialogOption[] = [
+export const defaultPriorities: IssueOption[] = [
   { value: "none", label: "No priority" },
   { value: "urgent", label: "Urgent" },
   { value: "high", label: "High" },
@@ -16,11 +19,11 @@ export const defaultPriorities: CreateIssueDialogOption[] = [
   { value: "low", label: "Low" },
 ]
 
-export const defaultProjects: CreateIssueDialogOption[] = [
-  { value: "first-project", label: "Dự án đầu tiên" },
+export const defaultProjects: IssueOption[] = [
+  { value: "first-project", label: "First project" },
 ]
 
-export const defaultLabelOptions: CreateIssueDialogOption[] = [
+export const defaultLabelOptions: IssueOption[] = [
   {
     value: "feature",
     label: "Feature",
@@ -36,7 +39,7 @@ export const defaultLabelOptions: CreateIssueDialogOption[] = [
   },
 ]
 
-export const defaultPeople: CreateIssueDialogPerson[] = [
+export const defaultPeople: IssuePerson[] = [
   { id: "luyen-bui", name: "Luyen Bui" },
   { id: "linear", name: "Linear", kind: "bot" },
 ]

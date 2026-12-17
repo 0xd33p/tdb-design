@@ -12,8 +12,9 @@ registry/
   components/                      # reusable composite components
     app-sidebar/
     chart-area-interactive/
-    create-issue-dialog/
     data-table/
+    issue-form/
+    issue-metadata/
     nav-documents/
     nav-flat/
     nav-main/
@@ -23,8 +24,16 @@ registry/
     search-input/
     section-cards/
     site-header/
+    sub-issue-editor/
+    sub-issues-card/
     team-switcher/
   blocks/
+    create-issue-dialog/           # dialog assembled from issue components
+      create-issue-dialog.tsx
+      add-link-dialog.tsx
+      types.ts
+      defaults.ts
+      use-sub-issues.ts
     dashboard-01/                  # page assembled from components
       dashboard-01.tsx
       data.json
@@ -43,6 +52,11 @@ scripts/check-registry.ts          # layering and token checks
 
 Each registry item owns its `registry.json`, source files and internal Storybook
 story. Stories are never installed into consuming projects.
+
+Page blocks keep their editable content in `data.json`, validated with zod in
+`schema.ts` and mapped through `icons.tsx`. Interactive blocks such as
+`create-issue-dialog` keep their typed defaults in `defaults.ts` and accept
+overrides through component props instead.
 
 ## Storybook classification
 
@@ -88,6 +102,12 @@ Install the sidebar page with its components and shadcn UI dependencies:
 
 ```bash
 npx shadcn@latest add 0xd33p/kit-registry/sidebar-07
+```
+
+Install the create-issue dialog with its issue components and shadcn UI dependencies:
+
+```bash
+npx shadcn@latest add 0xd33p/kit-registry/create-issue-dialog
 ```
 
 Then render the installed block from your route:

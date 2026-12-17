@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "sub-issue-editor",
+      "type": "registry:component",
+      "title": "Sub-issue Editor",
+      "description": "Inline editor card for drafting a sub-issue with title, description, metadata, attachments and creation shortcuts.",
+      "categories": [
+        "application",
+        "issue"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "0xd33p/kit-registry/issue-metadata",
+        "badge",
+        "button",
+        "input",
+        "label",
+        "switch",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "sub-issue-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/sub-issue-editor/sub-issue-editor.tsx"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:component",
+          "target": "@components/sub-issue-editor/types.ts"
+        }
+      ]
+    }
+  ]
+}

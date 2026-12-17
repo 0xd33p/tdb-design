@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "issue-form",
+      "type": "registry:component",
+      "title": "Issue Form",
+      "description": "Controlled issue form with title, description, metadata, links, attachments, create-more and sub-issue slot.",
+      "categories": [
+        "application",
+        "issue"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "0xd33p/kit-registry/issue-metadata",
+        "badge",
+        "button",
+        "input",
+        "label",
+        "switch",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "issue-form.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-form/issue-form.tsx"
+        },
+        {
+          "path": "issue-draft-fields.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-form/issue-draft-fields.tsx"
+        },
+        {
+          "path": "issue-attachments.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-form/issue-attachments.tsx"
+        },
+        {
+          "path": "issue-links.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-form/issue-links.tsx"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:component",
+          "target": "@components/issue-form/types.ts"
+        }
+      ]
+    }
+  ]
+}

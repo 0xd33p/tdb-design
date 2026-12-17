@@ -1,7 +1,6 @@
 import { Maximize2Icon, Minimize2Icon, XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { DialogClose } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 
@@ -12,6 +11,7 @@ type IssueDraftFieldsProps = {
   onTitleChange: (value: string) => void
   onDescriptionChange: (value: string) => void
   onToggleExpanded: () => void
+  onClose?: () => void
 }
 
 export function IssueDraftFields({
@@ -21,6 +21,7 @@ export function IssueDraftFields({
   onTitleChange,
   onDescriptionChange,
   onToggleExpanded,
+  onClose,
 }: IssueDraftFieldsProps) {
   return (
     <div className="flex flex-col gap-1 px-5 pt-5 pb-3">
@@ -44,18 +45,17 @@ export function IssueDraftFields({
           >
             {expanded ? <Minimize2Icon /> : <Maximize2Icon />}
           </Button>
-          <DialogClose
-            render={
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                aria-label="Close"
-              />
-            }
-          >
-            <XIcon />
-          </DialogClose>
+          {onClose ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Close"
+              onClick={onClose}
+            >
+              <XIcon />
+            </Button>
+          ) : null}
         </div>
       </div>
       <Textarea

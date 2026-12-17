@@ -1,7 +1,7 @@
 import { useState } from "react"
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { PersonAvatar } from "../person-avatar"
 import {
   IssuePicker,
   PickerEmpty,
@@ -10,24 +10,9 @@ import {
   PickerList,
   PickerSearch,
 } from "./issue-menu"
-import { NoAssigneeIcon, PersonIcon, ProjectIcon } from "./issue-icons"
+import { NoAssigneeIcon, ProjectIcon } from "../issue-icons"
 import { optionLabel } from "./option-label"
-import { initials } from "../initials"
-import type { CreateIssueDialogOption, CreateIssueDialogPerson } from "../types"
-
-function PersonAvatar({ person }: { person: CreateIssueDialogPerson }) {
-  return (
-    <Avatar className="size-4" aria-hidden="true">
-      <AvatarFallback className="text-foreground">
-        <PersonIcon
-          kind={person.kind}
-          avatarUrl={person.avatarUrl}
-          initials={initials(person.name)}
-        />
-      </AvatarFallback>
-    </Avatar>
-  )
-}
+import type { IssueOption, IssuePerson } from "../types"
 
 export function AssigneePicker({
   assignee,
@@ -35,7 +20,7 @@ export function AssigneePicker({
   onChange,
 }: {
   assignee: string | null
-  people: CreateIssueDialogPerson[]
+  people: IssuePerson[]
   onChange: (value: string | null) => void
 }) {
   const [query, setQuery] = useState("")
@@ -115,7 +100,7 @@ export function ProjectPicker({
 }: {
   teamName: string
   project: string
-  projects: CreateIssueDialogOption[]
+  projects: IssueOption[]
   onChange: (value: string) => void
 }) {
   return (

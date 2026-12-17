@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "sub-issues-card",
+      "type": "registry:component",
+      "title": "Sub-issues Card",
+      "description": "Collapsible sub-issue list with drag reordering, assignee avatars and row removal actions.",
+      "categories": [
+        "application",
+        "issue"
+      ],
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/modifiers",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "0xd33p/kit-registry/issue-metadata",
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "sub-issues-card.tsx",
+          "type": "registry:component",
+          "target": "@components/sub-issues-card/sub-issues-card.tsx"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:component",
+          "target": "@components/sub-issues-card/types.ts"
+        }
+      ]
+    }
+  ]
+}

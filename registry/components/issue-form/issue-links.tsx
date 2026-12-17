@@ -2,7 +2,7 @@ import { LinkIcon, XIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import type { IssueLink } from "../types"
+import type { IssueLink } from "./types"
 
 type IssueLinksProps = {
   links: IssueLink[]

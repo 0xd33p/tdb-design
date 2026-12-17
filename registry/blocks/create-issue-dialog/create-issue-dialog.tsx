@@ -1,4 +1,6 @@
-import { useId, useRef, useState, type FormEvent } from "react"
+"use client"
+
+import { useState } from "react"
 
 import {
   Dialog,
@@ -8,6 +10,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { IssueForm } from "@/registry/components/issue-form/issue-form"
+import type { IssueLink } from "@/registry/components/issue-form/types"
+import { SubIssueEditor } from "@/registry/components/sub-issue-editor/sub-issue-editor"
+import { SubIssuesCard } from "@/registry/components/sub-issues-card/sub-issues-card"
+import { AddLinkDialog } from "./add-link-dialog"
 import {
   defaultLabelOptions,
   defaultPeople,
@@ -16,17 +23,8 @@ import {
   defaultStatuses,
   defaultTeamName,
 } from "./defaults"
-import { IssueMetadata } from "./menu/issue-metadata"
-import { AddLinkDialog } from "./sections/add-link-dialog"
-import { IssueAttachments } from "./sections/issue-attachments"
-import { IssueDraftFields } from "./sections/issue-draft-fields"
-import { IssueLinks } from "./sections/issue-links"
-import { SubIssueEditor } from "./sections/sub-issue-editor"
-import type {
-  CreateIssueDialogProps,
-  IssueLink,
-  SubIssueDraft,
-} from "./types"
+import type { CreateIssueDialogProps } from "./types"
+import { useSubIssues } from "./use-sub-issues"
 
 export type { CreateIssueDialogProps } from "./types"
 
@@ -50,8 +48,6 @@ export function CreateIssueDialog({
   defaultLabels = [],
   defaultCreateMore = false,
 }: CreateIssueDialogProps) {
-  const createMoreId = useId()
-  const nextSubIssueId = useRef(0)
   const [internalOpen, setInternalOpen] = useState(defaultOpen)
   const [title, setTitle] = useState("")
   const [description, setDescription] = useState("")
@@ -66,10 +62,27 @@ export function CreateIssueDialog({
   const [linkDialogOpen, setLinkDialogOpen] = useState(false)
   const [linkValue, setLinkValue] = useState("")
   const [linkTitle, setLinkTitle] = useState("")
-  const [subIssues, setSubIssues] = useState<SubIssueDraft[]>([])
   const [attachments, setAttachments] = useState<File[]>([])
   const [createMore, setCreateMore] = useState(defaultCreateMore)
   const [expanded, setExpanded] = useState(false)
+  const {
+    items: subIssues,
+    draft: subIssueDraft,
+    createMore: subIssueCreateMore,
+    openDraft: openSubIssue,
+    cancelDraft: cancelSubIssue,
+    commitDraft: addSubIssue,
+    moveItem: moveSubIssue,
+    removeItem: removeSubIssue,
+    reset: resetSubIssues,
+    setDraft: setSubIssueDraft,
+    setCreateMore: setSubIssueCreateMore,
+  } = useSubIssues({
+    status: defaultStatus,
+    priority: defaultPriority,
+    assignee: defaultAssignee,
+    project: defaultProject,
+  })
 
   const isOpen = open ?? internalOpen
 
@@ -78,31 +91,6 @@ export function CreateIssueDialog({
       setInternalOpen(nextOpen)
     }
     onOpenChange?.(nextOpen)
-  }
-
-  function addSubIssue() {
-    nextSubIssueId.current += 1
-    setSubIssues((current) => [
-      ...current,
-      {
-        id: nextSubIssueId.current,
-        title: "",
-        description: "",
-        status: defaultStatus,
-        priority: "none",
-        assignee: null,
-        project: defaultProject,
-        labels: [],
-        dueDate: null,
-        recurring: false,
-      },
-    ])
-  }
-
-  function updateSubIssue(id: number, next: SubIssueDraft) {
-    setSubIssues((current) =>
-      current.map((item) => (item.id === id ? next : item)),
-    )
   }
 
   function handleLinkDialogOpenChange(nextOpen: boolean) {
@@ -120,8 +108,7 @@ export function CreateIssueDialog({
     setLinkDialogOpen(false)
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  function handleSubmit() {
     const trimmedTitle = title.trim()
     if (!trimmedTitle) {
       return
@@ -148,7 +135,7 @@ export function CreateIssueDialog({
     setLinkDialogOpen(false)
     setLinkValue("")
     setLinkTitle("")
-    setSubIssues([])
+    resetSubIssues()
     if (!createMore) {
       handleOpenChange(false)
     }
@@ -169,87 +156,79 @@ export function CreateIssueDialog({
               attachments.
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleSubmit} className="flex flex-col">
-            <IssueDraftFields
-              title={title}
-              description={description}
-              expanded={expanded}
-              onTitleChange={setTitle}
-              onDescriptionChange={setDescription}
-              onToggleExpanded={() => setExpanded((current) => !current)}
-            />
-
-            <div className="px-5 pb-4">
-              <IssueMetadata
-                status={status}
-                priority={priority}
-                assignee={assignee}
-                project={project}
-                labels={labels}
-                dueDate={dueDate}
-                recurring={recurring}
-                statuses={statuses}
-                priorities={priorities}
-                projects={projects}
-                labelOptions={labelOptions}
+          <IssueForm
+            title={title}
+            description={description}
+            expanded={expanded}
+            status={status}
+            priority={priority}
+            assignee={assignee}
+            project={project}
+            labels={labels}
+            dueDate={dueDate}
+            recurring={recurring}
+            statuses={statuses}
+            priorities={priorities}
+            projects={projects}
+            labelOptions={labelOptions}
+            people={people}
+            teamName={teamName}
+            links={links}
+            attachments={attachments}
+            createMore={createMore}
+            showFooter={!subIssueDraft}
+            onClose={() => handleOpenChange(false)}
+            onTitleChange={setTitle}
+            onDescriptionChange={setDescription}
+            onToggleExpanded={() => setExpanded((current) => !current)}
+            onStatusChange={setStatus}
+            onPriorityChange={setPriority}
+            onAssigneeChange={setAssignee}
+            onProjectChange={setProject}
+            onLabelsChange={setLabels}
+            onDueDateChange={setDueDate}
+            onRecurringChange={setRecurring}
+            onAddLink={() => setLinkDialogOpen(true)}
+            onAddSubIssue={openSubIssue}
+            onLinksChange={setLinks}
+            onFilesChange={(files) =>
+              setAttachments((current) => [...current, ...files])
+            }
+            onRemoveAttachment={(index) =>
+              setAttachments((current) =>
+                current.filter((_, itemIndex) => itemIndex !== index),
+              )
+            }
+            onCreateMoreChange={setCreateMore}
+            onSubmit={handleSubmit}
+          >
+            {subIssues.length > 0 && !subIssueDraft ? (
+              <SubIssuesCard
+                subIssues={subIssues}
                 people={people}
-                teamName={teamName}
-                onStatusChange={setStatus}
-                onPriorityChange={setPriority}
-                onAssigneeChange={setAssignee}
-                onProjectChange={setProject}
-                onLabelsChange={setLabels}
-                onDueDateChange={setDueDate}
-                onRecurringChange={setRecurring}
-                onAddSubIssue={addSubIssue}
-                onAddLink={() => setLinkDialogOpen(true)}
+                onAdd={openSubIssue}
+                onMove={moveSubIssue}
+                onRemove={removeSubIssue}
               />
-            </div>
+            ) : null}
 
-            <IssueLinks
-              links={links}
-              onRemove={(index) =>
-                setLinks((current) =>
-                  current.filter((_, itemIndex) => itemIndex !== index),
-                )
-              }
-            />
-
-            {subIssues.map((subIssue) => (
+            {subIssueDraft ? (
               <SubIssueEditor
-                key={subIssue.id}
-                value={subIssue}
+                value={subIssueDraft}
                 statuses={statuses}
                 priorities={priorities}
                 projects={projects}
                 labelOptions={labelOptions}
                 people={people}
                 teamName={teamName}
-                onChange={(next) => updateSubIssue(subIssue.id, next)}
-                onRemove={() =>
-                  setSubIssues((current) =>
-                    current.filter((item) => item.id !== subIssue.id),
-                  )
-                }
+                createMore={subIssueCreateMore}
+                onChange={setSubIssueDraft}
+                onCancel={cancelSubIssue}
+                onAdd={addSubIssue}
+                onCreateMoreChange={setSubIssueCreateMore}
               />
-            ))}
-
-            <IssueAttachments
-              attachments={attachments}
-              createMore={createMore}
-              createMoreId={createMoreId}
-              submitDisabled={title.trim().length === 0}
-              onFilesChange={(files) =>
-                setAttachments((current) => [...current, ...files])
-              }
-              onRemoveAttachment={(index) =>
-                setAttachments((current) =>
-                  current.filter((_, itemIndex) => itemIndex !== index),
-                )
-              }
-              onCreateMoreChange={setCreateMore}
-            />
-          </form>
+            ) : null}
+          </IssueForm>
         </DialogContent>
       </Dialog>
       <AddLinkDialog

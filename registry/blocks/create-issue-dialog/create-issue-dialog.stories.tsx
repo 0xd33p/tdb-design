@@ -6,7 +6,7 @@ import preview from "../../../.storybook/preview"
 import { CreateIssueDialog } from "./create-issue-dialog"
 
 const meta = preview.meta({
-  title: "Component/Application/Create Issue Dialog",
+  title: "Block/Application/Create Issue Dialog",
   component: CreateIssueDialog,
   args: {
     onSubmit: fn(),
@@ -66,12 +66,12 @@ export const Default = meta.story({
 
     await userEvent.click(screen.getByRole("button", { name: "Project" }))
     await userEvent.click(
-      await screen.findByRole("button", { name: "Dự án đầu tiên" }),
+      await screen.findByRole("button", { name: "First project" }),
     )
     await waitFor(() =>
       expect(
         screen.getByRole("button", {
-          name: "Dự án đầu tiên",
+          name: "First project",
           expanded: false,
         }),
       ).toBeVisible(),
@@ -145,11 +145,31 @@ export const Default = meta.story({
     await userEvent.click(
       await screen.findByRole("menuitem", { name: /Add sub-issue/ }),
     )
+    await expect(screen.getByText("Create sub-issue")).toBeVisible()
+    await expect(
+      screen.queryByRole("button", { name: "Create Issue" }),
+    ).toBeNull()
+    const addSubIssue = screen.getByRole("button", { name: "Add sub-issue" })
+    await expect(addSubIssue).toBeDisabled()
     await userEvent.type(
       await screen.findByRole("textbox", { name: "Sub-issue title" }),
       "Rotate the provider token",
     )
-    await expect(screen.getByText("Create sub-issue")).toBeVisible()
+    await userEvent.keyboard("{Enter}")
+    await expect(
+      screen.getByRole("textbox", { name: "Sub-issue description" }),
+    ).toHaveFocus()
+    await expect(
+      screen.queryByRole("button", { name: /Sub-issues/ }),
+    ).toBeNull()
+    await userEvent.keyboard("{Control>}{Enter}{/Control}")
+    await expect(
+      screen.getByRole("button", { name: /Sub-issues/ }),
+    ).toBeVisible()
+    await expect(screen.getByText("Rotate the provider token")).toBeVisible()
+    await expect(
+      screen.queryByRole("textbox", { name: "Sub-issue title" }),
+    ).toBeNull()
 
     await userEvent.upload(
       screen.getByLabelText("Attachments"),
@@ -162,7 +182,9 @@ export const Default = meta.story({
       screen.getByRole("switch", { name: "Create more" }),
     ).toBeChecked()
 
-    await userEvent.click(submit)
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Create Issue" }),
+    )
     await expect(
       screen.getByRole("textbox", { name: "Issue title" }),
     ).toHaveValue("")
@@ -252,22 +274,6 @@ export const AddLink = meta.story({
     await expect(
       screen.getByRole("dialog", { name: "Create issue" }),
     ).toBeVisible()
-  },
-})
-
-export const WithSubIssue = meta.story({
-  args: { defaultOpen: true, defaultLabels: ["feature", "bug"] },
-  play: async ({ userEvent }) => {
-    await waitFor(() =>
-      expect(screen.getByRole("button", { name: "2 labels" })).toBeVisible(),
-    )
-    await userEvent.click(
-      screen.getByRole("button", { name: "More options" }),
-    )
-    await userEvent.click(
-      await screen.findByRole("menuitem", { name: /Add sub-issue/ }),
-    )
-    await expect(await screen.findByText("Create sub-issue")).toBeVisible()
   },
 })
 

@@ -1,7 +1,7 @@
-import type { CreateIssueDialogOption } from "../types"
+import type { IssueOption } from "../types"
 
 export function optionLabel(
-  options: CreateIssueDialogOption[],
+  options: IssueOption[],
   value: string,
   fallback: string,
 ) {

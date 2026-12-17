@@ -1,0 +1,97 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "issue-metadata",
+      "type": "registry:component",
+      "title": "Issue Metadata",
+      "description": "Issue metadata controls for status, priority, assignee, project, labels, due dates and extra actions.",
+      "categories": [
+        "application",
+        "issue"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "calendar",
+        "checkbox",
+        "dialog",
+        "dropdown-menu",
+        "input",
+        "kbd",
+        "popover",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "issue-metadata.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/issue-metadata.tsx"
+        },
+        {
+          "path": "issue-icons.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/issue-icons.tsx"
+        },
+        {
+          "path": "person-avatar.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/person-avatar.tsx"
+        },
+        {
+          "path": "dates.ts",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/dates.ts"
+        },
+        {
+          "path": "initials.ts",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/initials.ts"
+        },
+        {
+          "path": "label-colors.ts",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/label-colors.ts"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/types.ts"
+        },
+        {
+          "path": "menu/assignee-project-pickers.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/menu/assignee-project-pickers.tsx"
+        },
+        {
+          "path": "menu/issue-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/menu/issue-menu.tsx"
+        },
+        {
+          "path": "menu/issue-more-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/menu/issue-more-menu.tsx"
+        },
+        {
+          "path": "menu/labels-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/menu/labels-picker.tsx"
+        },
+        {
+          "path": "menu/option-label.ts",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/menu/option-label.ts"
+        },
+        {
+          "path": "menu/status-priority-pickers.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/menu/status-priority-pickers.tsx"
+        }
+      ]
+    }
+  ]
+}

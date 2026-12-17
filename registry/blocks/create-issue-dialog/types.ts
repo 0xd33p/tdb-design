@@ -1,36 +1,11 @@
 import type { ReactElement } from "react"
 
-export type CreateIssueDialogOption = {
-  value: string
-  label: string
-  group?: string
-  color?: "accent" | "danger" | "muted"
-}
-
-export type CreateIssueDialogPerson = {
-  id: string
-  name: string
-  avatarUrl?: string
-  kind?: "person" | "bot"
-}
-
-export type IssueLink = {
-  url: string
-  title: string
-}
-
-export type SubIssueDraft = {
-  id: number
-  title: string
-  description: string
-  status: string
-  priority: string
-  assignee: string | null
-  project: string
-  labels: string[]
-  dueDate: Date | null
-  recurring: boolean
-}
+import type { IssueLink } from "@/registry/components/issue-form/types"
+import type {
+  IssueOption,
+  IssuePerson,
+} from "@/registry/components/issue-metadata/types"
+import type { SubIssueDraft } from "@/registry/components/sub-issue-editor/types"
 
 export type IssueDraft = {
   title: string
@@ -54,11 +29,11 @@ export type CreateIssueDialogProps = {
   onOpenChange?: (open: boolean) => void
   trigger?: ReactElement
   onSubmit?: (issue: IssueDraft) => void
-  statuses?: CreateIssueDialogOption[]
-  priorities?: CreateIssueDialogOption[]
-  projects?: CreateIssueDialogOption[]
-  labelOptions?: CreateIssueDialogOption[]
-  people?: CreateIssueDialogPerson[]
+  statuses?: IssueOption[]
+  priorities?: IssueOption[]
+  projects?: IssueOption[]
+  labelOptions?: IssueOption[]
+  people?: IssuePerson[]
   teamName?: string
   issueKey?: string
   defaultStatus?: string

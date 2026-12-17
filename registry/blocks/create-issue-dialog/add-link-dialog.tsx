@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import type { IssueLink } from "../types"
+import type { IssueLink } from "@/registry/components/issue-form/types"
 
 type AddLinkDialogProps = {
   open: boolean

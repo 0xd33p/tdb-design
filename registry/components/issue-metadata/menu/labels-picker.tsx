@@ -12,11 +12,11 @@ import {
   PickerSearch,
 } from "./issue-menu"
 import { labelDotClassName } from "../label-colors"
-import type { CreateIssueDialogOption } from "../types"
+import type { IssueOption } from "../types"
 
 type LabelGroup = {
   name: string
-  options: CreateIssueDialogOption[]
+  options: IssueOption[]
 }
 
 export function LabelsPicker({
@@ -25,13 +25,13 @@ export function LabelsPicker({
   onChange,
 }: {
   labels: string[]
-  labelOptions: CreateIssueDialogOption[]
+  labelOptions: IssueOption[]
   onChange: (labels: string[]) => void
 }) {
   const [query, setQuery] = useState("")
   const selectedOptions = labels
     .map((value) => labelOptions.find((option) => option.value === value))
-    .filter((option): option is CreateIssueDialogOption => Boolean(option))
+    .filter((option): option is IssueOption => Boolean(option))
   const normalized = query.trim().toLowerCase()
   const filtered = labelOptions.filter((option) =>
     option.label.toLowerCase().includes(normalized),

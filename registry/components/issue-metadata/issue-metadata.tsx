@@ -1,12 +1,14 @@
+"use client"
+
 import { CalendarIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { formatDueDate } from "../dates"
-import { IssueMoreMenu } from "./issue-more-menu"
-import { LabelsPicker } from "./labels-picker"
-import { AssigneePicker, ProjectPicker } from "./assignee-project-pickers"
-import { PriorityPicker, StatusPicker } from "./status-priority-pickers"
-import type { CreateIssueDialogOption, CreateIssueDialogPerson } from "../types"
+import { formatDueDate } from "./dates"
+import { IssueMoreMenu } from "./menu/issue-more-menu"
+import { LabelsPicker } from "./menu/labels-picker"
+import { AssigneePicker, ProjectPicker } from "./menu/assignee-project-pickers"
+import { PriorityPicker, StatusPicker } from "./menu/status-priority-pickers"
+import type { IssueOption, IssuePerson } from "./types"
 
 type IssueMetadataProps = {
   status: string
@@ -15,12 +17,13 @@ type IssueMetadataProps = {
   project: string
   labels: string[]
   dueDate: Date | null
-  recurring: boolean
-  statuses: CreateIssueDialogOption[]
-  priorities: CreateIssueDialogOption[]
-  projects: CreateIssueDialogOption[]
-  labelOptions: CreateIssueDialogOption[]
-  people: CreateIssueDialogPerson[]
+  recurring?: boolean
+  moreOptionsLabel?: string
+  statuses: IssueOption[]
+  priorities: IssueOption[]
+  projects: IssueOption[]
+  labelOptions: IssueOption[]
+  people: IssuePerson[]
   teamName: string
   onStatusChange: (value: string) => void
   onPriorityChange: (value: string) => void
@@ -28,7 +31,7 @@ type IssueMetadataProps = {
   onProjectChange: (value: string) => void
   onLabelsChange: (value: string[]) => void
   onDueDateChange: (value: Date | null) => void
-  onRecurringChange: (value: boolean) => void
+  onRecurringChange?: (value: boolean) => void
   onAddSubIssue?: () => void
   onAddLink?: () => void
 }
@@ -41,6 +44,7 @@ export function IssueMetadata({
   labels,
   dueDate,
   recurring,
+  moreOptionsLabel,
   statuses,
   priorities,
   projects,
@@ -101,6 +105,7 @@ export function IssueMetadata({
       <IssueMoreMenu
         dueDate={dueDate}
         recurring={recurring}
+        triggerLabel={moreOptionsLabel}
         onDueDateChange={onDueDateChange}
         onRecurringChange={onRecurringChange}
         onAddSubIssue={onAddSubIssue}

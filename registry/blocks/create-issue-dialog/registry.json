@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "create-issue-dialog",
+      "type": "registry:block",
+      "title": "Create Issue Dialog",
+      "description": "Create-issue dialog block assembling the issue form, metadata, sub-issue editor and sub-issue list.",
+      "categories": [
+        "application",
+        "issue"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input",
+        "label",
+        "0xd33p/kit-registry/issue-form",
+        "0xd33p/kit-registry/issue-metadata",
+        "0xd33p/kit-registry/sub-issue-editor",
+        "0xd33p/kit-registry/sub-issues-card"
+      ],
+      "files": [
+        {
+          "path": "create-issue-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/create-issue-dialog/create-issue-dialog.tsx"
+        },
+        {
+          "path": "add-link-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/create-issue-dialog/add-link-dialog.tsx"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/create-issue-dialog/types.ts"
+        },
+        {
+          "path": "defaults.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/create-issue-dialog/defaults.ts"
+        },
+        {
+          "path": "use-sub-issues.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/create-issue-dialog/use-sub-issues.ts"
+        }
+      ]
+    }
+  ]
+}

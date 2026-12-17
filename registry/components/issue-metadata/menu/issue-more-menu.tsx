@@ -32,16 +32,18 @@ import { addDays, formatDueDate } from "../dates"
 
 type IssueMoreMenuProps = {
   dueDate: Date | null
-  recurring: boolean
+  recurring?: boolean
+  triggerLabel?: string
   onDueDateChange: (date: Date | null) => void
-  onRecurringChange: (value: boolean) => void
+  onRecurringChange?: (value: boolean) => void
   onAddSubIssue?: () => void
   onAddLink?: () => void
 }
 
 export function IssueMoreMenu({
   dueDate,
-  recurring,
+  recurring = false,
+  triggerLabel = "More options",
   onDueDateChange,
   onRecurringChange,
   onAddSubIssue,
@@ -62,7 +64,7 @@ export function IssueMoreMenu({
               variant="secondary"
               size="icon-sm"
               className="rounded-full"
-              aria-label="More options"
+              aria-label={triggerLabel}
             />
           }
         >
@@ -101,10 +103,12 @@ export function IssueMoreMenu({
               </DropdownMenuItem>
             </DropdownMenuSubContent>
           </DropdownMenuSub>
-          <DropdownMenuItem onClick={() => onRecurringChange(!recurring)}>
-            <RepeatIcon />
-            Make recurring...
-          </DropdownMenuItem>
+          {onRecurringChange ? (
+            <DropdownMenuItem onClick={() => onRecurringChange(!recurring)}>
+              <RepeatIcon />
+              Make recurring...
+            </DropdownMenuItem>
+          ) : null}
           {onAddLink ? (
             <DropdownMenuItem onClick={onAddLink}>
               <LinkIcon />
