@@ -87,7 +87,7 @@ export function TableToolbar({
       </TabsList>
       <div className="flex items-center gap-2">
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button />}>
+          <DropdownMenuTrigger render={<Button variant="outline" />}>
             <Columns3Icon data-icon="inline-start" />
             {labels.columns}
             <ChevronDownIcon data-icon="inline-end" />
