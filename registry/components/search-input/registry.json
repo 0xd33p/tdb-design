@@ -5,7 +5,7 @@
       "name": "search-input",
       "type": "registry:component",
       "title": "Search Input",
-      "description": "Search input built on InputGroup with a search icon and clear button.",
+      "description": "Search input built on InputGroup with a search icon, clear button, inline width variant and collapsing mobile state.",
       "categories": [
         "application"
       ],
