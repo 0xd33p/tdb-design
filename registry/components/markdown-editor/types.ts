@@ -14,6 +14,7 @@ export type MarkdownEditorProps = {
   className?: string
   minHeightClassName?: string
   editable?: boolean
+  dragHandle?: boolean
   onAttachFiles?: (files: File[]) => void
   onSubmitShortcut?: () => void
   ref?: Ref<MarkdownEditorHandle>

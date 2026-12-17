@@ -234,6 +234,15 @@ export const CreateSubIssue = meta.story({
     await expect(
       canvas.getByRole("button", { name: "Add sub-issue" }),
     ).toBeDisabled()
+    const description = canvas.getByRole("textbox", {
+      name: "Sub-issue description",
+    })
+    await userEvent.type(description, "No drag handle here")
+    await expect(
+      description
+        .closest('[data-slot="markdown-editor"]')
+        ?.querySelector(".markdown-editor-drag-handle"),
+    ).toBeNull()
   },
 })
 
@@ -243,6 +252,11 @@ export const MarkdownComment = meta.story({
     const editor = canvas.getByRole("textbox", { name: "Leave a comment" })
     await userEvent.click(editor)
     await userEvent.type(editor, "Ready for review")
+    await expect(
+      editor
+        .closest('[data-slot="markdown-editor"]')
+        ?.querySelector(".markdown-editor-drag-handle"),
+    ).toBeNull()
     await userEvent.keyboard("{Control>}a{/Control}")
     const toolbar = await screen.findByRole("toolbar", {
       name: "Text formatting",

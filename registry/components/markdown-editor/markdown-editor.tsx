@@ -11,6 +11,7 @@ import { BubbleMenu } from "@tiptap/react/menus"
 
 import { ContextMenu, ContextMenuTrigger } from "@/components/ui/context-menu"
 import { cn } from "@/lib/utils"
+import { MarkdownEditorDragHandle } from "./drag-handle"
 import { createMarkdownExtensions } from "./extensions"
 import { prepareTableSelection } from "./table/table-actions"
 import { TableContextMenu } from "./table/table-context-menu"
@@ -32,6 +33,7 @@ export function MarkdownEditor({
   className,
   minHeightClassName = "min-h-28",
   editable = true,
+  dragHandle = true,
   onAttachFiles,
   onSubmitShortcut,
   ref,
@@ -158,6 +160,12 @@ export function MarkdownEditor({
           >
             <BubbleToolbar editor={editor} />
           </BubbleMenu>
+          {dragHandle && editor.isEditable ? (
+            <MarkdownEditorDragHandle
+              editor={editor}
+              className={editorState.isEmpty ? "is-empty" : undefined}
+            />
+          ) : null}
         </div>
         <TableContextMenu editor={editor} />
       </ContextMenu>

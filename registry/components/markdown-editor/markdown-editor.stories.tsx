@@ -164,6 +164,68 @@ export const ReadOnly = meta.story({
   },
 })
 
+async function hoverBlock(editor: HTMLElement, block: HTMLElement) {
+  const rect = block.getBoundingClientRect()
+  await fireEvent.mouseMove(editor, {
+    clientX: rect.left + 24,
+    clientY: rect.top + rect.height / 2,
+  })
+  return waitFor(() => {
+    const handle = document.querySelector<HTMLElement>(
+      ".markdown-editor-drag-handle",
+    )
+    if (!handle || getComputedStyle(handle).visibility === "hidden") {
+      throw new Error("Drag handle is not visible")
+    }
+    return handle
+  })
+}
+
+function dropBlock(handle: HTMLElement, target: HTMLElement, clientY: number) {
+  const rect = target.getBoundingClientRect()
+  const dataTransfer = new DataTransfer()
+  const init = {
+    bubbles: true,
+    cancelable: true,
+    clientX: rect.left + 24,
+    clientY,
+    dataTransfer,
+  }
+  handle.dispatchEvent(new DragEvent("dragstart", init))
+  target.dispatchEvent(new DragEvent("dragover", init))
+  target.dispatchEvent(new DragEvent("drop", init))
+  handle.dispatchEvent(new DragEvent("dragend", init))
+}
+
+export const BlockDragHandle = meta.story({
+  args: {
+    value: "Alpha\n\nBeta\n\nGamma",
+  },
+  play: async ({ args, canvas }) => {
+    const editor = canvas.getByRole("textbox", { name: "Editor" })
+    const alpha = canvas.getByText("Alpha")
+    const gamma = canvas.getByText("Gamma")
+    const handle = await hoverBlock(editor, gamma)
+    await expect(handle).toBeVisible()
+    await expect(handle).toHaveAttribute("draggable", "true")
+    const handleRect = handle.getBoundingClientRect()
+    const gammaRect = gamma.getBoundingClientRect()
+    await expect(handleRect.right).toBeLessThanOrEqual(gammaRect.left)
+
+    const alphaRect = alpha.getBoundingClientRect()
+    dropBlock(handle, alpha, alphaRect.top + 2)
+    await waitFor(() => {
+      const blocks = [...editor.children].map((child) => child.textContent)
+      expect(blocks).toEqual(["Alpha", "Gamma", "Beta"])
+    })
+    const markdown = lastMarkdown(args.onChange) ?? ""
+    expect(markdown.indexOf("Gamma")).toBeGreaterThan(
+      markdown.indexOf("Alpha"),
+    )
+    expect(markdown.indexOf("Gamma")).toBeLessThan(markdown.indexOf("Beta"))
+  },
+})
+
 export const ToolbarTooltips = meta.story({
   args: {
     value: "Make this bold",

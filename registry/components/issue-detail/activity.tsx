@@ -207,6 +207,7 @@ export function IssueDetailActivity({
               ariaLabel="Leave a comment"
               placeholder="Leave a comment..."
               minHeightClassName="min-h-5"
+              dragHandle={false}
               onChange={setComment}
               onAttachFiles={(files) =>
                 setPendingFiles((current) => [...current, ...files])

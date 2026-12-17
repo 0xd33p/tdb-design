@@ -104,6 +104,7 @@ export function SubIssueEditor({
         ariaLabel="Sub-issue description"
         placeholder="Type / for commands..."
         minHeightClassName="min-h-16"
+        dragHandle={false}
         onChange={(description) => onChange({ ...value, description })}
         onAttachFiles={(files) =>
           onChange({ ...value, attachments: [...value.attachments, ...files] })

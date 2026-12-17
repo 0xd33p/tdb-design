@@ -34,8 +34,10 @@ On the detail page, the title and description are editable, both the
 description and the comment composer are WYSIWYG markdown editors, files can be
 attached, and the activity feed renders a vertical timeline of status and
 priority events followed by a comment thread card and composer, and toggles
-subscription. The sub-issue section reuses the `SubIssueEditor` card from the
-create dialog, so
+subscription. Hovering a block in the issue description reveals a left drag
+handle that moves blocks up or down; the comment composer and sub-issue
+descriptions keep a fixed block order. The sub-issue section reuses the
+`SubIssueEditor` card from the create dialog, so
 creating a sub-issue exposes the same title, markdown description, metadata,
 attachments, `Create more` switch and actions while hiding the sub-issue list
 until the draft is added or canceled. The properties sidebar edits status,

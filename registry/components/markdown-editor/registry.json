@@ -5,21 +5,26 @@
       "name": "markdown-editor",
       "type": "registry:component",
       "title": "Markdown Editor",
-      "description": "WYSIWYG markdown editor with slash commands, a floating formatting toolbar with tooltips, a table context menu and markdown serialization.",
+      "description": "WYSIWYG markdown editor with slash commands, a floating formatting toolbar with tooltips, a table context menu, block drag handles and markdown serialization.",
       "categories": [
         "application"
       ],
       "dependencies": [
         "@tiptap/core",
+        "@tiptap/extension-collaboration",
+        "@tiptap/extension-drag-handle",
+        "@tiptap/extension-drag-handle-react",
         "@tiptap/extension-highlight",
         "@tiptap/extension-image",
         "@tiptap/extension-list",
+        "@tiptap/extension-node-range",
         "@tiptap/extension-table",
         "@tiptap/markdown",
         "@tiptap/pm",
         "@tiptap/react",
         "@tiptap/starter-kit",
         "@tiptap/suggestion",
+        "@tiptap/y-tiptap",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -46,6 +51,11 @@
           "path": "extensions.ts",
           "type": "registry:component",
           "target": "@components/markdown-editor/extensions.ts"
+        },
+        {
+          "path": "drag-handle.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/drag-handle.tsx"
         },
         {
           "path": "types.ts",
