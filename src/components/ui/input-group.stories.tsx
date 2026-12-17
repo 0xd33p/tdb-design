@@ -56,8 +56,8 @@ function SearchInputGroup(args: ComponentProps<typeof InputGroup>) {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />
-      <InputGroupAddon align="inline-end">
-        {query ? (
+      {query ? (
+        <InputGroupAddon align="inline-end">
           <InputGroupButton
             size="icon-xs"
             aria-label="Clear search"
@@ -68,10 +68,8 @@ function SearchInputGroup(args: ComponentProps<typeof InputGroup>) {
           >
             <XIcon />
           </InputGroupButton>
-        ) : (
-          "12 results"
-        )}
-      </InputGroupAddon>
+        </InputGroupAddon>
+      ) : null}
     </InputGroup>
   )
 }
@@ -80,13 +78,12 @@ export const WithIcon = meta.story({
   render: (args) => <SearchInputGroup {...args} />,
   play: async ({ canvas }) => {
     const input = canvas.getByRole("textbox", { name: "Search" })
-    await expect(canvas.getByText("12 results")).toBeVisible()
+    await expect(canvas.queryByText("12 results")).toBeNull()
     await expect(
       canvas.queryByRole("button", { name: "Clear search" }),
     ).toBeNull()
     await userEvent.type(input, "dialog")
     await expect(input).toHaveValue("dialog")
-    await expect(canvas.queryByText("12 results")).toBeNull()
     const clear = canvas.getByRole("button", { name: "Clear search" })
     await userEvent.click(clear)
     await expect(input).toHaveValue("")
@@ -94,7 +91,6 @@ export const WithIcon = meta.story({
     await expect(
       canvas.queryByRole("button", { name: "Clear search" }),
     ).toBeNull()
-    await expect(canvas.getByText("12 results")).toBeVisible()
   },
 })
 
