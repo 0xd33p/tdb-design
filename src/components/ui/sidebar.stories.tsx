@@ -1,3 +1,4 @@
+import { useRef, useState } from "react"
 import {
   CalendarDaysIcon,
   ChartColumnIcon,
@@ -9,11 +10,19 @@ import {
   MoreHorizontalIcon,
   MoreVerticalIcon,
   PlusIcon,
+  SearchIcon,
   SettingsIcon,
+  XIcon,
 } from "lucide-react"
 import preview from "../../../.storybook/preview"
 import { expect, waitFor } from "storybook/test"
 import { Button } from "./button"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "./input-group"
 import { Separator } from "./separator"
 import {
   Sidebar,
@@ -24,7 +33,6 @@ import {
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
-  SidebarInput,
   SidebarInset,
   SidebarMenu,
   SidebarMenuAction,
@@ -45,6 +53,40 @@ const meta = preview.meta({
   parameters: { layout: "fullscreen" },
 })
 
+function SidebarSearch() {
+  const [query, setQuery] = useState("")
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  return (
+    <InputGroup className="h-8">
+      <InputGroupAddon>
+        <SearchIcon />
+      </InputGroupAddon>
+      <InputGroupInput
+        ref={inputRef}
+        aria-label="Search workspace"
+        placeholder="Search..."
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      {query ? (
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton
+            size="icon-xs"
+            aria-label="Clear search"
+            onClick={() => {
+              setQuery("")
+              inputRef.current?.focus()
+            }}
+          >
+            <XIcon />
+          </InputGroupButton>
+        </InputGroupAddon>
+      ) : null}
+    </InputGroup>
+  )
+}
+
 function SidebarNav() {
   return (
     <>
@@ -64,7 +106,7 @@ function SidebarNav() {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <SidebarInput aria-label="Search workspace" placeholder="Search..." />
+        <SidebarSearch />
       </SidebarHeader>
       <SidebarSeparator />
       <SidebarContent>
@@ -279,6 +321,19 @@ export const Default = meta.story({
       sidebarInnerRect.right,
     )
     await expect(sidebar).toHaveAttribute("data-state", "expanded")
+
+    const search = canvas.getByRole("textbox", { name: "Search workspace" })
+    await expect(
+      canvas.queryByRole("button", { name: "Clear search" }),
+    ).toBeNull()
+    await userEvent.type(search, "tasks")
+    await expect(search).toHaveValue("tasks")
+    await userEvent.click(canvas.getByRole("button", { name: "Clear search" }))
+    await expect(search).toHaveValue("")
+    await expect(search).toHaveFocus()
+    await expect(
+      canvas.queryByRole("button", { name: "Clear search" }),
+    ).toBeNull()
 
     await userEvent.click(trigger)
     await waitFor(() =>
