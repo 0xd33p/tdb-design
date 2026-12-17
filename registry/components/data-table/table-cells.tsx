@@ -15,6 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
 import {
   formatLabel,
   stringValue,
@@ -97,7 +98,12 @@ function SelectCell({
   const options = column.options ?? []
   const selectId = `${row.id}-${column.key}`
   if (text && text !== placeholder) {
-    return <>{text}</>
+    return (
+      <PersonAvatar
+        person={{ name: text, avatarUrl: column.avatars?.[text] }}
+        variant="avatar-name"
+      />
+    )
   }
   return (
     <>
@@ -110,13 +116,33 @@ function SelectCell({
           size="sm"
           id={selectId}
         >
-          <SelectValue placeholder={placeholder} />
+          <SelectValue placeholder={placeholder}>
+            {(value) =>
+              value ? (
+                <PersonAvatar
+                  person={{
+                    name: String(value),
+                    avatarUrl: column.avatars?.[String(value)],
+                  }}
+                  variant="avatar-name"
+                />
+              ) : (
+                placeholder
+              )
+            }
+          </SelectValue>
         </SelectTrigger>
         <SelectContent align="end">
           <SelectGroup>
             {options.map((option) => (
               <SelectItem key={option} value={option}>
-                {option}
+                <PersonAvatar
+                  person={{
+                    name: option,
+                    avatarUrl: column.avatars?.[option],
+                  }}
+                  variant="avatar-name"
+                />
               </SelectItem>
             ))}
           </SelectGroup>

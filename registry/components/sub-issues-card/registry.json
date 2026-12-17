@@ -19,6 +19,7 @@
       ],
       "registryDependencies": [
         "0xd33p/tdb-design/issue-metadata",
+        "0xd33p/tdb-design/person-avatar",
         "button",
         "dropdown-menu"
       ],

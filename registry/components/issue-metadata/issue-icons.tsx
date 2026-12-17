@@ -1,5 +1,4 @@
 import {
-  BotIcon,
   BoxIcon,
   CircleAlertIcon,
   CircleCheckIcon,
@@ -50,24 +49,6 @@ export function ProjectIcon({ highlighted = false }: { highlighted?: boolean }) 
   return (
     <BoxIcon className={highlighted ? "text-info" : "text-muted-foreground"} />
   )
-}
-
-export function PersonIcon({
-  kind,
-  avatarUrl,
-  initials,
-}: {
-  kind?: "person" | "bot"
-  avatarUrl?: string
-  initials: string
-}) {
-  if (avatarUrl) {
-    return <img src={avatarUrl} alt="" className="size-full object-cover" />
-  }
-  if (kind === "bot") {
-    return <BotIcon className="size-3.5" />
-  }
-  return <span className="text-[0.625rem] font-medium">{initials}</span>
 }
 
 export function NoAssigneeIcon() {

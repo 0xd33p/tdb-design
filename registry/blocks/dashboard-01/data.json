@@ -724,7 +724,15 @@
           "Eddie Lake",
           "Jamik Tashpulatov",
           "Emily Whalen"
-        ]
+        ],
+        "avatars": {
+          "Eddie Lake": "/avatars/person-2.webp",
+          "Jamik Tashpulatov": "/avatars/person-3.webp",
+          "Emily Whalen": "/avatars/person-4.webp",
+          "Maya Johnson": "/avatars/person-5.webp",
+          "Carlos Rodriguez": "/avatars/person-6.webp",
+          "Sarah Chen": "/avatars/person-7.webp"
+        }
       }
     ],
     "rows": [

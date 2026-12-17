@@ -2,6 +2,7 @@ import { useState } from "react"
 import { expect, fireEvent, fn, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { demoPeople } from "../../../.storybook/demo-people"
 import type { IssuePerson } from "@/registry/components/issue-metadata/types"
 import { SubIssuesCard } from "./sub-issues-card"
 import type { SubIssueListItem } from "./types"
@@ -50,11 +51,6 @@ function SubIssuesCardDemo({
   )
 }
 
-const people: IssuePerson[] = [
-  { id: "luyen-bui", name: "Luyen Bui" },
-  { id: "linear", name: "Linear", kind: "bot" },
-]
-
 const subIssues: SubIssueListItem[] = [
   {
     id: 1,
@@ -75,7 +71,7 @@ const meta = preview.meta({
   component: SubIssuesCard,
   args: {
     subIssues,
-    people,
+    people: demoPeople,
     onAdd: fn(),
     onMove: fn(),
     onRemove: fn(),

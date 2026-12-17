@@ -1,7 +1,7 @@
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { PersonAvatar } from "../person-avatar"
+import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
 import {
   IssuePicker,
   PickerEmpty,

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "person-avatar",
+      "type": "registry:component",
+      "title": "Person Avatar",
+      "description": "Reusable person display with avatar, name-only and avatar-name variants.",
+      "categories": [
+        "application"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar"
+      ],
+      "files": [
+        {
+          "path": "person-avatar.tsx",
+          "type": "registry:component",
+          "target": "@components/person-avatar/person-avatar.tsx"
+        },
+        {
+          "path": "initials.ts",
+          "type": "registry:component",
+          "target": "@components/person-avatar/initials.ts"
+        }
+      ]
+    }
+  ]
+}

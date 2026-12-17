@@ -1,10 +1,8 @@
 import { expect, fn, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
-import type {
-  IssueOption,
-  IssuePerson,
-} from "@/registry/components/issue-metadata/types"
+import { demoPeople } from "../../../.storybook/demo-people"
+import type { IssueOption } from "@/registry/components/issue-metadata/types"
 import { IssueForm } from "./issue-form"
 
 const statuses: IssueOption[] = [
@@ -38,11 +36,6 @@ const labelOptions: IssueOption[] = [
   },
 ]
 
-const people: IssuePerson[] = [
-  { id: "luyen-bui", name: "Luyen Bui" },
-  { id: "linear", name: "Linear", kind: "bot" },
-]
-
 const meta = preview.meta({
   title: "Component/Application/Issue Form",
   component: IssueForm,
@@ -61,7 +54,7 @@ const meta = preview.meta({
     priorities,
     projects,
     labelOptions,
-    people,
+    people: demoPeople,
     teamName: "Acme team",
     links: [{ url: "https://example.com/spec", title: "Spec" }],
     attachments: [],

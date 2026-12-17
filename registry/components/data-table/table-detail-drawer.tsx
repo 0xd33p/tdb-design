@@ -23,6 +23,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
+import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
 import { TableDetailChart } from "@/registry/components/data-table/table-detail-chart"
 import {
   stringValue,
@@ -64,13 +65,41 @@ function TableDetailField({
           items={options.map((option) => ({ label: option, value: option }))}
         >
           <SelectTrigger id={fieldId} className="w-full">
-            <SelectValue placeholder={column.placeholder} />
+            <SelectValue placeholder={column.placeholder}>
+              {(selected) =>
+                selected ? (
+                  column.avatars ? (
+                    <PersonAvatar
+                      person={{
+                        name: String(selected),
+                        avatarUrl: column.avatars[String(selected)],
+                      }}
+                      variant="avatar-name"
+                    />
+                  ) : (
+                    String(selected)
+                  )
+                ) : (
+                  column.placeholder
+                )
+              }
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
               {options.map((option) => (
                 <SelectItem key={option} value={option}>
-                  {option}
+                  {column.avatars ? (
+                    <PersonAvatar
+                      person={{
+                        name: option,
+                        avatarUrl: column.avatars[option],
+                      }}
+                      variant="avatar-name"
+                    />
+                  ) : (
+                    option
+                  )}
                 </SelectItem>
               ))}
             </SelectGroup>

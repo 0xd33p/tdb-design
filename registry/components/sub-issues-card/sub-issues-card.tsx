@@ -34,8 +34,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { StatusIcon } from "@/registry/components/issue-metadata/issue-icons"
-import { PersonAvatar } from "@/registry/components/issue-metadata/person-avatar"
 import type { IssuePerson } from "@/registry/components/issue-metadata/types"
+import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
 import type { SubIssueListItem } from "./types"
 
 type SubIssuesCardProps = {

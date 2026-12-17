@@ -14,7 +14,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "avatar",
+        "0xd33p/tdb-design/person-avatar",
         "button",
         "calendar",
         "checkbox",
@@ -37,19 +37,9 @@
           "target": "@components/issue-metadata/issue-icons.tsx"
         },
         {
-          "path": "person-avatar.tsx",
-          "type": "registry:component",
-          "target": "@components/issue-metadata/person-avatar.tsx"
-        },
-        {
           "path": "dates.ts",
           "type": "registry:component",
           "target": "@components/issue-metadata/dates.ts"
-        },
-        {
-          "path": "initials.ts",
-          "type": "registry:component",
-          "target": "@components/issue-metadata/initials.ts"
         },
         {
           "path": "label-colors.ts",

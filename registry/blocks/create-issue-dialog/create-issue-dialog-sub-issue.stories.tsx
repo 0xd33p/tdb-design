@@ -1,6 +1,7 @@
 import { expect, fireEvent, fn, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { demoPeople } from "../../../.storybook/demo-people"
 import { CreateIssueDialog } from "./create-issue-dialog"
 
 const meta = preview.meta({
@@ -8,6 +9,7 @@ const meta = preview.meta({
   component: CreateIssueDialog,
   args: {
     onSubmit: fn(),
+    people: demoPeople,
   },
 })
 

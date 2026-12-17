@@ -1,6 +1,7 @@
 import { expect, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { demoAvatarByName } from "../../../.storybook/demo-people"
 import type { DataTableData } from "./schema"
 import { DataTable } from "./data-table"
 
@@ -21,6 +22,7 @@ const data: DataTableData = {
       cell: "select",
       placeholder: "Assign owner",
       options: ["Eddie Lake", "Jamik Tashpulatov", "Emily Whalen"],
+      avatars: demoAvatarByName,
     },
   ],
   rows: [
@@ -80,6 +82,8 @@ export const Default = meta.story({
     expect(canvas.getAllByRole("button", { name: "Drag to reorder" })).toHaveLength(
       5,
     )
+    expect(await canvas.findByAltText("Eddie Lake")).toBeVisible()
+    expect(canvas.getByText("Eddie Lake")).toBeVisible()
     const rowCheckbox = canvas.getAllByRole("checkbox")[1]
     await userEvent.click(rowCheckbox)
     expect(rowCheckbox).toBeChecked()

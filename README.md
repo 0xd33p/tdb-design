@@ -22,6 +22,7 @@ registry/
     nav-projects/
     nav-secondary/
     nav-user/
+    person-avatar/
     search-input/
     section-cards/
     site-header/

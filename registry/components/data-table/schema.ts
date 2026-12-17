@@ -15,6 +15,7 @@ export const dataTableColumnSchema = z.object({
   cell: dataTableCellSchema,
   hideable: z.boolean().optional(),
   options: z.array(z.string()).optional(),
+  avatars: z.record(z.string(), z.string()).optional(),
   placeholder: z.string().optional(),
   doneValues: z.array(z.string()).optional(),
 })

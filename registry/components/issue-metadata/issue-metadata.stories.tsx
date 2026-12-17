@@ -1,8 +1,9 @@
 import { expect, fn, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { demoPeople } from "../../../.storybook/demo-people"
 import { IssueMetadata } from "./issue-metadata"
-import type { IssueOption, IssuePerson } from "./types"
+import type { IssueOption } from "./types"
 
 const statuses: IssueOption[] = [
   { value: "backlog", label: "Backlog" },
@@ -35,11 +36,6 @@ const labelOptions: IssueOption[] = [
   },
 ]
 
-const people: IssuePerson[] = [
-  { id: "luyen-bui", name: "Luyen Bui" },
-  { id: "linear", name: "Linear", kind: "bot" },
-]
-
 const meta = preview.meta({
   title: "Component/Application/Issue Metadata",
   component: IssueMetadata,
@@ -55,7 +51,7 @@ const meta = preview.meta({
     priorities,
     projects,
     labelOptions,
-    people,
+    people: demoPeople,
     teamName: "Acme team",
     onStatusChange: fn(),
     onPriorityChange: fn(),
