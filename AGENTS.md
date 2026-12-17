@@ -17,6 +17,13 @@
 - Before each user request, restate your understanding and ask permission before acting.
 - Always use theme tokens from `index.css` instead of hardcoding colors so theme changes update the UI.
 
+## UI styling
+
+- Prefer component defaults: use `variant` and `size` props instead of `className` overrides for visual style.
+- Use `className` only for layout, responsive behavior, or state; do not repeat classes the component already provides.
+- Avoid overriding default component styles with `className`: variant classes such as `dark:bg-*` or `data-[...]` can survive plain overrides and drift between themes. Choose the right variant/size or change the base component instead.
+- For required color classes, use theme token utilities from `index.css` (for example `bg-danger`, `text-danger-foreground`), never hardcoded colors.
+
 ## Quick commands
 
 ```sh
