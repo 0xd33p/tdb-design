@@ -3,7 +3,10 @@ import { CSS } from "@dnd-kit/utilities"
 import { GripVerticalIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { PriorityIcon } from "@/registry/components/issue-metadata/issue-icons"
+import {
+  PriorityIcon,
+  StatusIcon,
+} from "@/registry/components/issue-metadata/issue-icons"
 import { labelDotClassName } from "@/registry/components/issue-metadata/label-colors"
 import type {
   IssueOption,
@@ -48,7 +51,7 @@ export function IssueListRow({
       ref={setNodeRef}
       data-slot="issue-list-row"
       data-dragging={isDragging}
-      className="relative z-0 list-none data-[dragging=true]:z-10 data-[dragging=true]:opacity-60"
+      className="group/row relative z-0 list-none data-[dragging=true]:z-10 data-[dragging=true]:opacity-60"
       style={{
         transform: CSS.Transform.toString(transform),
         transition,
@@ -57,7 +60,7 @@ export function IssueListRow({
       <div
         {...listeners}
         data-dragging={isDragging}
-        className="-mx-2 flex cursor-grab items-center gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-muted/60 active:cursor-grabbing data-[dragging=true]:bg-muted"
+        className="flex h-9 cursor-grab items-center gap-1.5 rounded-md pr-2 transition-colors hover:bg-muted/40 active:cursor-grabbing data-[dragging=true]:bg-muted"
       >
         <Button
           {...attributes}
@@ -65,7 +68,7 @@ export function IssueListRow({
           variant="ghost"
           size="icon-sm"
           aria-label={`Drag ${issue.key} to change status`}
-          className="shrink-0 cursor-grab touch-none text-muted-foreground hover:bg-transparent active:cursor-grabbing"
+          className="size-4 shrink-0 cursor-grab touch-none text-muted-foreground opacity-100 transition-opacity hover:bg-transparent active:cursor-grabbing md:opacity-0 md:group-hover/row:opacity-100 md:group-focus-within/row:opacity-100"
         >
           <GripVerticalIcon />
         </Button>
@@ -80,15 +83,18 @@ export function IssueListRow({
         <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
           {issue.key}
         </span>
-        <span className="min-w-0 flex-1 truncate text-sm font-medium">
+        <span className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-3.5">
+          <StatusIcon value={issue.status} />
+        </span>
+        <span className="min-w-0 flex-1 truncate text-[13px] font-medium">
           {issue.title}
         </span>
         {issueLabels.length > 0 ? (
-          <span className="hidden shrink-0 items-center gap-2 md:flex">
+          <span className="hidden shrink-0 items-center gap-1.5 md:flex">
             {issueLabels.map((label) => (
               <span
                 key={label.value}
-                className="flex items-center gap-1 text-xs text-muted-foreground"
+                className="flex h-5 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-1.5 text-xs text-muted-foreground"
               >
                 <span
                   className={`size-2 shrink-0 rounded-full ${labelDotClassName(label.color)}`}
@@ -99,16 +105,16 @@ export function IssueListRow({
             ))}
           </span>
         ) : null}
-        {issue.dueDate ? (
-          <span className="hidden shrink-0 text-xs text-muted-foreground lg:inline">
-            {issue.dueDate}
-          </span>
-        ) : null}
         {person ? (
           <PersonAvatar person={person} className="size-5 shrink-0" />
         ) : (
           <span className="size-5 shrink-0" aria-hidden="true" />
         )}
+        {issue.dueDate ? (
+          <span className="hidden shrink-0 text-xs text-muted-foreground tabular-nums lg:inline">
+            {issue.dueDate}
+          </span>
+        ) : null}
       </div>
     </li>
   )

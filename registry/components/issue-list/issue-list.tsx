@@ -49,6 +49,7 @@ export function IssueList({
   people = [],
   onIssuesChange,
   onStatusChange,
+  onAddIssue,
 }: IssueListProps) {
   const dndId = useId()
   const [issues, setIssues] = useState(initialIssues)
@@ -193,7 +194,7 @@ export function IssueList({
       onDragEnd={handleDragEnd}
       onDragCancel={handleDragCancel}
     >
-      <div data-slot="issue-list" className="flex flex-col gap-4">
+      <div data-slot="issue-list" className="flex flex-col gap-3">
         {groups.map((group) => (
           <IssueStatusGroup
             key={group.status.value}
@@ -202,6 +203,7 @@ export function IssueList({
             priorities={priorities}
             labelOptions={labelOptions}
             people={people}
+            onAddIssue={onAddIssue}
           />
         ))}
       </div>

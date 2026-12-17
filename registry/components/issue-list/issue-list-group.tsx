@@ -4,7 +4,9 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable"
+import { PlusIcon } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import { StatusIcon } from "@/registry/components/issue-metadata/issue-icons"
 import type {
   IssueOption,
@@ -20,6 +22,7 @@ type IssueStatusGroupProps = {
   priorities: IssueOption[]
   labelOptions: IssueOption[]
   people: IssuePerson[]
+  onAddIssue?: (status: string) => void
 }
 
 export function IssueStatusGroup({
@@ -28,6 +31,7 @@ export function IssueStatusGroup({
   priorities,
   labelOptions,
   people,
+  onAddIssue,
 }: IssueStatusGroupProps) {
   const headingId = useId()
   const { setNodeRef, isOver } = useDroppable({
@@ -43,23 +47,33 @@ export function IssueStatusGroup({
       data-over={isOver}
       className="flex flex-col rounded-xl p-1 transition-colors data-[over=true]:bg-muted/40"
     >
-      <header className="flex items-center gap-2 px-2 py-1.5">
-        <span className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">
+      <header className="flex h-9 items-center gap-2 rounded-lg bg-muted/60 px-2.5">
+        <span className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-3.5">
           <StatusIcon value={status.value} />
         </span>
-        <h2 id={headingId} className="text-sm font-medium">
+        <h2 id={headingId} className="text-[13px] font-semibold">
           {status.label}
         </h2>
         <span className="text-xs text-muted-foreground tabular-nums">
           {issues.length}
         </span>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          aria-label={`Add issue to ${status.label}`}
+          className="ml-auto shrink-0 text-muted-foreground"
+          onClick={() => onAddIssue?.(status.value)}
+        >
+          <PlusIcon />
+        </Button>
       </header>
       <SortableContext
         id={status.value}
         items={issues.map((issue) => issue.id)}
         strategy={verticalListSortingStrategy}
       >
-        <ul className="flex flex-col gap-0.5">
+        <ul className="mt-1 flex flex-col">
           {issues.map((issue) => (
             <IssueListRow
               key={issue.id}
@@ -70,7 +84,7 @@ export function IssueStatusGroup({
             />
           ))}
           {issues.length === 0 ? (
-            <li className="flex h-11 items-center justify-center rounded-lg border border-dashed text-xs text-muted-foreground">
+            <li className="flex h-9 items-center px-2 text-xs text-muted-foreground">
               No issues
             </li>
           ) : null}

@@ -22,4 +22,5 @@ export type IssueListProps = {
   people?: IssuePerson[]
   onIssuesChange?: (issues: IssueListItem[]) => void
   onStatusChange?: (issue: IssueListItem, status: string) => void
+  onAddIssue?: (status: string) => void
 }

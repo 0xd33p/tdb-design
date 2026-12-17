@@ -103,10 +103,13 @@ export const Default = meta.story({
     ).toHaveTextContent("Refine issue list drag interactions")
     expect(await canvas.findAllByAltText("Luyen Bui")).toHaveLength(2)
     expect(
+      canvas.getByRole("button", { name: "Add issue to Backlog" }),
+    ).toBeVisible()
+    expect(
       canvas.getByRole("button", {
         name: "Drag DIN-112 to change status",
       }),
-    ).toBeVisible()
+    ).toHaveAttribute("aria-roledescription", "sortable")
   },
 })
 

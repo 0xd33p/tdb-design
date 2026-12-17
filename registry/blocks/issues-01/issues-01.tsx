@@ -23,12 +23,14 @@ export type Issues01Props = {
   data?: Issues01Data
   onIssuesChange?: (issues: IssueListItem[]) => void
   onStatusChange?: (issue: IssueListItem, status: string) => void
+  onAddIssue?: (status: string) => void
 }
 
 export function Issues01({
   data = defaultData,
   onIssuesChange,
   onStatusChange,
+  onAddIssue,
 }: Issues01Props) {
   const navMain = {
     createAction: data.navMain.createAction
@@ -82,6 +84,7 @@ export function Issues01({
               people={issueList.people}
               onIssuesChange={onIssuesChange}
               onStatusChange={onStatusChange}
+              onAddIssue={onAddIssue}
             />
           </div>
         </div>
