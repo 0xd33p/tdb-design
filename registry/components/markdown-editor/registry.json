@@ -5,7 +5,7 @@
       "name": "markdown-editor",
       "type": "registry:component",
       "title": "Markdown Editor",
-      "description": "WYSIWYG markdown editor with slash commands, a floating formatting toolbar with tooltips, a table context menu, block drag handles and markdown serialization.",
+      "description": "WYSIWYG markdown editor with slash commands, a floating formatting toolbar with tooltips, a table context menu, block and table-row drag handles and markdown serialization.",
       "categories": [
         "application"
       ],
@@ -86,6 +86,21 @@
           "path": "slash/slash-menu.tsx",
           "type": "registry:component",
           "target": "@components/markdown-editor/slash/slash-menu.tsx"
+        },
+        {
+          "path": "table/row-drag/geometry.ts",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/table/row-drag/geometry.ts"
+        },
+        {
+          "path": "table/row-drag/overlay.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/table/row-drag/overlay.tsx"
+        },
+        {
+          "path": "table/row-drag/use-table-row-drag.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/table/row-drag/use-table-row-drag.tsx"
         },
         {
           "path": "table/table-actions.ts",

@@ -187,8 +187,11 @@ npx shadcn@latest add 0xd33p/tdb-design/markdown-editor
 markdown through `onChange`, and keeps markdown syntax out of the editing
 surface. The issue detail page uses it for both the description and the comment
 composer. Hover a block in the issue description to reveal its left drag handle,
-then drag it to move the block up or down. Pass `dragHandle={false}` to hide the
-handles, as the comment composer and sub-issue editor do. Type `/` for block
+then drag it to move the block up or down. Hover near the left edge of a table
+body row to reveal its row drag handle and drag it to reorder the rows, or touch
+and drag directly from the row edge on touch screens; the header row stays
+fixed. Pass `dragHandle={false}` to hide the handles, as the comment composer
+and sub-issue editor do. Type `/` for block
 commands, select text for the floating formatting toolbar, or right-click a
 table for row, column, move, format, copy, select and delete actions. To replace
 content after mount, pass a new React `key` or call `setMarkdown` through the

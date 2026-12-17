@@ -15,6 +15,7 @@ import { MarkdownEditorDragHandle } from "./drag-handle"
 import { createMarkdownExtensions } from "./extensions"
 import { prepareTableSelection } from "./table/table-actions"
 import { TableContextMenu } from "./table/table-context-menu"
+import { useTableRowDrag } from "./table/row-drag/use-table-row-drag"
 import { BubbleToolbar } from "./toolbar/bubble-toolbar"
 import { MediaDialog } from "./toolbar/media-dialog"
 import type { MarkdownEditorProps } from "./types"
@@ -69,6 +70,10 @@ export function MarkdownEditor({
       isEmpty: editor.isEmpty,
     }),
   })
+  const tableRowDrag = useTableRowDrag(
+    editor,
+    dragHandle && editor.isEditable,
+  )
 
   useImperativeHandle(
     ref,
@@ -109,7 +114,11 @@ export function MarkdownEditor({
       }}
     >
       <ContextMenu>
-        <div className="relative">
+        <div
+          className="relative"
+          ref={tableRowDrag.wrapperRef}
+          {...tableRowDrag.handlers}
+        >
           <ContextMenuTrigger render={<div />}>
             <div
               onContextMenu={(event) => {
@@ -166,6 +175,7 @@ export function MarkdownEditor({
               className={editorState.isEmpty ? "is-empty" : undefined}
             />
           ) : null}
+          {tableRowDrag.overlay}
         </div>
         <TableContextMenu editor={editor} />
       </ContextMenu>

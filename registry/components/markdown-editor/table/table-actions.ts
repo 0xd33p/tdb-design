@@ -86,6 +86,52 @@ export function moveRow(editor: Editor, direction: "up" | "down") {
   runTableCommand(editor, moveTableRow({ from, to: from + 1 }))
 }
 
+export function moveRowTo(
+  editor: Editor,
+  tableIndex: number,
+  from: number,
+  to: number,
+) {
+  if (from === to) {
+    return false
+  }
+  let tableIndexAt = 0
+  let tablePos = -1
+  editor.state.doc.descendants((node, pos) => {
+    if (node.type.name !== "table") {
+      return
+    }
+    if (tableIndexAt === tableIndex) {
+      tablePos = pos
+      return false
+    }
+    tableIndexAt += 1
+  })
+  if (tablePos < 0) {
+    return false
+  }
+  const insidePos = tablePos + 4
+  const insideState = editor.state.apply(
+    editor.state.tr.setSelection(
+      TextSelection.near(editor.state.doc.resolve(insidePos)),
+    ),
+  )
+  let moved = false
+  const applied = moveTableRow({
+    from,
+    to,
+    select: false,
+    pos: insidePos,
+  })(insideState, (transaction) => {
+    transaction.setSelection(
+      editor.state.selection.map(transaction.doc, transaction.mapping),
+    )
+    editor.view.dispatch(transaction)
+    moved = true
+  })
+  return applied && moved
+}
+
 export function moveColumn(editor: Editor, direction: "left" | "right") {
   const rect = currentTableRect(editor)
   if (!rect) {

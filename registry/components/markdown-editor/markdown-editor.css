@@ -242,7 +242,8 @@
   background: color-mix(in oklab, var(--primary) 22%, transparent);
 }
 
-.markdown-editor .markdown-editor-drag-handle {
+.markdown-editor .markdown-editor-drag-handle,
+.markdown-editor .markdown-editor-row-drag-handle {
   align-items: center;
   border-radius: calc(var(--radius) * 0.6);
   color: var(--muted-foreground);
@@ -250,12 +251,13 @@
   display: flex;
   height: 1.5rem;
   justify-content: center;
-  padding-right: 0.125rem;
+  padding: 0 0.125rem 0 0;
   transition: color 120ms ease;
   width: 1.5rem;
 }
 
-.markdown-editor .markdown-editor-drag-handle > svg {
+.markdown-editor .markdown-editor-drag-handle > svg,
+.markdown-editor .markdown-editor-row-drag-handle > svg {
   height: 1rem;
   width: 1rem;
 }
@@ -265,10 +267,36 @@
 }
 
 .markdown-editor .markdown-editor-drag-handle:hover,
-.markdown-editor .markdown-editor-drag-handle[data-dragging="true"] {
+.markdown-editor .markdown-editor-drag-handle[data-dragging="true"],
+.markdown-editor .markdown-editor-row-drag-handle:hover,
+.markdown-editor .markdown-editor-row-drag-handle[data-dragging="true"] {
   color: var(--foreground);
 }
 
-.markdown-editor .markdown-editor-drag-handle[data-dragging="true"] {
+.markdown-editor .markdown-editor-drag-handle[data-dragging="true"],
+.markdown-editor .markdown-editor-row-drag-handle[data-dragging="true"] {
   cursor: grabbing;
+}
+
+.markdown-editor .markdown-editor-row-drag-handle {
+  background: transparent;
+  border: 0;
+  margin: 0;
+  position: absolute;
+  touch-action: none;
+  z-index: 20;
+}
+
+.markdown-editor .markdown-editor-row-drag-handle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.markdown-editor .markdown-editor-row-drag-outline {
+  background: color-mix(in oklab, var(--primary) 6%, transparent);
+  border: 1px solid var(--ring);
+  border-radius: calc(var(--radius) * 0.4);
+  pointer-events: none;
+  position: absolute;
+  z-index: 10;
 }

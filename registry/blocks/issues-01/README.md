@@ -35,8 +35,11 @@ description and the comment composer are WYSIWYG markdown editors, files can be
 attached, and the activity feed renders a vertical timeline of status and
 priority events followed by a comment thread card and composer, and toggles
 subscription. Hovering a block in the issue description reveals a left drag
-handle that moves blocks up or down; the comment composer and sub-issue
-descriptions keep a fixed block order. The sub-issue section reuses the
+handle that moves blocks up or down, and hovering the left edge of a table body
+row reveals a row handle that reorders the rows; on touch screens dragging
+directly from the row edge reorders the row while the header row stays fixed.
+The comment composer and sub-issue descriptions keep a fixed block order. The
+sub-issue section reuses the
 `SubIssueEditor` card from the create dialog, so
 creating a sub-issue exposes the same title, markdown description, metadata,
 attachments, `Create more` switch and actions while hiding the sub-issue list

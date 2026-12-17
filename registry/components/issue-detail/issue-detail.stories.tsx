@@ -241,7 +241,9 @@ export const CreateSubIssue = meta.story({
     await expect(
       description
         .closest('[data-slot="markdown-editor"]')
-        ?.querySelector(".markdown-editor-drag-handle"),
+        ?.querySelector(
+          ".markdown-editor-drag-handle, .markdown-editor-row-drag-handle",
+        ),
     ).toBeNull()
   },
 })
@@ -255,7 +257,9 @@ export const MarkdownComment = meta.story({
     await expect(
       editor
         .closest('[data-slot="markdown-editor"]')
-        ?.querySelector(".markdown-editor-drag-handle"),
+        ?.querySelector(
+          ".markdown-editor-drag-handle, .markdown-editor-row-drag-handle",
+        ),
     ).toBeNull()
     await userEvent.keyboard("{Control>}a{/Control}")
     const toolbar = await screen.findByRole("toolbar", {
