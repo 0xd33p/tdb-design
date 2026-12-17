@@ -88,7 +88,8 @@ export function TablePagination({
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <Button
             variant="outline"
-            className="hidden h-8 w-8 p-0 lg:flex"
+            size="icon"
+            className="hidden lg:flex"
             onClick={onFirstPage}
             disabled={!canPreviousPage}
           >
@@ -97,7 +98,6 @@ export function TablePagination({
           </Button>
           <Button
             variant="outline"
-            className="size-8"
             size="icon"
             onClick={onPreviousPage}
             disabled={!canPreviousPage}
@@ -107,7 +107,6 @@ export function TablePagination({
           </Button>
           <Button
             variant="outline"
-            className="size-8"
             size="icon"
             onClick={onNextPage}
             disabled={!canNextPage}
@@ -117,8 +116,8 @@ export function TablePagination({
           </Button>
           <Button
             variant="outline"
-            className="hidden size-8 lg:flex"
             size="icon"
+            className="hidden lg:flex"
             onClick={onLastPage}
             disabled={!canNextPage}
           >
