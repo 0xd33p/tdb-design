@@ -17,6 +17,7 @@ import {
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers"
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable"
 
+import { SelectionBar } from "@/registry/components/selection-bar/selection-bar"
 import { IssueStatusGroup } from "./issue-list-group"
 import {
   groupIssues,
@@ -28,6 +29,13 @@ import {
 import type { IssueListProps, IssueListItem } from "./types"
 
 export type { IssueListItem, IssueListProps } from "./types"
+
+const defaultSelectionLabels = {
+  selected: "{selected} issues selected",
+  selectedOne: "{selected} issue selected",
+  deleteSelected: "Delete",
+  clearSelection: "Clear selection",
+}
 
 const collisionDetection: CollisionDetection = (args) => {
   const pointerCollisions = pointerWithin(args)
@@ -51,6 +59,8 @@ export function IssueList({
   onStatusChange,
   onAddIssue,
   onSelectionChange,
+  onDeleteIssues,
+  selectionLabels,
 }: IssueListProps) {
   const dndId = useId()
   const [issues, setIssues] = useState(initialIssues)
@@ -71,6 +81,9 @@ export function IssueList({
     }),
   )
   const groups = groupIssues(issues, statuses)
+  const selectedIssues = issues.filter((issue) =>
+    selectedIds.includes(issue.id),
+  )
 
   function handleDragStart() {
     dragStartIssues.current = issues
@@ -203,32 +216,62 @@ export function IssueList({
     onSelectionChange?.(next)
   }
 
+  function handleClearSelection() {
+    if (selectedIds.length === 0) {
+      return
+    }
+    setSelectedIds([])
+    onSelectionChange?.([])
+  }
+
+  function handleDeleteSelected() {
+    if (selectedIssues.length === 0) {
+      return
+    }
+    const nextIssues = issues.filter(
+      (issue) => !selectedIds.includes(issue.id),
+    )
+    setIssues(nextIssues)
+    setSelectedIds([])
+    onSelectionChange?.([])
+    onDeleteIssues?.(selectedIssues)
+    onIssuesChange?.(nextIssues)
+  }
+
   return (
-    <DndContext
-      id={dndId}
-      collisionDetection={collisionDetection}
-      modifiers={[restrictToVerticalAxis]}
-      sensors={sensors}
-      onDragStart={handleDragStart}
-      onDragOver={handleDragOver}
-      onDragEnd={handleDragEnd}
-      onDragCancel={handleDragCancel}
-    >
-      <div data-slot="issue-list" className="flex flex-col gap-3">
-        {groups.map((group) => (
-          <IssueStatusGroup
-            key={group.status.value}
-            status={group.status}
-            issues={group.issues}
-            priorities={priorities}
-            labelOptions={labelOptions}
-            people={people}
-            selectedIds={selectedIds}
-            onSelectedChange={handleSelectedChange}
-            onAddIssue={onAddIssue}
-          />
-        ))}
-      </div>
-    </DndContext>
+    <>
+      <DndContext
+        id={dndId}
+        collisionDetection={collisionDetection}
+        modifiers={[restrictToVerticalAxis]}
+        sensors={sensors}
+        onDragStart={handleDragStart}
+        onDragOver={handleDragOver}
+        onDragEnd={handleDragEnd}
+        onDragCancel={handleDragCancel}
+      >
+        <div data-slot="issue-list" className="flex flex-col gap-3">
+          {groups.map((group) => (
+            <IssueStatusGroup
+              key={group.status.value}
+              status={group.status}
+              issues={group.issues}
+              priorities={priorities}
+              labelOptions={labelOptions}
+              people={people}
+              selectedIds={selectedIds}
+              onSelectedChange={handleSelectedChange}
+              onAddIssue={onAddIssue}
+            />
+          ))}
+        </div>
+      </DndContext>
+      <SelectionBar
+        selectedCount={selectedIssues.length}
+        labels={{ ...defaultSelectionLabels, ...selectionLabels }}
+        onDelete={handleDeleteSelected}
+        onClearSelection={handleClearSelection}
+      />
+    </>
   )
 }

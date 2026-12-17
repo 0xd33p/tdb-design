@@ -92,6 +92,7 @@ const meta = preview.meta({
     onStatusChange: fn(),
     onAddIssue: fn(),
     onSelectionChange: fn(),
+    onDeleteIssues: fn(),
   },
 })
 
@@ -126,10 +127,70 @@ export const SelectMultiple = meta.story({
       "DIN-112",
       "DIN-104",
     ])
+    const selectionBar = await canvas.findByText("2 issues selected")
+    expect(selectionBar.closest('[data-slot="selection-bar"]')).not.toBeNull()
     await userEvent.click(first)
     await expect(first).not.toBeChecked()
     await expect(second).toBeChecked()
     await expect(args.onSelectionChange).toHaveBeenLastCalledWith(["DIN-104"])
+    expect(await canvas.findByText("1 issue selected")).toBeVisible()
+  },
+})
+
+export const DeleteSelected = meta.story({
+  play: async ({ args, canvas, userEvent }) => {
+    const first = canvas.getByRole("checkbox", { name: "Select DIN-112" })
+    const second = canvas.getByRole("checkbox", { name: "Select DIN-104" })
+    await userEvent.click(first)
+    await userEvent.click(second)
+    expect(await canvas.findByText("2 issues selected")).toBeVisible()
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Clear selection" }),
+    )
+    await waitFor(() =>
+      expect(canvas.queryByText("2 issues selected")).toBeNull(),
+    )
+    expect(first).not.toBeChecked()
+    expect(second).not.toBeChecked()
+    await expect(args.onSelectionChange).toHaveBeenLastCalledWith([])
+    await userEvent.click(first)
+    await userEvent.click(second)
+    await userEvent.click(canvas.getByRole("button", { name: "Delete" }))
+    await waitFor(() =>
+      expect(canvas.queryByText("2 issues selected")).toBeNull(),
+    )
+    expect(canvas.queryByText("Plan Q3 roadmap review")).toBeNull()
+    expect(canvas.queryByText("Add issue filters to project view")).toBeNull()
+    await expect(args.onDeleteIssues).toHaveBeenCalledWith([
+      expect.objectContaining({ id: "DIN-112" }),
+      expect.objectContaining({ id: "DIN-104" }),
+    ])
+    await expect(args.onSelectionChange).toHaveBeenLastCalledWith([])
+    await expect(args.onIssuesChange).toHaveBeenCalled()
+  },
+})
+
+export const CollapseGroup = meta.story({
+  play: async ({ canvas, userEvent }) => {
+    const toggle = canvas.getByRole("button", { name: "Collapse Backlog" })
+    expect(toggle).toHaveAttribute("aria-expanded", "true")
+    expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
+      "Plan Q3 roadmap review",
+    )
+    await userEvent.click(toggle)
+    expect(toggle).toHaveAttribute("aria-expanded", "false")
+    expect(toggle).toHaveAccessibleName("Expand Backlog")
+    expect(canvas.getByRole("region", { name: "Backlog" })).not.toHaveTextContent(
+      "Plan Q3 roadmap review",
+    )
+    expect(canvas.getByRole("region", { name: "Todo" })).toHaveTextContent(
+      "Add issue filters to project view",
+    )
+    await userEvent.click(toggle)
+    expect(toggle).toHaveAttribute("aria-expanded", "true")
+    expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
+      "Plan Q3 roadmap review",
+    )
   },
 })
 

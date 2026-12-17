@@ -36,7 +36,8 @@
         "table",
         "tabs",
         "sonner",
-        "0xd33p/tdb-design/person-avatar"
+        "0xd33p/tdb-design/person-avatar",
+        "0xd33p/tdb-design/selection-bar"
       ],
       "files": [
         {
@@ -98,11 +99,6 @@
           "path": "table-pagination.tsx",
           "type": "registry:component",
           "target": "@components/blocks/data-table/table-pagination.tsx"
-        },
-        {
-          "path": "table-selection-bar.tsx",
-          "type": "registry:component",
-          "target": "@components/blocks/data-table/table-selection-bar.tsx"
         },
         {
           "path": "table-toolbar.tsx",

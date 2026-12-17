@@ -2,6 +2,7 @@ import type {
   IssueOption,
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
+import type { SelectionBarLabels } from "@/registry/components/selection-bar/selection-bar"
 
 export type IssueListItem = {
   id: string
@@ -24,4 +25,6 @@ export type IssueListProps = {
   onStatusChange?: (issue: IssueListItem, status: string) => void
   onAddIssue?: (status: string) => void
   onSelectionChange?: (selectedIds: string[]) => void
+  onDeleteIssues?: (issues: IssueListItem[]) => void
+  selectionLabels?: Partial<SelectionBarLabels>
 }

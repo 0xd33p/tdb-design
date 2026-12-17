@@ -5,6 +5,7 @@
   "include": [
     "registry/components/app-sidebar/registry.json",
     "registry/components/chart-area-interactive/registry.json",
+    "registry/components/issue-filter-menu/registry.json",
     "registry/components/issue-form/registry.json",
     "registry/components/issue-list/registry.json",
     "registry/components/issue-metadata/registry.json",
@@ -17,6 +18,7 @@
     "registry/components/person-avatar/registry.json",
     "registry/components/search-input/registry.json",
     "registry/components/section-cards/registry.json",
+    "registry/components/selection-bar/registry.json",
     "registry/components/site-header/registry.json",
     "registry/components/sub-issue-editor/registry.json",
     "registry/components/sub-issues-card/registry.json",

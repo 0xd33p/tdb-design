@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "selection-bar",
+      "type": "registry:component",
+      "title": "Selection Bar",
+      "description": "Floating status bar shown when one or more rows are selected, with clear-selection and danger delete actions.",
+      "categories": [
+        "application"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "selection-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/selection-bar/selection-bar.tsx"
+        }
+      ]
+    }
+  ]
+}

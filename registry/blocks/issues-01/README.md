@@ -16,8 +16,11 @@ project.
 uses semantic theme tokens only, so changing the host project's preset updates the
 page without editing the block.
 
-`issues-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `IssueList` and
-`CreateIssueDialog` components installed as registry dependencies. Each status
-group's add button opens the dialog with that status preselected, submitted
-issues are appended to the list, and row checkboxes select multiple issues. Do
-not edit those component files when customizing a page.
+`issues-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `IssueFilterMenu`,
+`IssueList` and `CreateIssueDialog` components installed as registry
+dependencies. Each status group's add button opens the dialog with that status
+preselected, submitted issues are appended to the list, status groups collapse
+from the chevron on each header, row checkboxes select multiple issues with a
+floating selection bar to clear or delete them, and the filter menu above the
+list filters by status or assignee. Do not edit those component files when
+customizing a page.

@@ -25,11 +25,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { SelectionBar } from "@/registry/components/selection-bar/selection-bar"
 import { DraggableRow } from "./draggable-row"
 import { features } from "./features"
 import type { DataTableLabels, DataTableRow } from "./schema"
 import { TablePagination } from "./table-pagination"
-import { TableSelectionBar } from "./table-selection-bar"
 
 type TableDataSectionProps = {
   table: ReactTable<typeof features, DataTableRow>
@@ -146,7 +146,7 @@ export function TableDataSection({
         onNextPage={() => table.nextPage()}
         onLastPage={() => table.setPageIndex(table.getPageCount() - 1)}
       />
-      <TableSelectionBar
+      <SelectionBar
         labels={labels}
         selectedCount={selectedCount}
         onDelete={onDeleteSelected}

@@ -187,7 +187,7 @@ export const DeleteSelected = meta.story({
     await userEvent.click(canvas.getAllByRole("checkbox")[1])
     const singleLabel = await canvas.findByText("1 row selected")
     expect(singleLabel).toBeVisible()
-    const selectionBar = singleLabel.closest('[data-slot="table-selection-bar"]')
+    const selectionBar = singleLabel.closest('[data-slot="selection-bar"]')
     expect(selectionBar).not.toBeNull()
     expect(selectionBar && getComputedStyle(selectionBar).position).toBe("fixed")
 

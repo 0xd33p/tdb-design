@@ -2,10 +2,19 @@
 
 import { useState, type CSSProperties } from "react"
 
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { CreateIssueDialog } from "@/registry/blocks/create-issue-dialog/create-issue-dialog"
 import type { IssueDraft } from "@/registry/blocks/create-issue-dialog/types"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
+import { IssueFilterMenu } from "@/registry/components/issue-filter-menu/issue-filter-menu"
 import {
   IssueList,
   type IssueListItem,
@@ -27,6 +36,7 @@ export type Issues01Props = {
   onIssuesChange?: (issues: IssueListItem[]) => void
   onStatusChange?: (issue: IssueListItem, status: string) => void
   onSelectionChange?: (selectedIds: string[]) => void
+  onDeleteIssues?: (issues: IssueListItem[]) => void
 }
 
 export function Issues01({
@@ -34,10 +44,32 @@ export function Issues01({
   onIssuesChange,
   onStatusChange,
   onSelectionChange,
+  onDeleteIssues,
 }: Issues01Props) {
   const { issueList } = data
   const [issues, setIssues] = useState(issueList.issues)
   const [createStatus, setCreateStatus] = useState<string | null>(null)
+  const [statusFilter, setStatusFilter] = useState<string | null>(null)
+  const [assigneeFilter, setAssigneeFilter] = useState<string | null>(null)
+  const filterItems = [
+    { value: "all", label: "All issues" },
+    ...issueList.statuses.map((status) => ({
+      value: status.value,
+      label: status.label,
+    })),
+  ]
+  const visibleIssues =
+    statusFilter === null && assigneeFilter === null
+      ? issues
+      : issues.filter(
+          (issue) =>
+            (statusFilter === null || issue.status === statusFilter) &&
+            (assigneeFilter === null || issue.assignee === assigneeFilter),
+        )
+  const visibleStatuses =
+    statusFilter === null
+      ? issueList.statuses
+      : issueList.statuses.filter((status) => status.value === statusFilter)
   const navMain = {
     createAction: data.navMain.createAction
       ? withIcon(data.navMain.createAction)
@@ -49,9 +81,33 @@ export function Issues01({
   }
   const userMenu = data.userMenu.items.map((item) => withIcon(item))
 
-  function handleIssuesChange(nextIssues: IssueListItem[]) {
-    setIssues(nextIssues)
-    onIssuesChange?.(nextIssues)
+  function handleStatusFilterChange(value: string | null) {
+    setStatusFilter(value)
+    onSelectionChange?.([])
+  }
+
+  function handleAssigneeFilterChange(value: string | null) {
+    setAssigneeFilter(value)
+    onSelectionChange?.([])
+  }
+
+  function handleIssuesChange(nextVisibleIssues: IssueListItem[]) {
+    if (statusFilter === null && assigneeFilter === null) {
+      setIssues(nextVisibleIssues)
+      onIssuesChange?.(nextVisibleIssues)
+      return
+    }
+    const visibleIds = new Set(visibleIssues.map((issue) => issue.id))
+    const nextById = new Map(
+      nextVisibleIssues.map((issue) => [issue.id, issue]),
+    )
+    const merged = issues
+      .filter(
+        (issue) => !visibleIds.has(issue.id) || nextById.has(issue.id),
+      )
+      .map((issue) => nextById.get(issue.id) ?? issue)
+    setIssues(merged)
+    onIssuesChange?.(merged)
   }
 
   function handleCreateIssue(draft: IssueDraft) {
@@ -86,16 +142,45 @@ export function Issues01({
         <div className="flex flex-1 flex-col">
           <div className="@container/main flex flex-1 flex-col gap-4 p-4 md:gap-6 md:p-6">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-sm text-muted-foreground">
-                {issues.length} issues
-              </p>
-              <p className="hidden text-xs text-muted-foreground md:block">
-                Drag an issue to another status to update it.
-              </p>
+              <Select
+                value={statusFilter ?? "all"}
+                onValueChange={(value) => {
+                  if (value !== null) {
+                    handleStatusFilterChange(value === "all" ? null : value)
+                  }
+                }}
+                items={filterItems}
+              >
+                <SelectTrigger
+                  aria-label="Filter issues by status"
+                  className="min-w-32"
+                >
+                  <SelectValue placeholder="All issues" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {filterItems.map((item) => (
+                      <SelectItem key={item.value} value={item.value}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+              <IssueFilterMenu
+                statuses={issueList.statuses}
+                people={issueList.people}
+                issues={issues}
+                statusFilter={statusFilter}
+                assigneeFilter={assigneeFilter}
+                onStatusFilterChange={handleStatusFilterChange}
+                onAssigneeFilterChange={handleAssigneeFilterChange}
+              />
             </div>
             <IssueList
-              issues={issues}
-              statuses={issueList.statuses}
+              key={`${statusFilter ?? "all"}:${assigneeFilter ?? "all"}`}
+              issues={visibleIssues}
+              statuses={visibleStatuses}
               priorities={issueList.priorities}
               labelOptions={issueList.labelOptions}
               people={issueList.people}
@@ -103,6 +188,7 @@ export function Issues01({
               onStatusChange={onStatusChange}
               onAddIssue={setCreateStatus}
               onSelectionChange={onSelectionChange}
+              onDeleteIssues={onDeleteIssues}
             />
           </div>
         </div>

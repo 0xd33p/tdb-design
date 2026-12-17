@@ -1,10 +1,10 @@
-import { useId } from "react"
+import { useId, useState } from "react"
 import { useDroppable } from "@dnd-kit/core"
 import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable"
-import { PlusIcon } from "lucide-react"
+import { ChevronRightIcon, PlusIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { StatusIcon } from "@/registry/components/issue-metadata/issue-icons"
@@ -38,6 +38,8 @@ export function IssueStatusGroup({
   onAddIssue,
 }: IssueStatusGroupProps) {
   const headingId = useId()
+  const listId = useId()
+  const [collapsed, setCollapsed] = useState(false)
   const { setNodeRef, isOver } = useDroppable({
     id: statusDroppableId(status.value),
   })
@@ -51,7 +53,21 @@ export function IssueStatusGroup({
       data-over={isOver}
       className="flex flex-col rounded-xl p-1 transition-colors data-[over=true]:bg-muted/40"
     >
-      <header className="flex h-9 items-center gap-2 rounded-lg bg-muted/60 px-2.5">
+      <header className="flex h-9 items-center gap-1.5 rounded-lg bg-muted/60 px-1.5">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          aria-expanded={!collapsed}
+          aria-controls={listId}
+          aria-label={`${collapsed ? "Expand" : "Collapse"} ${status.label}`}
+          className="size-5 shrink-0 text-muted-foreground"
+          onClick={() => setCollapsed((current) => !current)}
+        >
+          <ChevronRightIcon
+            className={collapsed ? "" : "rotate-90 transition-transform"}
+          />
+        </Button>
         <span className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-3.5">
           <StatusIcon value={status.value} />
         </span>
@@ -74,30 +90,32 @@ export function IssueStatusGroup({
           </Button>
         ) : null}
       </header>
-      <SortableContext
-        id={status.value}
-        items={issues.map((issue) => issue.id)}
-        strategy={verticalListSortingStrategy}
-      >
-        <ul className="mt-1 flex flex-col">
-          {issues.map((issue) => (
-            <IssueListRow
-              key={issue.id}
-              issue={issue}
-              priorities={priorities}
-              labelOptions={labelOptions}
-              people={people}
-              selected={selectedIds.includes(issue.id)}
-              onSelectedChange={onSelectedChange}
-            />
-          ))}
-          {issues.length === 0 ? (
-            <li className="flex h-9 items-center px-2 text-xs text-muted-foreground">
-              No issues
-            </li>
-          ) : null}
-        </ul>
-      </SortableContext>
+      {!collapsed ? (
+        <SortableContext
+          id={status.value}
+          items={issues.map((issue) => issue.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          <ul id={listId} className="mt-1 flex flex-col">
+            {issues.map((issue) => (
+              <IssueListRow
+                key={issue.id}
+                issue={issue}
+                priorities={priorities}
+                labelOptions={labelOptions}
+                people={people}
+                selected={selectedIds.includes(issue.id)}
+                onSelectedChange={onSelectedChange}
+              />
+            ))}
+            {issues.length === 0 ? (
+              <li className="flex h-9 items-center px-2 text-xs text-muted-foreground">
+                No issues
+              </li>
+            ) : null}
+          </ul>
+        </SortableContext>
+      ) : null}
     </section>
   )
 }

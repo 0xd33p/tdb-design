@@ -79,6 +79,71 @@ export const CreateIssue = meta.story({
       ).toHaveTextContent("Ship create issue flow")
     })
     expect(canvas.getByText("DIN-122")).toBeVisible()
-    expect(canvas.getByText("12 issues")).toBeVisible()
+    expect(
+      canvas.getByRole("combobox", { name: "Filter issues by status" }),
+    ).toHaveTextContent("All issues")
+  },
+})
+
+export const DeleteSelected = meta.story({
+  name: "Delete selected",
+  render: () => <Issues01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("checkbox", { name: "Select DIN-118" }),
+    )
+    await userEvent.click(
+      canvas.getByRole("checkbox", { name: "Select DIN-121" }),
+    )
+    expect(await canvas.findByText("2 issues selected")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Delete" }))
+    await waitFor(() => {
+      expect(canvas.queryByText("2 issues selected")).toBeNull()
+    })
+    expect(
+      canvas.getByRole("combobox", { name: "Filter issues by status" }),
+    ).toBeVisible()
+    expect(canvas.queryByText("Audit empty states across settings")).toBeNull()
+    expect(canvas.queryByText("Improve keyboard shortcuts help")).toBeNull()
+  },
+})
+
+export const FilterByStatus = meta.story({
+  name: "Filter by status",
+  render: () => <Issues01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    )
+    const statusCategory = await screen.findByRole("button", {
+      name: "Status",
+    })
+    await waitFor(() => expect(statusCategory).toBeVisible())
+    await userEvent.click(statusCategory)
+    const inProgressOption = await screen.findByRole("button", {
+      name: /^In Progress/,
+    })
+    await waitFor(() => expect(inProgressOption).toBeVisible())
+    await userEvent.click(inProgressOption)
+    await waitFor(() => {
+      expect(canvas.queryByRole("region", { name: "Backlog" })).toBeNull()
+      expect(
+        canvas.getByRole("region", { name: "In Progress" }),
+      ).toBeVisible()
+    })
+    expect(
+      canvas.getByRole("combobox", { name: "Filter issues by status" }),
+    ).toHaveTextContent("In Progress")
+    expect(canvas.queryByText("Plan Q3 roadmap review")).toBeNull()
+    await userEvent.click(
+      canvas.getByRole("combobox", { name: "Filter issues by status" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("option", { name: "All issues" }),
+    )
+    await waitFor(() => {
+      expect(canvas.getByRole("region", { name: "Backlog" })).toBeVisible()
+    })
+    expect(canvas.getByRole("region", { name: "Todo" })).toBeVisible()
   },
 })

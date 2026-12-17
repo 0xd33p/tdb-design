@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "issue-filter-menu",
+      "type": "registry:component",
+      "title": "Issue Filter Menu",
+      "description": "Filter icon with a popup search field and status, assignee and agent lists showing issue counts.",
+      "categories": [
+        "application",
+        "issue"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "popover",
+        "0xd33p/tdb-design/issue-metadata"
+      ],
+      "files": [
+        {
+          "path": "issue-filter-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-filter-menu/issue-filter-menu.tsx"
+        }
+      ]
+    }
+  ]
+}

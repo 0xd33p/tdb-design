@@ -13,8 +13,9 @@ registry/
   components/                      # reusable composite components
     app-sidebar/
     chart-area-interactive/
+    issue-filter-menu/             # header filter dropdown for issues
     issue-form/
-    issue-list/                    # status-grouped drag-and-drop issue list with multi-select
+    issue-list/                    # collapsible status-grouped drag-and-drop issue list with multi-select
     issue-metadata/
     nav-documents/
     nav-flat/
@@ -25,6 +26,7 @@ registry/
     person-avatar/
     search-input/
     section-cards/
+    selection-bar/                 # floating multi-select action bar
     site-header/
     sub-issue-editor/
     sub-issues-card/
