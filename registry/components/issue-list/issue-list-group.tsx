@@ -53,7 +53,7 @@ export function IssueStatusGroup({
       data-over={isOver}
       className="flex flex-col rounded-xl p-1 transition-colors data-[over=true]:bg-muted/40"
     >
-      <header className="flex h-9 items-center gap-1.5 rounded-lg bg-muted/60 px-1.5">
+      <header className="flex h-9 items-center gap-1 rounded-lg bg-muted/60 px-1.5">
         <Button
           type="button"
           variant="ghost"
@@ -65,7 +65,11 @@ export function IssueStatusGroup({
           onClick={() => setCollapsed((current) => !current)}
         >
           <ChevronRightIcon
-            className={collapsed ? "" : "rotate-90 transition-transform"}
+            className={
+              collapsed
+                ? "size-4"
+                : "size-4 rotate-90 transition-transform"
+            }
           />
         </Button>
         <span className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-3.5">

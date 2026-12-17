@@ -70,7 +70,7 @@ export function IssueListRow({
         className="flex h-9 cursor-grab items-center gap-1.5 rounded-md pr-2 outline-none transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring/30 active:cursor-grabbing data-[dragging=true]:bg-muted data-[selected=true]:bg-muted/20"
       >
         <span
-          className="ml-2.5 flex size-4 shrink-0 items-center justify-center"
+          className="ml-2 flex size-4 shrink-0 items-center justify-center"
           onPointerDown={(event) => event.stopPropagation()}
           onMouseDown={(event) => event.stopPropagation()}
           onTouchStart={(event) => event.stopPropagation()}
