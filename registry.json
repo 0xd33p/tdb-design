@@ -22,6 +22,7 @@
     "registry/components/team-switcher/registry.json",
     "registry/blocks/create-issue-dialog/registry.json",
     "registry/blocks/dashboard-01/registry.json",
-    "registry/blocks/sidebar-07/registry.json"
+    "registry/blocks/sidebar-07/registry.json",
+    "registry/themes/taupe/registry.json"
   ]
 }
