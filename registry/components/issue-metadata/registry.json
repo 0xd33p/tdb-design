@@ -5,7 +5,7 @@
       "name": "issue-metadata",
       "type": "registry:component",
       "title": "Issue Metadata",
-      "description": "Issue metadata controls for status, priority, assignee, project, labels, due dates and extra actions.",
+      "description": "Issue metadata controls for status, priority, assignee, project, milestone, labels and due dates in pill or row variants, with extra actions.",
       "categories": [
         "application",
         "issue"
@@ -75,6 +75,11 @@
           "path": "menu/option-label.ts",
           "type": "registry:component",
           "target": "@components/issue-metadata/menu/option-label.ts"
+        },
+        {
+          "path": "menu/due-date-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-metadata/menu/due-date-picker.tsx"
         },
         {
           "path": "menu/status-priority-pickers.tsx",

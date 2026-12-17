@@ -12,8 +12,8 @@ const meta = preview.meta({
   },
 })
 
-export const Issues01Page = meta.story({
-  name: "Issues 01",
+export const IssueList = meta.story({
+  name: "Issue List",
   render: () => <Issues01 />,
   play: async ({ canvas }) => {
     expect(
@@ -43,6 +43,131 @@ export const Issues01Page = meta.story({
     expect(
       canvas.getByRole("region", { name: "Backlog" }),
     ).not.toHaveTextContent("Plan Q3 roadmap review")
+  },
+})
+
+export const IssueDetail = meta.story({
+  name: "Issue Detail",
+  render: () => <Issues01 defaultView="detail" defaultIssueId="DIN-101" />,
+  play: async ({ canvas }) => {
+    expect(
+      canvas.getByRole("textbox", { name: "Issue title" }),
+    ).toHaveValue("Refine issue list drag interactions")
+    expect(canvas.getByText("Add description...")).toBeVisible()
+    const backLink = canvas
+      .getAllByRole("link", { name: "Issues" })
+      .find((link) => link.getAttribute("data-slot") === "breadcrumb-link")
+    expect(backLink).toBeVisible()
+    expect(canvas.getByRole("button", { name: "In Progress" })).toBeVisible()
+    expect(
+      canvas.getByRole("button", { name: /Edit labels/ }),
+    ).toHaveTextContent("Feature")
+    expect(
+      canvas.getByRole("button", { name: "First project" }),
+    ).toBeVisible()
+    expect(canvas.getByRole("button", { name: "Q1" })).toBeVisible()
+    expect(canvas.getByRole("button", { name: "Add sub-issues" })).toBeVisible()
+    expect(
+      canvas.getByRole("region", { name: "Activity" }),
+    ).toHaveTextContent("Luyen Bui created · 2d ago")
+    expect(canvas.getByRole("button", { name: "Unsubscribe" })).toBeVisible()
+  },
+})
+
+export const EditIssue = meta.story({
+  name: "Edit issue",
+  render: () => <Issues01 defaultView="detail" defaultIssueId="DIN-101" />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Add sub-issues" }),
+    )
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "Sub-issue title" }),
+      "Write regression test",
+    )
+    await userEvent.keyboard("{Enter}")
+    await waitFor(() => {
+      expect(canvas.getByText("Write regression test")).toBeVisible()
+    })
+    expect(
+      canvas.getByRole("button", { name: "Sub-issues 1" }),
+    ).toBeVisible()
+
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "Leave a comment" }),
+      "Ready for review",
+    )
+    await userEvent.click(canvas.getByRole("button", { name: "Send comment" }))
+    await waitFor(() => {
+      expect(canvas.getByText("Ready for review")).toBeVisible()
+    })
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Unsubscribe" }),
+    )
+    await waitFor(() => {
+      expect(
+        canvas.getByRole("button", { name: "Subscribe" }),
+      ).toBeVisible()
+    })
+
+    await userEvent.click(canvas.getByRole("button", { name: "In Progress" }))
+    const statusSearch = await screen.findByRole("textbox", {
+      name: "Change status",
+    })
+    await userEvent.type(statusSearch, "done")
+    await userEvent.click(await screen.findByRole("button", { name: "Done" }))
+    await waitFor(() => {
+      expect(canvas.getByRole("button", { name: "Done" })).toBeVisible()
+    })
+
+    const title = canvas.getByRole("textbox", { name: "Issue title" })
+    await userEvent.clear(title)
+    await userEvent.type(title, "Polish drag interactions")
+    await expect(title).toHaveValue("Polish drag interactions")
+
+    const backLink = canvas
+      .getAllByRole("link", { name: "Issues" })
+      .find((link) => link.getAttribute("data-slot") === "breadcrumb-link")
+    await userEvent.click(backLink as HTMLElement)
+    await waitFor(() => {
+      expect(
+        canvas.getByRole("heading", { name: "Issues", level: 1 }),
+      ).toBeVisible()
+    })
+    expect(canvas.getByRole("region", { name: "Done" })).toHaveTextContent(
+      "Polish drag interactions",
+    )
+  },
+})
+
+export const OpenIssue = meta.story({
+  name: "Open issue",
+  render: () => <Issues01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", {
+        name: "Refine issue list drag interactions",
+      }),
+    )
+    await waitFor(() => {
+      expect(
+        canvas.getByRole("textbox", { name: "Issue title" }),
+      ).toHaveValue("Refine issue list drag interactions")
+    })
+    const backLink = canvas
+      .getAllByRole("link", { name: "Issues" })
+      .find((link) => link.getAttribute("data-slot") === "breadcrumb-link")
+    expect(backLink).toBeVisible()
+    await userEvent.click(backLink as HTMLElement)
+    await waitFor(() => {
+      expect(
+        canvas.getByRole("heading", { name: "Issues", level: 1 }),
+      ).toBeVisible()
+    })
+    expect(
+      canvas.getByRole("region", { name: "In Progress" }),
+    ).toHaveTextContent("Refine issue list drag interactions")
   },
 })
 

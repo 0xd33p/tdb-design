@@ -90,6 +90,7 @@ const meta = preview.meta({
     people: demoPeople,
     onIssuesChange: fn(),
     onStatusChange: fn(),
+    onIssueOpen: fn(),
     onAddIssue: fn(),
     onSelectionChange: fn(),
     onDeleteIssues: fn(),
@@ -264,5 +265,19 @@ export const Reorder = meta.story({
     })
     await expect(args.onIssuesChange).toHaveBeenCalled()
     await expect(args.onStatusChange).not.toHaveBeenCalled()
+  },
+})
+
+export const OpenIssue = meta.story({
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Plan Q3 roadmap review" }),
+    )
+    await expect(args.onIssueOpen).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "DIN-112" }),
+    )
+    await expect(
+      canvas.getByRole("checkbox", { name: "Select DIN-112" }),
+    ).not.toBeChecked()
   },
 })

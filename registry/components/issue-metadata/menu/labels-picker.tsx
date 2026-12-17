@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { TagIcon } from "lucide-react"
+import { PlusIcon, TagIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -22,10 +22,12 @@ type LabelGroup = {
 export function LabelsPicker({
   labels,
   labelOptions,
+  variant = "pill",
   onChange,
 }: {
   labels: string[]
   labelOptions: IssueOption[]
+  variant?: "pill" | "property"
   onChange: (labels: string[]) => void
 }) {
   const [query, setQuery] = useState("")
@@ -58,31 +60,59 @@ export function LabelsPicker({
   return (
     <IssuePicker
       trigger={
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="rounded-full"
-        >
-          {selectedOptions.length > 0 ? (
-            <>
-              <span className="flex -space-x-1" aria-hidden="true">
-                {selectedOptions.map((option) => (
-                  <span
-                    key={option.value}
-                    className={`size-2.5 rounded-full ring-2 ring-background ${labelDotClassName(option.color)}`}
-                  />
-                ))}
+        variant === "property" ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            aria-label={
+              selectedOptions.length > 0
+                ? `Edit labels: ${selectedOptions.map((option) => option.label).join(", ")}`
+                : "Edit labels"
+            }
+            className="h-auto min-h-7 w-full flex-wrap justify-start gap-1.5 rounded-md px-1 py-0.5 font-normal text-foreground"
+          >
+            {selectedOptions.map((option) => (
+              <span
+                key={option.value}
+                className="flex h-6 shrink-0 items-center gap-1.5 rounded-full border border-border bg-muted/30 px-2 text-xs"
+              >
+                <span
+                  className={`size-2 shrink-0 rounded-full ${labelDotClassName(option.color)}`}
+                  aria-hidden="true"
+                />
+                {option.label}
               </span>
-              {`${selectedOptions.length} ${selectedOptions.length === 1 ? "label" : "labels"}`}
-            </>
-          ) : (
-            <>
-              <TagIcon />
-              Labels
-            </>
-          )}
-        </Button>
+            ))}
+            <PlusIcon className="size-3.5 text-muted-foreground" />
+          </Button>
+        ) : (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="rounded-full"
+          >
+            {selectedOptions.length > 0 ? (
+              <>
+                <span className="flex -space-x-1" aria-hidden="true">
+                  {selectedOptions.map((option) => (
+                    <span
+                      key={option.value}
+                      className={`size-2.5 rounded-full ring-2 ring-background ${labelDotClassName(option.color)}`}
+                    />
+                  ))}
+                </span>
+                {`${selectedOptions.length} ${selectedOptions.length === 1 ? "label" : "labels"}`}
+              </>
+            ) : (
+              <>
+                <TagIcon />
+                Labels
+              </>
+            )}
+          </Button>
+        )
       }
     >
       {() => (

@@ -26,6 +26,8 @@ import {
   PlusIcon,
 } from "lucide-react"
 
+import { cn } from "@/lib/utils"
+
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -41,6 +43,7 @@ import type { SubIssueListItem } from "./types"
 type SubIssuesCardProps = {
   subIssues: SubIssueListItem[]
   people: IssuePerson[]
+  className?: string
   onAdd: () => void
   onMove: (activeId: number, overId: number) => void
   onRemove: (id: number) => void
@@ -128,6 +131,7 @@ function SortableSubIssueRow({
 export function SubIssuesCard({
   subIssues,
   people,
+  className,
   onAdd,
   onMove,
   onRemove,
@@ -151,7 +155,12 @@ export function SubIssuesCard({
   }
 
   return (
-    <div className="mx-5 mb-4 flex flex-col gap-2 rounded-2xl border border-border/60 bg-muted/40 p-4">
+    <div
+      className={cn(
+        "mx-5 mb-4 flex flex-col gap-2 rounded-2xl border border-border/60 bg-muted/40 p-4",
+        className,
+      )}
+    >
       <div className="flex items-center justify-between gap-2">
         <Button
           type="button"

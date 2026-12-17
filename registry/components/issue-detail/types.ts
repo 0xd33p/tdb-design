@@ -1,0 +1,52 @@
+import type {
+  IssueOption,
+  IssuePerson,
+} from "@/registry/components/issue-metadata/types"
+import type { SubIssueListItem } from "@/registry/components/sub-issues-card/types"
+
+export type IssueDetailComment = {
+  id: string
+  author: string
+  body: string
+  createdAt: string
+  attachments?: string[]
+}
+
+export type IssueDetailProps = {
+  title: string
+  description?: string
+  status: string
+  priority?: string | null
+  assignee?: string | null
+  labels?: string[]
+  project?: string | null
+  milestone?: string | null
+  dueDate?: Date | null
+  attachments?: File[]
+  subIssues?: SubIssueListItem[]
+  comments?: IssueDetailComment[]
+  createdBy?: string | null
+  createdAt?: string
+  subscribed?: boolean
+  currentUser?: IssuePerson
+  statuses: IssueOption[]
+  priorities: IssueOption[]
+  projects: IssueOption[]
+  labelOptions: IssueOption[]
+  milestones?: IssueOption[]
+  people: IssuePerson[]
+  teamName: string
+  onTitleChange?: (value: string) => void
+  onDescriptionChange?: (value: string) => void
+  onStatusChange?: (value: string) => void
+  onPriorityChange?: (value: string) => void
+  onAssigneeChange?: (value: string | null) => void
+  onLabelsChange?: (value: string[]) => void
+  onProjectChange?: (value: string) => void
+  onMilestoneChange?: (value: string | null) => void
+  onDueDateChange?: (value: Date | null) => void
+  onAttachmentsChange?: (value: File[]) => void
+  onSubIssuesChange?: (value: SubIssueListItem[]) => void
+  onCommentsChange?: (value: IssueDetailComment[]) => void
+  onSubscribedChange?: (value: boolean) => void
+}

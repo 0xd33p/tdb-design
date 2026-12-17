@@ -11,3 +11,21 @@ export function formatDueDate(date: Date) {
     month: "short",
   }).format(date)
 }
+
+export function formatRelativeDueDate(date: Date, today = new Date()) {
+  const startOfDay = (value: Date) =>
+    new Date(value.getFullYear(), value.getMonth(), value.getDate()).getTime()
+  const dayDifference = Math.round(
+    (startOfDay(date) - startOfDay(today)) / 86_400_000,
+  )
+  if (dayDifference === -1) {
+    return "Yesterday"
+  }
+  if (dayDifference === 0) {
+    return "Today"
+  }
+  if (dayDifference === 1) {
+    return "Tomorrow"
+  }
+  return formatDueDate(date)
+}

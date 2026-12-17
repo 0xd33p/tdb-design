@@ -57,6 +57,7 @@ export function IssueList({
   people = [],
   onIssuesChange,
   onStatusChange,
+  onIssueOpen,
   onAddIssue,
   onSelectionChange,
   onDeleteIssues,
@@ -261,6 +262,7 @@ export function IssueList({
               people={people}
               selectedIds={selectedIds}
               onSelectedChange={handleSelectedChange}
+              onIssueOpen={onIssueOpen}
               onAddIssue={onAddIssue}
             />
           ))}

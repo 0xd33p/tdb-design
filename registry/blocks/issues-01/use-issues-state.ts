@@ -1,0 +1,163 @@
+import { useState } from "react"
+
+import type { IssueDraft } from "@/registry/blocks/create-issue-dialog/types"
+import type { IssueListItem } from "@/registry/components/issue-list/issue-list"
+import type { IssuePerson } from "@/registry/components/issue-metadata/types"
+import { issueDraftToListItem } from "./create-issue"
+import {
+  createEmptyIssueDetail,
+  createIssueDetailFromDraft,
+  initialIssueDetails,
+  type IssueDetailState,
+} from "./detail-state"
+import type { Issues01Data } from "./schema"
+
+export type Issues01View = "list" | "detail"
+
+type UseIssuesStateOptions = {
+  data: Issues01Data
+  defaultView?: Issues01View
+  defaultIssueId?: string
+  onIssuesChange?: (issues: IssueListItem[]) => void
+  onStatusChange?: (issue: IssueListItem, status: string) => void
+  onSelectionChange?: (selectedIds: string[]) => void
+  onIssueOpen?: (issue: IssueListItem) => void
+}
+
+export function useIssuesState({
+  data,
+  defaultView,
+  defaultIssueId,
+  onIssuesChange,
+  onStatusChange,
+  onSelectionChange,
+  onIssueOpen,
+}: UseIssuesStateOptions) {
+  const { issueList } = data
+  const currentUser: IssuePerson = issueList.people.find(
+    (person) => person.name === data.user.name,
+  ) ?? {
+    id: "current-user",
+    name: data.user.name,
+    avatarUrl: data.user.avatar,
+  }
+  const [issues, setIssues] = useState<IssueListItem[]>(issueList.issues)
+  const [details, setDetails] = useState<Record<string, IssueDetailState>>(() =>
+    initialIssueDetails(data, currentUser.id),
+  )
+  const [view, setView] = useState<Issues01View>(
+    defaultView ?? (defaultIssueId ? "detail" : "list"),
+  )
+  const [selectedIssueId, setSelectedIssueId] = useState<string | null>(
+    defaultIssueId ?? issueList.issues[0]?.id ?? null,
+  )
+  const [createStatus, setCreateStatus] = useState<string | null>(null)
+  const [statusFilter, setStatusFilter] = useState<string | null>(null)
+  const [assigneeFilter, setAssigneeFilter] = useState<string | null>(null)
+
+  const selectedIssue =
+    issues.find((issue) => issue.id === selectedIssueId) ?? null
+  const showingDetail = view === "detail" && selectedIssue !== null
+  const selectedDetail =
+    selectedIssue !== null
+      ? (details[selectedIssue.id] ?? createEmptyIssueDetail(currentUser.id))
+      : null
+  const visibleIssues =
+    statusFilter === null && assigneeFilter === null
+      ? issues
+      : issues.filter(
+          (issue) =>
+            (statusFilter === null || issue.status === statusFilter) &&
+            (assigneeFilter === null || issue.assignee === assigneeFilter),
+        )
+  const visibleStatuses =
+    statusFilter === null
+      ? issueList.statuses
+      : issueList.statuses.filter((status) => status.value === statusFilter)
+
+  function handleStatusFilterChange(value: string | null) {
+    setStatusFilter(value)
+    onSelectionChange?.([])
+  }
+
+  function handleAssigneeFilterChange(value: string | null) {
+    setAssigneeFilter(value)
+    onSelectionChange?.([])
+  }
+
+  function handleIssuesChange(nextVisibleIssues: IssueListItem[]) {
+    if (statusFilter === null && assigneeFilter === null) {
+      setIssues(nextVisibleIssues)
+      onIssuesChange?.(nextVisibleIssues)
+      return
+    }
+    const visibleIds = new Set(visibleIssues.map((issue) => issue.id))
+    const nextById = new Map(
+      nextVisibleIssues.map((issue) => [issue.id, issue]),
+    )
+    const merged = issues
+      .filter((issue) => !visibleIds.has(issue.id) || nextById.has(issue.id))
+      .map((issue) => nextById.get(issue.id) ?? issue)
+    setIssues(merged)
+    onIssuesChange?.(merged)
+  }
+
+  function handleCreateIssue(draft: IssueDraft) {
+    const issue = issueDraftToListItem(issues, draft)
+    const nextIssues = [...issues, issue]
+    setIssues(nextIssues)
+    setDetails((current) => ({
+      ...current,
+      [issue.id]: createIssueDetailFromDraft(draft, currentUser.id),
+    }))
+    onIssuesChange?.(nextIssues)
+  }
+
+  function openIssue(issue: IssueListItem) {
+    setSelectedIssueId(issue.id)
+    setView("detail")
+    onIssueOpen?.(issue)
+  }
+
+  function updateIssue(issueId: string, patch: Partial<IssueListItem>) {
+    const nextIssues = issues.map((issue) =>
+      issue.id === issueId ? { ...issue, ...patch } : issue,
+    )
+    setIssues(nextIssues)
+    onIssuesChange?.(nextIssues)
+  }
+
+  function updateDetail(issueId: string, patch: Partial<IssueDetailState>) {
+    setDetails((current) => ({
+      ...current,
+      [issueId]: {
+        ...(current[issueId] ?? createEmptyIssueDetail(currentUser.id)),
+        ...patch,
+      },
+    }))
+  }
+
+  return {
+    issues,
+    currentUser,
+    view,
+    setView,
+    selectedIssue,
+    selectedDetail,
+    showingDetail,
+    createStatus,
+    setCreateStatus,
+    statusFilter,
+    assigneeFilter,
+    visibleIssues,
+    visibleStatuses,
+    handleStatusFilterChange,
+    handleAssigneeFilterChange,
+    handleIssuesChange,
+    handleCreateIssue,
+    openIssue,
+    updateIssue,
+    updateDetail,
+    onStatusChange,
+  }
+}

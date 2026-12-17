@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { DiamondIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
@@ -14,13 +15,32 @@ import { NoAssigneeIcon, ProjectIcon } from "../issue-icons"
 import { optionLabel } from "./option-label"
 import type { IssueOption, IssuePerson } from "../types"
 
+type PickerVariant = "pill" | "row"
+
+const rowTriggerClassName =
+  "h-7 w-full justify-start gap-2 rounded-md px-1 font-normal text-foreground"
+
+function pickerTriggerProps(variant: PickerVariant) {
+  return variant === "row"
+    ? {
+        variant: "ghost" as const,
+        className: rowTriggerClassName,
+      }
+    : {
+        variant: "outline" as const,
+        className: "rounded-full",
+      }
+}
+
 export function AssigneePicker({
   assignee,
   people,
+  variant = "pill",
   onChange,
 }: {
   assignee: string | null
   people: IssuePerson[]
+  variant?: PickerVariant
   onChange: (value: string | null) => void
 }) {
   const [query, setQuery] = useState("")
@@ -34,14 +54,11 @@ export function AssigneePicker({
   return (
     <IssuePicker
       trigger={
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="rounded-full"
-        >
+        <Button type="button" size="sm" {...pickerTriggerProps(variant)}>
           {person ? <PersonAvatar person={person} /> : <NoAssigneeIcon />}
-          {person ? person.name : "Assignee"}
+          {variant === "row"
+            ? (person?.name ?? "No assignee")
+            : (person?.name ?? "Assignee")}
         </Button>
       }
     >
@@ -96,25 +113,26 @@ export function ProjectPicker({
   teamName,
   project,
   projects,
+  variant = "pill",
   onChange,
 }: {
   teamName: string
   project: string
   projects: IssueOption[]
+  variant?: PickerVariant
   onChange: (value: string) => void
 }) {
   return (
     <IssuePicker
       width="w-60"
       trigger={
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="rounded-full"
-        >
+        <Button type="button" size="sm" {...pickerTriggerProps(variant)}>
           <ProjectIcon />
-          {project ? optionLabel(projects, project, "Project") : "Project"}
+          {variant === "row"
+            ? optionLabel(projects, project, "No project")
+            : project
+              ? optionLabel(projects, project, "Project")
+              : "Project"}
         </Button>
       }
     >
@@ -148,6 +166,84 @@ export function ProjectPicker({
             </>
           ) : null}
         </PickerList>
+      )}
+    </IssuePicker>
+  )
+}
+
+export function MilestonePicker({
+  milestone,
+  milestones,
+  onChange,
+}: {
+  milestone: string | null
+  milestones: IssueOption[]
+  onChange: (value: string | null) => void
+}) {
+  const [query, setQuery] = useState("")
+  const normalized = query.trim().toLowerCase()
+  const filtered = milestones.filter((option) =>
+    option.label.toLowerCase().includes(normalized),
+  )
+  const showNoMilestone = "no milestone".includes(normalized)
+
+  return (
+    <IssuePicker
+      trigger={
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className={rowTriggerClassName}
+        >
+          <DiamondIcon className="text-warning" />
+          {milestone
+            ? optionLabel(milestones, milestone, "Milestone")
+            : "Milestone"}
+        </Button>
+      }
+    >
+      {(close) => (
+        <>
+          <PickerSearch
+            label="Set milestone"
+            placeholder="Set milestone..."
+            shortcut="M"
+            value={query}
+            onChange={setQuery}
+          />
+          <PickerList>
+            {showNoMilestone ? (
+              <PickerItem
+                icon={<DiamondIcon className="text-muted-foreground" />}
+                label="No milestone"
+                selected={milestone === null}
+                shortcut="0"
+                onSelect={() => {
+                  onChange(null)
+                  setQuery("")
+                  close()
+                }}
+              />
+            ) : null}
+            {filtered.map((option) => (
+              <PickerItem
+                key={option.value}
+                icon={<DiamondIcon className="text-warning" />}
+                label={option.label}
+                selected={option.value === milestone}
+                onSelect={() => {
+                  onChange(option.value)
+                  setQuery("")
+                  close()
+                }}
+              />
+            ))}
+            {!showNoMilestone && filtered.length === 0 ? (
+              <PickerEmpty>No milestones found.</PickerEmpty>
+            ) : null}
+          </PickerList>
+        </>
       )}
     </IssuePicker>
   )

@@ -16,15 +16,26 @@ project.
 uses semantic theme tokens only, so changing the host project's preset updates the
 page without editing the block.
 
-`issues-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `IssueFilterMenu`,
-`IssueList` and `CreateIssueDialog` components installed as registry
-dependencies. Each status group's add button opens the dialog with that status
-preselected, submitted issues are appended to the list, status groups collapse
-from the chevron on each header, row checkboxes select multiple issues with a
-floating selection bar to clear or delete them, and the filter menu above the
-list filters by status or assignee. Issue and sub-issue descriptions use the
-markdown editor, so drafts submitted from the create dialog carry markdown in
-`description` while the editing surface stays WYSIWYG. Type `/` for block
+`issues-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`,
+`IssueFilterMenu`, `IssueList`, `IssueDetail` and `CreateIssueDialog`
+components installed as registry dependencies. The block has two pages:
+`Issue List` and `Issue Detail`. Clicking an issue title opens the detail page;
+the `Issues` breadcrumb returns to the list.
+
+On the list page, each status group's add button opens the dialog with that
+status preselected, submitted issues are appended to the list, status groups
+collapse from the chevron on each header, row checkboxes select multiple issues
+with a floating selection bar to clear or delete them, and the filter menu
+above the list filters by status or assignee.
+
+On the detail page, the title and description are editable, both the
+description and the comment composer are WYSIWYG markdown editors, files can be
+attached, sub-issues open an inline editor and the activity feed accepts
+comments and toggles subscription. The properties sidebar edits status,
+priority, assignee, due date, labels, project and milestone. Issue and
+sub-issue descriptions use the markdown editor, so drafts submitted from the
+create dialog carry markdown in `description` while the editing surface stays
+WYSIWYG. Comments carry markdown in `body` the same way. Type `/` for block
 commands, select text for the floating formatting toolbar or right-click a
 table for table actions. Do not edit those component files when customizing a
 page.

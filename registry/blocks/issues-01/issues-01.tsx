@@ -1,29 +1,27 @@
 "use client"
 
-import { useState, type CSSProperties } from "react"
+import type { CSSProperties } from "react"
 
 import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { CreateIssueDialog } from "@/registry/blocks/create-issue-dialog/create-issue-dialog"
-import type { IssueDraft } from "@/registry/blocks/create-issue-dialog/types"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
-import { IssueFilterMenu } from "@/registry/components/issue-filter-menu/issue-filter-menu"
-import {
-  IssueList,
-  type IssueListItem,
-} from "@/registry/components/issue-list/issue-list"
+import type { IssueListItem } from "@/registry/components/issue-list/issue-list"
 import { SiteHeader } from "@/registry/components/site-header/site-header"
-import { issueDraftToListItem, nextIssueKey } from "./create-issue"
 import rawData from "./data.json"
+import { nextIssueKey } from "./create-issue"
 import { resolveIcon, type IconName } from "./icons"
+import { IssueDetailPage } from "./issue-detail-page"
+import { IssueListPage } from "./issue-list-page"
 import { issues01DataSchema, type Issues01Data } from "./schema"
+import { useIssuesState, type Issues01View } from "./use-issues-state"
 
 const defaultData = issues01DataSchema.parse(rawData)
 
@@ -31,45 +29,59 @@ function withIcon<T extends { icon?: IconName }>(item: T) {
   return { ...item, icon: resolveIcon(item.icon) }
 }
 
+export type { Issues01View } from "./use-issues-state"
+
 export type Issues01Props = {
   data?: Issues01Data
+  defaultView?: Issues01View
+  defaultIssueId?: string
   onIssuesChange?: (issues: IssueListItem[]) => void
   onStatusChange?: (issue: IssueListItem, status: string) => void
   onSelectionChange?: (selectedIds: string[]) => void
   onDeleteIssues?: (issues: IssueListItem[]) => void
+  onIssueOpen?: (issue: IssueListItem) => void
 }
 
 export function Issues01({
   data = defaultData,
+  defaultView,
+  defaultIssueId,
   onIssuesChange,
   onStatusChange,
   onSelectionChange,
   onDeleteIssues,
+  onIssueOpen,
 }: Issues01Props) {
   const { issueList } = data
-  const [issues, setIssues] = useState(issueList.issues)
-  const [createStatus, setCreateStatus] = useState<string | null>(null)
-  const [statusFilter, setStatusFilter] = useState<string | null>(null)
-  const [assigneeFilter, setAssigneeFilter] = useState<string | null>(null)
-  const filterItems = [
-    { value: "all", label: "All issues" },
-    ...issueList.statuses.map((status) => ({
-      value: status.value,
-      label: status.label,
-    })),
-  ]
-  const visibleIssues =
-    statusFilter === null && assigneeFilter === null
-      ? issues
-      : issues.filter(
-          (issue) =>
-            (statusFilter === null || issue.status === statusFilter) &&
-            (assigneeFilter === null || issue.assignee === assigneeFilter),
-        )
-  const visibleStatuses =
-    statusFilter === null
-      ? issueList.statuses
-      : issueList.statuses.filter((status) => status.value === statusFilter)
+  const {
+    issues,
+    currentUser,
+    setView,
+    selectedIssue,
+    selectedDetail,
+    showingDetail,
+    createStatus,
+    setCreateStatus,
+    statusFilter,
+    assigneeFilter,
+    visibleIssues,
+    visibleStatuses,
+    handleStatusFilterChange,
+    handleAssigneeFilterChange,
+    handleIssuesChange,
+    handleCreateIssue,
+    openIssue,
+    updateIssue,
+    updateDetail,
+  } = useIssuesState({
+    data,
+    defaultView,
+    defaultIssueId,
+    onIssuesChange,
+    onStatusChange,
+    onSelectionChange,
+    onIssueOpen,
+  })
   const navMain = {
     createAction: data.navMain.createAction
       ? withIcon(data.navMain.createAction)
@@ -80,42 +92,6 @@ export function Issues01({
     items: data.navSecondary.items.map((item) => withIcon(item)),
   }
   const userMenu = data.userMenu.items.map((item) => withIcon(item))
-
-  function handleStatusFilterChange(value: string | null) {
-    setStatusFilter(value)
-    onSelectionChange?.([])
-  }
-
-  function handleAssigneeFilterChange(value: string | null) {
-    setAssigneeFilter(value)
-    onSelectionChange?.([])
-  }
-
-  function handleIssuesChange(nextVisibleIssues: IssueListItem[]) {
-    if (statusFilter === null && assigneeFilter === null) {
-      setIssues(nextVisibleIssues)
-      onIssuesChange?.(nextVisibleIssues)
-      return
-    }
-    const visibleIds = new Set(visibleIssues.map((issue) => issue.id))
-    const nextById = new Map(
-      nextVisibleIssues.map((issue) => [issue.id, issue]),
-    )
-    const merged = issues
-      .filter(
-        (issue) => !visibleIds.has(issue.id) || nextById.has(issue.id),
-      )
-      .map((issue) => nextById.get(issue.id) ?? issue)
-    setIssues(merged)
-    onIssuesChange?.(merged)
-  }
-
-  function handleCreateIssue(draft: IssueDraft) {
-    const issue = issueDraftToListItem(issues, draft)
-    const nextIssues = [...issues, issue]
-    setIssues(nextIssues)
-    onIssuesChange?.(nextIssues)
-  }
 
   return (
     <SidebarProvider
@@ -137,61 +113,64 @@ export function Issues01({
         user={data.user}
         userMenu={userMenu}
       />
-      <SidebarInset>
-        <SiteHeader title={data.header.title} />
-        <div className="flex flex-1 flex-col">
-          <div className="@container/main flex flex-1 flex-col gap-4 p-4 md:gap-6 md:p-6">
-            <div className="flex items-center justify-between gap-2">
-              <Select
-                value={statusFilter ?? "all"}
-                onValueChange={(value) => {
-                  if (value !== null) {
-                    handleStatusFilterChange(value === "all" ? null : value)
-                  }
-                }}
-                items={filterItems}
-              >
-                <SelectTrigger
-                  aria-label="Filter issues by status"
-                  className="min-w-32"
-                >
-                  <SelectValue placeholder="All issues" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {filterItems.map((item) => (
-                      <SelectItem key={item.value} value={item.value}>
-                        {item.label}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-              <IssueFilterMenu
-                statuses={issueList.statuses}
-                people={issueList.people}
-                issues={issues}
-                statusFilter={statusFilter}
-                assigneeFilter={assigneeFilter}
-                onStatusFilterChange={handleStatusFilterChange}
-                onAssigneeFilterChange={handleAssigneeFilterChange}
-              />
-            </div>
-            <IssueList
-              key={`${statusFilter ?? "all"}:${assigneeFilter ?? "all"}`}
-              issues={visibleIssues}
-              statuses={visibleStatuses}
-              priorities={issueList.priorities}
-              labelOptions={issueList.labelOptions}
-              people={issueList.people}
-              onIssuesChange={handleIssuesChange}
+      <SidebarInset className="border border-border">
+        <SiteHeader
+          title={showingDetail ? undefined : data.header.title}
+          breadcrumb={
+            showingDetail && selectedIssue ? (
+              <Breadcrumb>
+                <BreadcrumbList>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink
+                      href="#issues"
+                      onClick={(event) => {
+                        event.preventDefault()
+                        setView("list")
+                      }}
+                    >
+                      Issues
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>{selectedIssue.key}</BreadcrumbPage>
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              </Breadcrumb>
+            ) : undefined
+          }
+        />
+        {showingDetail && selectedIssue && selectedDetail ? (
+          <div className="@container/main flex flex-1 flex-col p-4 md:p-8 lg:p-10">
+            <IssueDetailPage
+              issue={selectedIssue}
+              detail={selectedDetail}
+              issueList={issueList}
+              currentUser={currentUser}
+              teamName={data.brand.name}
+              onIssueChange={(patch) => updateIssue(selectedIssue.id, patch)}
+              onDetailChange={(patch) => updateDetail(selectedIssue.id, patch)}
               onStatusChange={onStatusChange}
-              onAddIssue={setCreateStatus}
-              onSelectionChange={onSelectionChange}
-              onDeleteIssues={onDeleteIssues}
             />
           </div>
-        </div>
+        ) : (
+          <IssueListPage
+            issues={issues}
+            visibleIssues={visibleIssues}
+            visibleStatuses={visibleStatuses}
+            issueList={issueList}
+            statusFilter={statusFilter}
+            assigneeFilter={assigneeFilter}
+            onStatusFilterChange={handleStatusFilterChange}
+            onAssigneeFilterChange={handleAssigneeFilterChange}
+            onIssuesChange={handleIssuesChange}
+            onStatusChange={onStatusChange}
+            onIssueOpen={openIssue}
+            onAddIssue={setCreateStatus}
+            onSelectionChange={onSelectionChange}
+            onDeleteIssues={onDeleteIssues}
+          />
+        )}
       </SidebarInset>
       {createStatus ? (
         <CreateIssueDialog

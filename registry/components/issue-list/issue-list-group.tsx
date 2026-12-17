@@ -24,6 +24,7 @@ type IssueStatusGroupProps = {
   people: IssuePerson[]
   selectedIds: string[]
   onSelectedChange: (issueId: string, selected: boolean) => void
+  onIssueOpen?: (issue: IssueListItem) => void
   onAddIssue?: (status: string) => void
 }
 
@@ -35,6 +36,7 @@ export function IssueStatusGroup({
   people,
   selectedIds,
   onSelectedChange,
+  onIssueOpen,
   onAddIssue,
 }: IssueStatusGroupProps) {
   const headingId = useId()
@@ -110,6 +112,7 @@ export function IssueStatusGroup({
                 people={people}
                 selected={selectedIds.includes(issue.id)}
                 onSelectedChange={onSelectedChange}
+                onIssueOpen={onIssueOpen}
               />
             ))}
             {issues.length === 0 ? (

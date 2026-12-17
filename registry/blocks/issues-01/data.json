@@ -137,6 +137,12 @@
         "label": "First project"
       }
     ],
+    "milestones": [
+      {
+        "value": "q1",
+        "label": "Q1"
+      }
+    ],
     "labelOptions": [
       {
         "value": "feature",
@@ -264,7 +270,17 @@
         "priority": "urgent",
         "assignee": "luyen-bui",
         "labels": ["feature"],
-        "dueDate": "Dec 18"
+        "dueDate": "Dec 18",
+        "detail": {
+          "description": "",
+          "project": "first-project",
+          "milestone": "q1",
+          "dueDate": "2026-12-17",
+          "subIssues": [],
+          "comments": [],
+          "createdBy": "luyen-bui",
+          "createdAt": "2d ago"
+        }
       },
       {
         "id": "DIN-107",

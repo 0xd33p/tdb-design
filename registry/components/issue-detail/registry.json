@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "issue-detail",
+      "type": "registry:component",
+      "title": "Issue Detail",
+      "description": "Issue detail view with editable markdown description and comment composer, sub-issues, activity and a properties sidebar for status, priority, assignee, due date, labels, project and milestone.",
+      "categories": [
+        "application",
+        "issue"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "0xd33p/tdb-design/issue-metadata",
+        "0xd33p/tdb-design/markdown-editor",
+        "0xd33p/tdb-design/person-avatar",
+        "0xd33p/tdb-design/sub-issues-card",
+        "badge",
+        "button",
+        "input",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "issue-detail.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-detail/issue-detail.tsx"
+        },
+        {
+          "path": "activity.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-detail/activity.tsx"
+        },
+        {
+          "path": "properties.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-detail/properties.tsx"
+        },
+        {
+          "path": "sub-issues.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-detail/sub-issues.tsx"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:component",
+          "target": "@components/issue-detail/types.ts"
+        }
+      ]
+    }
+  ]
+}

@@ -42,6 +42,32 @@ const issuePersonSchema = z.object({
   kind: z.enum(["person", "bot"]).optional(),
 })
 
+const issueCommentSchema = z.object({
+  id: z.string(),
+  author: z.string(),
+  body: z.string(),
+  createdAt: z.string(),
+  attachments: z.array(z.string()).optional(),
+})
+
+const issueSubIssueSchema = z.object({
+  id: z.number(),
+  title: z.string(),
+  status: z.string(),
+  assignee: z.string().nullable(),
+})
+
+const issueDetailSchema = z.object({
+  description: z.string().optional(),
+  project: z.string().nullable().optional(),
+  milestone: z.string().nullable().optional(),
+  dueDate: z.string().nullable().optional(),
+  subIssues: z.array(issueSubIssueSchema).optional(),
+  comments: z.array(issueCommentSchema).optional(),
+  createdBy: z.string().nullable().optional(),
+  createdAt: z.string().optional(),
+})
+
 const issueListItemSchema = z.object({
   id: z.string(),
   key: z.string(),
@@ -51,6 +77,7 @@ const issueListItemSchema = z.object({
   assignee: z.string().nullable().optional(),
   labels: z.array(z.string()).optional(),
   dueDate: z.string().nullable().optional(),
+  detail: issueDetailSchema.optional(),
 })
 
 export const issues01DataSchema = z.object({
@@ -81,6 +108,7 @@ export const issues01DataSchema = z.object({
     statuses: z.array(issueOptionSchema),
     priorities: z.array(issueOptionSchema),
     projects: z.array(issueOptionSchema),
+    milestones: z.array(issueOptionSchema),
     labelOptions: z.array(issueOptionSchema),
     people: z.array(issuePersonSchema),
     issues: z.array(issueListItemSchema),

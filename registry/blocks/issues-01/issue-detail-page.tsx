@@ -1,0 +1,80 @@
+import type { IssueListItem } from "@/registry/components/issue-list/issue-list"
+import { formatDueDate } from "@/registry/components/issue-metadata/dates"
+import type { IssuePerson } from "@/registry/components/issue-metadata/types"
+import { IssueDetail } from "@/registry/components/issue-detail/issue-detail"
+import type { Issues01Data } from "./schema"
+import type { IssueDetailState } from "./detail-state"
+
+type IssueDetailPageProps = {
+  issue: IssueListItem
+  detail: IssueDetailState
+  issueList: Issues01Data["issueList"]
+  currentUser: IssuePerson
+  teamName: string
+  onIssueChange: (patch: Partial<IssueListItem>) => void
+  onDetailChange: (patch: Partial<IssueDetailState>) => void
+  onStatusChange?: (issue: IssueListItem, status: string) => void
+}
+
+export function IssueDetailPage({
+  issue,
+  detail,
+  issueList,
+  currentUser,
+  teamName,
+  onIssueChange,
+  onDetailChange,
+  onStatusChange,
+}: IssueDetailPageProps) {
+  return (
+    <IssueDetail
+      key={issue.id}
+      title={issue.title}
+      description={detail.description}
+      status={issue.status}
+      priority={issue.priority ?? "none"}
+      assignee={issue.assignee ?? null}
+      labels={issue.labels ?? []}
+      project={detail.project}
+      milestone={detail.milestone}
+      dueDate={detail.dueDate}
+      attachments={detail.attachments}
+      subIssues={detail.subIssues}
+      comments={detail.comments}
+      createdBy={detail.createdBy}
+      createdAt={detail.createdAt}
+      subscribed={detail.subscribed}
+      currentUser={currentUser}
+      statuses={issueList.statuses}
+      priorities={issueList.priorities}
+      projects={issueList.projects}
+      labelOptions={issueList.labelOptions}
+      milestones={issueList.milestones}
+      people={issueList.people}
+      teamName={teamName}
+      onTitleChange={(title) => onIssueChange({ title })}
+      onDescriptionChange={(description) => onDetailChange({ description })}
+      onStatusChange={(status) => {
+        onIssueChange({ status })
+        onStatusChange?.({ ...issue, status }, status)
+      }}
+      onPriorityChange={(priority) =>
+        onIssueChange({
+          priority: priority === "none" ? null : priority,
+        })
+      }
+      onAssigneeChange={(assignee) => onIssueChange({ assignee })}
+      onLabelsChange={(labels) => onIssueChange({ labels })}
+      onProjectChange={(project) => onDetailChange({ project })}
+      onMilestoneChange={(milestone) => onDetailChange({ milestone })}
+      onDueDateChange={(dueDate) => {
+        onDetailChange({ dueDate })
+        onIssueChange({ dueDate: dueDate ? formatDueDate(dueDate) : null })
+      }}
+      onAttachmentsChange={(attachments) => onDetailChange({ attachments })}
+      onSubIssuesChange={(subIssues) => onDetailChange({ subIssues })}
+      onCommentsChange={(comments) => onDetailChange({ comments })}
+      onSubscribedChange={(subscribed) => onDetailChange({ subscribed })}
+    />
+  )
+}

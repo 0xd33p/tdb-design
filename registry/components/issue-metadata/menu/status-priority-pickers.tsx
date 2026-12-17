@@ -13,13 +13,32 @@ import {
 import { optionLabel } from "./option-label"
 import type { IssueOption } from "../types"
 
+type PickerVariant = "pill" | "row"
+
+const rowTriggerClassName =
+  "h-7 w-full justify-start gap-2 rounded-md px-1 font-normal text-foreground"
+
+function pickerTriggerProps(variant: PickerVariant) {
+  return variant === "row"
+    ? {
+        variant: "ghost" as const,
+        className: rowTriggerClassName,
+      }
+    : {
+        variant: "outline" as const,
+        className: "rounded-full",
+      }
+}
+
 export function StatusPicker({
   status,
   statuses,
+  variant = "pill",
   onChange,
 }: {
   status: string
   statuses: IssueOption[]
+  variant?: PickerVariant
   onChange: (value: string) => void
 }) {
   const [query, setQuery] = useState("")
@@ -31,12 +50,7 @@ export function StatusPicker({
   return (
     <IssuePicker
       trigger={
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="rounded-full"
-        >
+        <Button type="button" size="sm" {...pickerTriggerProps(variant)}>
           <StatusIcon value={status} />
           {optionLabel(statuses, status, "Status")}
         </Button>
@@ -80,10 +94,12 @@ export function StatusPicker({
 export function PriorityPicker({
   priority,
   priorities,
+  variant = "pill",
   onChange,
 }: {
   priority: string
   priorities: IssueOption[]
+  variant?: PickerVariant
   onChange: (value: string) => void
 }) {
   const [query, setQuery] = useState("")
@@ -97,14 +113,28 @@ export function PriorityPicker({
   return (
     <IssuePicker
       trigger={
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="rounded-full"
-        >
-          {hasPriority ? <PriorityIcon value={current} /> : <EllipsisIcon />}
-          {hasPriority ? optionLabel(priorities, current, "Priority") : "Priority"}
+        <Button type="button" size="sm" {...pickerTriggerProps(variant)}>
+          {variant === "row" ? (
+            <>
+              <PriorityIcon value={current} />
+              {optionLabel(
+                priorities,
+                current,
+                hasPriority ? "Priority" : "No priority",
+              )}
+            </>
+          ) : (
+            <>
+              {hasPriority ? (
+                <PriorityIcon value={current} />
+              ) : (
+                <EllipsisIcon />
+              )}
+              {hasPriority
+                ? optionLabel(priorities, current, "Priority")
+                : "Priority"}
+            </>
+          )}
         </Button>
       }
     >

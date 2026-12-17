@@ -13,6 +13,7 @@ registry/
   components/                      # reusable composite components
     app-sidebar/
     chart-area-interactive/
+    issue-detail/                  # issue detail page with markdown description and comments, activity and properties sidebar
     issue-filter-menu/             # header filter dropdown for issues
     issue-form/
     issue-list/                    # collapsible status-grouped drag-and-drop issue list with multi-select
@@ -48,8 +49,12 @@ registry/
     data-table/                    # reusable data table block
       data-table.tsx
       schema.ts
-    issues-01/                     # issues page assembled from components
+    issues-01/                     # issues block with issue list and issue detail pages
       issues-01.tsx
+      issue-list-page.tsx
+      issue-detail-page.tsx
+      use-issues-state.ts
+      detail-state.ts
       data.json
       schema.ts
       icons.tsx
@@ -85,7 +90,8 @@ Shadcn UI > button > Default
 Component > Application > Section Cards > Default
 Block > Application > Data Table > Default
 Block > Application > Dashboard > Dashboard 01
-Block > Application > Issues > Issues 01
+Block > Application > Issues > Issue Detail
+Block > Application > Issues > Issue List
 Block > Application > Sidebar > Sidebar 07
 ```
 
@@ -146,8 +152,8 @@ between statuses:
 npx shadcn@latest add 0xd33p/tdb-design/issue-list
 ```
 
-Install the issues page with its components, create-issue dialog and shadcn UI
-dependencies:
+Install the issues block with its issue list and issue detail pages, components,
+create-issue dialog and shadcn UI dependencies:
 
 ```bash
 npx shadcn@latest add 0xd33p/tdb-design/issues-01
@@ -179,7 +185,8 @@ npx shadcn@latest add 0xd33p/tdb-design/markdown-editor
 
 `MarkdownEditor` parses markdown `value` content into a WYSIWYG surface, emits
 markdown through `onChange`, and keeps markdown syntax out of the editing
-surface. Type `/` for block commands, select text for the floating formatting
+surface. The issue detail page uses it for both the description and the comment
+composer. Type `/` for block commands, select text for the floating formatting
 toolbar, or right-click a table for row, column, move, format, copy, select and
 delete actions. To replace content after mount, pass a new React `key` or call
 `setMarkdown` through the editor ref.

@@ -21,6 +21,7 @@ type IssueListRowProps = {
   people: IssuePerson[]
   selected: boolean
   onSelectedChange: (issueId: string, selected: boolean) => void
+  onIssueOpen?: (issue: IssueListItem) => void
 }
 
 export function IssueListRow({
@@ -30,6 +31,7 @@ export function IssueListRow({
   people,
   selected,
   onSelectedChange,
+  onIssueOpen,
 }: IssueListRowProps) {
   const {
     attributes,
@@ -97,9 +99,22 @@ export function IssueListRow({
         <span className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-3.5">
           <StatusIcon value={issue.status} />
         </span>
-        <span className="min-w-0 flex-1 truncate text-[13px] font-medium">
-          {issue.title}
-        </span>
+        {onIssueOpen ? (
+          <button
+            type="button"
+            className="min-w-0 flex-1 truncate rounded-sm text-left text-[13px] font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/30"
+            onClick={(event) => {
+              event.stopPropagation()
+              onIssueOpen(issue)
+            }}
+          >
+            {issue.title}
+          </button>
+        ) : (
+          <span className="min-w-0 flex-1 truncate text-[13px] font-medium">
+            {issue.title}
+          </span>
+        )}
         {issueLabels.length > 0 ? (
           <span className="hidden shrink-0 items-center gap-1.5 md:flex">
             {issueLabels.map((label) => (
