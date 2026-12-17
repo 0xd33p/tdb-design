@@ -62,11 +62,7 @@ export function TableToolbar({
           value: item.value,
         }))}
       >
-        <SelectTrigger
-          className="flex w-fit @4xl/main:hidden"
-          size="sm"
-          id="view-selector"
-        >
+        <SelectTrigger className="@4xl/main:hidden" id="view-selector">
           <SelectValue placeholder={labels.selectView} />
         </SelectTrigger>
         <SelectContent>
@@ -91,9 +87,7 @@ export function TableToolbar({
       </TabsList>
       <div className="flex items-center gap-2">
         <DropdownMenu>
-          <DropdownMenuTrigger
-            render={<Button variant="outline" size="sm" />}
-          >
+          <DropdownMenuTrigger render={<Button />}>
             <Columns3Icon data-icon="inline-start" />
             {labels.columns}
             <ChevronDownIcon data-icon="inline-end" />
@@ -113,7 +107,7 @@ export function TableToolbar({
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
-        <Button variant="outline" size="sm" onClick={onAdd}>
+        <Button onClick={onAdd}>
           <PlusIcon />
           <span className="hidden lg:inline">{labels.add}</span>
         </Button>
