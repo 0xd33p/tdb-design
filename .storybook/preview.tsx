@@ -1,11 +1,30 @@
 import addonA11y from '@storybook/addon-a11y'
 import { definePreview } from '@storybook/react-vite'
+import type { ViewportMap } from 'storybook/viewport'
 import {
   defaultPreset,
   presetNames,
   setActivePreset,
 } from '../src/components/ui/preset-runtime'
 import '../src/index.css'
+
+const viewportOptions: ViewportMap = {
+  mobile: {
+    name: 'Mobile',
+    styles: { width: '390px', height: '844px' },
+    type: 'mobile',
+  },
+  tablet: {
+    name: 'Tablet',
+    styles: { width: '768px', height: '1024px' },
+    type: 'tablet',
+  },
+  desktop: {
+    name: 'Desktop',
+    styles: { width: '1440px', height: '900px' },
+    type: 'desktop',
+  },
+}
 
 const preview = definePreview({
   addons: [addonA11y()],
@@ -50,6 +69,9 @@ const preview = definePreview({
       storySort: {
         order: ['Shadcn UI', 'Component', 'Block'],
       },
+    },
+    viewport: {
+      options: viewportOptions,
     },
     controls: {
       matchers: {

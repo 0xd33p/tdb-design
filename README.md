@@ -56,6 +56,10 @@ Block > Application > Dashboard > Dashboard 01
 Block > Application > Sidebar > Sidebar 07
 ```
 
+The Storybook toolbar also provides Mobile (390×844), Tablet (768×1024) and
+Desktop (1440×900) viewport options alongside the light/dark mode and preset
+selectors, with Responsive as the default.
+
 The preset toolbar loads the official component style for each shadcn preset
 from `src/components/ui/presets/<preset>` with Lucide icons and Inter for every
 preset. `mira` is the default preset. The `luma`, `lyra`, `maia`, `mira`, `nova`,
