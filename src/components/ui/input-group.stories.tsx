@@ -1,4 +1,5 @@
-import { SearchIcon } from "lucide-react"
+import { useRef, useState, type ComponentProps } from "react"
+import { SearchIcon, XIcon } from "lucide-react"
 import preview from "../../../.storybook/preview"
 import { expect, userEvent } from "storybook/test"
 import {
@@ -39,22 +40,61 @@ export const WithAddon = meta.story({
   },
 })
 
-export const WithIcon = meta.story({
-  render: (args) => (
+function SearchInputGroup(args: ComponentProps<typeof InputGroup>) {
+  const [query, setQuery] = useState("")
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  return (
     <InputGroup {...args}>
       <InputGroupAddon>
         <SearchIcon />
       </InputGroupAddon>
-      <InputGroupInput aria-label="Search" placeholder="Search..." />
-      <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
+      <InputGroupInput
+        ref={inputRef}
+        aria-label="Search"
+        placeholder="Search..."
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      <InputGroupAddon align="inline-end">
+        {query ? (
+          <InputGroupButton
+            size="icon-xs"
+            aria-label="Clear search"
+            onClick={() => {
+              setQuery("")
+              inputRef.current?.focus()
+            }}
+          >
+            <XIcon />
+          </InputGroupButton>
+        ) : (
+          "12 results"
+        )}
+      </InputGroupAddon>
     </InputGroup>
-  ),
+  )
+}
+
+export const WithIcon = meta.story({
+  render: (args) => <SearchInputGroup {...args} />,
   play: async ({ canvas }) => {
     const input = canvas.getByRole("textbox", { name: "Search" })
-    await userEvent.click(canvas.getByText("12 results"))
-    await expect(input).toHaveFocus()
+    await expect(canvas.getByText("12 results")).toBeVisible()
+    await expect(
+      canvas.queryByRole("button", { name: "Clear search" }),
+    ).toBeNull()
     await userEvent.type(input, "dialog")
     await expect(input).toHaveValue("dialog")
+    await expect(canvas.queryByText("12 results")).toBeNull()
+    const clear = canvas.getByRole("button", { name: "Clear search" })
+    await userEvent.click(clear)
+    await expect(input).toHaveValue("")
+    await expect(input).toHaveFocus()
+    await expect(
+      canvas.queryByRole("button", { name: "Clear search" }),
+    ).toBeNull()
+    await expect(canvas.getByText("12 results")).toBeVisible()
   },
 })
 
