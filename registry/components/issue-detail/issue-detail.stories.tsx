@@ -118,17 +118,28 @@ export const Default = meta.story({
     await userEvent.click(
       canvas.getByRole("button", { name: "Add sub-issues" }),
     )
+    await expect(canvas.getByText("Create sub-issue")).toBeVisible()
     await userEvent.type(
       canvas.getByRole("textbox", { name: "Sub-issue title" }),
       "Write regression test",
     )
-    await userEvent.click(canvas.getByRole("button", { name: "Add" }))
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "Sub-issue description" }),
+      "Cover drag edges",
+    )
+    await userEvent.click(canvas.getByRole("button", { name: "Add sub-issue" }))
     await expect(args.onSubIssuesChange).toHaveBeenCalledWith([
       {
         id: 1,
         title: "Write regression test",
+        description: "Cover drag edges",
         status: "backlog",
+        priority: "none",
         assignee: "luyen-bui",
+        project: "first-project",
+        labels: [],
+        dueDate: null,
+        attachments: [],
       },
     ])
 
@@ -195,6 +206,34 @@ export const Default = meta.story({
         createdAt: "now",
       }),
     ])
+  },
+})
+
+export const CreateSubIssue = meta.story({
+  name: "Create sub-issue",
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Add sub-issues" }),
+    )
+    await expect(canvas.getByText("Create sub-issue")).toBeVisible()
+    await expect(
+      canvas.getByRole("textbox", { name: "Sub-issue title" }),
+    ).toBeVisible()
+    await expect(
+      canvas.getByRole("textbox", { name: "Sub-issue description" }),
+    ).toBeVisible()
+    await expect(canvas.getByRole("button", { name: "Backlog" })).toBeVisible()
+    await expect(canvas.getByRole("button", { name: "Priority" })).toBeVisible()
+    await expect(canvas.getByRole("button", { name: "Labels" })).toBeVisible()
+    await expect(
+      canvas.getByRole("button", { name: "Sub-issue options" }),
+    ).toBeVisible()
+    await expect(
+      canvas.getByRole("switch", { name: "Create more" }),
+    ).toBeVisible()
+    await expect(
+      canvas.getByRole("button", { name: "Add sub-issue" }),
+    ).toBeDisabled()
   },
 })
 

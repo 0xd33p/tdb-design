@@ -1,65 +1,106 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { useRef, useState } from "react"
 import { PlusIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { StatusIcon } from "@/registry/components/issue-metadata/issue-icons"
 import type {
   IssueOption,
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
+import { SubIssueEditor } from "@/registry/components/sub-issue-editor/sub-issue-editor"
+import type { SubIssueDraft } from "@/registry/components/sub-issue-editor/types"
 import { SubIssuesCard } from "@/registry/components/sub-issues-card/sub-issues-card"
 import type { SubIssueListItem } from "@/registry/components/sub-issues-card/types"
 
 type IssueDetailSubIssuesProps = {
   subIssues: SubIssueListItem[]
   statuses: IssueOption[]
+  priorities: IssueOption[]
+  projects: IssueOption[]
+  labelOptions: IssueOption[]
   people: IssuePerson[]
+  teamName: string
   assignee: string | null
+  project?: string | null
   onSubIssuesChange?: (value: SubIssueListItem[]) => void
 }
 
 export function IssueDetailSubIssues({
   subIssues,
   statuses,
+  priorities,
+  projects,
+  labelOptions,
   people,
+  teamName,
   assignee,
+  project,
   onSubIssuesChange,
 }: IssueDetailSubIssuesProps) {
-  const [addingSubIssue, setAddingSubIssue] = useState(false)
-  const [subIssueTitle, setSubIssueTitle] = useState("")
+  const [draft, setDraft] = useState<SubIssueDraft | null>(null)
+  const [createMore, setCreateMore] = useState(false)
+  const nextId = useRef(0)
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const nextTitle = subIssueTitle.trim()
-    if (!nextTitle) {
+  function createDraft(id: number): SubIssueDraft {
+    return {
+      id,
+      title: "",
+      description: "",
+      status: statuses[0]?.value ?? "backlog",
+      priority: "none",
+      assignee,
+      project: project ?? "",
+      labels: [],
+      dueDate: null,
+      attachments: [],
+    }
+  }
+
+  function openDraft() {
+    if (draft) {
       return
     }
-    const nextId =
-      subIssues.reduce((highest, item) => Math.max(highest, item.id), 0) + 1
+    nextId.current =
+      Math.max(nextId.current, ...subIssues.map((item) => item.id), 0) + 1
+    setDraft(createDraft(nextId.current))
+    setCreateMore(false)
+  }
+
+  function cancelDraft() {
+    setDraft(null)
+    setCreateMore(false)
+  }
+
+  function addSubIssue() {
+    if (!draft || !draft.title.trim()) {
+      return
+    }
     onSubIssuesChange?.([
       ...subIssues,
       {
-        id: nextId,
-        title: nextTitle,
-        status: statuses[0]?.value ?? "backlog",
-        assignee,
+        ...draft,
+        title: draft.title.trim(),
+        description: draft.description.trim(),
       },
     ])
-    setSubIssueTitle("")
-    setAddingSubIssue(false)
+    if (createMore) {
+      nextId.current += 1
+      setDraft(createDraft(nextId.current))
+    } else {
+      setDraft(null)
+      setCreateMore(false)
+    }
   }
 
-  if (subIssues.length === 0 && !addingSubIssue) {
+  if (subIssues.length === 0 && !draft) {
     return (
       <Button
         type="button"
         variant="ghost"
         size="sm"
         className="-ml-2 h-7 w-fit gap-1.5 px-2 text-muted-foreground"
-        onClick={() => setAddingSubIssue(true)}
+        onClick={openDraft}
       >
         <PlusIcon />
         Add sub-issues
@@ -69,12 +110,29 @@ export function IssueDetailSubIssues({
 
   return (
     <div className="flex flex-col gap-2">
-      {subIssues.length > 0 ? (
+      {draft ? (
+        <SubIssueEditor
+          key={draft.id}
+          value={draft}
+          statuses={statuses}
+          priorities={priorities}
+          projects={projects}
+          labelOptions={labelOptions}
+          people={people}
+          teamName={teamName}
+          createMore={createMore}
+          className="mx-0 mb-0"
+          onChange={setDraft}
+          onCancel={cancelDraft}
+          onAdd={addSubIssue}
+          onCreateMoreChange={setCreateMore}
+        />
+      ) : (
         <SubIssuesCard
           subIssues={subIssues}
           people={people}
           className="mx-0 mb-0"
-          onAdd={() => setAddingSubIssue(true)}
+          onAdd={openDraft}
           onMove={(activeId, overId) => {
             const oldIndex = subIssues.findIndex(
               (item) => item.id === activeId,
@@ -94,47 +152,7 @@ export function IssueDetailSubIssues({
             onSubIssuesChange?.(subIssues.filter((item) => item.id !== id))
           }
         />
-      ) : null}
-
-      {addingSubIssue ? (
-        <form
-          onSubmit={handleSubmit}
-          className="flex items-center gap-2 rounded-lg border border-border bg-muted/30 px-2 py-1.5"
-        >
-          <span className="shrink-0 [&_svg]:size-4">
-            <StatusIcon value={statuses[0]?.value ?? "backlog"} />
-          </span>
-          <Input
-            aria-label="Sub-issue title"
-            placeholder="Sub-issue title"
-            autoComplete="off"
-            autoFocus
-            value={subIssueTitle}
-            onChange={(event) => setSubIssueTitle(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                setAddingSubIssue(false)
-                setSubIssueTitle("")
-              }
-            }}
-            className="h-7 flex-1 border-0 bg-transparent px-0 text-sm font-medium shadow-none focus-visible:ring-0 dark:bg-transparent"
-          />
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setAddingSubIssue(false)
-              setSubIssueTitle("")
-            }}
-          >
-            Cancel
-          </Button>
-          <Button type="submit" size="sm" disabled={!subIssueTitle.trim()}>
-            Add
-          </Button>
-        </form>
-      ) : null}
+      )}
     </div>
   )
 }

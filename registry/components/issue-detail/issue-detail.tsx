@@ -174,8 +174,13 @@ export function IssueDetail({
           <IssueDetailSubIssues
             subIssues={subIssues}
             statuses={statuses}
+            priorities={priorities}
+            projects={projects}
+            labelOptions={labelOptions}
             people={people}
+            teamName={teamName}
             assignee={assignee}
+            project={project}
             onSubIssuesChange={onSubIssuesChange}
           />
         </div>

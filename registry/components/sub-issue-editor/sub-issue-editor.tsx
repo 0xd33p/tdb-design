@@ -3,6 +3,8 @@
 import { useId, useRef, type ChangeEvent } from "react"
 import { PaperclipIcon, XIcon } from "lucide-react"
 
+import { cn } from "@/lib/utils"
+
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -29,6 +31,7 @@ type SubIssueEditorProps = {
   people: IssuePerson[]
   teamName: string
   createMore: boolean
+  className?: string
   onChange: (value: SubIssueDraft) => void
   onCancel: () => void
   onAdd: () => void
@@ -44,6 +47,7 @@ export function SubIssueEditor({
   people,
   teamName,
   createMore,
+  className,
   onChange,
   onCancel,
   onAdd,
@@ -62,7 +66,12 @@ export function SubIssueEditor({
   }
 
   return (
-    <div className="mx-5 mb-4 flex flex-col gap-2 rounded-2xl border border-border/60 bg-muted/40 p-4">
+    <div
+      className={cn(
+        "mx-5 mb-4 flex flex-col gap-2 rounded-2xl border border-border/60 bg-muted/40 p-4",
+        className,
+      )}
+    >
       <span className="text-sm font-medium">Create sub-issue</span>
       <div className="flex items-center gap-2">
         <span className="shrink-0 [&_svg]:size-4">
@@ -153,7 +162,7 @@ export function SubIssueEditor({
         onLabelsChange={(labels) => onChange({ ...value, labels })}
         onDueDateChange={(dueDate) => onChange({ ...value, dueDate })}
       />
-      <div className="flex items-center justify-between gap-3 pt-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
         <div className="flex items-center gap-2">
           <input
             ref={fileInputRef}
@@ -173,14 +182,16 @@ export function SubIssueEditor({
             <PaperclipIcon />
           </Button>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           <div className="flex items-center gap-2">
             <Switch
               id={createMoreId}
               checked={createMore}
               onCheckedChange={onCreateMoreChange}
             />
-            <Label htmlFor={createMoreId}>Create more</Label>
+            <Label htmlFor={createMoreId} className="whitespace-nowrap">
+              Create more
+            </Label>
           </div>
           <Button type="button" variant="ghost" onClick={onCancel}>
             Cancel

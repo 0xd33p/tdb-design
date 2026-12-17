@@ -81,11 +81,18 @@ export const EditIssue = meta.story({
     await userEvent.click(
       canvas.getByRole("button", { name: "Add sub-issues" }),
     )
+    await waitFor(() => {
+      expect(canvas.getByText("Create sub-issue")).toBeVisible()
+    })
     await userEvent.type(
       canvas.getByRole("textbox", { name: "Sub-issue title" }),
       "Write regression test",
     )
-    await userEvent.keyboard("{Enter}")
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "Sub-issue description" }),
+      "Cover drag keyboard flow",
+    )
+    await userEvent.click(canvas.getByRole("button", { name: "Add sub-issue" }))
     await waitFor(() => {
       expect(canvas.getByText("Write regression test")).toBeVisible()
     })

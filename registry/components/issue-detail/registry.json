@@ -5,7 +5,7 @@
       "name": "issue-detail",
       "type": "registry:component",
       "title": "Issue Detail",
-      "description": "Issue detail view with editable markdown description and comment composer, sub-issues, activity and a properties sidebar for status, priority, assignee, due date, labels, project and milestone.",
+      "description": "Issue detail view with editable markdown description and comment composer, sub-issue editor, activity and a properties sidebar for status, priority, assignee, due date, labels, project and milestone.",
       "categories": [
         "application",
         "issue"
@@ -17,6 +17,7 @@
         "0xd33p/tdb-design/issue-metadata",
         "0xd33p/tdb-design/markdown-editor",
         "0xd33p/tdb-design/person-avatar",
+        "0xd33p/tdb-design/sub-issue-editor",
         "0xd33p/tdb-design/sub-issues-card",
         "badge",
         "button",

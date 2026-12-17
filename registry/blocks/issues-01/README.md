@@ -30,8 +30,11 @@ above the list filters by status or assignee.
 
 On the detail page, the title and description are editable, both the
 description and the comment composer are WYSIWYG markdown editors, files can be
-attached, sub-issues open an inline editor and the activity feed accepts
-comments and toggles subscription. The properties sidebar edits status,
+attached, and the activity feed accepts comments and toggles subscription. The
+sub-issue section reuses the `SubIssueEditor` card from the create dialog, so
+creating a sub-issue exposes the same title, markdown description, metadata,
+attachments, `Create more` switch and actions while hiding the sub-issue list
+until the draft is added or canceled. The properties sidebar edits status,
 priority, assignee, due date, labels, project and milestone. Issue and
 sub-issue descriptions use the markdown editor, so drafts submitted from the
 create dialog carry markdown in `description` while the editing surface stays

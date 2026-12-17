@@ -76,10 +76,9 @@ export function createIssueDetailFromDraft(
     dueDate: draft.dueDate,
     attachments: draft.attachments,
     subIssues: draft.subIssues.map((subIssue) => ({
-      id: subIssue.id,
-      title: subIssue.title,
-      status: subIssue.status,
-      assignee: subIssue.assignee,
+      ...subIssue,
+      title: subIssue.title.trim(),
+      description: subIssue.description.trim(),
     })),
     comments: [],
     createdBy,

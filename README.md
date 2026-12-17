@@ -13,7 +13,7 @@ registry/
   components/                      # reusable composite components
     app-sidebar/
     chart-area-interactive/
-    issue-detail/                  # issue detail page with markdown description and comments, activity and properties sidebar
+    issue-detail/                  # issue detail page with markdown description and comments, sub-issue editor, activity and properties sidebar
     issue-filter-menu/             # header filter dropdown for issues
     issue-form/
     issue-list/                    # collapsible status-grouped drag-and-drop issue list with multi-select
