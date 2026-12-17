@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "issue-list",
+      "type": "registry:component",
+      "title": "Issue List",
+      "description": "Status-grouped issue list with drag and drop between statuses, in-group reordering, labels, priority, due dates and assignee avatars.",
+      "categories": [
+        "application",
+        "issue"
+      ],
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/modifiers",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "0xd33p/tdb-design/issue-metadata",
+        "0xd33p/tdb-design/person-avatar",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "issue-list.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-list/issue-list.tsx"
+        },
+        {
+          "path": "issue-list-group.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-list/issue-list-group.tsx"
+        },
+        {
+          "path": "issue-row.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-list/issue-row.tsx"
+        },
+        {
+          "path": "list-state.ts",
+          "type": "registry:component",
+          "target": "@components/issue-list/list-state.ts"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:component",
+          "target": "@components/issue-list/types.ts"
+        }
+      ]
+    }
+  ]
+}

@@ -14,6 +14,7 @@ registry/
     app-sidebar/
     chart-area-interactive/
     issue-form/
+    issue-list/                    # status-grouped drag-and-drop issue list
     issue-metadata/
     nav-documents/
     nav-flat/
@@ -44,6 +45,12 @@ registry/
     data-table/                    # reusable data table block
       data-table.tsx
       schema.ts
+    issues-01/                     # issues page assembled from components
+      issues-01.tsx
+      data.json
+      schema.ts
+      icons.tsx
+      README.md
     sidebar-07/                    # page assembled from components
       sidebar-07.tsx
       data.json
@@ -75,6 +82,7 @@ Shadcn UI > button > Default
 Component > Application > Section Cards > Default
 Block > Application > Data Table > Default
 Block > Application > Dashboard > Dashboard 01
+Block > Application > Issues > Issues 01
 Block > Application > Sidebar > Sidebar 07
 ```
 
@@ -128,6 +136,18 @@ Install the data table block:
 npx shadcn@latest add 0xd33p/tdb-design/data-table
 ```
 
+Install the issue list component with drag and drop between statuses:
+
+```bash
+npx shadcn@latest add 0xd33p/tdb-design/issue-list
+```
+
+Install the issues page with its components and shadcn UI dependencies:
+
+```bash
+npx shadcn@latest add 0xd33p/tdb-design/issues-01
+```
+
 Install the dashboard page with its components and shadcn UI dependencies:
 
 ```bash
@@ -156,7 +176,8 @@ export function DashboardRoute() {
 }
 ```
 
-Edit only `src/components/blocks/dashboard-01/data.json` or
+Edit only `src/components/blocks/issues-01/data.json`,
+`src/components/blocks/dashboard-01/data.json` or
 `src/components/blocks/sidebar-07/data.json` to customize each page. Keep
 `components/`, `schema.ts` and `icons.tsx` unchanged.
 

@@ -1,0 +1,302 @@
+{
+  "brand": {
+    "name": "Acme Inc.",
+    "url": "#",
+    "icon": "command"
+  },
+  "user": {
+    "name": "Luyen Bui",
+    "email": "luyen@example.com",
+    "avatar": "/avatars/person-1.webp"
+  },
+  "userMenu": {
+    "items": [
+      {
+        "label": "Account",
+        "icon": "circle-user-round"
+      },
+      {
+        "label": "Billing",
+        "icon": "credit-card"
+      },
+      {
+        "label": "Notifications",
+        "icon": "bell"
+      },
+      {
+        "label": "Log out",
+        "icon": "log-out",
+        "separatorBefore": true
+      }
+    ]
+  },
+  "navMain": {
+    "createAction": {
+      "label": "New issue",
+      "icon": "circle-plus"
+    },
+    "items": [
+      {
+        "title": "Inbox",
+        "url": "#inbox",
+        "icon": "mail"
+      },
+      {
+        "title": "My Issues",
+        "url": "#my-issues",
+        "icon": "circle-user-round"
+      },
+      {
+        "title": "Issues",
+        "url": "#issues",
+        "icon": "circle-dot",
+        "isActive": true
+      },
+      {
+        "title": "Projects",
+        "url": "#projects",
+        "icon": "folder"
+      },
+      {
+        "title": "Views",
+        "url": "#views",
+        "icon": "list"
+      }
+    ]
+  },
+  "navSecondary": {
+    "items": [
+      {
+        "title": "Settings",
+        "url": "#settings",
+        "icon": "settings-2"
+      },
+      {
+        "title": "Get Help",
+        "url": "#help",
+        "icon": "circle-help"
+      },
+      {
+        "title": "Search",
+        "url": "#search",
+        "icon": "search"
+      }
+    ]
+  },
+  "header": {
+    "title": "Issues"
+  },
+  "issueList": {
+    "statuses": [
+      {
+        "value": "backlog",
+        "label": "Backlog"
+      },
+      {
+        "value": "todo",
+        "label": "Todo"
+      },
+      {
+        "value": "in-progress",
+        "label": "In Progress"
+      },
+      {
+        "value": "done",
+        "label": "Done"
+      },
+      {
+        "value": "canceled",
+        "label": "Canceled"
+      }
+    ],
+    "priorities": [
+      {
+        "value": "none",
+        "label": "No priority"
+      },
+      {
+        "value": "urgent",
+        "label": "Urgent"
+      },
+      {
+        "value": "high",
+        "label": "High"
+      },
+      {
+        "value": "medium",
+        "label": "Medium"
+      },
+      {
+        "value": "low",
+        "label": "Low"
+      }
+    ],
+    "labelOptions": [
+      {
+        "value": "feature",
+        "label": "Feature",
+        "group": "Frequently used",
+        "color": "accent"
+      },
+      {
+        "value": "bug",
+        "label": "Bug",
+        "group": "Workspace labels",
+        "color": "danger"
+      },
+      {
+        "value": "improvement",
+        "label": "Improvement",
+        "group": "Workspace labels",
+        "color": "muted"
+      }
+    ],
+    "people": [
+      {
+        "id": "luyen-bui",
+        "name": "Luyen Bui",
+        "avatarUrl": "/avatars/person-1.webp"
+      },
+      {
+        "id": "eddie-lake",
+        "name": "Eddie Lake",
+        "avatarUrl": "/avatars/person-2.webp"
+      },
+      {
+        "id": "jamik-tashpulatov",
+        "name": "Jamik Tashpulatov",
+        "avatarUrl": "/avatars/person-3.webp"
+      },
+      {
+        "id": "emily-whalen",
+        "name": "Emily Whalen",
+        "avatarUrl": "/avatars/person-4.webp"
+      },
+      {
+        "id": "maya-johnson",
+        "name": "Maya Johnson",
+        "avatarUrl": "/avatars/person-5.webp"
+      },
+      {
+        "id": "carlos-rodriguez",
+        "name": "Carlos Rodriguez",
+        "avatarUrl": "/avatars/person-6.webp"
+      },
+      {
+        "id": "sarah-chen",
+        "name": "Sarah Chen",
+        "avatarUrl": "/avatars/person-7.webp"
+      },
+      {
+        "id": "linear",
+        "name": "Linear",
+        "kind": "bot"
+      }
+    ],
+    "issues": [
+      {
+        "id": "DIN-112",
+        "key": "DIN-112",
+        "title": "Plan Q3 roadmap review",
+        "status": "backlog",
+        "priority": "medium",
+        "assignee": "luyen-bui",
+        "labels": ["feature"],
+        "dueDate": "Dec 22"
+      },
+      {
+        "id": "DIN-118",
+        "key": "DIN-118",
+        "title": "Audit empty states across settings",
+        "status": "backlog",
+        "priority": "low",
+        "assignee": null,
+        "labels": ["improvement"]
+      },
+      {
+        "id": "DIN-121",
+        "key": "DIN-121",
+        "title": "Improve keyboard shortcuts help",
+        "status": "backlog",
+        "priority": "low",
+        "assignee": "maya-johnson",
+        "labels": ["improvement"]
+      },
+      {
+        "id": "DIN-104",
+        "key": "DIN-104",
+        "title": "Add issue filters to project view",
+        "status": "todo",
+        "priority": "high",
+        "assignee": "eddie-lake",
+        "labels": ["feature"],
+        "dueDate": "Dec 19"
+      },
+      {
+        "id": "DIN-109",
+        "key": "DIN-109",
+        "title": "Sync avatar photos with workspace profile",
+        "status": "todo",
+        "priority": "medium",
+        "assignee": "emily-whalen",
+        "labels": ["improvement"]
+      },
+      {
+        "id": "DIN-111",
+        "key": "DIN-111",
+        "title": "Write release notes for v2.4",
+        "status": "todo",
+        "priority": "low",
+        "assignee": "sarah-chen",
+        "labels": ["improvement"]
+      },
+      {
+        "id": "DIN-101",
+        "key": "DIN-101",
+        "title": "Refine issue list drag interactions",
+        "status": "in-progress",
+        "priority": "urgent",
+        "assignee": "luyen-bui",
+        "labels": ["feature"],
+        "dueDate": "Dec 18"
+      },
+      {
+        "id": "DIN-107",
+        "key": "DIN-107",
+        "title": "Polish sub-issue editor spacing",
+        "status": "in-progress",
+        "priority": "medium",
+        "assignee": "jamik-tashpulatov",
+        "labels": ["bug"],
+        "dueDate": "Dec 20"
+      },
+      {
+        "id": "DIN-096",
+        "key": "DIN-096",
+        "title": "Add reusable person avatars",
+        "status": "done",
+        "priority": "high",
+        "assignee": "emily-whalen",
+        "labels": ["feature"]
+      },
+      {
+        "id": "DIN-099",
+        "key": "DIN-099",
+        "title": "Fix mobile search input collapse",
+        "status": "done",
+        "priority": "urgent",
+        "assignee": "eddie-lake",
+        "labels": ["bug"]
+      },
+      {
+        "id": "DIN-088",
+        "key": "DIN-088",
+        "title": "Replace sidebar icons with outlined set",
+        "status": "canceled",
+        "priority": "low",
+        "assignee": null,
+        "labels": ["improvement"]
+      }
+    ]
+  }
+}

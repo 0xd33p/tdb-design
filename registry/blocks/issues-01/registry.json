@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "issues-01",
+      "type": "registry:block",
+      "title": "Issues 01",
+      "description": "Application issues page composed from a sidebar, site header and drag-and-drop status-grouped issue list.",
+      "categories": [
+        "application",
+        "issue"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "zod"
+      ],
+      "registryDependencies": [
+        "sidebar",
+        "0xd33p/tdb-design/app-sidebar",
+        "0xd33p/tdb-design/issue-list",
+        "0xd33p/tdb-design/site-header"
+      ],
+      "files": [
+        {
+          "path": "issues-01.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/issues-01/issues-01.tsx"
+        },
+        {
+          "path": "schema.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/issues-01/schema.ts"
+        },
+        {
+          "path": "icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/issues-01/icons.tsx"
+        },
+        {
+          "path": "data.json",
+          "type": "registry:file",
+          "target": "@components/blocks/issues-01/data.json"
+        },
+        {
+          "path": "README.md",
+          "type": "registry:file",
+          "target": "@components/blocks/issues-01/README.md"
+        }
+      ],
+      "docs": "Edit only data.json to change the issues page content. Keep components, schema and icons unchanged."
+    }
+  ]
+}
