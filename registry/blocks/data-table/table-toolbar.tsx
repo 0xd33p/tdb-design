@@ -18,10 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { TabsList, TabsTrigger } from "@/components/ui/tabs"
-import type {
-  DataTableLabels,
-  DataTableView,
-} from "@/registry/components/data-table/schema"
+import type { DataTableLabels, DataTableView } from "./schema"
 
 export type TableColumnOption = {
   id: string

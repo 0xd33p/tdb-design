@@ -8,19 +8,19 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { features } from "@/registry/components/data-table/features"
+import { features } from "./features"
 import type {
   DataTableAction,
   DataTableData,
   DataTableLabels,
   DataTableOnCellChange,
   DataTableRow,
-} from "@/registry/components/data-table/schema"
+} from "./schema"
 import {
   DataTableActionItem,
   DragHandle,
   renderDataCell,
-} from "@/registry/components/data-table/table-cells"
+} from "./table-cells"
 
 const columnHelper = createColumnHelper<typeof features, DataTableRow>()
 

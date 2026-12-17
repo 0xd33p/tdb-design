@@ -5,7 +5,6 @@
   "include": [
     "registry/components/app-sidebar/registry.json",
     "registry/components/chart-area-interactive/registry.json",
-    "registry/components/data-table/registry.json",
     "registry/components/issue-form/registry.json",
     "registry/components/issue-metadata/registry.json",
     "registry/components/nav-documents/registry.json",
@@ -23,6 +22,7 @@
     "registry/components/team-switcher/registry.json",
     "registry/blocks/create-issue-dialog/registry.json",
     "registry/blocks/dashboard-01/registry.json",
+    "registry/blocks/data-table/registry.json",
     "registry/blocks/sidebar-07/registry.json",
     "registry/themes/taupe/registry.json"
   ]

@@ -25,13 +25,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { DraggableRow } from "@/registry/components/data-table/draggable-row"
-import { features } from "@/registry/components/data-table/features"
-import type {
-  DataTableLabels,
-  DataTableRow,
-} from "@/registry/components/data-table/schema"
-import { TablePagination } from "@/registry/components/data-table/table-pagination"
+import { DraggableRow } from "./draggable-row"
+import { features } from "./features"
+import type { DataTableLabels, DataTableRow } from "./schema"
+import { TablePagination } from "./table-pagination"
 
 type TableDataSectionProps = {
   table: ReactTable<typeof features, DataTableRow>

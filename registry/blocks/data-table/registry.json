@@ -3,9 +3,9 @@
   "items": [
     {
       "name": "data-table",
-      "type": "registry:component",
+      "type": "registry:block",
       "title": "Data Table",
-      "description": "Reusable data table with sorting, selection, optional row reordering, column visibility, inline option pickers, pagination, actions and a detail drawer.",
+      "description": "Data table block with sorting, selection, optional row reordering, column visibility, inline option pickers, pagination, actions and a detail drawer.",
       "categories": [
         "application"
       ],
@@ -42,67 +42,67 @@
         {
           "path": "columns.tsx",
           "type": "registry:component",
-          "target": "@components/data-table/columns.tsx"
+          "target": "@components/blocks/data-table/columns.tsx"
         },
         {
           "path": "data-table.tsx",
           "type": "registry:component",
-          "target": "@components/data-table/data-table.tsx"
+          "target": "@components/blocks/data-table/data-table.tsx"
         },
         {
           "path": "draggable-row.tsx",
           "type": "registry:component",
-          "target": "@components/data-table/draggable-row.tsx"
+          "target": "@components/blocks/data-table/draggable-row.tsx"
         },
         {
           "path": "features.ts",
           "type": "registry:component",
-          "target": "@components/data-table/features.ts"
+          "target": "@components/blocks/data-table/features.ts"
         },
         {
           "path": "schema.ts",
           "type": "registry:component",
-          "target": "@components/data-table/schema.ts"
+          "target": "@components/blocks/data-table/schema.ts"
         },
         {
           "path": "table-cells.tsx",
           "type": "registry:component",
-          "target": "@components/data-table/table-cells.tsx"
+          "target": "@components/blocks/data-table/table-cells.tsx"
         },
         {
           "path": "table-data-section.tsx",
           "type": "registry:component",
-          "target": "@components/data-table/table-data-section.tsx"
+          "target": "@components/blocks/data-table/table-data-section.tsx"
         },
         {
           "path": "table-detail-chart.tsx",
           "type": "registry:component",
-          "target": "@components/data-table/table-detail-chart.tsx"
+          "target": "@components/blocks/data-table/table-detail-chart.tsx"
         },
         {
           "path": "table-detail-drawer.tsx",
           "type": "registry:component",
-          "target": "@components/data-table/table-detail-drawer.tsx"
+          "target": "@components/blocks/data-table/table-detail-drawer.tsx"
         },
         {
           "path": "table-option-cells.tsx",
           "type": "registry:component",
-          "target": "@components/data-table/table-option-cells.tsx"
+          "target": "@components/blocks/data-table/table-option-cells.tsx"
         },
         {
           "path": "table-option-picker.tsx",
           "type": "registry:component",
-          "target": "@components/data-table/table-option-picker.tsx"
+          "target": "@components/blocks/data-table/table-option-picker.tsx"
         },
         {
           "path": "table-pagination.tsx",
           "type": "registry:component",
-          "target": "@components/data-table/table-pagination.tsx"
+          "target": "@components/blocks/data-table/table-pagination.tsx"
         },
         {
           "path": "table-toolbar.tsx",
           "type": "registry:component",
-          "target": "@components/data-table/table-toolbar.tsx"
+          "target": "@components/blocks/data-table/table-toolbar.tsx"
         }
       ]
     }

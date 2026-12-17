@@ -15,10 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import {
-  formatLabel,
-  type DataTableLabels,
-} from "@/registry/components/data-table/schema"
+import { formatLabel, type DataTableLabels } from "./schema"
 
 const PAGE_SIZES = [10, 20, 30, 40, 50]
 

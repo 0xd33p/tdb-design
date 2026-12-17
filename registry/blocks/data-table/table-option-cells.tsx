@@ -5,8 +5,8 @@ import type {
   DataTableColumn,
   DataTableOnCellChange,
   DataTableRow,
-} from "@/registry/components/data-table/schema"
-import { TableOptionPicker } from "@/registry/components/data-table/table-option-picker"
+} from "./schema"
+import { TableOptionPicker } from "./table-option-picker"
 
 type OptionCellProps = {
   column: DataTableColumn

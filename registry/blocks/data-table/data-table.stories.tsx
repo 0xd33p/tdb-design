@@ -67,7 +67,7 @@ const data: DataTableData = {
 }
 
 const meta = preview.meta({
-  title: "Component/Application/Data Table",
+  title: "Block/Application/Data Table",
   component: DataTable,
 })
 

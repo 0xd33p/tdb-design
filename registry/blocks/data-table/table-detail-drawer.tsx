@@ -24,14 +24,14 @@ import {
 } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
 import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
-import { TableDetailChart } from "@/registry/components/data-table/table-detail-chart"
+import { TableDetailChart } from "./table-detail-chart"
 import {
   stringValue,
   type DataTableColumn,
   type DataTableDetail,
   type DataTableLabels,
   type DataTableRow,
-} from "@/registry/components/data-table/schema"
+} from "./schema"
 
 type TableDetailDrawerProps = {
   triggerLabel: string

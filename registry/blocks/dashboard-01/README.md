@@ -16,5 +16,5 @@ icons are fixed so the page keeps the design system tokens of the host project.
 uses semantic theme tokens only, so changing the host project's preset updates the
 page without editing the block.
 
-`dashboard-01.tsx` composes the reusable components installed as registry
-dependencies. Do not edit those component files when customizing a page.
+`dashboard-01.tsx` composes the reusable components and blocks installed as
+registry dependencies. Do not edit those files when customizing a page.

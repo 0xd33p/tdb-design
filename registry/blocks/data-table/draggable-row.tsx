@@ -3,8 +3,8 @@ import { CSS } from "@dnd-kit/utilities"
 import { FlexRender, type Row } from "@tanstack/react-table"
 
 import { TableCell, TableRow } from "@/components/ui/table"
-import { features } from "@/registry/components/data-table/features"
-import type { DataTableRow } from "@/registry/components/data-table/schema"
+import { features } from "./features"
+import type { DataTableRow } from "./schema"
 
 export function DraggableRow({ row }: { row: Row<typeof features, DataTableRow> }) {
   const { transform, transition, setNodeRef, isDragging } = useSortable({

@@ -1,7 +1,7 @@
 # TDB Design
 
 A shadcn registry organized with Component Driven layers: shadcn UI primitives,
-reusable composite components, assembled page blocks and installable color
+reusable composite components, assembled blocks and pages, and installable color
 themes.
 
 ## Structure
@@ -13,7 +13,6 @@ registry/
   components/                      # reusable composite components
     app-sidebar/
     chart-area-interactive/
-    data-table/
     issue-form/
     issue-metadata/
     nav-documents/
@@ -29,7 +28,7 @@ registry/
     sub-issue-editor/
     sub-issues-card/
     team-switcher/
-  blocks/
+  blocks/                          # reusable blocks and assembled pages
     create-issue-dialog/           # dialog assembled from issue components
       create-issue-dialog.tsx
       add-link-dialog.tsx
@@ -42,6 +41,9 @@ registry/
       schema.ts
       icons.tsx
       README.md
+    data-table/                    # reusable data table block
+      data-table.tsx
+      schema.ts
     sidebar-07/                    # page assembled from components
       sidebar-07.tsx
       data.json
@@ -61,7 +63,8 @@ story. Stories are never installed into consuming projects.
 Page blocks keep their editable content in `data.json`, validated with zod in
 `schema.ts` and mapped through `icons.tsx`. Interactive blocks such as
 `create-issue-dialog` keep their typed defaults in `defaults.ts` and accept
-overrides through component props instead.
+overrides through component props instead. The `data-table` block exposes its
+columns, rows, labels and change callbacks through props.
 
 ## Storybook classification
 
@@ -69,8 +72,8 @@ Stories are grouped by layer and intended use:
 
 ```text
 Shadcn UI > button > Default
-Component > Application > Data Table > Default
 Component > Application > Section Cards > Default
+Block > Application > Data Table > Default
 Block > Application > Dashboard > Dashboard 01
 Block > Application > Sidebar > Sidebar 07
 ```
@@ -117,7 +120,7 @@ npx shadcn@latest add @tdb/taupe
 
 ## Install in another project
 
-Install a reusable component:
+Install the data table block:
 
 ```bash
 npx shadcn@latest add 0xd33p/tdb-design/data-table

@@ -24,12 +24,9 @@ import {
   type DataTableLabels,
   type DataTableOnCellChange,
   type DataTableRow,
-} from "@/registry/components/data-table/schema"
-import { TableDetailDrawer } from "@/registry/components/data-table/table-detail-drawer"
-import {
-  BadgeCell,
-  StatusCell,
-} from "@/registry/components/data-table/table-option-cells"
+} from "./schema"
+import { TableDetailDrawer } from "./table-detail-drawer"
+import { BadgeCell, StatusCell } from "./table-option-cells"
 
 export function DragHandle({ id, label }: { id: string | number; label: string }) {
   const { attributes, listeners } = useSortable({ id })

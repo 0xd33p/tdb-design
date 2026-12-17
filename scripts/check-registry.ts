@@ -8,6 +8,10 @@ const failures: string[] = []
 
 const sourceExtensions = new Set(['.ts', '.tsx'])
 const componentLayer = join(registryRoot, 'components')
+const expectedLayerTypes: Record<string, string> = {
+  components: 'registry:component',
+  blocks: 'registry:block',
+}
 const requiredThemeTokens = [
   'background',
   'foreground',
@@ -118,7 +122,12 @@ for (const file of walk(registryRoot)) {
           }
         }
       }
+      const layer = relative(registryRoot, file).split(sep)[0]
+      const expectedType = expectedLayerTypes[layer]
       for (const item of itemRegistry.items ?? []) {
+        if (expectedType && item.type !== expectedType) {
+          failures.push(`${path}: ${layer} items must use ${expectedType}`)
+        }
         for (const itemFile of item.files ?? []) {
           if (itemFile.path?.includes('.stories.')) {
             failures.push(`${path}: stories must not be included in registry files`)

@@ -12,17 +12,17 @@ import {
 
 import { Toaster } from "@/components/ui/sonner"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { createDataTableColumns } from "@/registry/components/data-table/columns"
-import { features } from "@/registry/components/data-table/features"
+import { createDataTableColumns } from "./columns"
+import { features } from "./features"
 import {
   resolveLabels,
   type DataTableAction,
   type DataTableData,
   type DataTableOnCellChange,
   type DataTableRow,
-} from "@/registry/components/data-table/schema"
-import { TableDataSection } from "@/registry/components/data-table/table-data-section"
-import { TableToolbar } from "@/registry/components/data-table/table-toolbar"
+} from "./schema"
+import { TableDataSection } from "./table-data-section"
+import { TableToolbar } from "./table-toolbar"
 
 export type DataTableProps = {
   data: DataTableData

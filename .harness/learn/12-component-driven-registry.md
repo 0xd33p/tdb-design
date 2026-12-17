@@ -5,7 +5,7 @@ Map the Component Driven layers to the repository:
 ```text
 src/components/ui/          # shadcn primitives
 registry/components/        # combine primitives into reusable components
-registry/blocks/            # assemble pages from components
+registry/blocks/            # assemble components into reusable blocks and pages
 registry.json               # one registry catalog
 ```
 
@@ -17,13 +17,13 @@ consumer aliases so components install without hardcoding `src/components`:
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "items": [
     {
-      "name": "data-table",
+      "name": "section-cards",
       "type": "registry:component",
       "files": [
         {
-          "path": "data-table.tsx",
+          "path": "section-cards.tsx",
           "type": "registry:component",
-          "target": "@components/data-table/data-table.tsx"
+          "target": "@components/section-cards/section-cards.tsx"
         }
       ]
     }
@@ -39,8 +39,9 @@ Include every item registry from the root catalog:
   "name": "tdb-design",
   "homepage": "https://github.com/0xd33p/tdb-design",
   "include": [
-    "registry/components/data-table/registry.json",
-    "registry/blocks/dashboard-01/registry.json"
+    "registry/components/section-cards/registry.json",
+    "registry/blocks/dashboard-01/registry.json",
+    "registry/blocks/data-table/registry.json"
   ]
 }
 ```
@@ -71,7 +72,7 @@ Group Storybook stories by layer and purpose instead of creating preset variants
 
 ```tsx
 const meta = preview.meta({
-  title: "Component/Application/Data Table",
+  title: "Block/Application/Data Table",
   component: DataTable,
 })
 ```
@@ -82,8 +83,9 @@ Add the registry layer check:
 bun run check:registry
 ```
 
-Enforce the checks in `scripts/check-registry.ts` for component imports, effects
-and hardcoded colors/preset tokens. Verify the registry and test the install flow:
+Enforce the checks in `scripts/check-registry.ts` for layer types, component
+imports, effects and hardcoded colors/preset tokens. Verify the registry and test
+the install flow:
 
 ```bash
 bunx tsc --noEmit -p tsconfig.app.json

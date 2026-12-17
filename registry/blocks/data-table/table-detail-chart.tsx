@@ -7,7 +7,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart"
-import type { DataTableDetailChart } from "@/registry/components/data-table/schema"
+import type { DataTableDetailChart } from "./schema"
 
 export function TableDetailChart({ chart }: { chart: DataTableDetailChart }) {
   const chartId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "")

@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { dataTableDataSchema } from "@/registry/components/data-table/schema"
+import { dataTableDataSchema } from "../data-table/schema"
 import { iconNames } from "./icons"
 
 const iconSchema = z.enum(iconNames)
