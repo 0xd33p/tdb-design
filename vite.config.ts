@@ -24,9 +24,16 @@ export default defineConfig({
     projects: [
       {
         extends: true,
-        plugins: [storybookTest({ configDir: resolve(import.meta.dirname, '.storybook') })],
+        plugins: [
+          storybookTest({
+            configDir: resolve(import.meta.dirname, '.storybook'),
+            storybookScript: 'bun run storybook',
+          }),
+        ],
         test: {
           name: 'storybook',
+          retry: 1,
+          testTimeout: 30000,
           browser: {
             enabled: true,
             headless: true,

@@ -171,6 +171,7 @@ bun run check:registry
 bun run check:presets
 bun run build
 bun run registry:build
+bun run test-storybook
 npx storybook tools test run
 ```
 
