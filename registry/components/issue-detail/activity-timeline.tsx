@@ -2,6 +2,7 @@
 
 import { CircleDotIcon } from "lucide-react"
 
+import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import {
   PriorityIcon,
@@ -60,7 +61,8 @@ export function IssueDetailActivityTimeline({
           </div>
           <p
             className={cn(
-              "min-h-5 min-w-0 flex-1 text-xs/relaxed text-muted-foreground",
+              buttonVariants({ variant: "ghost", size: "sm" }),
+              "block h-auto min-h-5 min-w-0 flex-1 shrink select-text whitespace-normal rounded-none border-0 bg-transparent p-0 text-start font-normal text-muted-foreground shadow-none transition-none hover:bg-transparent active:translate-y-0 active:not-aria-[haspopup]:translate-y-0",
               index < timeline.length - 1 && "pb-4",
             )}
           >
