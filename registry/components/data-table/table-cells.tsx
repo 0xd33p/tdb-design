@@ -1,4 +1,9 @@
-import { CircleCheckIcon, GripVerticalIcon, LoaderIcon } from "lucide-react"
+import {
+  CircleCheckIcon,
+  GripVerticalIcon,
+  LoaderIcon,
+  UserRoundIcon,
+} from "lucide-react"
 import { toast } from "sonner"
 import { useSortable } from "@dnd-kit/sortable"
 
@@ -112,7 +117,7 @@ function SelectCell({
       </Label>
       <Select items={options.map((option) => ({ label: option, value: option }))}>
         <SelectTrigger
-          className="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate"
+          className="w-38 **:data-[slot=select-value]:truncate"
           size="sm"
           id={selectId}
         >
@@ -126,9 +131,15 @@ function SelectCell({
                   }}
                   variant="avatar-name"
                 />
-              ) : (
-                placeholder
-              )
+              ) : placeholder ? (
+                <>
+                  <UserRoundIcon
+                    className="text-muted-foreground"
+                    data-slot="assignee-placeholder-icon"
+                  />
+                  {placeholder}
+                </>
+              ) : null
             }
           </SelectValue>
         </SelectTrigger>

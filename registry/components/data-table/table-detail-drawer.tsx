@@ -1,5 +1,5 @@
 import * as React from "react"
-import { TrendingUpIcon } from "lucide-react"
+import { TrendingUpIcon, UserRoundIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -51,8 +51,11 @@ function TableDetailField({
   const baseId = React.useId().replace(/:/g, "")
   const fieldId = `${baseId}-${column.key}`
   const value = stringValue(row[column.key])
+  const unassigned =
+    value === "" ||
+    (column.placeholder !== undefined && value === column.placeholder)
   const options =
-    column.options && !column.options.includes(value) && value
+    column.options && !unassigned && !column.options.includes(value)
       ? [value, ...column.options]
       : (column.options ?? [])
 
@@ -61,7 +64,7 @@ function TableDetailField({
       <Label htmlFor={fieldId}>{column.header}</Label>
       {options.length > 0 && column.cell !== "text" ? (
         <Select
-          defaultValue={value}
+          defaultValue={unassigned ? undefined : value}
           items={options.map((option) => ({ label: option, value: option }))}
         >
           <SelectTrigger id={fieldId} className="w-full">
@@ -79,9 +82,15 @@ function TableDetailField({
                   ) : (
                     String(selected)
                   )
-                ) : (
-                  column.placeholder
-                )
+                ) : column.placeholder ? (
+                  <>
+                    <UserRoundIcon
+                      className="text-muted-foreground"
+                      data-slot="assignee-placeholder-icon"
+                    />
+                    {column.placeholder}
+                  </>
+                ) : null
               }
             </SelectValue>
           </SelectTrigger>
@@ -158,7 +167,7 @@ export function TableDetailDrawer({
             {detailColumns.map((column) => (
               <TableDetailField key={column.key} row={row} column={column} />
             ))}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {formColumns.map((column) => (
                 <TableDetailField key={column.key} row={row} column={column} />
               ))}

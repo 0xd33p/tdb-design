@@ -84,13 +84,30 @@ export const Default = meta.story({
     )
     expect(await canvas.findByAltText("Eddie Lake")).toBeVisible()
     expect(canvas.getByText("Eddie Lake")).toBeVisible()
+    const ownerSelects = canvas.getAllByRole("combobox", { name: "Owner" })
+    expect(ownerSelects).toHaveLength(2)
+    for (const ownerSelect of ownerSelects) {
+      const value = ownerSelect.querySelector('[data-slot="select-value"]')
+      expect(value ? getComputedStyle(value).display : null).toBe("flex")
+      expect(
+        ownerSelect.querySelector('[data-slot="assignee-placeholder-icon"]'),
+      ).toBeInTheDocument()
+    }
     const rowCheckbox = canvas.getAllByRole("checkbox")[1]
     await userEvent.click(rowCheckbox)
     expect(rowCheckbox).toBeChecked()
-    await userEvent.click(canvas.getByRole("button", { name: "Cover page" }))
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Executive summary" }),
+    )
     expect(
       await screen.findByText("Showing total visitors for the last 6 months"),
     ).toBeVisible()
+    const drawerOwner = screen.getByRole("combobox", { name: "Owner" })
+    expect(
+      drawerOwner.querySelector('[data-slot="assignee-placeholder-icon"]'),
+    ).toBeInTheDocument()
+    expect(drawerOwner).toHaveTextContent("Assign owner")
+    expect(screen.queryByText("AO")).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole("button", { name: "Done" }))
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
