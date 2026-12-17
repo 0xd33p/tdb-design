@@ -163,6 +163,10 @@ export function DataTable({
     onViewChange?.(nextView)
   }
 
+  function handleClearSelection() {
+    setRowSelection({})
+  }
+
   function handleDeleteSelected() {
     const selectedRows = table
       .getFilteredSelectedRowModel()
@@ -235,6 +239,7 @@ export function DataTable({
                 labels={labels}
                 onDragEnd={handleDragEnd}
                 onDeleteSelected={handleDeleteSelected}
+                onClearSelection={handleClearSelection}
                 reorderable={reorderable}
               />
             ) : (

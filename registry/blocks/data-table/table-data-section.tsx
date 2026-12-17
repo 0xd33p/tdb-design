@@ -37,6 +37,7 @@ type TableDataSectionProps = {
   labels: DataTableLabels
   onDragEnd: (event: DragEndEvent) => void
   onDeleteSelected: () => void
+  onClearSelection: () => void
   reorderable?: boolean
 }
 
@@ -58,6 +59,7 @@ export function TableDataSection({
   labels,
   onDragEnd,
   onDeleteSelected,
+  onClearSelection,
   reorderable = true,
 }: TableDataSectionProps) {
   const sortableId = React.useId()
@@ -148,6 +150,7 @@ export function TableDataSection({
         labels={labels}
         selectedCount={selectedCount}
         onDelete={onDeleteSelected}
+        onClearSelection={onClearSelection}
       />
     </>
   )

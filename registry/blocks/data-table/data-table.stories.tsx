@@ -191,6 +191,16 @@ export const DeleteSelected = meta.story({
     expect(selectionBar).not.toBeNull()
     expect(selectionBar && getComputedStyle(selectionBar).position).toBe("fixed")
 
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Clear selection" }),
+    )
+    await waitFor(() =>
+      expect(canvas.queryByText("1 row selected")).toBeNull(),
+    )
+    expect(canvas.getAllByRole("checkbox")[1]).not.toBeChecked()
+
+    await userEvent.click(canvas.getAllByRole("checkbox")[1])
+    expect(await canvas.findByText("1 row selected")).toBeVisible()
     await userEvent.click(canvas.getAllByRole("checkbox")[2])
     expect(await canvas.findByText("2 rows selected")).toBeVisible()
 

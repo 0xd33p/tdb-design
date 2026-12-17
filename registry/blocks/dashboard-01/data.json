@@ -1393,6 +1393,7 @@
       "selected": "{selected} rows selected",
       "selectedOne": "{selected} row selected",
       "deleteSelected": "Delete",
+      "clearSelection": "Clear selection",
       "view": "View",
       "selectView": "Select a view",
       "columns": "Columns",

@@ -1,4 +1,4 @@
-import { Trash2Icon } from "lucide-react"
+import { Trash2Icon, XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { formatLabel, type DataTableLabels } from "./schema"
@@ -7,12 +7,14 @@ export type TableSelectionBarProps = {
   labels: DataTableLabels
   selectedCount: number
   onDelete: () => void
+  onClearSelection: () => void
 }
 
 export function TableSelectionBar({
   labels,
   selectedCount,
   onDelete,
+  onClearSelection,
 }: TableSelectionBarProps) {
   if (selectedCount === 0) {
     return null
@@ -38,6 +40,14 @@ export function TableSelectionBar({
       >
         <Trash2Icon />
         {labels.deleteSelected}
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label={labels.clearSelection}
+        onClick={onClearSelection}
+      >
+        <XIcon />
       </Button>
     </div>
   )
