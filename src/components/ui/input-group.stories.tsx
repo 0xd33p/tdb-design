@@ -1,3 +1,4 @@
+import { SearchIcon } from "lucide-react"
 import preview from "../../../.storybook/preview"
 import { expect, userEvent } from "storybook/test"
 import {
@@ -35,6 +36,25 @@ export const WithAddon = meta.story({
     await expect(input).toHaveFocus()
     await userEvent.type(input, "acme")
     await expect(input).toHaveValue("acme")
+  },
+})
+
+export const WithIcon = meta.story({
+  render: (args) => (
+    <InputGroup {...args}>
+      <InputGroupAddon>
+        <SearchIcon />
+      </InputGroupAddon>
+      <InputGroupInput aria-label="Search" placeholder="Search..." />
+      <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
+    </InputGroup>
+  ),
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole("textbox", { name: "Search" })
+    await userEvent.click(canvas.getByText("12 results"))
+    await expect(input).toHaveFocus()
+    await userEvent.type(input, "dialog")
+    await expect(input).toHaveValue("dialog")
   },
 })
 
