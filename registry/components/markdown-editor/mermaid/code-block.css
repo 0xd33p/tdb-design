@@ -1,0 +1,71 @@
+.markdown-editor .ProseMirror .markdown-editor-code-block {
+  margin: 0.75rem 0;
+}
+
+.markdown-editor .ProseMirror .markdown-editor-code-block pre {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0.75rem;
+}
+
+.markdown-editor .ProseMirror .markdown-editor-code-block pre code {
+  display: block;
+  min-height: 1lh;
+  white-space: pre;
+}
+
+.markdown-editor .markdown-editor-code-block {
+  --mermaid-primaryColor: var(--muted);
+  --mermaid-primaryTextColor: var(--foreground);
+  --mermaid-primaryBorderColor: var(--border);
+  --mermaid-secondaryColor: var(--secondary);
+  --mermaid-tertiaryColor: var(--card);
+  --mermaid-background: var(--background);
+  --mermaid-mainBkg: var(--card);
+  --mermaid-nodeBorder: var(--border);
+  --mermaid-nodeTextColor: var(--foreground);
+  --mermaid-lineColor: var(--muted-foreground);
+  --mermaid-textColor: var(--foreground);
+  --mermaid-edgeLabelBackground: var(--background);
+  --mermaid-clusterBkg: var(--muted);
+  --mermaid-clusterBorder: var(--border);
+  --mermaid-titleColor: var(--foreground);
+  --mermaid-actorBkg: var(--card);
+  --mermaid-actorBorder: var(--border);
+  --mermaid-actorTextColor: var(--foreground);
+  --mermaid-actorLineColor: var(--border);
+  --mermaid-signalColor: var(--muted-foreground);
+  --mermaid-signalTextColor: var(--foreground);
+  --mermaid-labelBoxBkgColor: var(--muted);
+  --mermaid-labelBoxBorderColor: var(--border);
+  --mermaid-labelTextColor: var(--foreground);
+  --mermaid-loopTextColor: var(--muted-foreground);
+  --mermaid-noteBkgColor: var(--muted);
+  --mermaid-noteTextColor: var(--foreground);
+  --mermaid-noteBorderColor: var(--border);
+  --mermaid-activationBkgColor: var(--muted);
+  --mermaid-activationBorderColor: var(--border);
+  --mermaid-sequenceNumberColor: var(--background);
+  --mermaid-fontFamily: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.markdown-editor .markdown-editor-code-block-diagram svg {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .markdown-editor .markdown-editor-code-block-diagram svg {
+    min-width: 36rem;
+  }
+}
+
+.markdown-editor .markdown-editor-code-block-error {
+  word-break: break-word;
+}

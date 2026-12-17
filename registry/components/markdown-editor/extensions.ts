@@ -9,6 +9,7 @@ import {
   CollapsibleSection,
   CollapsibleTitle,
 } from "./collapsible-section"
+import { MermaidCodeBlock, MermaidDetection } from "./mermaid/extension"
 import { SlashCommand } from "./slash/slash-command"
 
 type MarkdownExtensionHandlers = {
@@ -23,6 +24,7 @@ export function createMarkdownExtensions({
   return [
     StarterKit.configure({
       heading: { levels: [1, 2, 3] },
+      codeBlock: false,
       link: {
         openOnClick: false,
         autolink: true,
@@ -45,6 +47,8 @@ export function createMarkdownExtensions({
     Callout,
     CollapsibleSection,
     CollapsibleTitle,
+    MermaidCodeBlock,
+    MermaidDetection,
     SlashCommand.configure({ onOpenMedia, onOpenFiles }),
   ]
 }

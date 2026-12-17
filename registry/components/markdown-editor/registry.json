@@ -5,7 +5,7 @@
       "name": "markdown-editor",
       "type": "registry:component",
       "title": "Markdown Editor",
-      "description": "WYSIWYG markdown editor with slash commands, a floating formatting toolbar with tooltips, a table context menu, block and table-row drag handles and markdown serialization.",
+      "description": "WYSIWYG markdown editor with slash commands, a floating formatting toolbar with tooltips, a table context menu, block drag handles, table-row drag handles, code-block toolbars with Mermaid diagram previews and markdown serialization.",
       "categories": [
         "application"
       ],
@@ -25,10 +25,12 @@
         "@tiptap/starter-kit",
         "@tiptap/suggestion",
         "@tiptap/y-tiptap",
-        "lucide-react"
+        "lucide-react",
+        "mermaid"
       ],
       "registryDependencies": [
         "button",
+        "code-block",
         "context-menu",
         "dialog",
         "dropdown-menu",
@@ -71,6 +73,41 @@
           "path": "collapsible-section.ts",
           "type": "registry:component",
           "target": "@components/markdown-editor/collapsible-section.ts"
+        },
+        {
+          "path": "mermaid/code-block-view.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/mermaid/code-block-view.tsx"
+        },
+        {
+          "path": "mermaid/code-block.css",
+          "type": "registry:file",
+          "target": "@components/markdown-editor/mermaid/code-block.css"
+        },
+        {
+          "path": "mermaid/detect.ts",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/mermaid/detect.ts"
+        },
+        {
+          "path": "mermaid/diagram.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/mermaid/diagram.tsx"
+        },
+        {
+          "path": "mermaid/extension.ts",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/mermaid/extension.ts"
+        },
+        {
+          "path": "mermaid/render.ts",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/mermaid/render.ts"
+        },
+        {
+          "path": "mermaid/toolbar.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/mermaid/toolbar.tsx"
         },
         {
           "path": "slash/slash-command.ts",

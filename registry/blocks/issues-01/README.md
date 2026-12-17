@@ -38,7 +38,9 @@ subscription. Hovering a block in the issue description reveals a left drag
 handle that moves blocks up or down, and hovering the left edge of a table body
 row reveals a row handle that reorders the rows; on touch screens dragging
 directly from the row edge reorders the row while the header row stays fixed.
-The comment composer and sub-issue descriptions keep a fixed block order. The
+The comment composer and sub-issue descriptions keep a fixed block order. Code
+blocks recognize pasted Mermaid diagrams and let you switch between the code and
+the rendered diagram from the hover toolbar. The
 sub-issue section reuses the
 `SubIssueEditor` card from the create dialog, so
 creating a sub-issue exposes the same title, markdown description, metadata,

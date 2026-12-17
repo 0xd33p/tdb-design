@@ -20,6 +20,7 @@ import { BubbleToolbar } from "./toolbar/bubble-toolbar"
 import { MediaDialog } from "./toolbar/media-dialog"
 import type { MarkdownEditorProps } from "./types"
 import "./markdown-editor.css"
+import "./mermaid/code-block.css"
 
 export type {
   MarkdownEditorHandle,

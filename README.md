@@ -191,7 +191,11 @@ then drag it to move the block up or down. Hover near the left edge of a table
 body row to reveal its row drag handle and drag it to reorder the rows, or touch
 and drag directly from the row edge on touch screens; the header row stays
 fixed. Pass `dragHandle={false}` to hide the handles, as the comment composer
-and sub-issue editor do. Type `/` for block
+and sub-issue editor do. Paste a Mermaid diagram and the editor recognizes the
+diagram type automatically, or label a code block `mermaid`; hover a code block
+for its copy, diagram and delete actions. The eye button renders the diagram and
+the code button returns to the source, with the diagram colors following the
+active theme preset. Type `/` for block
 commands, select text for the floating formatting toolbar, or right-click a
 table for row, column, move, format, copy, select and delete actions. To replace
 content after mount, pass a new React `key` or call `setMarkdown` through the
