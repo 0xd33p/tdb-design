@@ -50,9 +50,16 @@ export function IssueList({
   onIssuesChange,
   onStatusChange,
   onAddIssue,
+  onSelectionChange,
 }: IssueListProps) {
   const dndId = useId()
   const [issues, setIssues] = useState(initialIssues)
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [syncedIssues, setSyncedIssues] = useState(initialIssues)
+  if (syncedIssues !== initialIssues) {
+    setSyncedIssues(initialIssues)
+    setIssues(initialIssues)
+  }
   const dragStartIssues = useRef<IssueListItem[] | null>(null)
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
@@ -183,6 +190,19 @@ export function IssueList({
     }
   }
 
+  function handleSelectedChange(issueId: string, selected: boolean) {
+    const next = selected
+      ? selectedIds.includes(issueId)
+        ? selectedIds
+        : [...selectedIds, issueId]
+      : selectedIds.filter((id) => id !== issueId)
+    if (next === selectedIds) {
+      return
+    }
+    setSelectedIds(next)
+    onSelectionChange?.(next)
+  }
+
   return (
     <DndContext
       id={dndId}
@@ -203,6 +223,8 @@ export function IssueList({
             priorities={priorities}
             labelOptions={labelOptions}
             people={people}
+            selectedIds={selectedIds}
+            onSelectedChange={handleSelectedChange}
             onAddIssue={onAddIssue}
           />
         ))}

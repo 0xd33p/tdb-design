@@ -5,7 +5,7 @@
       "name": "issues-01",
       "type": "registry:block",
       "title": "Issues 01",
-      "description": "Application issues page composed from a sidebar, site header and drag-and-drop status-grouped issue list.",
+      "description": "Application issues page composed from a sidebar, site header, drag-and-drop status-grouped issue list and create-issue dialog.",
       "categories": [
         "application",
         "issue"
@@ -17,6 +17,7 @@
       "registryDependencies": [
         "sidebar",
         "0xd33p/tdb-design/app-sidebar",
+        "0xd33p/tdb-design/create-issue-dialog",
         "0xd33p/tdb-design/issue-list",
         "0xd33p/tdb-design/site-header"
       ],
@@ -25,6 +26,11 @@
           "path": "issues-01.tsx",
           "type": "registry:component",
           "target": "@components/blocks/issues-01/issues-01.tsx"
+        },
+        {
+          "path": "create-issue.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/issues-01/create-issue.ts"
         },
         {
           "path": "schema.ts",

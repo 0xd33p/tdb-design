@@ -5,7 +5,7 @@
       "name": "issue-list",
       "type": "registry:component",
       "title": "Issue List",
-      "description": "Status-grouped issue list with drag and drop between statuses, in-group reordering, labels, priority, due dates and assignee avatars.",
+      "description": "Status-grouped issue list with multi-select checkboxes, drag and drop between statuses, in-group reordering, optional add action, labels, priority, due dates and assignee avatars.",
       "categories": [
         "application",
         "issue"
@@ -20,7 +20,8 @@
       "registryDependencies": [
         "0xd33p/tdb-design/issue-metadata",
         "0xd33p/tdb-design/person-avatar",
-        "button"
+        "button",
+        "checkbox"
       ],
       "files": [
         {

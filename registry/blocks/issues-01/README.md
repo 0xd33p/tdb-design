@@ -9,12 +9,15 @@ project.
 - `brand`, `user`, `userMenu`: sidebar identity and account menu
 - `navMain`, `navSecondary`: sidebar navigation and actions
 - `header`: page header title
-- `issueList`: statuses, priorities, labels, people and issues grouped by status
+- `issueList`: statuses, priorities, projects, labels, people and issues grouped
+  by status
 
 `icons.tsx` maps the icon names in `data.json` to fixed lucide icons. The block
 uses semantic theme tokens only, so changing the host project's preset updates the
 page without editing the block.
 
-`issues-01.tsx` composes the reusable `AppSidebar`, `SiteHeader` and `IssueList`
-components installed as registry dependencies. Do not edit those component files
-when customizing a page.
+`issues-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `IssueList` and
+`CreateIssueDialog` components installed as registry dependencies. Each status
+group's add button opens the dialog with that status preselected, submitted
+issues are appended to the list, and row checkboxes select multiple issues. Do
+not edit those component files when customizing a page.

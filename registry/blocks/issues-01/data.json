@@ -131,6 +131,12 @@
         "label": "Low"
       }
     ],
+    "projects": [
+      {
+        "value": "first-project",
+        "label": "First project"
+      }
+    ],
     "labelOptions": [
       {
         "value": "feature",

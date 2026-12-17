@@ -80,6 +80,7 @@ export const issues01DataSchema = z.object({
   issueList: z.object({
     statuses: z.array(issueOptionSchema),
     priorities: z.array(issueOptionSchema),
+    projects: z.array(issueOptionSchema),
     labelOptions: z.array(issueOptionSchema),
     people: z.array(issuePersonSchema),
     issues: z.array(issueListItemSchema),

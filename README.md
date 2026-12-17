@@ -14,7 +14,7 @@ registry/
     app-sidebar/
     chart-area-interactive/
     issue-form/
-    issue-list/                    # status-grouped drag-and-drop issue list
+    issue-list/                    # status-grouped drag-and-drop issue list with multi-select
     issue-metadata/
     nav-documents/
     nav-flat/
@@ -136,13 +136,15 @@ Install the data table block:
 npx shadcn@latest add 0xd33p/tdb-design/data-table
 ```
 
-Install the issue list component with drag and drop between statuses:
+Install the issue list component with multi-select checkboxes and drag and drop
+between statuses:
 
 ```bash
 npx shadcn@latest add 0xd33p/tdb-design/issue-list
 ```
 
-Install the issues page with its components and shadcn UI dependencies:
+Install the issues page with its components, create-issue dialog and shadcn UI
+dependencies:
 
 ```bash
 npx shadcn@latest add 0xd33p/tdb-design/issues-01

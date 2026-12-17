@@ -1,8 +1,7 @@
 import { useSortable } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
-import { GripVerticalIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import {
   PriorityIcon,
   StatusIcon,
@@ -20,6 +19,8 @@ type IssueListRowProps = {
   priorities: IssueOption[]
   labelOptions: IssueOption[]
   people: IssuePerson[]
+  selected: boolean
+  onSelectedChange: (issueId: string, selected: boolean) => void
 }
 
 export function IssueListRow({
@@ -27,6 +28,8 @@ export function IssueListRow({
   priorities,
   labelOptions,
   people,
+  selected,
+  onSelectedChange,
 }: IssueListRowProps) {
   const {
     attributes,
@@ -59,19 +62,27 @@ export function IssueListRow({
     >
       <div
         {...listeners}
+        {...attributes}
+        role="group"
+        aria-label={`${issue.key} ${issue.title}`}
         data-dragging={isDragging}
-        className="flex h-9 cursor-grab items-center gap-1.5 rounded-md pr-2 transition-colors hover:bg-muted/40 active:cursor-grabbing data-[dragging=true]:bg-muted"
+        data-selected={selected}
+        className="flex h-9 cursor-grab items-center gap-1.5 rounded-md pr-2 outline-none transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring/30 active:cursor-grabbing data-[dragging=true]:bg-muted data-[selected=true]:bg-muted/20"
       >
-        <Button
-          {...attributes}
-          type="button"
-          variant="ghost"
-          size="icon-sm"
-          aria-label={`Drag ${issue.key} to change status`}
-          className="size-4 shrink-0 cursor-grab touch-none text-muted-foreground opacity-100 transition-opacity hover:bg-transparent active:cursor-grabbing md:opacity-0 md:group-hover/row:opacity-100 md:group-focus-within/row:opacity-100"
+        <span
+          className="flex size-4 shrink-0 items-center justify-center"
+          onPointerDown={(event) => event.stopPropagation()}
+          onMouseDown={(event) => event.stopPropagation()}
+          onTouchStart={(event) => event.stopPropagation()}
         >
-          <GripVerticalIcon />
-        </Button>
+          <Checkbox
+            checked={selected}
+            aria-label={`Select ${issue.key}`}
+            onCheckedChange={(checked) =>
+              onSelectedChange(issue.id, checked === true)
+            }
+          />
+        </span>
         <span className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-3.5">
           {hasPriority ? (
             <>

@@ -90,11 +90,13 @@ const meta = preview.meta({
     people: demoPeople,
     onIssuesChange: fn(),
     onStatusChange: fn(),
+    onAddIssue: fn(),
+    onSelectionChange: fn(),
   },
 })
 
 export const Default = meta.story({
-  play: async ({ canvas }) => {
+  play: async ({ args, canvas, userEvent }) => {
     expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
       "Plan Q3 roadmap review",
     )
@@ -102,14 +104,41 @@ export const Default = meta.story({
       canvas.getByRole("region", { name: "In Progress" }),
     ).toHaveTextContent("Refine issue list drag interactions")
     expect(await canvas.findAllByAltText("Luyen Bui")).toHaveLength(2)
-    expect(
+    await userEvent.click(
       canvas.getByRole("button", { name: "Add issue to Backlog" }),
-    ).toBeVisible()
+    )
+    await expect(args.onAddIssue).toHaveBeenCalledWith("backlog")
     expect(
-      canvas.getByRole("button", {
-        name: "Drag DIN-112 to change status",
-      }),
-    ).toHaveAttribute("aria-roledescription", "sortable")
+      canvas.getByRole("checkbox", { name: "Select DIN-112" }),
+    ).toBeVisible()
+  },
+})
+
+export const SelectMultiple = meta.story({
+  play: async ({ args, canvas, userEvent }) => {
+    const first = canvas.getByRole("checkbox", { name: "Select DIN-112" })
+    const second = canvas.getByRole("checkbox", { name: "Select DIN-104" })
+    await userEvent.click(first)
+    await userEvent.click(second)
+    await expect(first).toBeChecked()
+    await expect(second).toBeChecked()
+    await expect(args.onSelectionChange).toHaveBeenLastCalledWith([
+      "DIN-112",
+      "DIN-104",
+    ])
+    await userEvent.click(first)
+    await expect(first).not.toBeChecked()
+    await expect(second).toBeChecked()
+    await expect(args.onSelectionChange).toHaveBeenLastCalledWith(["DIN-104"])
+  },
+})
+
+export const WithoutAddAction = meta.story({
+  render: (args) => <IssueList {...args} onAddIssue={undefined} />,
+  play: async ({ canvas }) => {
+    expect(
+      canvas.queryByRole("button", { name: "Add issue to Backlog" }),
+    ).toBeNull()
   },
 })
 
@@ -122,9 +151,7 @@ export const Empty = meta.story({
 
 export const MoveToStatus = meta.story({
   play: async ({ args, canvas }) => {
-    const source = canvas.getByRole("button", {
-      name: "Drag DIN-112 to change status",
-    })
+    const source = canvas.getByText("Plan Q3 roadmap review")
     const target = canvas
       .getByText("Refine issue list drag interactions")
       .closest("li")
@@ -151,9 +178,7 @@ export const MoveToStatus = meta.story({
 
 export const Reorder = meta.story({
   play: async ({ args, canvas }) => {
-    const source = canvas.getByRole("button", {
-      name: "Drag DIN-112 to change status",
-    })
+    const source = canvas.getByText("Plan Q3 roadmap review")
     const target = canvas
       .getByText("Audit empty states across settings")
       .closest("li")

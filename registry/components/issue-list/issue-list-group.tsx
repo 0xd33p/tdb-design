@@ -22,6 +22,8 @@ type IssueStatusGroupProps = {
   priorities: IssueOption[]
   labelOptions: IssueOption[]
   people: IssuePerson[]
+  selectedIds: string[]
+  onSelectedChange: (issueId: string, selected: boolean) => void
   onAddIssue?: (status: string) => void
 }
 
@@ -31,6 +33,8 @@ export function IssueStatusGroup({
   priorities,
   labelOptions,
   people,
+  selectedIds,
+  onSelectedChange,
   onAddIssue,
 }: IssueStatusGroupProps) {
   const headingId = useId()
@@ -57,16 +61,18 @@ export function IssueStatusGroup({
         <span className="text-xs text-muted-foreground tabular-nums">
           {issues.length}
         </span>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-sm"
-          aria-label={`Add issue to ${status.label}`}
-          className="ml-auto shrink-0 text-muted-foreground"
-          onClick={() => onAddIssue?.(status.value)}
-        >
-          <PlusIcon />
-        </Button>
+        {onAddIssue ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            aria-label={`Add issue to ${status.label}`}
+            className="ml-auto shrink-0 text-muted-foreground"
+            onClick={() => onAddIssue(status.value)}
+          >
+            <PlusIcon />
+          </Button>
+        ) : null}
       </header>
       <SortableContext
         id={status.value}
@@ -81,6 +87,8 @@ export function IssueStatusGroup({
               priorities={priorities}
               labelOptions={labelOptions}
               people={people}
+              selected={selectedIds.includes(issue.id)}
+              onSelectedChange={onSelectedChange}
             />
           ))}
           {issues.length === 0 ? (

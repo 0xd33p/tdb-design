@@ -1,4 +1,4 @@
-import { expect, waitFor } from "storybook/test"
+import { expect, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
 import { dragWithMouse } from "../../../.storybook/pointer-drag"
@@ -26,9 +26,7 @@ export const Issues01Page = meta.story({
       canvas.getByRole("region", { name: "In Progress" }),
     ).toHaveTextContent("Refine issue list drag interactions")
 
-    const source = canvas.getByRole("button", {
-      name: "Drag DIN-112 to change status",
-    })
+    const source = canvas.getByText("Plan Q3 roadmap review")
     const target = canvas
       .getByText("Refine issue list drag interactions")
       .closest("li")
@@ -45,5 +43,42 @@ export const Issues01Page = meta.story({
     expect(
       canvas.getByRole("region", { name: "Backlog" }),
     ).not.toHaveTextContent("Plan Q3 roadmap review")
+  },
+})
+
+export const CreateIssue = meta.story({
+  name: "Create issue",
+  render: () => <Issues01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Add issue to In Progress" }),
+    )
+    await waitFor(() => {
+      expect(
+        screen.getByRole("dialog", { name: "Create issue" }),
+      ).toBeVisible()
+    })
+    expect(
+      screen.getByRole("button", { name: "In Progress", expanded: false }),
+    ).toBeVisible()
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Issue title" }),
+      "Ship create issue flow",
+    )
+    await userEvent.click(
+      screen.getByRole("button", { name: "Create Issue" }),
+    )
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("dialog", { name: "Create issue" }),
+      ).toBeNull()
+    })
+    await waitFor(() => {
+      expect(
+        canvas.getByRole("region", { name: "In Progress" }),
+      ).toHaveTextContent("Ship create issue flow")
+    })
+    expect(canvas.getByText("DIN-122")).toBeVisible()
+    expect(canvas.getByText("12 issues")).toBeVisible()
   },
 })
