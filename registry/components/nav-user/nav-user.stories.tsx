@@ -6,8 +6,7 @@ import preview from "../../../.storybook/preview"
 import { NavUser } from "./nav-user"
 
 const logoutClick = fn()
-const avatar =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'/%3E"
+const avatar = "/shadcn.jpg"
 
 const meta = preview.meta({
   title: "Component/Application/Nav User",

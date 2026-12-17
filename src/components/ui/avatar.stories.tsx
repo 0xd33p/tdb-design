@@ -8,9 +8,7 @@ import {
   AvatarImage,
 } from "./avatar"
 
-const AVATAR_IMAGE = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#6366f1"/><circle cx="32" cy="24" r="11" fill="#ffffff"/><path d="M12 62c2-13 10-20 20-20s18 7 20 20" fill="#ffffff"/></svg>',
-)}`
+const AVATAR_IMAGE = "/shadcn.jpg"
 
 const meta = preview.meta({
   component: Avatar,

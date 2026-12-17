@@ -26,8 +26,7 @@ import { SidebarProvider } from "@/components/ui/sidebar"
 import preview from "../../../.storybook/preview"
 import { AppSidebar } from "./app-sidebar"
 
-const avatar =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'/%3E"
+const avatar = "/shadcn.jpg"
 
 const meta = preview.meta({
   title: "Component/Application/App Sidebar",
