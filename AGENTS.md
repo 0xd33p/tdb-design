@@ -15,6 +15,7 @@
 - State your intent before taking any action.
 - Always use `tree` (excluding junk folders) and `codebase-memory-mcp` to get an overview before working on codebase changes.
 - Before each user request, restate your understanding and ask permission before acting.
+- Always use theme tokens from `index.css` instead of hardcoding colors so theme changes update the UI.
 
 ## Quick commands
 
