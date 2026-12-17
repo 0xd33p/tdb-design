@@ -99,6 +99,12 @@ export const Default = meta.story({
         ownerSelect.querySelector('[data-slot="assignee-placeholder-icon"]'),
       ).toBeInTheDocument()
     }
+    const rowsSelect = canvas.getByRole("combobox", { name: "rows" })
+    const rowsLabel = canvas.getByText("rows")
+    expect(
+      rowsSelect.compareDocumentPosition(rowsLabel) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
     const rowCheckbox = canvas.getAllByRole("checkbox")[1]
     await userEvent.click(rowCheckbox)
     expect(rowCheckbox).toBeChecked()

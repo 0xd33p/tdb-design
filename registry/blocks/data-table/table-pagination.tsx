@@ -49,9 +49,6 @@ export function TablePagination({
   return (
     <div className="flex items-center justify-between gap-8 px-4">
       <div className="hidden items-center gap-2 lg:flex">
-        <Label htmlFor="rows-per-page" className="text-sm font-medium">
-          {labels.rowsPerPage}
-        </Label>
         <Select
           value={`${pageSize}`}
           onValueChange={(value) => {
@@ -64,7 +61,7 @@ export function TablePagination({
             value: `${size}`,
           }))}
         >
-          <SelectTrigger size="sm" className="w-20" id="rows-per-page">
+          <SelectTrigger size="sm" id="rows-per-page">
             <SelectValue placeholder={pageSize} />
           </SelectTrigger>
           <SelectContent side="top">
@@ -77,9 +74,12 @@ export function TablePagination({
             </SelectGroup>
           </SelectContent>
         </Select>
+        <Label htmlFor="rows-per-page" className="text-sm font-medium">
+          {labels.rowsPerPage}
+        </Label>
       </div>
       <div className="flex w-full items-center gap-8 lg:w-fit">
-        <div className="flex w-fit items-center justify-center text-sm font-medium">
+        <div className="flex w-fit items-center justify-center">
           {formatLabel(labels.page, {
             page: pageIndex + 1,
             total: pageCount,

@@ -102,7 +102,7 @@ export const defaultDataTableLabels: DataTableLabels = {
   saveLoading: "Saving {name}",
   saveSuccess: "Done",
   saveError: "Error",
-  rowsPerPage: "Rows per page",
+  rowsPerPage: "rows",
   page: "Page {page} of {total}",
   firstPage: "Go to first page",
   previousPage: "Go to previous page",
