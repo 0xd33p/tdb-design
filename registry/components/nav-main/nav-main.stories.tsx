@@ -1,13 +1,15 @@
 import {
+  BotIcon,
   ChartBarIcon,
   CirclePlusIcon,
   FolderIcon,
   LayoutDashboardIcon,
   ListIcon,
   MailIcon,
+  SquareTerminalIcon,
   UsersIcon,
 } from "lucide-react"
-import { expect, fn } from "storybook/test"
+import { expect, fn, waitFor } from "storybook/test"
 
 import { SidebarProvider } from "@/components/ui/sidebar"
 import preview from "../../../.storybook/preview"
@@ -48,5 +50,41 @@ export const Default = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Quick Create" }))
     expect(createClick).toHaveBeenCalledOnce()
+  },
+})
+
+export const CollapsibleGroups = meta.story({
+  name: "Collapsible Groups",
+  args: {
+    label: "Platform",
+    items: [
+      {
+        title: "Playground",
+        url: "#playground",
+        icon: <SquareTerminalIcon />,
+        isActive: true,
+        items: [
+          { title: "History", url: "#history" },
+          { title: "Starred", url: "#starred" },
+        ],
+      },
+      {
+        title: "Models",
+        url: "#models",
+        icon: <BotIcon />,
+        items: [{ title: "Genesis", url: "#genesis" }],
+      },
+    ],
+  },
+  play: async ({ canvas, userEvent }) => {
+    expect(canvas.getByText("Platform")).toBeVisible()
+    expect(canvas.getByRole("link", { name: "History" })).toBeVisible()
+    expect(canvas.queryByRole("link", { name: "Genesis" })).toBeNull()
+    await userEvent.click(canvas.getByRole("button", { name: "Models" }))
+    expect(await canvas.findByRole("link", { name: "Genesis" })).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Models" }))
+    await waitFor(() =>
+      expect(canvas.queryByRole("link", { name: "Genesis" })).toBeNull(),
+    )
   },
 })

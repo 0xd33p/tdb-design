@@ -14,6 +14,8 @@
     "registry/components/nav-user/registry.json",
     "registry/components/section-cards/registry.json",
     "registry/components/site-header/registry.json",
-    "registry/blocks/dashboard-01/registry.json"
+    "registry/components/team-switcher/registry.json",
+    "registry/blocks/dashboard-01/registry.json",
+    "registry/blocks/sidebar-07/registry.json"
   ]
 }

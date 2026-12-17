@@ -1,18 +1,35 @@
 import type { ReactNode } from "react"
+import { ChevronRightIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+import {
   SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
+
+export type NavMainSubItem = {
+  title: string
+  url: string
+}
 
 export type NavMainItem = {
   title: string
   url: string
   icon?: ReactNode
+  isActive?: boolean
+  items?: NavMainSubItem[]
 }
 
 export type NavMainAction = {
@@ -22,14 +39,21 @@ export type NavMainAction = {
 }
 
 export type NavMainProps = {
+  label?: string
   items: NavMainItem[]
   createAction?: NavMainAction
   secondaryAction?: NavMainAction
 }
 
-export function NavMain({ items, createAction, secondaryAction }: NavMainProps) {
+export function NavMain({
+  label,
+  items,
+  createAction,
+  secondaryAction,
+}: NavMainProps) {
   return (
     <SidebarGroup>
+      {label ? <SidebarGroupLabel>{label}</SidebarGroupLabel> : null}
       <SidebarGroupContent className="flex flex-col gap-2">
         {createAction ? (
           <SidebarMenu>
@@ -57,17 +81,51 @@ export function NavMain({ items, createAction, secondaryAction }: NavMainProps) 
           </SidebarMenu>
         ) : null}
         <SidebarMenu>
-          {items.map((item) => (
-            <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton
-                tooltip={item.title}
-                render={<a href={item.url} />}
+          {items.map((item) =>
+            item.items?.length ? (
+              <Collapsible
+                key={item.title}
+                defaultOpen={item.isActive}
+                className="group/collapsible"
+                render={<SidebarMenuItem />}
               >
-                {item.icon}
-                <span>{item.title}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
+                <CollapsibleTrigger
+                  render={
+                    <SidebarMenuButton
+                      tooltip={item.title}
+                      isActive={item.isActive}
+                    />
+                  }
+                >
+                  {item.icon}
+                  <span>{item.title}</span>
+                  <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-[open]/collapsible:rotate-90" />
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <SidebarMenuSub>
+                    {item.items.map((subItem) => (
+                      <SidebarMenuSubItem key={subItem.title}>
+                        <SidebarMenuSubButton render={<a href={subItem.url} />}>
+                          <span>{subItem.title}</span>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    ))}
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </Collapsible>
+            ) : (
+              <SidebarMenuItem key={item.title}>
+                <SidebarMenuButton
+                  tooltip={item.title}
+                  isActive={item.isActive}
+                  render={<a href={item.url} />}
+                >
+                  {item.icon}
+                  <span>{item.title}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ),
+          )}
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>

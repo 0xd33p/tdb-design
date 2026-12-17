@@ -1,0 +1,187 @@
+{
+  "teams": [
+    {
+      "name": "Acme Inc",
+      "plan": "Enterprise",
+      "logo": "gallery-vertical-end"
+    },
+    {
+      "name": "Acme Corp.",
+      "plan": "Startup",
+      "logo": "audio-waveform"
+    },
+    {
+      "name": "Evil Corp.",
+      "plan": "Free",
+      "logo": "command"
+    }
+  ],
+  "navMain": {
+    "label": "Platform",
+    "items": [
+      {
+        "title": "Playground",
+        "url": "#",
+        "icon": "square-terminal",
+        "isActive": true,
+        "items": [
+          {
+            "title": "History",
+            "url": "#"
+          },
+          {
+            "title": "Starred",
+            "url": "#"
+          },
+          {
+            "title": "Settings",
+            "url": "#"
+          }
+        ]
+      },
+      {
+        "title": "Models",
+        "url": "#",
+        "icon": "bot",
+        "items": [
+          {
+            "title": "Genesis",
+            "url": "#"
+          },
+          {
+            "title": "Explorer",
+            "url": "#"
+          },
+          {
+            "title": "Quantum",
+            "url": "#"
+          }
+        ]
+      },
+      {
+        "title": "Documentation",
+        "url": "#",
+        "icon": "book-open",
+        "items": [
+          {
+            "title": "Introduction",
+            "url": "#"
+          },
+          {
+            "title": "Get Started",
+            "url": "#"
+          },
+          {
+            "title": "Tutorials",
+            "url": "#"
+          },
+          {
+            "title": "Changelog",
+            "url": "#"
+          }
+        ]
+      },
+      {
+        "title": "Settings",
+        "url": "#",
+        "icon": "settings-2",
+        "items": [
+          {
+            "title": "General",
+            "url": "#"
+          },
+          {
+            "title": "Team",
+            "url": "#"
+          },
+          {
+            "title": "Billing",
+            "url": "#"
+          },
+          {
+            "title": "Limits",
+            "url": "#"
+          }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "label": "Projects",
+    "moreLabel": "More",
+    "actions": [
+      {
+        "label": "View Project",
+        "icon": "folder"
+      },
+      {
+        "label": "Share Project",
+        "icon": "forward"
+      },
+      {
+        "label": "Delete Project",
+        "icon": "trash-2",
+        "destructive": true,
+        "separatorBefore": true
+      }
+    ],
+    "items": [
+      {
+        "name": "Design Engineering",
+        "url": "#",
+        "icon": "frame"
+      },
+      {
+        "name": "Sales & Marketing",
+        "url": "#",
+        "icon": "pie-chart"
+      },
+      {
+        "name": "Travel",
+        "url": "#",
+        "icon": "map"
+      }
+    ]
+  },
+  "user": {
+    "name": "shadcn",
+    "email": "m@example.com",
+    "avatar": "/shadcn.jpg"
+  },
+  "userMenu": {
+    "items": [
+      {
+        "label": "Upgrade to Pro",
+        "icon": "sparkles",
+        "separatorBefore": true
+      },
+      {
+        "label": "Account",
+        "icon": "badge-check",
+        "separatorBefore": true
+      },
+      {
+        "label": "Billing",
+        "icon": "credit-card"
+      },
+      {
+        "label": "Notifications",
+        "icon": "bell"
+      },
+      {
+        "label": "Log out",
+        "icon": "log-out",
+        "separatorBefore": true
+      }
+    ]
+  },
+  "header": {
+    "breadcrumb": {
+      "parent": {
+        "label": "Build Your Application",
+        "url": "#"
+      },
+      "current": "Data Fetching"
+    }
+  }
+}

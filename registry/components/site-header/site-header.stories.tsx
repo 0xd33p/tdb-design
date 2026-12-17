@@ -1,6 +1,14 @@
 import type { CSSProperties } from "react"
 import { expect } from "storybook/test"
 
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { SidebarProvider } from "@/components/ui/sidebar"
 import preview from "../../../.storybook/preview"
 import { SiteHeader } from "./site-header"
@@ -28,5 +36,33 @@ export const Default = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Toggle Sidebar" }))
     expect(document.cookie).toContain("sidebar_state=false")
+  },
+})
+
+export const BreadcrumbHeader = meta.story({
+  name: "Breadcrumb",
+  args: {
+    breadcrumb: (
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem className="hidden md:block">
+            <BreadcrumbLink href="#application">
+              Build Your Application
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator className="hidden md:block" />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    ),
+  },
+  play: async ({ canvas }) => {
+    expect(
+      canvas.getByRole("navigation", { name: "breadcrumb" }),
+    ).toBeVisible()
+    expect(canvas.getByText("Build Your Application")).toBeInTheDocument()
+    expect(canvas.getByText("Data Fetching")).toBeVisible()
   },
 })

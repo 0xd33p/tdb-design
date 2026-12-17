@@ -5,12 +5,16 @@
       "name": "nav-main",
       "type": "registry:component",
       "title": "Nav Main",
-      "description": "Sidebar primary navigation with optional create and secondary actions.",
+      "description": "Sidebar primary navigation with optional group label, collapsible submenus and actions.",
       "categories": [
         "application"
       ],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "button",
+        "collapsible",
         "sidebar"
       ],
       "files": [

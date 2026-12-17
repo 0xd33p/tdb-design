@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "team-switcher",
+      "type": "registry:component",
+      "title": "Team Switcher",
+      "description": "Sidebar team switcher with a dropdown of teams and an add action.",
+      "categories": [
+        "application"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "dropdown-menu",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "team-switcher.tsx",
+          "type": "registry:component",
+          "target": "@components/team-switcher/team-switcher.tsx"
+        }
+      ]
+    }
+  ]
+}

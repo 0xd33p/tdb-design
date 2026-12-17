@@ -5,7 +5,7 @@
       "name": "app-sidebar",
       "type": "registry:component",
       "title": "App Sidebar",
-      "description": "Application sidebar composing navigation groups and the user menu.",
+      "description": "Application sidebar composing a header, navigation groups and the user menu.",
       "categories": [
         "application"
       ],

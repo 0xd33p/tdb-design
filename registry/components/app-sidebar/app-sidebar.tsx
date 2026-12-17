@@ -10,6 +10,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarRail,
 } from "@/components/ui/sidebar"
 import { SearchInput } from "@/registry/components/search-input/search-input"
 import { NavDocuments, type NavDocumentsProps } from "@/registry/components/nav-documents/nav-documents"
@@ -30,39 +31,46 @@ export type AppSidebarSearch = {
 }
 
 export type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
-  brand: AppSidebarBrand
+  brand?: AppSidebarBrand
+  header?: React.ReactNode
   navMain: NavMainProps
-  navDocuments: NavDocumentsProps
-  navSecondary: NavSecondaryProps
+  navDocuments?: NavDocumentsProps
+  navSecondary?: NavSecondaryProps
   user: NavUserProfile
   userMenu: NavUserMenuItem[]
   search?: AppSidebarSearch | false
+  rail?: boolean
 }
 
 export function AppSidebar({
   brand,
+  header,
   navMain,
   navDocuments,
   navSecondary,
   user,
   userMenu,
   search,
+  rail = false,
   ...props
 }: AppSidebarProps) {
   return (
     <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              className="data-[slot=sidebar-menu-button]:p-1.5!"
-              render={<a href={brand.url} />}
-            >
-              {brand.icon}
-              <span className="text-base font-semibold">{brand.name}</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+        {header ??
+          (brand ? (
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  className="data-[slot=sidebar-menu-button]:p-1.5!"
+                  render={<a href={brand.url} />}
+                >
+                  {brand.icon}
+                  <span className="text-base font-semibold">{brand.name}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          ) : null)}
         {search === false ? null : (
           <SearchInput
             aria-label={search?.label ?? "Search workspace"}
@@ -73,12 +81,15 @@ export function AppSidebar({
       </SidebarHeader>
       <SidebarContent>
         <NavMain {...navMain} />
-        <NavDocuments {...navDocuments} />
-        <NavSecondary {...navSecondary} className="mt-auto" />
+        {navDocuments ? <NavDocuments {...navDocuments} /> : null}
+        {navSecondary ? (
+          <NavSecondary {...navSecondary} className="mt-auto" />
+        ) : null}
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={user} items={userMenu} />
       </SidebarFooter>
+      {rail ? <SidebarRail /> : null}
     </Sidebar>
   )
 }

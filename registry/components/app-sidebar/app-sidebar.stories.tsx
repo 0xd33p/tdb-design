@@ -1,4 +1,5 @@
 import {
+  AudioWaveformIcon,
   BellIcon,
   ChartBarIcon,
   CircleHelpIcon,
@@ -10,6 +11,7 @@ import {
   FileChartColumnIcon,
   FileIcon,
   FolderIcon,
+  GalleryVerticalEndIcon,
   LayoutDashboardIcon,
   ListIcon,
   LogOutIcon,
@@ -24,9 +26,68 @@ import { expect, screen, waitFor } from "storybook/test"
 
 import { SidebarProvider } from "@/components/ui/sidebar"
 import preview from "../../../.storybook/preview"
+import { TeamSwitcher } from "@/registry/components/team-switcher/team-switcher"
 import { AppSidebar } from "./app-sidebar"
 
 const avatar = "/shadcn.jpg"
+
+const teams = [
+  { name: "Acme Inc", plan: "Enterprise", logo: <GalleryVerticalEndIcon /> },
+  { name: "Acme Corp.", plan: "Startup", logo: <AudioWaveformIcon /> },
+  { name: "Evil Corp.", plan: "Free", logo: <CommandIcon /> },
+]
+
+const navMain = {
+  createAction: { label: "Quick Create", icon: <CirclePlusIcon /> },
+  secondaryAction: { label: "Inbox", icon: <MailIcon /> },
+  items: [
+    { title: "Dashboard", url: "#dashboard", icon: <LayoutDashboardIcon /> },
+    { title: "Lifecycle", url: "#lifecycle", icon: <ListIcon /> },
+    { title: "Analytics", url: "#analytics", icon: <ChartBarIcon /> },
+    { title: "Projects", url: "#projects", icon: <FolderIcon /> },
+    { title: "Team", url: "#team", icon: <UsersIcon /> },
+  ],
+}
+
+const navDocuments = {
+  label: "Documents",
+  moreLabel: "More",
+  actions: [
+    { label: "Open", icon: <FolderIcon /> },
+    { label: "Share", icon: <ShareIcon /> },
+    {
+      label: "Delete",
+      icon: <Trash2Icon />,
+      destructive: true,
+      separatorBefore: true,
+    },
+  ],
+  items: [
+    { name: "Data Library", url: "#data-library", icon: <DatabaseIcon /> },
+    { name: "Reports", url: "#reports", icon: <FileChartColumnIcon /> },
+    {
+      name: "Word Assistant",
+      url: "#word-assistant",
+      icon: <FileIcon />,
+    },
+  ],
+}
+
+const navSecondary = {
+  items: [
+    { title: "Settings", url: "#settings", icon: <Settings2Icon /> },
+    { title: "Get Help", url: "#help", icon: <CircleHelpIcon /> },
+    { title: "Search", url: "#search", icon: <SearchIcon /> },
+  ],
+}
+
+const user = { name: "shadcn", email: "m@example.com", avatar }
+const userMenu = [
+  { label: "Account", icon: <CircleUserRoundIcon /> },
+  { label: "Billing", icon: <CreditCardIcon /> },
+  { label: "Notifications", icon: <BellIcon /> },
+  { label: "Log out", icon: <LogOutIcon />, separatorBefore: true },
+]
 
 const meta = preview.meta({
   title: "Component/Application/App Sidebar",
@@ -43,45 +104,11 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     brand: { name: "Acme Inc.", url: "#", icon: <CommandIcon className="size-5!" /> },
-    navMain: {
-      createAction: { label: "Quick Create", icon: <CirclePlusIcon /> },
-      secondaryAction: { label: "Inbox", icon: <MailIcon /> },
-      items: [
-        { title: "Dashboard", url: "#dashboard", icon: <LayoutDashboardIcon /> },
-        { title: "Lifecycle", url: "#lifecycle", icon: <ListIcon /> },
-        { title: "Analytics", url: "#analytics", icon: <ChartBarIcon /> },
-        { title: "Projects", url: "#projects", icon: <FolderIcon /> },
-        { title: "Team", url: "#team", icon: <UsersIcon /> },
-      ],
-    },
-    navDocuments: {
-      label: "Documents",
-      moreLabel: "More",
-      actions: [
-        { label: "Open", icon: <FolderIcon /> },
-        { label: "Share", icon: <ShareIcon /> },
-        { label: "Delete", icon: <Trash2Icon />, destructive: true, separatorBefore: true },
-      ],
-      items: [
-        { name: "Data Library", url: "#data-library", icon: <DatabaseIcon /> },
-        { name: "Reports", url: "#reports", icon: <FileChartColumnIcon /> },
-        { name: "Word Assistant", url: "#word-assistant", icon: <FileIcon /> },
-      ],
-    },
-    navSecondary: {
-      items: [
-        { title: "Settings", url: "#settings", icon: <Settings2Icon /> },
-        { title: "Get Help", url: "#help", icon: <CircleHelpIcon /> },
-        { title: "Search", url: "#search", icon: <SearchIcon /> },
-      ],
-    },
-    user: { name: "shadcn", email: "m@example.com", avatar },
-    userMenu: [
-      { label: "Account", icon: <CircleUserRoundIcon /> },
-      { label: "Billing", icon: <CreditCardIcon /> },
-      { label: "Notifications", icon: <BellIcon /> },
-      { label: "Log out", icon: <LogOutIcon />, separatorBefore: true },
-    ],
+    navMain,
+    navDocuments,
+    navSecondary,
+    user,
+    userMenu,
   },
   play: async ({ canvas, userEvent }) => {
     const search = canvas.getByRole("textbox", { name: "Search workspace" })
@@ -103,5 +130,32 @@ export const Default = meta.story({
     const menu = await screen.findByRole("menu")
     await waitFor(() => expect(menu).toBeVisible())
     expect(screen.getByText("Account")).toBeVisible()
+  },
+})
+
+export const Workspace = meta.story({
+  name: "Team Workspace",
+  args: {
+    collapsible: "icon",
+    header: <TeamSwitcher teams={teams} />,
+    navMain,
+    navDocuments: { ...navDocuments, label: "Projects" },
+    user,
+    userMenu,
+    search: false,
+    rail: true,
+  },
+  play: async ({ canvas, userEvent }) => {
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      return
+    }
+    expect(canvas.queryByRole("textbox")).toBeNull()
+    await userEvent.click(canvas.getByRole("button", { name: /Acme Inc/i }))
+    const menu = await screen.findByRole("menu")
+    await waitFor(() => expect(menu).toBeVisible())
+    await userEvent.click(
+      screen.getByRole("menuitem", { name: /Acme Corp\./i }),
+    )
+    expect(canvas.getByRole("button", { name: /Acme Corp\./i })).toBeVisible()
   },
 })

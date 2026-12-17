@@ -12,16 +12,25 @@ registry/
   components/                      # reusable composite components
     app-sidebar/
     chart-area-interactive/
+    create-issue-dialog/
     data-table/
     nav-documents/
     nav-main/
     nav-secondary/
     nav-user/
+    search-input/
     section-cards/
     site-header/
+    team-switcher/
   blocks/
     dashboard-01/                  # page assembled from components
       dashboard-01.tsx
+      data.json
+      schema.ts
+      icons.tsx
+      README.md
+    sidebar-07/                    # page assembled from components
+      sidebar-07.tsx
       data.json
       schema.ts
       icons.tsx
@@ -68,6 +77,12 @@ Install the dashboard page with its components and shadcn UI dependencies:
 npx shadcn@latest add 0xd33p/kit-registry/dashboard-01
 ```
 
+Install the sidebar page with its components and shadcn UI dependencies:
+
+```bash
+npx shadcn@latest add 0xd33p/kit-registry/sidebar-07
+```
+
 Then render the installed block from your route:
 
 ```tsx
@@ -78,8 +93,9 @@ export function DashboardRoute() {
 }
 ```
 
-Edit only `src/components/blocks/dashboard-01/data.json` to customize the page.
-Keep `components/`, `schema.ts` and `icons.tsx` unchanged.
+Edit only `src/components/blocks/dashboard-01/data.json` or
+`src/components/blocks/sidebar-07/data.json` to customize each page. Keep
+`components/`, `schema.ts` and `icons.tsx` unchanged.
 
 ## Develop
 
