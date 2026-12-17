@@ -1,4 +1,4 @@
-import { expect, screen } from "storybook/test"
+import { expect, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
 import type { DataTableData } from "./schema"
@@ -73,6 +73,10 @@ export const Default = meta.story({
     expect(
       await screen.findByText("Showing total visitors for the last 6 months"),
     ).toBeVisible()
+    await userEvent.click(screen.getByRole("button", { name: "Done" }))
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    )
   },
 })
 
