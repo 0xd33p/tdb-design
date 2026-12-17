@@ -1,0 +1,167 @@
+"use client"
+
+import {
+  useId,
+  useImperativeHandle,
+  useState,
+  type ChangeEvent,
+} from "react"
+import { EditorContent, useEditor, useEditorState } from "@tiptap/react"
+import { BubbleMenu } from "@tiptap/react/menus"
+
+import { cn } from "@/lib/utils"
+import { createMarkdownExtensions } from "./extensions"
+import { BubbleToolbar } from "./toolbar/bubble-toolbar"
+import { MediaDialog } from "./toolbar/media-dialog"
+import type { MarkdownEditorProps } from "./types"
+import "./markdown-editor.css"
+
+export type {
+  MarkdownEditorHandle,
+  MarkdownEditorProps,
+} from "./types"
+
+export function MarkdownEditor({
+  value = "",
+  onChange,
+  placeholder = "Type / for commands...",
+  ariaLabel = "Editor",
+  className,
+  minHeightClassName = "min-h-28",
+  editable = true,
+  onAttachFiles,
+  onSubmitShortcut,
+  ref,
+}: MarkdownEditorProps) {
+  const [mediaOpen, setMediaOpen] = useState(false)
+  const fileInputId = useId()
+  const [extensions] = useState(() =>
+    createMarkdownExtensions({
+      onOpenMedia: () => setMediaOpen(true),
+      onOpenFiles: () => document.getElementById(fileInputId)?.click(),
+    }),
+  )
+  const editor = useEditor({
+    extensions,
+    content: value,
+    contentType: "markdown",
+    editable,
+    editorProps: {
+      attributes: {
+        role: "textbox",
+        "aria-label": ariaLabel,
+        "aria-multiline": "true",
+        class: cn("markdown-editor-prose focus:outline-none", minHeightClassName),
+      },
+    },
+    onUpdate: ({ editor }) => {
+      onChange?.(editor.getMarkdown().trim())
+    },
+  })
+  const editorState = useEditorState({
+    editor,
+    selector: ({ editor }) => ({
+      isEmpty: editor.isEmpty,
+    }),
+  })
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      focus: () => {
+        editor.view.focus()
+        editor.commands.focus()
+      },
+      setMarkdown: (markdown: string) => {
+        editor.commands.setContent(markdown, { contentType: "markdown" })
+      },
+      getMarkdown: () => editor.getMarkdown().trim(),
+    }),
+    [editor],
+  )
+
+  function handleFilesChange(event: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? [])
+    if (files.length > 0) {
+      onAttachFiles?.(files)
+    }
+    event.target.value = ""
+  }
+
+  return (
+    <div
+      data-slot="markdown-editor"
+      className={cn("markdown-editor relative", className)}
+      onKeyDown={(event) => {
+        if (
+          event.key === "Enter" &&
+          (event.ctrlKey || event.metaKey) &&
+          onSubmitShortcut
+        ) {
+          event.preventDefault()
+          onSubmitShortcut()
+        }
+      }}
+    >
+      <div className="relative">
+        <EditorContent
+          editor={editor}
+          data-slot="markdown-editor-content"
+          className="markdown-editor-content"
+        />
+        {editorState.isEmpty && editor.isEditable ? (
+          <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-1.5 text-sm leading-[1.6] text-muted-foreground">
+            {placeholder.includes("/") ? (
+              <>
+                <span>{placeholder.split("/")[0].trim()}</span>
+                <kbd className="inline-flex h-4 min-w-4 items-center justify-center rounded border border-border bg-muted px-1 text-[0.625rem] leading-none text-muted-foreground">
+                  /
+                </kbd>
+                <span>
+                  {placeholder.split("/").slice(1).join("/").trim()}
+                </span>
+              </>
+            ) : (
+              <span>{placeholder}</span>
+            )}
+          </div>
+        ) : null}
+        <BubbleMenu
+          editor={editor}
+          className="z-50"
+          updateDelay={0}
+          shouldShow={({ editor: current, from, to }) =>
+            current.isEditable &&
+            from !== to &&
+            !current.isActive("codeBlock")
+          }
+          options={{ placement: "top", offset: 8 }}
+        >
+          <BubbleToolbar editor={editor} />
+        </BubbleMenu>
+      </div>
+      <input
+        id={fileInputId}
+        type="file"
+        multiple
+        className="sr-only"
+        aria-label="Editor attachments"
+        onChange={handleFilesChange}
+      />
+      {mediaOpen ? (
+        <MediaDialog
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setMediaOpen(false)
+            }
+          }}
+          onInsert={({ url, alt }) => {
+            editor.chain().focus().setImage({ src: url, alt }).run()
+            setMediaOpen(false)
+          }}
+        />
+      ) : null}
+    </div>
+  )
+}

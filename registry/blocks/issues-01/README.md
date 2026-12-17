@@ -22,5 +22,8 @@ dependencies. Each status group's add button opens the dialog with that status
 preselected, submitted issues are appended to the list, status groups collapse
 from the chevron on each header, row checkboxes select multiple issues with a
 floating selection bar to clear or delete them, and the filter menu above the
-list filters by status or assignee. Do not edit those component files when
-customizing a page.
+list filters by status or assignee. Issue and sub-issue descriptions use the
+markdown editor, so drafts submitted from the create dialog carry markdown in
+`description` while the editing surface stays WYSIWYG. Type `/` for block
+commands or select text for the floating formatting toolbar. Do not edit those
+component files when customizing a page.

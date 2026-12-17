@@ -5,7 +5,7 @@
       "name": "issue-form",
       "type": "registry:component",
       "title": "Issue Form",
-      "description": "Controlled issue form with title, description, metadata, links, attachments, create-more and sub-issue slot.",
+      "description": "Controlled issue form with title, markdown description, metadata, links, attachments, create-more and sub-issue slot.",
       "categories": [
         "application",
         "issue"
@@ -14,13 +14,13 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "0xd33p/tdb-design/markdown-editor",
         "0xd33p/tdb-design/issue-metadata",
         "badge",
         "button",
         "input",
         "label",
-        "switch",
-        "textarea"
+        "switch"
       ],
       "files": [
         {

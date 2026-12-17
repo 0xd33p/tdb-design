@@ -233,6 +233,48 @@ export const Default = meta.story({
   },
 })
 
+export const MarkdownDescription = meta.story({
+  args: { defaultOpen: true },
+  play: async ({ args, userEvent }) => {
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Issue title" }),
+      "Plan release",
+    )
+    const description = screen.getByRole("textbox", {
+      name: "Issue description",
+    })
+    await userEvent.click(description)
+    await userEvent.keyboard("/")
+    await userEvent.click(
+      await screen.findByRole("option", { name: /Heading 1/ }),
+    )
+    await userEvent.keyboard("Scope")
+    await expect(
+      screen.getByRole("heading", { name: "Scope" }),
+    ).toBeVisible()
+    await expect(description).not.toHaveTextContent("#")
+    await userEvent.keyboard("{Control>}a{/Control}")
+    const toolbar = await screen.findByRole("toolbar", {
+      name: "Text formatting",
+    })
+    await expect(toolbar).toBeVisible()
+    await userEvent.click(screen.getByRole("button", { name: "Bold" }))
+    await waitFor(() =>
+      expect(description.innerHTML).toContain("<strong>Scope</strong>"),
+    )
+    await expect(description).not.toHaveTextContent("**")
+    await userEvent.click(
+      screen.getByRole("button", { name: "Create Issue" }),
+    )
+    const onSubmit = args.onSubmit as unknown as {
+      mock: { calls: [{ description: string }][] }
+    }
+    await expect(onSubmit.mock.calls[0][0].description).toBe(
+      "# **Scope**",
+    )
+  },
+})
+
 export const AddLink = meta.story({
   args: { defaultOpen: true },
   play: async ({ userEvent }) => {

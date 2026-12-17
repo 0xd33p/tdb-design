@@ -1,0 +1,106 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "markdown-editor",
+      "type": "registry:component",
+      "title": "Markdown Editor",
+      "description": "WYSIWYG markdown editor with slash commands, a floating formatting toolbar and markdown serialization.",
+      "categories": [
+        "application"
+      ],
+      "dependencies": [
+        "@tiptap/core",
+        "@tiptap/extension-highlight",
+        "@tiptap/extension-image",
+        "@tiptap/extension-list",
+        "@tiptap/extension-table",
+        "@tiptap/markdown",
+        "@tiptap/pm",
+        "@tiptap/react",
+        "@tiptap/starter-kit",
+        "@tiptap/suggestion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "dropdown-menu",
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "markdown-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/markdown-editor.tsx"
+        },
+        {
+          "path": "markdown-editor.css",
+          "type": "registry:file",
+          "target": "@components/markdown-editor/markdown-editor.css"
+        },
+        {
+          "path": "extensions.ts",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/extensions.ts"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/types.ts"
+        },
+        {
+          "path": "callout.ts",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/callout.ts"
+        },
+        {
+          "path": "collapsible-section.ts",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/collapsible-section.ts"
+        },
+        {
+          "path": "slash/slash-command.ts",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/slash/slash-command.ts"
+        },
+        {
+          "path": "slash/slash-items.ts",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/slash/slash-items.ts"
+        },
+        {
+          "path": "slash/slash-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/slash/slash-menu.tsx"
+        },
+        {
+          "path": "toolbar/bubble-toolbar.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/toolbar/bubble-toolbar.tsx"
+        },
+        {
+          "path": "toolbar/block-style-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/toolbar/block-style-menu.tsx"
+        },
+        {
+          "path": "toolbar/list-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/toolbar/list-menu.tsx"
+        },
+        {
+          "path": "toolbar/link-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/toolbar/link-dialog.tsx"
+        },
+        {
+          "path": "toolbar/media-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/toolbar/media-dialog.tsx"
+        }
+      ]
+    }
+  ]
+}

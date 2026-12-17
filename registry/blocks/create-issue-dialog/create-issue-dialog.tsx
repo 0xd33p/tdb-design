@@ -65,6 +65,7 @@ export function CreateIssueDialog({
   const [attachments, setAttachments] = useState<File[]>([])
   const [createMore, setCreateMore] = useState(defaultCreateMore)
   const [expanded, setExpanded] = useState(false)
+  const [formResetKey, setFormResetKey] = useState(0)
   const {
     items: subIssues,
     draft: subIssueDraft,
@@ -136,6 +137,7 @@ export function CreateIssueDialog({
     setLinkValue("")
     setLinkTitle("")
     resetSubIssues()
+    setFormResetKey((current) => current + 1)
     if (!createMore) {
       handleOpenChange(false)
     }
@@ -157,6 +159,7 @@ export function CreateIssueDialog({
             </DialogDescription>
           </DialogHeader>
           <IssueForm
+            key={formResetKey}
             title={title}
             description={description}
             expanded={expanded}
@@ -214,6 +217,7 @@ export function CreateIssueDialog({
 
             {subIssueDraft ? (
               <SubIssueEditor
+                key={subIssueDraft.id}
                 value={subIssueDraft}
                 statuses={statuses}
                 priorities={priorities}

@@ -8,8 +8,11 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
-import { Textarea } from "@/components/ui/textarea"
 import { IssueMetadata } from "@/registry/components/issue-metadata/issue-metadata"
+import {
+  MarkdownEditor,
+  type MarkdownEditorHandle,
+} from "@/registry/components/markdown-editor/markdown-editor"
 import { StatusIcon } from "@/registry/components/issue-metadata/issue-icons"
 import type {
   IssueOption,
@@ -47,7 +50,7 @@ export function SubIssueEditor({
   onCreateMoreChange,
 }: SubIssueEditorProps) {
   const createMoreId = useId()
-  const descriptionRef = useRef<HTMLTextAreaElement>(null)
+  const descriptionRef = useRef<MarkdownEditorHandle>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   function handleFilesChange(event: ChangeEvent<HTMLInputElement>) {
@@ -86,21 +89,17 @@ export function SubIssueEditor({
           className="h-7 border-0 bg-transparent px-0 font-medium shadow-none focus-visible:ring-0 dark:bg-transparent"
         />
       </div>
-      <Textarea
+      <MarkdownEditor
         ref={descriptionRef}
-        aria-label="Sub-issue description"
-        placeholder="Add description..."
         value={value.description}
-        onChange={(event) =>
-          onChange({ ...value, description: event.target.value })
+        ariaLabel="Sub-issue description"
+        placeholder="Type / for commands..."
+        minHeightClassName="min-h-16"
+        onChange={(description) => onChange({ ...value, description })}
+        onAttachFiles={(files) =>
+          onChange({ ...value, attachments: [...value.attachments, ...files] })
         }
-        onKeyDown={(event) => {
-          if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
-            event.preventDefault()
-            onAdd()
-          }
-        }}
-        className="min-h-16 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
+        onSubmitShortcut={onAdd}
       />
       {value.attachments.length > 0 ? (
         <div className="flex flex-wrap gap-2">

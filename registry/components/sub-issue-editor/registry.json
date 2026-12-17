@@ -5,7 +5,7 @@
       "name": "sub-issue-editor",
       "type": "registry:component",
       "title": "Sub-issue Editor",
-      "description": "Inline editor card for drafting a sub-issue with title, description, metadata, attachments and creation shortcuts.",
+      "description": "Inline editor card for drafting a sub-issue with title, markdown description, metadata, attachments and creation shortcuts.",
       "categories": [
         "application",
         "issue"
@@ -14,13 +14,13 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "0xd33p/tdb-design/markdown-editor",
         "0xd33p/tdb-design/issue-metadata",
         "badge",
         "button",
         "input",
         "label",
-        "switch",
-        "textarea"
+        "switch"
       ],
       "files": [
         {

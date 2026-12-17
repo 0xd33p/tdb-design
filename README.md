@@ -17,6 +17,7 @@ registry/
     issue-form/
     issue-list/                    # collapsible status-grouped drag-and-drop issue list with multi-select
     issue-metadata/
+    markdown-editor/               # WYSIWYG markdown editor with slash commands and floating toolbar
     nav-documents/
     nav-flat/
     nav-main/
@@ -169,6 +170,18 @@ Install the create-issue dialog with its issue components and shadcn UI dependen
 ```bash
 npx shadcn@latest add 0xd33p/tdb-design/create-issue-dialog
 ```
+
+Install the markdown editor on its own:
+
+```bash
+npx shadcn@latest add 0xd33p/tdb-design/markdown-editor
+```
+
+`MarkdownEditor` parses markdown `value` content into a WYSIWYG surface, emits
+markdown through `onChange`, and keeps markdown syntax out of the editing
+surface. Type `/` for block commands or select text for the floating formatting
+toolbar. To replace content after mount, pass a new React `key` or call
+`setMarkdown` through the editor ref.
 
 Then render the installed block from your route:
 

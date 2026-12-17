@@ -2,7 +2,7 @@ import { Maximize2Icon, Minimize2Icon, XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
+import { MarkdownEditor } from "@/registry/components/markdown-editor/markdown-editor"
 
 type IssueDraftFieldsProps = {
   title: string
@@ -11,6 +11,7 @@ type IssueDraftFieldsProps = {
   onTitleChange: (value: string) => void
   onDescriptionChange: (value: string) => void
   onToggleExpanded: () => void
+  onFilesChange: (files: File[]) => void
   onClose?: () => void
 }
 
@@ -21,6 +22,7 @@ export function IssueDraftFields({
   onTitleChange,
   onDescriptionChange,
   onToggleExpanded,
+  onFilesChange,
   onClose,
 }: IssueDraftFieldsProps) {
   return (
@@ -58,13 +60,13 @@ export function IssueDraftFields({
           ) : null}
         </div>
       </div>
-      <Textarea
-        name="description"
-        aria-label="Issue description"
-        placeholder="Add description..."
+      <MarkdownEditor
         value={description}
-        onChange={(event) => onDescriptionChange(event.target.value)}
-        className={`border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent ${expanded ? "min-h-64" : "min-h-28"}`}
+        ariaLabel="Issue description"
+        placeholder="Type / for commands..."
+        minHeightClassName={expanded ? "min-h-64" : "min-h-28"}
+        onChange={onDescriptionChange}
+        onAttachFiles={onFilesChange}
       />
     </div>
   )

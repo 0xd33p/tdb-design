@@ -5,7 +5,7 @@
       "name": "create-issue-dialog",
       "type": "registry:block",
       "title": "Create Issue Dialog",
-      "description": "Create-issue dialog block assembling the issue form, metadata, sub-issue editor and sub-issue list.",
+      "description": "Create-issue dialog block assembling the markdown issue form, metadata, sub-issue editor and sub-issue list.",
       "categories": [
         "application",
         "issue"

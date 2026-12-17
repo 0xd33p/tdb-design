@@ -111,6 +111,7 @@ export function IssueForm({
         onTitleChange={onTitleChange}
         onDescriptionChange={onDescriptionChange}
         onToggleExpanded={onToggleExpanded}
+        onFilesChange={onFilesChange}
         onClose={onClose}
       />
 

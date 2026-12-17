@@ -1,0 +1,235 @@
+.markdown-editor .ProseMirror {
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  outline: none;
+  word-break: break-word;
+}
+
+.markdown-editor .ProseMirror > * + * {
+  margin-top: 0.6rem;
+}
+
+.markdown-editor .ProseMirror h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.markdown-editor .ProseMirror h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.markdown-editor .ProseMirror h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.markdown-editor .ProseMirror p {
+  margin: 0;
+}
+
+.markdown-editor .ProseMirror ul,
+.markdown-editor .ProseMirror ol {
+  padding-left: 1.25rem;
+}
+
+.markdown-editor .ProseMirror ul {
+  list-style: disc;
+}
+
+.markdown-editor .ProseMirror ol {
+  list-style: decimal;
+}
+
+.markdown-editor .ProseMirror li > p {
+  margin: 0;
+}
+
+.markdown-editor .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.markdown-editor .ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.markdown-editor .ProseMirror ul[data-type="taskList"] li > label {
+  display: flex;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.markdown-editor .ProseMirror ul[data-type="taskList"] li > label input {
+  accent-color: var(--primary);
+  cursor: pointer;
+  height: 0.875rem;
+  margin: 0;
+  width: 0.875rem;
+}
+
+.markdown-editor .ProseMirror ul[data-type="taskList"] li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.markdown-editor .ProseMirror li[data-checked="true"] > div {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+
+.markdown-editor .ProseMirror blockquote {
+  border-left: 2px solid var(--border);
+  color: var(--muted-foreground);
+  margin-left: 0;
+  padding-left: 0.75rem;
+}
+
+.markdown-editor .ProseMirror code {
+  background: var(--muted);
+  border-radius: calc(var(--radius) * 0.5);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82em;
+  padding: 0.1rem 0.3rem;
+}
+
+.markdown-editor .ProseMirror pre {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  padding: 0.75rem;
+}
+
+.markdown-editor .ProseMirror pre code {
+  background: transparent;
+  font-size: inherit;
+  padding: 0;
+}
+
+.markdown-editor .ProseMirror mark {
+  background: color-mix(in oklab, var(--warning) 35%, transparent);
+  border-radius: 0.15rem;
+  color: var(--foreground);
+  padding: 0 0.1rem;
+}
+
+.markdown-editor .ProseMirror a {
+  color: var(--info);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown-editor .ProseMirror img {
+  border-radius: calc(var(--radius) * 1.2);
+  display: block;
+  margin: 0.75rem 0;
+  max-width: 100%;
+}
+
+.markdown-editor .ProseMirror hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1rem 0;
+}
+
+.markdown-editor .ProseMirror .tableWrapper {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+}
+
+.markdown-editor .ProseMirror table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.markdown-editor .ProseMirror th,
+.markdown-editor .ProseMirror td {
+  border: 1px solid var(--border);
+  min-width: 3rem;
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown-editor .ProseMirror th {
+  background: var(--muted);
+  font-weight: 600;
+}
+
+.markdown-editor .ProseMirror th p,
+.markdown-editor .ProseMirror td p {
+  margin: 0;
+}
+
+.markdown-editor .ProseMirror [data-type="callout"] {
+  background: color-mix(in oklab, var(--muted) 55%, transparent);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--info);
+  border-radius: calc(var(--radius) * 1.2);
+  padding: 0.75rem 0.9rem;
+}
+
+.markdown-editor .ProseMirror [data-type="callout"] > * + * {
+  margin-top: 0.5rem;
+}
+
+.markdown-editor .ProseMirror .markdown-editor-collapsible {
+  background: color-mix(in oklab, var(--muted) 35%, transparent);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.2);
+  padding: 0.5rem 0.75rem;
+  position: relative;
+}
+
+.markdown-editor .ProseMirror .markdown-editor-collapsible > button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 0.75rem;
+  height: 1.25rem;
+  justify-content: center;
+  left: 0.4rem;
+  position: absolute;
+  top: 0.5rem;
+  width: 1.25rem;
+}
+
+.markdown-editor .ProseMirror .markdown-editor-collapsible > div > * {
+  margin-left: 1.25rem;
+}
+
+.markdown-editor .ProseMirror .markdown-editor-collapsible-title {
+  font-weight: 500;
+  min-height: 1.4rem;
+}
+
+.markdown-editor .ProseMirror .markdown-editor-collapsible-title:empty::before {
+  color: var(--muted-foreground);
+  content: "Section title";
+}
+
+.markdown-editor .ProseMirror .markdown-editor-collapsible > div > * + * {
+  margin-top: 0.5rem;
+}
+
+.markdown-editor .ProseMirror .markdown-editor-collapsible:not(.is-open) > div > :not(.markdown-editor-collapsible-title) {
+  display: none;
+}
+
+.markdown-editor .ProseMirror ::selection {
+  background: color-mix(in oklab, var(--primary) 22%, transparent);
+}

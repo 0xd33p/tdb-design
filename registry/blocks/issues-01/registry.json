@@ -5,7 +5,7 @@
       "name": "issues-01",
       "type": "registry:block",
       "title": "Issues 01",
-      "description": "Application issues page composed from a sidebar, site header, issue filter menu, collapsible drag-and-drop status list and create-issue dialog.",
+      "description": "Application issues page composed from a sidebar, site header, issue filter menu, collapsible drag-and-drop status list and markdown create-issue dialog.",
       "categories": [
         "application",
         "issue"
