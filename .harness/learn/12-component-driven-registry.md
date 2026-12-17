@@ -36,8 +36,8 @@ Include every item registry from the root catalog:
 ```json
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "kit-registry",
-  "homepage": "https://github.com/0xd33p/kit-registry",
+  "name": "tdb-design",
+  "homepage": "https://github.com/0xd33p/tdb-design",
   "include": [
     "registry/components/data-table/registry.json",
     "registry/blocks/dashboard-01/registry.json"
@@ -94,6 +94,6 @@ npx storybook tools test run
 ```
 
 ```bash
-npx shadcn@latest add 0xd33p/kit-registry/data-table
-npx shadcn@latest add 0xd33p/kit-registry/dashboard-01
+npx shadcn@latest add 0xd33p/tdb-design/data-table
+npx shadcn@latest add 0xd33p/tdb-design/dashboard-01
 ```

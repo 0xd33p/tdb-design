@@ -11,12 +11,12 @@
       ],
       "registryDependencies": [
         "sidebar",
-        "0xd33p/kit-registry/search-input",
-        "0xd33p/kit-registry/nav-documents",
-        "0xd33p/kit-registry/nav-main",
-        "0xd33p/kit-registry/nav-projects",
-        "0xd33p/kit-registry/nav-secondary",
-        "0xd33p/kit-registry/nav-user"
+        "0xd33p/tdb-design/search-input",
+        "0xd33p/tdb-design/nav-documents",
+        "0xd33p/tdb-design/nav-main",
+        "0xd33p/tdb-design/nav-projects",
+        "0xd33p/tdb-design/nav-secondary",
+        "0xd33p/tdb-design/nav-user"
       ],
       "files": [
         {

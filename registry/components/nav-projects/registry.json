@@ -10,7 +10,7 @@
         "application"
       ],
       "registryDependencies": [
-        "0xd33p/kit-registry/nav-documents"
+        "0xd33p/tdb-design/nav-documents"
       ],
       "files": [
         {

@@ -1,7 +1,8 @@
-# Kit Registry
+# TDB Design
 
 A shadcn registry organized with Component Driven layers: shadcn UI primitives,
-reusable composite components and assembled page blocks.
+reusable composite components, assembled page blocks and installable color
+themes.
 
 ## Structure
 
@@ -46,6 +47,9 @@ registry/
       schema.ts
       icons.tsx
       README.md
+  themes/
+    taupe/                         # installable theme tokens
+      registry.json
 registry.json                      # registry catalog
 scripts/check-registry.ts          # layering and token checks
 ```
@@ -84,30 +88,56 @@ vendored shadcn output and only carry compatibility fixes for the repository
 sidebar and single-value slider behavior. Registry components use semantic tokens
 only and do not hardcode presets or colors.
 
+## Themes
+
+Themes are distributed as `registry:theme` items. Installing a theme writes its
+light and dark tokens into the consuming project CSS and adds the matching
+Tailwind color mappings, including `success`, `danger`, `warning` and `info`.
+
+Install the taupe theme directly from the hosted registry:
+
+```bash
+npx shadcn@latest add https://0xd33p.github.io/tdb-design/r/taupe.json
+```
+
+Or register the hosted catalog in the consuming project's `components.json`:
+
+```json
+{
+  "registries": {
+    "@tdb": "https://0xd33p.github.io/tdb-design/r/{name}.json"
+  }
+}
+```
+
+```bash
+npx shadcn@latest add @tdb/taupe
+```
+
 ## Install in another project
 
 Install a reusable component:
 
 ```bash
-npx shadcn@latest add 0xd33p/kit-registry/data-table
+npx shadcn@latest add 0xd33p/tdb-design/data-table
 ```
 
 Install the dashboard page with its components and shadcn UI dependencies:
 
 ```bash
-npx shadcn@latest add 0xd33p/kit-registry/dashboard-01
+npx shadcn@latest add 0xd33p/tdb-design/dashboard-01
 ```
 
 Install the sidebar page with its components and shadcn UI dependencies:
 
 ```bash
-npx shadcn@latest add 0xd33p/kit-registry/sidebar-07
+npx shadcn@latest add 0xd33p/tdb-design/sidebar-07
 ```
 
 Install the create-issue dialog with its issue components and shadcn UI dependencies:
 
 ```bash
-npx shadcn@latest add 0xd33p/kit-registry/create-issue-dialog
+npx shadcn@latest add 0xd33p/tdb-design/create-issue-dialog
 ```
 
 Then render the installed block from your route:
@@ -145,4 +175,5 @@ npx storybook tools test run
 ```
 
 `bun run registry:build` writes static JSON files to `public/r/` for hosting the
-registry as a static endpoint.
+registry as a static endpoint. The GitHub Actions workflow deploys those files
+to GitHub Pages under `https://0xd33p.github.io/tdb-design/r/`.

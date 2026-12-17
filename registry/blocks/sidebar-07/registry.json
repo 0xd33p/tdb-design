@@ -17,9 +17,9 @@
       "registryDependencies": [
         "sidebar",
         "breadcrumb",
-        "0xd33p/kit-registry/app-sidebar",
-        "0xd33p/kit-registry/site-header",
-        "0xd33p/kit-registry/team-switcher"
+        "0xd33p/tdb-design/app-sidebar",
+        "0xd33p/tdb-design/site-header",
+        "0xd33p/tdb-design/team-switcher"
       ],
       "files": [
         {

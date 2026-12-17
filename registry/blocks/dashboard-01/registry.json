@@ -16,11 +16,11 @@
       ],
       "registryDependencies": [
         "sidebar",
-        "0xd33p/kit-registry/app-sidebar",
-        "0xd33p/kit-registry/chart-area-interactive",
-        "0xd33p/kit-registry/data-table",
-        "0xd33p/kit-registry/section-cards",
-        "0xd33p/kit-registry/site-header"
+        "0xd33p/tdb-design/app-sidebar",
+        "0xd33p/tdb-design/chart-area-interactive",
+        "0xd33p/tdb-design/data-table",
+        "0xd33p/tdb-design/section-cards",
+        "0xd33p/tdb-design/site-header"
       ],
       "files": [
         {

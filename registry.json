@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "kit-registry",
-  "homepage": "https://github.com/0xd33p/kit-registry",
+  "name": "tdb-design",
+  "homepage": "https://github.com/0xd33p/tdb-design",
   "include": [
     "registry/components/app-sidebar/registry.json",
     "registry/components/chart-area-interactive/registry.json",
