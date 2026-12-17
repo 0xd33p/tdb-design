@@ -28,6 +28,7 @@ export type DataTableProps = {
   onRowAction?: (action: DataTableAction, row: DataTableRow) => void
   onAdd?: () => void
   onViewChange?: (view: string) => void
+  reorderable?: boolean
 }
 
 export function DataTable({
@@ -35,6 +36,7 @@ export function DataTable({
   onRowAction,
   onAdd,
   onViewChange,
+  reorderable = true,
 }: DataTableProps) {
   const labels = React.useMemo(
     () => resolveLabels(tableData.labels),
@@ -82,8 +84,9 @@ export function DataTable({
         data: tableData,
         labels,
         onRowAction,
+        reorderable,
       }),
-    [tableData, labels, onRowAction],
+    [tableData, labels, onRowAction, reorderable],
   )
   const table = useTable({
     features,
@@ -179,6 +182,7 @@ export function DataTable({
                 dataIds={dataIds}
                 labels={labels}
                 onDragEnd={handleDragEnd}
+                reorderable={reorderable}
               />
             ) : (
               <div className="aspect-video w-full flex-1 rounded-lg border border-dashed" />

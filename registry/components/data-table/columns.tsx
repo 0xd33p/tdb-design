@@ -27,21 +27,16 @@ type CreateColumnsOptions = {
   data: DataTableData
   labels: DataTableLabels
   onRowAction?: (action: DataTableAction, row: DataTableRow) => void
+  reorderable?: boolean
 }
 
 export function createDataTableColumns({
   data,
   labels,
   onRowAction,
+  reorderable = true,
 }: CreateColumnsOptions): ColumnDef<typeof features, DataTableRow>[] {
-  const fixedColumns: ColumnDef<typeof features, DataTableRow>[] = [
-    columnHelper.display({
-      id: "drag",
-      header: () => <span className="sr-only">{labels.drag}</span>,
-      cell: ({ row }) => (
-        <DragHandle id={row.original.id} label={labels.drag} />
-      ),
-    }),
+  const selectColumn: ColumnDef<typeof features, DataTableRow> =
     columnHelper.display({
       id: "select",
       header: ({ table }) => (
@@ -71,20 +66,27 @@ export function createDataTableColumns({
       ),
       enableSorting: false,
       enableHiding: false,
-    }),
-  ]
+    })
+
+  const dragColumn: ColumnDef<typeof features, DataTableRow> =
+    columnHelper.display({
+      id: "drag",
+      header: () => <span className="sr-only">{labels.drag}</span>,
+      cell: ({ row }) => (
+        <DragHandle id={row.original.id} label={labels.drag} />
+      ),
+    })
+
+  const fixedColumns = reorderable
+    ? [dragColumn, selectColumn]
+    : [selectColumn]
 
   const dataColumns: ColumnDef<typeof features, DataTableRow>[] =
     data.columns.map((column) => ({
       id: column.key,
       accessorFn: (row) =>
         row[column.key] == null ? "" : String(row[column.key]),
-      header: () =>
-        column.align === "right" ? (
-          <div className="w-full text-right">{column.header}</div>
-        ) : (
-          column.header
-        ),
+      header: () => column.header,
       cell: ({ row }) => renderDataCell(column, row.original, data, labels),
       enableHiding: column.hideable ?? true,
     }))

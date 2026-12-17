@@ -14,7 +14,7 @@ const data: DataTableData = {
       cell: "status",
       doneValues: ["Done"],
     },
-    { key: "score", header: "Score", cell: "input", align: "right" },
+    { key: "score", header: "Score", cell: "input" },
     {
       key: "owner",
       header: "Owner",
@@ -66,6 +66,20 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: { data },
   play: async ({ canvas, userEvent }) => {
+    const scoreHeader = canvas.getByRole("columnheader", { name: "Score" })
+    const scoreInput = canvas.getAllByRole("textbox", { name: "Score" })[0]
+    const headerRange = document.createRange()
+    headerRange.selectNodeContents(scoreHeader)
+    expect(
+      Math.abs(
+        headerRange.getBoundingClientRect().left -
+          scoreInput.getBoundingClientRect().left,
+      ),
+    ).toBeLessThan(1)
+    expect(getComputedStyle(scoreInput).textAlign).not.toBe("right")
+    expect(canvas.getAllByRole("button", { name: "Drag to reorder" })).toHaveLength(
+      5,
+    )
     const rowCheckbox = canvas.getAllByRole("checkbox")[1]
     await userEvent.click(rowCheckbox)
     expect(rowCheckbox).toBeChecked()
@@ -77,6 +91,18 @@ export const Default = meta.story({
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     )
+  },
+})
+
+export const WithoutReorder = meta.story({
+  args: { data, reorderable: false },
+  play: async ({ canvas, userEvent }) => {
+    expect(
+      canvas.queryByRole("button", { name: "Drag to reorder" }),
+    ).toBeNull()
+    const rowCheckbox = canvas.getAllByRole("checkbox")[1]
+    await userEvent.click(rowCheckbox)
+    expect(rowCheckbox).toBeChecked()
   },
 })
 

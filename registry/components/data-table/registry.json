@@ -5,7 +5,7 @@
       "name": "data-table",
       "type": "registry:component",
       "title": "Data Table",
-      "description": "Reusable data table with sorting, selection, reordering, column visibility, pagination, actions and a detail drawer.",
+      "description": "Reusable data table with sorting, selection, optional row reordering, column visibility, pagination, actions and a detail drawer.",
       "categories": [
         "application"
       ],

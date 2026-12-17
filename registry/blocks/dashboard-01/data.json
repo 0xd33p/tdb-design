@@ -708,14 +708,12 @@
       {
         "key": "target",
         "header": "Target",
-        "cell": "input",
-        "align": "right"
+        "cell": "input"
       },
       {
         "key": "limit",
         "header": "Limit",
-        "cell": "input",
-        "align": "right"
+        "cell": "input"
       },
       {
         "key": "reviewer",

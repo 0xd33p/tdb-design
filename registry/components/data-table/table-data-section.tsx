@@ -15,7 +15,7 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable"
-import { FlexRender, type ReactTable } from "@tanstack/react-table"
+import { FlexRender, type ReactTable, type Row } from "@tanstack/react-table"
 
 import {
   Table,
@@ -38,6 +38,19 @@ type TableDataSectionProps = {
   dataIds: UniqueIdentifier[]
   labels: DataTableLabels
   onDragEnd: (event: DragEndEvent) => void
+  reorderable?: boolean
+}
+
+function StaticRow({ row }: { row: Row<typeof features, DataTableRow> }) {
+  return (
+    <TableRow data-state={row.getIsSelected() && "selected"}>
+      {row.getVisibleCells().map((cell) => (
+        <TableCell key={cell.id}>
+          <FlexRender cell={cell} />
+        </TableCell>
+      ))}
+    </TableRow>
+  )
 }
 
 export function TableDataSection({
@@ -45,6 +58,7 @@ export function TableDataSection({
   dataIds,
   labels,
   onDragEnd,
+  reorderable = true,
 }: TableDataSectionProps) {
   const sortableId = React.useId()
   const sensors = useSensors(
@@ -52,54 +66,69 @@ export function TableDataSection({
     useSensor(TouchSensor, {}),
     useSensor(KeyboardSensor, {}),
   )
+  const rows = table.getRowModel().rows
+
+  const tableElement = (
+    <Table>
+      <TableHeader className="sticky top-0 z-10 bg-muted">
+        {table.getHeaderGroups().map((headerGroup) => (
+          <TableRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead key={header.id} colSpan={header.colSpan}>
+                {header.isPlaceholder ? null : <FlexRender header={header} />}
+              </TableHead>
+            ))}
+          </TableRow>
+        ))}
+      </TableHeader>
+      <TableBody
+        className={
+          reorderable ? "**:data-[slot=table-cell]:first:w-8" : undefined
+        }
+      >
+        {rows?.length ? (
+          reorderable ? (
+            <SortableContext
+              items={dataIds}
+              strategy={verticalListSortingStrategy}
+            >
+              {rows.map((row) => (
+                <DraggableRow key={row.id} row={row} />
+              ))}
+            </SortableContext>
+          ) : (
+            rows.map((row) => <StaticRow key={row.id} row={row} />)
+          )
+        ) : (
+          <TableRow>
+            <TableCell
+              colSpan={table.getAllColumns().length}
+              className="h-24 text-center"
+            >
+              {labels.empty}
+            </TableCell>
+          </TableRow>
+        )}
+      </TableBody>
+    </Table>
+  )
 
   return (
     <>
       <div className="overflow-hidden rounded-lg border">
-        <DndContext
-          collisionDetection={closestCenter}
-          modifiers={[restrictToVerticalAxis]}
-          onDragEnd={onDragEnd}
-          sensors={sensors}
-          id={sortableId}
-        >
-          <Table>
-            <TableHeader className="sticky top-0 z-10 bg-muted">
-              {table.getHeaderGroups().map((headerGroup) => (
-                <TableRow key={headerGroup.id}>
-                  {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id} colSpan={header.colSpan}>
-                      {header.isPlaceholder ? null : (
-                        <FlexRender header={header} />
-                      )}
-                    </TableHead>
-                  ))}
-                </TableRow>
-              ))}
-            </TableHeader>
-            <TableBody className="**:data-[slot=table-cell]:first:w-8">
-              {table.getRowModel().rows?.length ? (
-                <SortableContext
-                  items={dataIds}
-                  strategy={verticalListSortingStrategy}
-                >
-                  {table.getRowModel().rows.map((row) => (
-                    <DraggableRow key={row.id} row={row} />
-                  ))}
-                </SortableContext>
-              ) : (
-                <TableRow>
-                  <TableCell
-                    colSpan={table.getAllColumns().length}
-                    className="h-24 text-center"
-                  >
-                    {labels.empty}
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </DndContext>
+        {reorderable ? (
+          <DndContext
+            collisionDetection={closestCenter}
+            modifiers={[restrictToVerticalAxis]}
+            onDragEnd={onDragEnd}
+            sensors={sensors}
+            id={sortableId}
+          >
+            {tableElement}
+          </DndContext>
+        ) : (
+          tableElement
+        )}
       </div>
       <TablePagination
         labels={labels}

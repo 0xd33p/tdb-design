@@ -13,7 +13,6 @@ export const dataTableColumnSchema = z.object({
   key: z.string(),
   header: z.string(),
   cell: dataTableCellSchema,
-  align: z.enum(["left", "right"]).optional(),
   hideable: z.boolean().optional(),
   options: z.array(z.string()).optional(),
   placeholder: z.string().optional(),
