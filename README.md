@@ -86,17 +86,19 @@ The preset toolbar loads the official component style for each shadcn preset
 from `src/components/ui/presets/<preset>` with Lucide icons and Inter for every
 preset. `mira` is the default preset. The `luma`, `lyra`, `maia`, `mira`, `nova`,
 `rhea` and `vega` presets share the default neutral tokens, while `sera` uses the
-official taupe tokens. All presets share the `--success`, `--danger`, `--warning`
-and `--info` tokens, exposed as Tailwind color utilities. The preset folders are
-vendored shadcn output and only carry compatibility fixes for the repository
-sidebar and single-value slider behavior. Registry components use semantic tokens
-only and do not hardcode presets or colors.
+official taupe tokens. All presets share the `--success`, `--danger`,
+`--danger-foreground`, `--warning` and `--info` tokens, exposed as Tailwind color
+utilities. The preset folders are vendored shadcn output and only carry
+compatibility fixes for the repository sidebar and single-value slider behavior.
+Registry components use semantic tokens only and do not hardcode presets or
+colors.
 
 ## Themes
 
 Themes are distributed as `registry:theme` items. Installing a theme writes its
 light and dark tokens into the consuming project CSS and adds the matching
-Tailwind color mappings, including `success`, `danger`, `warning` and `info`.
+Tailwind color mappings, including `success`, `danger`, `danger-foreground`,
+`warning` and `info`.
 
 Install the taupe theme directly from the hosted registry:
 

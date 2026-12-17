@@ -188,7 +188,9 @@ export const DeleteSelected = meta.story({
     await userEvent.click(canvas.getAllByRole("checkbox")[2])
     expect(await canvas.findByText("2 rows selected")).toBeVisible()
 
-    await userEvent.click(canvas.getByRole("button", { name: "Delete" }))
+    const deleteButton = canvas.getByRole("button", { name: "Delete" })
+    expect(deleteButton).toHaveClass("bg-danger", "text-danger-foreground")
+    await userEvent.click(deleteButton)
     await expect(args.onRowsDelete).toHaveBeenCalledWith([
       expect.objectContaining({ id: 1 }),
       expect.objectContaining({ id: 2 }),

@@ -45,6 +45,7 @@
           "sidebar-ring": "oklch(0.714 0.014 41.2)",
           "success": "oklch(0.6172 0.1624 146.43)",
           "danger": "oklch(0.577 0.245 27.325)",
+          "danger-foreground": "oklch(0.986 0.002 67.8)",
           "warning": "oklch(0.7311 0.1673 62.62)",
           "info": "oklch(0.5675 0.0973 213.4)"
         },
@@ -82,6 +83,7 @@
           "sidebar-ring": "oklch(0.547 0.021 43.1)",
           "success": "oklch(0.6172 0.1624 146.43)",
           "danger": "oklch(0.704 0.191 22.216)",
+          "danger-foreground": "oklch(0.986 0.002 67.8)",
           "warning": "oklch(0.7311 0.1673 62.62)",
           "info": "oklch(0.5675 0.0973 213.4)"
         }

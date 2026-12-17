@@ -31,9 +31,9 @@ export function TableSelectionBar({
     >
       <span>{label}</span>
       <Button
-        variant="ghost"
+        variant="default"
         size="sm"
-        className="h-7 gap-1.5 px-2 text-destructive hover:bg-destructive/10 hover:text-destructive"
+        className="h-7 gap-1.5 bg-danger px-2 text-danger-foreground hover:bg-danger/90 hover:text-danger-foreground"
         onClick={onDelete}
       >
         <Trash2Icon />

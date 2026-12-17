@@ -46,6 +46,7 @@ const requiredThemeTokens = [
   'sidebar-ring',
   'success',
   'danger',
+  'danger-foreground',
   'warning',
   'info',
 ]
