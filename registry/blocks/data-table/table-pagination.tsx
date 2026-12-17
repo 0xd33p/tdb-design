@@ -61,7 +61,7 @@ export function TablePagination({
             value: `${size}`,
           }))}
         >
-          <SelectTrigger size="sm" id="rows-per-page">
+          <SelectTrigger id="rows-per-page">
             <SelectValue placeholder={pageSize} />
           </SelectTrigger>
           <SelectContent side="top">
