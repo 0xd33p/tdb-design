@@ -5,7 +5,7 @@
       "name": "create-issue-dialog",
       "type": "registry:component",
       "title": "Create Issue Dialog",
-      "description": "Dialog for drafting and creating an issue with quick suggestions, searchable metadata pickers, labels, sub-issues, due dates and attachments.",
+      "description": "Dialog for drafting and creating an issue with searchable metadata pickers, labels, sub-issues, due dates and attachments.",
       "categories": [
         "application"
       ],
@@ -118,11 +118,6 @@
           "path": "sections/issue-links.tsx",
           "type": "registry:component",
           "target": "@components/create-issue-dialog/sections/issue-links.tsx"
-        },
-        {
-          "path": "sections/issue-suggestions.tsx",
-          "type": "registry:component",
-          "target": "@components/create-issue-dialog/sections/issue-suggestions.tsx"
         },
         {
           "path": "sections/sub-issue-editor.tsx",

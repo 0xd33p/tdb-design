@@ -17,7 +17,7 @@ import type { CreateIssueDialogOption, CreateIssueDialogPerson } from "../types"
 
 function PersonAvatar({ person }: { person: CreateIssueDialogPerson }) {
   return (
-    <Avatar size="sm" aria-hidden="true">
+    <Avatar className="size-4" aria-hidden="true">
       <AvatarFallback className="text-foreground">
         <PersonIcon
           kind={person.kind}

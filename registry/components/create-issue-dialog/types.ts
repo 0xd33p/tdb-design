@@ -59,7 +59,6 @@ export type CreateIssueDialogProps = {
   projects?: CreateIssueDialogOption[]
   labelOptions?: CreateIssueDialogOption[]
   people?: CreateIssueDialogPerson[]
-  suggestions?: CreateIssueDialogPerson[]
   teamName?: string
   issueKey?: string
   defaultStatus?: string

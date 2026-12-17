@@ -29,10 +29,16 @@ export const Default = meta.story({
     )
     await expect(submit).toBeEnabled()
 
-    await userEvent.click(screen.getByRole("button", { name: "Luyen Bui" }))
-    await expect(
-      screen.getByRole("button", { name: "Luyen Bui", pressed: true }),
-    ).toBeVisible()
+    await expect(screen.queryByText("Quick suggestions")).toBeNull()
+    await userEvent.click(screen.getByRole("button", { name: "Assignee" }))
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Luyen Bui" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Luyen Bui", expanded: false }),
+      ).toBeVisible(),
+    )
 
     await userEvent.click(screen.getByRole("button", { name: "Backlog" }))
     const statusSearch = screen.getByRole("textbox", {

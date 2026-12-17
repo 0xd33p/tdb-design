@@ -21,7 +21,6 @@ import { AddLinkDialog } from "./sections/add-link-dialog"
 import { IssueAttachments } from "./sections/issue-attachments"
 import { IssueDraftFields } from "./sections/issue-draft-fields"
 import { IssueLinks } from "./sections/issue-links"
-import { IssueSuggestions } from "./sections/issue-suggestions"
 import { SubIssueEditor } from "./sections/sub-issue-editor"
 import type {
   CreateIssueDialogProps,
@@ -42,7 +41,6 @@ export function CreateIssueDialog({
   projects = defaultProjects,
   labelOptions = defaultLabelOptions,
   people = defaultPeople,
-  suggestions,
   teamName = defaultTeamName,
   issueKey = "DIN-3",
   defaultStatus = "backlog",
@@ -74,7 +72,6 @@ export function CreateIssueDialog({
   const [expanded, setExpanded] = useState(false)
 
   const isOpen = open ?? internalOpen
-  const quickSuggestions = suggestions ?? people.slice(0, 1)
 
   function handleOpenChange(nextOpen: boolean) {
     if (open === undefined) {
@@ -178,12 +175,6 @@ export function CreateIssueDialog({
             onTitleChange={setTitle}
             onDescriptionChange={setDescription}
             onToggleExpanded={() => setExpanded((current) => !current)}
-          />
-
-          <IssueSuggestions
-            suggestions={quickSuggestions}
-            assignee={assignee}
-            onAssign={setAssignee}
           />
 
           <div className="px-5 pb-4">
