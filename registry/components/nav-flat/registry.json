@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "nav-flat",
+      "type": "registry:component",
+      "title": "Nav Flat",
+      "description": "Sidebar flat navigation group with simple links.",
+      "categories": [
+        "application"
+      ],
+      "registryDependencies": [
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "nav-flat.tsx",
+          "type": "registry:component",
+          "target": "@components/nav-flat/nav-flat.tsx"
+        }
+      ]
+    }
+  ]
+}

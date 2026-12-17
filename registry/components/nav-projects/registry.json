@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "nav-projects",
+      "type": "registry:component",
+      "title": "Nav Projects",
+      "description": "Sidebar project list with an optional action menu.",
+      "categories": [
+        "application"
+      ],
+      "registryDependencies": [
+        "0xd33p/kit-registry/nav-documents"
+      ],
+      "files": [
+        {
+          "path": "nav-projects.tsx",
+          "type": "registry:component",
+          "target": "@components/nav-projects/nav-projects.tsx"
+        }
+      ]
+    }
+  ]
+}

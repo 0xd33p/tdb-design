@@ -139,7 +139,7 @@ export const Workspace = meta.story({
     collapsible: "icon",
     header: <TeamSwitcher teams={teams} />,
     navMain,
-    navDocuments: { ...navDocuments, label: "Projects" },
+    navProjects: { ...navDocuments, label: "Projects" },
     user,
     userMenu,
     search: false,

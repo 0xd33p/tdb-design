@@ -16,6 +16,6 @@ project.
 uses semantic theme tokens only, so changing the host project's preset updates
 the page without editing the block.
 
-`sidebar-07.tsx` composes the reusable `AppSidebar`, `TeamSwitcher` and
-`SiteHeader` components installed as registry dependencies. Do not edit those
-component files when customizing a page.
+`sidebar-07.tsx` composes the reusable `AppSidebar`, `TeamSwitcher`,
+`NavProjects` and `SiteHeader` components installed as registry dependencies. Do
+not edit those component files when customizing a page.

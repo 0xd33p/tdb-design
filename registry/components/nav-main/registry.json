@@ -15,7 +15,8 @@
       "registryDependencies": [
         "button",
         "collapsible",
-        "sidebar"
+        "sidebar",
+        "0xd33p/kit-registry/nav-flat"
       ],
       "files": [
         {

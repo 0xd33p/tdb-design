@@ -18,17 +18,17 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
+import {
+  NavFlatLink,
+  type NavFlatItem,
+} from "@/registry/components/nav-flat/nav-flat"
 
 export type NavMainSubItem = {
   title: string
   url: string
 }
 
-export type NavMainItem = {
-  title: string
-  url: string
-  icon?: ReactNode
-  isActive?: boolean
+export type NavMainItem = NavFlatItem & {
   items?: NavMainSubItem[]
 }
 
@@ -114,16 +114,7 @@ export function NavMain({
                 </CollapsibleContent>
               </Collapsible>
             ) : (
-              <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton
-                  tooltip={item.title}
-                  isActive={item.isActive}
-                  render={<a href={item.url} />}
-                >
-                  {item.icon}
-                  <span>{item.title}</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+              <NavFlatLink key={item.title} item={item} />
             ),
           )}
         </SidebarMenu>

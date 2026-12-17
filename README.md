@@ -15,7 +15,9 @@ registry/
     create-issue-dialog/
     data-table/
     nav-documents/
+    nav-flat/
     nav-main/
+    nav-projects/
     nav-secondary/
     nav-user/
     search-input/

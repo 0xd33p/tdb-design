@@ -53,8 +53,7 @@ export const Default = meta.story({
   },
 })
 
-export const CollapsibleGroups = meta.story({
-  name: "Collapsible Groups",
+export const Platform = meta.story({
   args: {
     label: "Platform",
     items: [

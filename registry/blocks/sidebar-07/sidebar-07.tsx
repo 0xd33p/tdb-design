@@ -56,7 +56,7 @@ export function Sidebar07({ data = defaultData }: Sidebar07Props) {
         collapsible="icon"
         header={<TeamSwitcher teams={teams} />}
         navMain={navMain}
-        navDocuments={projects}
+        navProjects={projects}
         user={data.user}
         userMenu={userMenu}
         search={false}

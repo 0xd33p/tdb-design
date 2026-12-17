@@ -42,3 +42,20 @@ export const Default = meta.story({
     expect(openClick).toHaveBeenCalledOnce()
   },
 })
+
+export const WithoutActions = meta.story({
+  name: "Without Actions",
+  args: {
+    label: "Documents",
+    moreLabel: "More",
+    actions: [],
+    items: [
+      { name: "Data Library", url: "#data-library", icon: <DatabaseIcon /> },
+      { name: "Reports", url: "#reports", icon: <FileChartColumnIcon /> },
+    ],
+  },
+  play: async ({ canvas }) => {
+    expect(canvas.getByRole("link", { name: "Data Library" })).toBeVisible()
+    expect(canvas.getAllByRole("button", { name: "More" })).toHaveLength(1)
+  },
+})

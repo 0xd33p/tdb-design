@@ -15,6 +15,7 @@ import {
 import { SearchInput } from "@/registry/components/search-input/search-input"
 import { NavDocuments, type NavDocumentsProps } from "@/registry/components/nav-documents/nav-documents"
 import { NavMain, type NavMainProps } from "@/registry/components/nav-main/nav-main"
+import { NavProjects, type NavProjectsProps } from "@/registry/components/nav-projects/nav-projects"
 import { NavSecondary, type NavSecondaryProps } from "@/registry/components/nav-secondary/nav-secondary"
 import { NavUser, type NavUserMenuItem, type NavUserProfile } from "@/registry/components/nav-user/nav-user"
 
@@ -35,6 +36,7 @@ export type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
   header?: React.ReactNode
   navMain: NavMainProps
   navDocuments?: NavDocumentsProps
+  navProjects?: NavProjectsProps
   navSecondary?: NavSecondaryProps
   user: NavUserProfile
   userMenu: NavUserMenuItem[]
@@ -47,6 +49,7 @@ export function AppSidebar({
   header,
   navMain,
   navDocuments,
+  navProjects,
   navSecondary,
   user,
   userMenu,
@@ -82,6 +85,7 @@ export function AppSidebar({
       <SidebarContent>
         <NavMain {...navMain} />
         {navDocuments ? <NavDocuments {...navDocuments} /> : null}
+        {navProjects ? <NavProjects {...navProjects} /> : null}
         {navSecondary ? (
           <NavSecondary {...navSecondary} className="mt-auto" />
         ) : null}
