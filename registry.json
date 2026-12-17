@@ -7,6 +7,7 @@
     "registry/components/chart-area-interactive/registry.json",
     "registry/components/create-issue-dialog/registry.json",
     "registry/components/data-table/registry.json",
+    "registry/components/search-input/registry.json",
     "registry/components/nav-documents/registry.json",
     "registry/components/nav-main/registry.json",
     "registry/components/nav-secondary/registry.json",

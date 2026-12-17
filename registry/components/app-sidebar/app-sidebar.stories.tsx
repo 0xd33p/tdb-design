@@ -84,6 +84,21 @@ export const Default = meta.story({
     ],
   },
   play: async ({ canvas, userEvent }) => {
+    const search = canvas.getByRole("textbox", { name: "Search workspace" })
+    await expect(
+      canvas.queryByRole("button", { name: "Clear search" }),
+    ).toBeNull()
+    await userEvent.type(search, "reports")
+    await expect(search).toHaveValue("reports")
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Clear search" }),
+    )
+    await expect(search).toHaveValue("")
+    await expect(search).toHaveFocus()
+    await expect(
+      canvas.queryByRole("button", { name: "Clear search" }),
+    ).toBeNull()
+
     await userEvent.click(canvas.getByRole("button", { name: /shadcn/i }))
     const menu = await screen.findByRole("menu")
     await waitFor(() => expect(menu).toBeVisible())

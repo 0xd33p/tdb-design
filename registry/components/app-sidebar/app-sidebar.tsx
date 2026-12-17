@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 
 import {
@@ -9,6 +11,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import { SearchInput } from "@/registry/components/search-input/search-input"
 import { NavDocuments, type NavDocumentsProps } from "@/registry/components/nav-documents/nav-documents"
 import { NavMain, type NavMainProps } from "@/registry/components/nav-main/nav-main"
 import { NavSecondary, type NavSecondaryProps } from "@/registry/components/nav-secondary/nav-secondary"
@@ -20,6 +23,12 @@ export type AppSidebarBrand = {
   icon?: React.ReactNode
 }
 
+export type AppSidebarSearch = {
+  label?: string
+  placeholder?: string
+  onValueChange?: (value: string) => void
+}
+
 export type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
   brand: AppSidebarBrand
   navMain: NavMainProps
@@ -27,6 +36,7 @@ export type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
   navSecondary: NavSecondaryProps
   user: NavUserProfile
   userMenu: NavUserMenuItem[]
+  search?: AppSidebarSearch | false
 }
 
 export function AppSidebar({
@@ -36,6 +46,7 @@ export function AppSidebar({
   navSecondary,
   user,
   userMenu,
+  search,
   ...props
 }: AppSidebarProps) {
   return (
@@ -52,6 +63,13 @@ export function AppSidebar({
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
+        {search === false ? null : (
+          <SearchInput
+            aria-label={search?.label ?? "Search workspace"}
+            placeholder={search?.placeholder ?? "Search..."}
+            onValueChange={search?.onValueChange}
+          />
+        )}
       </SidebarHeader>
       <SidebarContent>
         <NavMain {...navMain} />

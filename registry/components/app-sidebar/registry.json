@@ -11,6 +11,7 @@
       ],
       "registryDependencies": [
         "sidebar",
+        "0xd33p/kit-registry/search-input",
         "0xd33p/kit-registry/nav-documents",
         "0xd33p/kit-registry/nav-main",
         "0xd33p/kit-registry/nav-secondary",
