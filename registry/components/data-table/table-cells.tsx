@@ -1,13 +1,7 @@
-import {
-  CircleCheckIcon,
-  GripVerticalIcon,
-  LoaderIcon,
-  UserRoundIcon,
-} from "lucide-react"
+import { GripVerticalIcon, UserRoundIcon } from "lucide-react"
 import { toast } from "sonner"
 import { useSortable } from "@dnd-kit/sortable"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
@@ -28,9 +22,14 @@ import {
   type DataTableColumn,
   type DataTableData,
   type DataTableLabels,
+  type DataTableOnCellChange,
   type DataTableRow,
 } from "@/registry/components/data-table/schema"
 import { TableDetailDrawer } from "@/registry/components/data-table/table-detail-drawer"
+import {
+  BadgeCell,
+  StatusCell,
+} from "@/registry/components/data-table/table-option-cells"
 
 export function DragHandle({ id, label }: { id: string | number; label: string }) {
   const { attributes, listeners } = useSortable({ id })
@@ -168,6 +167,7 @@ export function renderDataCell(
   row: DataTableRow,
   data: DataTableData,
   labels: DataTableLabels,
+  onCellChange?: DataTableOnCellChange,
 ) {
   const value = stringValue(row[column.key])
   switch (column.cell) {
@@ -183,25 +183,22 @@ export function renderDataCell(
       )
     case "badge":
       return (
-        <div className="w-32">
-          <Badge variant="outline" className="px-1.5 text-muted-foreground">
-            {value}
-          </Badge>
-        </div>
+        <BadgeCell
+          column={column}
+          row={row}
+          value={value}
+          onCellChange={onCellChange}
+        />
       )
-    case "status": {
-      const done = column.doneValues?.includes(value) ?? false
+    case "status":
       return (
-        <Badge variant="outline" className="px-1.5 text-muted-foreground">
-          {done ? (
-            <CircleCheckIcon className="text-success" />
-          ) : (
-            <LoaderIcon className="text-warning" />
-          )}
-          {value}
-        </Badge>
+        <StatusCell
+          column={column}
+          row={row}
+          value={value}
+          onCellChange={onCellChange}
+        />
       )
-    }
     case "input":
       return (
         <InputCell

@@ -1,4 +1,4 @@
-import { expect, screen, waitFor } from "storybook/test"
+import { expect, fn, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
 import { demoAvatarByName } from "../../../.storybook/demo-people"
@@ -8,11 +8,17 @@ import { DataTable } from "./data-table"
 const data: DataTableData = {
   columns: [
     { key: "name", header: "Document", cell: "detail", hideable: false },
-    { key: "category", header: "Category", cell: "badge" },
+    {
+      key: "category",
+      header: "Category",
+      cell: "badge",
+      options: ["Narrative", "Planning", "Visual"],
+    },
     {
       key: "status",
       header: "Status",
       cell: "status",
+      options: ["In Process", "Done"],
       doneValues: ["Done"],
     },
     { key: "score", header: "Score", cell: "input" },
@@ -112,6 +118,60 @@ export const Default = meta.story({
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     )
+  },
+})
+
+export const QuickChange = meta.story({
+  args: { data, onCellChange: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getAllByRole("button", { name: "In Process" })[0],
+    )
+    const statusSearch = await screen.findByRole("textbox", {
+      name: "Change status",
+    })
+    await userEvent.type(statusSearch, "missing")
+    await waitFor(() =>
+      expect(screen.getByText("No options found.")).toBeVisible(),
+    )
+    await userEvent.clear(statusSearch)
+    await userEvent.type(statusSearch, "Done")
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Set status to Done" }),
+    )
+    await expect(args.onCellChange).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 2, status: "Done" }),
+      "status",
+      "Done",
+    )
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Change status" }),
+      ).toBeNull(),
+    )
+    expect(canvas.getAllByRole("button", { name: "Done" })).toHaveLength(4)
+
+    await userEvent.click(
+      canvas.getAllByRole("button", { name: "Narrative" })[0],
+    )
+    const categorySearch = await screen.findByRole("textbox", {
+      name: "Change category",
+    })
+    await userEvent.type(categorySearch, "Visual")
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Set category to Visual" }),
+    )
+    await expect(args.onCellChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: 1, category: "Visual" }),
+      "category",
+      "Visual",
+    )
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Change category" }),
+      ).toBeNull(),
+    )
+    expect(canvas.getAllByRole("button", { name: "Visual" })).toHaveLength(2)
   },
 })
 

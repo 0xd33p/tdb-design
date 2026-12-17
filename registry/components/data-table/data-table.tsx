@@ -18,6 +18,7 @@ import {
   resolveLabels,
   type DataTableAction,
   type DataTableData,
+  type DataTableOnCellChange,
   type DataTableRow,
 } from "@/registry/components/data-table/schema"
 import { TableDataSection } from "@/registry/components/data-table/table-data-section"
@@ -26,6 +27,7 @@ import { TableToolbar } from "@/registry/components/data-table/table-toolbar"
 export type DataTableProps = {
   data: DataTableData
   onRowAction?: (action: DataTableAction, row: DataTableRow) => void
+  onCellChange?: DataTableOnCellChange
   onAdd?: () => void
   onViewChange?: (view: string) => void
   reorderable?: boolean
@@ -34,6 +36,7 @@ export type DataTableProps = {
 export function DataTable({
   data: tableData,
   onRowAction,
+  onCellChange,
   onAdd,
   onViewChange,
   reorderable = true,
@@ -45,7 +48,10 @@ export function DataTable({
   const [orderedIds, setOrderedIds] = React.useState<UniqueIdentifier[] | null>(
     null,
   )
-  const rows = React.useMemo(() => {
+  const [cellEdits, setCellEdits] = React.useState<
+    Record<string, Record<string, string>>
+  >({})
+  const baseRows = React.useMemo(() => {
     if (!orderedIds) {
       return tableData.rows
     }
@@ -61,6 +67,14 @@ export function DataTable({
     )
     return [...ordered, ...remaining]
   }, [tableData.rows, orderedIds])
+  const rows = React.useMemo(
+    () =>
+      baseRows.map((row) => {
+        const edits = cellEdits[String(row.id)]
+        return edits ? { ...row, ...edits } : row
+      }),
+    [baseRows, cellEdits],
+  )
   const [rowSelection, setRowSelection] = React.useState({})
   const [columnVisibility, setColumnVisibility] =
     React.useState<ColumnVisibilityState>({})
@@ -78,15 +92,27 @@ export function DataTable({
     () => rows.map(({ id }) => id),
     [rows],
   )
+  const handleCellChange = React.useCallback<DataTableOnCellChange>(
+    (row, columnKey, value) => {
+      const nextRow = { ...row, [columnKey]: value }
+      setCellEdits((current) => ({
+        ...current,
+        [String(row.id)]: { ...current[String(row.id)], [columnKey]: value },
+      }))
+      onCellChange?.(nextRow, columnKey, value)
+    },
+    [onCellChange],
+  )
   const columns = React.useMemo(
     () =>
       createDataTableColumns({
         data: tableData,
         labels,
         onRowAction,
+        onCellChange: handleCellChange,
         reorderable,
       }),
-    [tableData, labels, onRowAction, reorderable],
+    [tableData, labels, onRowAction, handleCellChange, reorderable],
   )
   const table = useTable({
     features,

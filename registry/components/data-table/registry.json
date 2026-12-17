@@ -5,7 +5,7 @@
       "name": "data-table",
       "type": "registry:component",
       "title": "Data Table",
-      "description": "Reusable data table with sorting, selection, optional row reordering, column visibility, pagination, actions and a detail drawer.",
+      "description": "Reusable data table with sorting, selection, optional row reordering, column visibility, inline option pickers, pagination, actions and a detail drawer.",
       "categories": [
         "application"
       ],
@@ -28,7 +28,9 @@
         "drawer",
         "dropdown-menu",
         "input",
+        "kbd",
         "label",
+        "popover",
         "select",
         "separator",
         "table",
@@ -81,6 +83,16 @@
           "path": "table-detail-drawer.tsx",
           "type": "registry:component",
           "target": "@components/data-table/table-detail-drawer.tsx"
+        },
+        {
+          "path": "table-option-cells.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/table-option-cells.tsx"
+        },
+        {
+          "path": "table-option-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/table-option-picker.tsx"
         },
         {
           "path": "table-pagination.tsx",

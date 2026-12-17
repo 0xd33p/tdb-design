@@ -13,6 +13,7 @@ import type {
   DataTableAction,
   DataTableData,
   DataTableLabels,
+  DataTableOnCellChange,
   DataTableRow,
 } from "@/registry/components/data-table/schema"
 import {
@@ -27,6 +28,7 @@ type CreateColumnsOptions = {
   data: DataTableData
   labels: DataTableLabels
   onRowAction?: (action: DataTableAction, row: DataTableRow) => void
+  onCellChange?: DataTableOnCellChange
   reorderable?: boolean
 }
 
@@ -34,6 +36,7 @@ export function createDataTableColumns({
   data,
   labels,
   onRowAction,
+  onCellChange,
   reorderable = true,
 }: CreateColumnsOptions): ColumnDef<typeof features, DataTableRow>[] {
   const selectColumn: ColumnDef<typeof features, DataTableRow> =
@@ -87,7 +90,8 @@ export function createDataTableColumns({
       accessorFn: (row) =>
         row[column.key] == null ? "" : String(row[column.key]),
       header: () => column.header,
-      cell: ({ row }) => renderDataCell(column, row.original, data, labels),
+      cell: ({ row }) =>
+        renderDataCell(column, row.original, data, labels, onCellChange),
       enableHiding: column.hideable ?? true,
     }))
 

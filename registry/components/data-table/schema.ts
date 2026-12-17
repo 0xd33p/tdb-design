@@ -127,6 +127,11 @@ export type DataTableView = z.infer<typeof dataTableViewSchema>
 export type DataTableDetail = z.infer<typeof dataTableDetailSchema>
 export type DataTableDetailChart = z.infer<typeof dataTableDetailChartSchema>
 export type DataTableData = z.infer<typeof dataTableDataSchema>
+export type DataTableOnCellChange = (
+  row: DataTableRow,
+  columnKey: string,
+  value: string,
+) => void
 
 export function resolveLabels(labels?: Partial<DataTableLabels>): DataTableLabels {
   return { ...defaultDataTableLabels, ...labels }
