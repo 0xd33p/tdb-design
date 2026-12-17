@@ -242,6 +242,16 @@ export const AddLink = meta.story({
     )
     await expect(await screen.findByLabelText("URL")).toHaveValue("")
     await expect(screen.getByLabelText("Title (optional)")).toHaveValue("")
+    const overlays = document.querySelectorAll('[data-slot="dialog-overlay"]')
+    await userEvent.click(overlays[overlays.length - 1] as HTMLElement)
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("dialog", { name: "Add link to DIN-3" }),
+      ).toBeNull(),
+    )
+    await expect(
+      screen.getByRole("dialog", { name: "Create issue" }),
+    ).toBeVisible()
   },
 })
 

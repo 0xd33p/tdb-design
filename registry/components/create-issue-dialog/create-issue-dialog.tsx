@@ -155,110 +155,113 @@ export function CreateIssueDialog({
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      {trigger ? <DialogTrigger render={trigger} /> : null}
-      <DialogContent
-        showCloseButton={false}
-        className={`max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto p-0 ${expanded ? "sm:max-w-5xl" : "sm:max-w-3xl"}`}
-      >
-        <DialogHeader className="sr-only">
-          <DialogTitle>Create issue</DialogTitle>
-          <DialogDescription>
-            Draft a new issue with title, description, metadata and attachments.
-          </DialogDescription>
-        </DialogHeader>
-        <form onSubmit={handleSubmit} className="flex flex-col">
-          <IssueDraftFields
-            title={title}
-            description={description}
-            expanded={expanded}
-            onTitleChange={setTitle}
-            onDescriptionChange={setDescription}
-            onToggleExpanded={() => setExpanded((current) => !current)}
-          />
-
-          <div className="px-5 pb-4">
-            <IssueMetadata
-              status={status}
-              priority={priority}
-              assignee={assignee}
-              project={project}
-              labels={labels}
-              dueDate={dueDate}
-              recurring={recurring}
-              statuses={statuses}
-              priorities={priorities}
-              projects={projects}
-              labelOptions={labelOptions}
-              people={people}
-              teamName={teamName}
-              onStatusChange={setStatus}
-              onPriorityChange={setPriority}
-              onAssigneeChange={setAssignee}
-              onProjectChange={setProject}
-              onLabelsChange={setLabels}
-              onDueDateChange={setDueDate}
-              onRecurringChange={setRecurring}
-              onAddSubIssue={addSubIssue}
-              onAddLink={() => setLinkDialogOpen(true)}
+    <>
+      <Dialog open={isOpen} onOpenChange={handleOpenChange}>
+        {trigger ? <DialogTrigger render={trigger} /> : null}
+        <DialogContent
+          showCloseButton={false}
+          className={`max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto p-0 ${expanded ? "sm:max-w-5xl" : "sm:max-w-3xl"}`}
+        >
+          <DialogHeader className="sr-only">
+            <DialogTitle>Create issue</DialogTitle>
+            <DialogDescription>
+              Draft a new issue with title, description, metadata and
+              attachments.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleSubmit} className="flex flex-col">
+            <IssueDraftFields
+              title={title}
+              description={description}
+              expanded={expanded}
+              onTitleChange={setTitle}
+              onDescriptionChange={setDescription}
+              onToggleExpanded={() => setExpanded((current) => !current)}
             />
-          </div>
 
-          <IssueLinks
-            links={links}
-            onRemove={(index) =>
-              setLinks((current) =>
-                current.filter((_, itemIndex) => itemIndex !== index),
-              )
-            }
-          />
+            <div className="px-5 pb-4">
+              <IssueMetadata
+                status={status}
+                priority={priority}
+                assignee={assignee}
+                project={project}
+                labels={labels}
+                dueDate={dueDate}
+                recurring={recurring}
+                statuses={statuses}
+                priorities={priorities}
+                projects={projects}
+                labelOptions={labelOptions}
+                people={people}
+                teamName={teamName}
+                onStatusChange={setStatus}
+                onPriorityChange={setPriority}
+                onAssigneeChange={setAssignee}
+                onProjectChange={setProject}
+                onLabelsChange={setLabels}
+                onDueDateChange={setDueDate}
+                onRecurringChange={setRecurring}
+                onAddSubIssue={addSubIssue}
+                onAddLink={() => setLinkDialogOpen(true)}
+              />
+            </div>
 
-          {subIssues.map((subIssue) => (
-            <SubIssueEditor
-              key={subIssue.id}
-              value={subIssue}
-              statuses={statuses}
-              priorities={priorities}
-              projects={projects}
-              labelOptions={labelOptions}
-              people={people}
-              teamName={teamName}
-              onChange={(next) => updateSubIssue(subIssue.id, next)}
-              onRemove={() =>
-                setSubIssues((current) =>
-                  current.filter((item) => item.id !== subIssue.id),
+            <IssueLinks
+              links={links}
+              onRemove={(index) =>
+                setLinks((current) =>
+                  current.filter((_, itemIndex) => itemIndex !== index),
                 )
               }
             />
-          ))}
 
-          <IssueAttachments
-            attachments={attachments}
-            createMore={createMore}
-            createMoreId={createMoreId}
-            submitDisabled={title.trim().length === 0}
-            onFilesChange={(files) =>
-              setAttachments((current) => [...current, ...files])
-            }
-            onRemoveAttachment={(index) =>
-              setAttachments((current) =>
-                current.filter((_, itemIndex) => itemIndex !== index),
-              )
-            }
-            onCreateMoreChange={setCreateMore}
-          />
-        </form>
-        <AddLinkDialog
-          open={linkDialogOpen}
-          issueKey={issueKey}
-          url={linkValue}
-          title={linkTitle}
-          onOpenChange={handleLinkDialogOpenChange}
-          onUrlChange={setLinkValue}
-          onTitleChange={setLinkTitle}
-          onAdd={addLink}
-        />
-      </DialogContent>
-    </Dialog>
+            {subIssues.map((subIssue) => (
+              <SubIssueEditor
+                key={subIssue.id}
+                value={subIssue}
+                statuses={statuses}
+                priorities={priorities}
+                projects={projects}
+                labelOptions={labelOptions}
+                people={people}
+                teamName={teamName}
+                onChange={(next) => updateSubIssue(subIssue.id, next)}
+                onRemove={() =>
+                  setSubIssues((current) =>
+                    current.filter((item) => item.id !== subIssue.id),
+                  )
+                }
+              />
+            ))}
+
+            <IssueAttachments
+              attachments={attachments}
+              createMore={createMore}
+              createMoreId={createMoreId}
+              submitDisabled={title.trim().length === 0}
+              onFilesChange={(files) =>
+                setAttachments((current) => [...current, ...files])
+              }
+              onRemoveAttachment={(index) =>
+                setAttachments((current) =>
+                  current.filter((_, itemIndex) => itemIndex !== index),
+                )
+              }
+              onCreateMoreChange={setCreateMore}
+            />
+          </form>
+        </DialogContent>
+      </Dialog>
+      <AddLinkDialog
+        open={linkDialogOpen}
+        issueKey={issueKey}
+        url={linkValue}
+        title={linkTitle}
+        onOpenChange={handleLinkDialogOpenChange}
+        onUrlChange={setLinkValue}
+        onTitleChange={setLinkTitle}
+        onAdd={addLink}
+      />
+    </>
   )
 }
