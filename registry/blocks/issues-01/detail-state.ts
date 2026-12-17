@@ -1,5 +1,8 @@
 import type { IssueDraft } from "@/registry/blocks/create-issue-dialog/types"
-import type { IssueDetailComment } from "@/registry/components/issue-detail/types"
+import type {
+  IssueDetailActivityEvent,
+  IssueDetailComment,
+} from "@/registry/components/issue-detail/types"
 import type { SubIssueListItem } from "@/registry/components/sub-issues-card/types"
 import type { Issues01Data } from "./schema"
 
@@ -10,6 +13,7 @@ export type IssueDetailState = {
   dueDate: Date | null
   attachments: File[]
   subIssues: SubIssueListItem[]
+  events: IssueDetailActivityEvent[]
   comments: IssueDetailComment[]
   createdBy: string | null
   createdAt: string
@@ -32,6 +36,7 @@ export function createEmptyIssueDetail(createdBy: string | null): IssueDetailSta
     dueDate: null,
     attachments: [],
     subIssues: [],
+    events: [],
     comments: [],
     createdBy,
     createdAt: "just now",
@@ -55,6 +60,7 @@ export function initialIssueDetails(
           dueDate: parseDetailDate(detail?.dueDate),
           attachments: [],
           subIssues: detail?.subIssues ?? [],
+          events: detail?.events ?? [],
           comments: detail?.comments ?? [],
           createdBy: detail?.createdBy ?? currentUserId,
           createdAt: detail?.createdAt ?? "just now",
@@ -80,6 +86,7 @@ export function createIssueDetailFromDraft(
       title: subIssue.title.trim(),
       description: subIssue.description.trim(),
     })),
+    events: [],
     comments: [],
     createdBy,
     createdAt: "just now",

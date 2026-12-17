@@ -14,6 +14,7 @@ import { IssueDetailSubIssues } from "./sub-issues"
 import type { IssueDetailProps } from "./types"
 
 export type {
+  IssueDetailActivityEvent,
   IssueDetailComment,
   IssueDetailProps,
 } from "./types"
@@ -30,6 +31,7 @@ export function IssueDetail({
   dueDate = null,
   attachments = [],
   subIssues = [],
+  events = [],
   comments = [],
   createdBy = null,
   createdAt = "just now",
@@ -190,10 +192,13 @@ export function IssueDetail({
         <IssueDetailActivity
           createdBy={createdBy}
           createdAt={createdAt}
+          events={events}
           comments={comments}
           people={people}
           currentUser={currentUser}
           subscribed={subscribed}
+          statuses={statuses}
+          priorities={priorities}
           onCommentsChange={onCommentsChange}
           onSubscribedChange={onSubscribedChange}
         />

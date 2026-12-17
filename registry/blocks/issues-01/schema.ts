@@ -57,11 +57,36 @@ const issueSubIssueSchema = z.object({
   assignee: z.string().nullable(),
 })
 
+const issueActivityEventSchema = z.discriminatedUnion("type", [
+  z.object({
+    id: z.string(),
+    type: z.literal("created"),
+    actor: z.string().nullable(),
+    createdAt: z.string(),
+  }),
+  z.object({
+    id: z.string(),
+    type: z.literal("priority"),
+    actor: z.string().nullable(),
+    priority: z.string(),
+    createdAt: z.string(),
+  }),
+  z.object({
+    id: z.string(),
+    type: z.literal("status"),
+    actor: z.string().nullable(),
+    from: z.string(),
+    to: z.string(),
+    createdAt: z.string(),
+  }),
+])
+
 const issueDetailSchema = z.object({
   description: z.string().optional(),
   project: z.string().nullable().optional(),
   milestone: z.string().nullable().optional(),
   dueDate: z.string().nullable().optional(),
+  events: z.array(issueActivityEventSchema).optional(),
   subIssues: z.array(issueSubIssueSchema).optional(),
   comments: z.array(issueCommentSchema).optional(),
   createdBy: z.string().nullable().optional(),

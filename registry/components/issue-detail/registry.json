@@ -5,7 +5,7 @@
       "name": "issue-detail",
       "type": "registry:component",
       "title": "Issue Detail",
-      "description": "Issue detail view with editable markdown description and comment composer, sub-issue editor, activity and a properties sidebar for status, priority, assignee, due date, labels, project and milestone.",
+      "description": "Issue detail view with editable markdown description and comment composer, sub-issue editor, vertical activity timeline and a properties sidebar for status, priority, assignee, due date, labels, project and milestone.",
       "categories": [
         "application",
         "issue"
@@ -34,6 +34,11 @@
           "path": "activity.tsx",
           "type": "registry:component",
           "target": "@components/issue-detail/activity.tsx"
+        },
+        {
+          "path": "activity-timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-detail/activity-timeline.tsx"
         },
         {
           "path": "properties.tsx",

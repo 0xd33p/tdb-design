@@ -4,6 +4,29 @@ import type {
 } from "@/registry/components/issue-metadata/types"
 import type { SubIssueListItem } from "@/registry/components/sub-issues-card/types"
 
+export type IssueDetailActivityEvent =
+  | {
+      id: string
+      type: "created"
+      actor: string | null
+      createdAt: string
+    }
+  | {
+      id: string
+      type: "priority"
+      actor: string | null
+      priority: string
+      createdAt: string
+    }
+  | {
+      id: string
+      type: "status"
+      actor: string | null
+      from: string
+      to: string
+      createdAt: string
+    }
+
 export type IssueDetailComment = {
   id: string
   author: string
@@ -24,6 +47,7 @@ export type IssueDetailProps = {
   dueDate?: Date | null
   attachments?: File[]
   subIssues?: SubIssueListItem[]
+  events?: IssueDetailActivityEvent[]
   comments?: IssueDetailComment[]
   createdBy?: string | null
   createdAt?: string

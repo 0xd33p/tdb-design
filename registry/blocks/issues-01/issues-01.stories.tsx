@@ -70,6 +70,9 @@ export const IssueDetail = meta.story({
     expect(
       canvas.getByRole("region", { name: "Activity" }),
     ).toHaveTextContent("Luyen Bui created · 2d ago")
+    expect(canvas.getByRole("region", { name: "Activity" })).toHaveTextContent(
+      "Luyen Bui moved from Todo to In Progress · 8min ago",
+    )
     expect(canvas.getByRole("button", { name: "Unsubscribe" })).toBeVisible()
   },
 })

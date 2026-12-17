@@ -278,6 +278,29 @@ export const WithDescription = meta.story({
 
 export const WithActivity = meta.story({
   args: {
+    events: [
+      {
+        id: "event-created",
+        type: "created",
+        actor: "luyen-bui",
+        createdAt: "2d ago",
+      },
+      {
+        id: "event-priority",
+        type: "priority",
+        actor: "luyen-bui",
+        priority: "low",
+        createdAt: "9min ago",
+      },
+      {
+        id: "event-status",
+        type: "status",
+        actor: "luyen-bui",
+        from: "todo",
+        to: "in-progress",
+        createdAt: "8min ago",
+      },
+    ],
     subIssues: [
       {
         id: 1,
@@ -300,15 +323,30 @@ export const WithActivity = meta.story({
         createdAt: "1d ago",
         attachments: ["review-notes.pdf"],
       },
+      {
+        id: "comment-2",
+        author: "luyen-bui",
+        body: "Verified on a phone layout.",
+        createdAt: "30min ago",
+      },
     ],
   },
   play: async ({ args, canvas, userEvent }) => {
+    const activity = canvas.getByRole("region", { name: "Activity" })
+    await expect(activity).toHaveTextContent("Luyen Bui created · 2d ago")
+    await expect(activity).toHaveTextContent(
+      "Luyen Bui set priority to Low · 9min ago",
+    )
+    await expect(activity).toHaveTextContent(
+      "Luyen Bui moved from Todo to In Progress · 8min ago",
+    )
     await expect(
       canvas.getByRole("button", { name: "Sub-issues 2" }),
     ).toBeVisible()
     await expect(
       canvas.getByText("I checked the keyboard flow on mobile."),
     ).toBeVisible()
+    await expect(canvas.getByText("Verified on a phone layout.")).toBeVisible()
     await expect(canvas.getByText("review-notes.pdf")).toBeVisible()
 
     await userEvent.click(

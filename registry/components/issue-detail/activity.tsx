@@ -5,21 +5,32 @@ import { ArrowUpIcon, PaperclipIcon, XIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import {
   MarkdownEditor,
   type MarkdownEditorHandle,
 } from "@/registry/components/markdown-editor/markdown-editor"
-import type { IssuePerson } from "@/registry/components/issue-metadata/types"
+import type {
+  IssueOption,
+  IssuePerson,
+} from "@/registry/components/issue-metadata/types"
 import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
-import type { IssueDetailComment } from "./types"
+import { IssueDetailActivityTimeline } from "./activity-timeline"
+import type {
+  IssueDetailActivityEvent,
+  IssueDetailComment,
+} from "./types"
 
 type IssueDetailActivityProps = {
   createdBy: string | null
   createdAt: string
+  events: IssueDetailActivityEvent[]
   comments: IssueDetailComment[]
   people: IssuePerson[]
   currentUser?: IssuePerson
   subscribed: boolean
+  statuses: IssueOption[]
+  priorities: IssueOption[]
   onCommentsChange?: (value: IssueDetailComment[]) => void
   onSubscribedChange?: (value: boolean) => void
 }
@@ -27,10 +38,13 @@ type IssueDetailActivityProps = {
 export function IssueDetailActivity({
   createdBy,
   createdAt,
+  events,
   comments,
   people,
   currentUser,
   subscribed,
+  statuses,
+  priorities,
   onCommentsChange,
   onSubscribedChange,
 }: IssueDetailActivityProps) {
@@ -39,7 +53,6 @@ export function IssueDetailActivity({
   const editorRef = useRef<MarkdownEditorHandle>(null)
   const [comment, setComment] = useState("")
   const [pendingFiles, setPendingFiles] = useState<File[]>([])
-  const creator = people.find((person) => person.id === createdBy)
 
   function handleFilesChange(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? [])
@@ -78,11 +91,11 @@ export function IssueDetailActivity({
 
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex h-7 items-center justify-between gap-2">
         <h2 id={headingId} className="text-base font-semibold">
           Activity
         </h2>
-        <div className="flex items-center gap-2">
+        <div className="flex h-7 items-center gap-2">
           <Button
             type="button"
             variant="ghost"
@@ -93,43 +106,52 @@ export function IssueDetailActivity({
             {subscribed ? "Unsubscribe" : "Subscribe"}
           </Button>
           {currentUser ? (
-            <PersonAvatar person={currentUser} className="size-5" />
+            <PersonAvatar
+              person={currentUser}
+              className="size-5 shrink-0"
+            />
           ) : null}
         </div>
       </div>
 
-      <ul className="flex flex-col gap-4">
-        <li className="flex items-start gap-2.5 text-sm">
-          {creator ? (
-            <PersonAvatar
-              person={creator}
-              className="mt-0.5 size-5 shrink-0"
-            />
-          ) : null}
-          <p className="min-w-0 text-muted-foreground">
-            <span className="font-medium text-foreground">
-              {creator?.name ?? "Someone"}
-            </span>{" "}
-            created <span aria-hidden="true">·</span>{" "}
-            <span>{createdAt}</span>
-          </p>
-        </li>
-        {comments.map((item) => {
-          const author = people.find((person) => person.id === item.author)
-          return (
-            <li key={item.id} className="flex items-start gap-2.5 text-sm">
-              {author ? (
-                <PersonAvatar person={author} className="mt-0.5 size-5 shrink-0" />
-              ) : null}
-              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <p className="text-muted-foreground">
-                  <span className="font-medium text-foreground">
+      <IssueDetailActivityTimeline
+        events={events}
+        people={people}
+        statuses={statuses}
+        priorities={priorities}
+        createdBy={createdBy}
+        createdAt={createdAt}
+      />
+
+      {comments.length > 0 ? (
+        <div className="overflow-hidden rounded-xl border border-border bg-muted/40">
+          {comments.map((item, index) => {
+            const author = people.find((person) => person.id === item.author)
+            return (
+              <div
+                key={item.id}
+                className={cn(
+                  "flex flex-col gap-1.5 p-3",
+                  index > 0 && "border-t border-border",
+                )}
+              >
+                <div className="flex h-5 items-center gap-2">
+                  {author ? (
+                    <PersonAvatar
+                      person={author}
+                      className="size-5 shrink-0"
+                    />
+                  ) : (
+                    <span className="size-5 shrink-0" />
+                  )}
+                  <span className="truncate text-sm font-medium text-foreground">
                     {author?.name ?? "Someone"}
-                  </span>{" "}
-                  commented <span aria-hidden="true">·</span>{" "}
-                  <span>{item.createdAt}</span>
-                </p>
-                <p className="whitespace-pre-wrap text-foreground">
+                  </span>
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    {item.createdAt}
+                  </span>
+                </div>
+                <p className="whitespace-pre-wrap text-sm text-foreground">
                   {item.body}
                 </p>
                 {item.attachments?.length ? (
@@ -138,10 +160,10 @@ export function IssueDetailActivity({
                   </p>
                 ) : null}
               </div>
-            </li>
-          )
-        })}
-      </ul>
+            )
+          })}
+        </div>
+      ) : null}
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-2">
         {pendingFiles.length > 0 ? (
@@ -172,14 +194,13 @@ export function IssueDetailActivity({
             ))}
           </div>
         ) : null}
-        <div className="flex items-start gap-1.5 rounded-xl border border-border bg-muted/40 p-2">
+        <div className="flex items-start gap-2 rounded-xl border border-border bg-muted/40 p-2">
           {currentUser ? (
-            <PersonAvatar
-              person={currentUser}
-              className="mt-1 ml-1 size-5 shrink-0"
-            />
+            <span className="flex h-7 shrink-0 items-center">
+              <PersonAvatar person={currentUser} className="size-5" />
+            </span>
           ) : null}
-          <div className="min-w-0 flex-1 pt-0.5">
+          <div className="min-w-0 flex-1 py-[3px]">
             <MarkdownEditor
               ref={editorRef}
               value={comment}
@@ -201,26 +222,28 @@ export function IssueDetailActivity({
             aria-label="Comment attachments"
             onChange={handleFilesChange}
           />
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            aria-label="Attach files to comment"
-            className="text-muted-foreground"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <PaperclipIcon />
-          </Button>
-          <Button
-            type="submit"
-            variant="secondary"
-            size="icon-sm"
-            aria-label="Send comment"
-            className="rounded-full"
-            disabled={!comment.trim()}
-          >
-            <ArrowUpIcon />
-          </Button>
+          <div className="flex h-7 shrink-0 items-center gap-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Attach files to comment"
+              className="text-muted-foreground"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <PaperclipIcon />
+            </Button>
+            <Button
+              type="submit"
+              variant="secondary"
+              size="icon-sm"
+              aria-label="Send comment"
+              className="rounded-full"
+              disabled={!comment.trim()}
+            >
+              <ArrowUpIcon />
+            </Button>
+          </div>
         </div>
       </form>
     </section>

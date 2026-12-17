@@ -40,6 +40,7 @@ export function IssueDetailPage({
       dueDate={detail.dueDate}
       attachments={detail.attachments}
       subIssues={detail.subIssues}
+      events={detail.events}
       comments={detail.comments}
       createdBy={detail.createdBy}
       createdAt={detail.createdAt}

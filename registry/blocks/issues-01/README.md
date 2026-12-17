@@ -11,6 +11,8 @@ project.
 - `header`: page header title
 - `issueList`: statuses, priorities, projects, labels, people and issues grouped
   by status
+- `issueList.issues[].detail`: detail page fields, including activity events,
+  sub-issues and comments
 
 `icons.tsx` maps the icon names in `data.json` to fixed lucide icons. The block
 uses semantic theme tokens only, so changing the host project's preset updates the
@@ -30,8 +32,10 @@ above the list filters by status or assignee.
 
 On the detail page, the title and description are editable, both the
 description and the comment composer are WYSIWYG markdown editors, files can be
-attached, and the activity feed accepts comments and toggles subscription. The
-sub-issue section reuses the `SubIssueEditor` card from the create dialog, so
+attached, and the activity feed renders a vertical timeline of status and
+priority events followed by a comment thread card and composer, and toggles
+subscription. The sub-issue section reuses the `SubIssueEditor` card from the
+create dialog, so
 creating a sub-issue exposes the same title, markdown description, metadata,
 attachments, `Create more` switch and actions while hiding the sub-issue list
 until the draft is added or canceled. The properties sidebar edits status,

@@ -276,6 +276,29 @@
           "project": "first-project",
           "milestone": "q1",
           "dueDate": "2026-12-17",
+          "events": [
+            {
+              "id": "event-created",
+              "type": "created",
+              "actor": "luyen-bui",
+              "createdAt": "2d ago"
+            },
+            {
+              "id": "event-priority",
+              "type": "priority",
+              "actor": "luyen-bui",
+              "priority": "urgent",
+              "createdAt": "9min ago"
+            },
+            {
+              "id": "event-status",
+              "type": "status",
+              "actor": "luyen-bui",
+              "from": "todo",
+              "to": "in-progress",
+              "createdAt": "8min ago"
+            }
+          ],
           "subIssues": [],
           "comments": [],
           "createdBy": "luyen-bui",
