@@ -33,6 +33,14 @@ export function TableSelectionBar({
     >
       <span>{label}</span>
       <Button
+        variant="outline"
+        size="icon"
+        aria-label={labels.clearSelection}
+        onClick={onClearSelection}
+      >
+        <XIcon />
+      </Button>
+      <Button
         variant="default"
         size="sm"
         className="h-7 gap-1.5 bg-danger px-2 text-danger-foreground hover:bg-danger/90 hover:text-danger-foreground"
@@ -40,14 +48,6 @@ export function TableSelectionBar({
       >
         <Trash2Icon />
         {labels.deleteSelected}
-      </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        aria-label={labels.clearSelection}
-        onClick={onClearSelection}
-      >
-        <XIcon />
       </Button>
     </div>
   )
