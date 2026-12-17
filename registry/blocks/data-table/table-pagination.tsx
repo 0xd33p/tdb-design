@@ -26,8 +26,6 @@ export type TablePaginationProps = {
   pageCount: number
   canPreviousPage: boolean
   canNextPage: boolean
-  selectedCount: number
-  totalCount: number
   onPageSizeChange: (pageSize: number) => void
   onFirstPage: () => void
   onPreviousPage: () => void
@@ -42,8 +40,6 @@ export function TablePagination({
   pageCount,
   canPreviousPage,
   canNextPage,
-  selectedCount,
-  totalCount,
   onPageSizeChange,
   onFirstPage,
   onPreviousPage,
@@ -51,44 +47,38 @@ export function TablePagination({
   onLastPage,
 }: TablePaginationProps) {
   return (
-    <div className="flex items-center justify-between px-4">
-      <div className="hidden flex-1 text-sm text-muted-foreground lg:flex">
-        {formatLabel(labels.selected, {
-          selected: selectedCount,
-          total: totalCount,
-        })}
+    <div className="flex items-center justify-between gap-8 px-4">
+      <div className="hidden items-center gap-2 lg:flex">
+        <Label htmlFor="rows-per-page" className="text-sm font-medium">
+          {labels.rowsPerPage}
+        </Label>
+        <Select
+          value={`${pageSize}`}
+          onValueChange={(value) => {
+            if (value !== null) {
+              onPageSizeChange(Number(value))
+            }
+          }}
+          items={PAGE_SIZES.map((size) => ({
+            label: `${size}`,
+            value: `${size}`,
+          }))}
+        >
+          <SelectTrigger size="sm" className="w-20" id="rows-per-page">
+            <SelectValue placeholder={pageSize} />
+          </SelectTrigger>
+          <SelectContent side="top">
+            <SelectGroup>
+              {PAGE_SIZES.map((size) => (
+                <SelectItem key={size} value={`${size}`}>
+                  {size}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          </SelectContent>
+        </Select>
       </div>
       <div className="flex w-full items-center gap-8 lg:w-fit">
-        <div className="hidden items-center gap-2 lg:flex">
-          <Label htmlFor="rows-per-page" className="text-sm font-medium">
-            {labels.rowsPerPage}
-          </Label>
-          <Select
-            value={`${pageSize}`}
-            onValueChange={(value) => {
-              if (value !== null) {
-                onPageSizeChange(Number(value))
-              }
-            }}
-            items={PAGE_SIZES.map((size) => ({
-              label: `${size}`,
-              value: `${size}`,
-            }))}
-          >
-            <SelectTrigger size="sm" className="w-20" id="rows-per-page">
-              <SelectValue placeholder={pageSize} />
-            </SelectTrigger>
-            <SelectContent side="top">
-              <SelectGroup>
-                {PAGE_SIZES.map((size) => (
-                  <SelectItem key={size} value={`${size}`}>
-                    {size}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-        </div>
         <div className="flex w-fit items-center justify-center text-sm font-medium">
           {formatLabel(labels.page, {
             page: pageIndex + 1,

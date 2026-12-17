@@ -28,6 +28,7 @@ export type DataTableProps = {
   data: DataTableData
   onRowAction?: (action: DataTableAction, row: DataTableRow) => void
   onCellChange?: DataTableOnCellChange
+  onRowsDelete?: (rows: DataTableRow[]) => void
   onAdd?: () => void
   onViewChange?: (view: string) => void
   reorderable?: boolean
@@ -37,6 +38,7 @@ export function DataTable({
   data: tableData,
   onRowAction,
   onCellChange,
+  onRowsDelete,
   onAdd,
   onViewChange,
   reorderable = true,
@@ -48,25 +50,31 @@ export function DataTable({
   const [orderedIds, setOrderedIds] = React.useState<UniqueIdentifier[] | null>(
     null,
   )
+  const [deletedIds, setDeletedIds] = React.useState<Record<string, boolean>>(
+    {},
+  )
   const [cellEdits, setCellEdits] = React.useState<
     Record<string, Record<string, string>>
   >({})
   const baseRows = React.useMemo(() => {
+    const activeRows = tableData.rows.filter(
+      (row) => !deletedIds[String(row.id)],
+    )
     if (!orderedIds) {
-      return tableData.rows
+      return activeRows
     }
     const byId = new Map(
-      tableData.rows.map((row) => [String(row.id), row] as const),
+      activeRows.map((row) => [String(row.id), row] as const),
     )
     const ordered = orderedIds
       .map((id) => byId.get(String(id)))
       .filter((row): row is DataTableRow => row !== undefined)
     const orderedKeys = new Set(ordered.map((row) => String(row.id)))
-    const remaining = tableData.rows.filter(
+    const remaining = activeRows.filter(
       (row) => !orderedKeys.has(String(row.id)),
     )
     return [...ordered, ...remaining]
-  }, [tableData.rows, orderedIds])
+  }, [tableData.rows, orderedIds, deletedIds])
   const rows = React.useMemo(
     () =>
       baseRows.map((row) => {
@@ -155,6 +163,24 @@ export function DataTable({
     onViewChange?.(nextView)
   }
 
+  function handleDeleteSelected() {
+    const selectedRows = table
+      .getFilteredSelectedRowModel()
+      .rows.map((row) => row.original)
+    if (selectedRows.length === 0) {
+      return
+    }
+    setDeletedIds((current) => {
+      const next = { ...current }
+      for (const row of selectedRows) {
+        next[String(row.id)] = true
+      }
+      return next
+    })
+    setRowSelection({})
+    onRowsDelete?.(selectedRows)
+  }
+
   const columnOptions = table
     .getAllColumns()
     .filter(
@@ -208,6 +234,7 @@ export function DataTable({
                 dataIds={dataIds}
                 labels={labels}
                 onDragEnd={handleDragEnd}
+                onDeleteSelected={handleDeleteSelected}
                 reorderable={reorderable}
               />
             ) : (

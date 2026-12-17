@@ -175,6 +175,35 @@ export const QuickChange = meta.story({
   },
 })
 
+export const DeleteSelected = meta.story({
+  args: { data, onRowsDelete: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getAllByRole("checkbox")[1])
+    const singleLabel = await canvas.findByText("1 row selected")
+    expect(singleLabel).toBeVisible()
+    const selectionBar = singleLabel.closest('[data-slot="table-selection-bar"]')
+    expect(selectionBar).not.toBeNull()
+    expect(selectionBar && getComputedStyle(selectionBar).position).toBe("fixed")
+
+    await userEvent.click(canvas.getAllByRole("checkbox")[2])
+    expect(await canvas.findByText("2 rows selected")).toBeVisible()
+
+    await userEvent.click(canvas.getByRole("button", { name: "Delete" }))
+    await expect(args.onRowsDelete).toHaveBeenCalledWith([
+      expect.objectContaining({ id: 1 }),
+      expect.objectContaining({ id: 2 }),
+    ])
+    await waitFor(() =>
+      expect(canvas.queryByText("2 rows selected")).toBeNull(),
+    )
+    expect(canvas.queryByRole("button", { name: "Cover page" })).toBeNull()
+    expect(
+      canvas.queryByRole("button", { name: "Executive summary" }),
+    ).toBeNull()
+    expect(canvas.getAllByRole("checkbox")).toHaveLength(4)
+  },
+})
+
 export const WithoutReorder = meta.story({
   args: { data, reorderable: false },
   play: async ({ canvas, userEvent }) => {

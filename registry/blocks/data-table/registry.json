@@ -100,6 +100,11 @@
           "target": "@components/blocks/data-table/table-pagination.tsx"
         },
         {
+          "path": "table-selection-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/data-table/table-selection-bar.tsx"
+        },
+        {
           "path": "table-toolbar.tsx",
           "type": "registry:component",
           "target": "@components/blocks/data-table/table-toolbar.tsx"

@@ -29,12 +29,14 @@ import { DraggableRow } from "./draggable-row"
 import { features } from "./features"
 import type { DataTableLabels, DataTableRow } from "./schema"
 import { TablePagination } from "./table-pagination"
+import { TableSelectionBar } from "./table-selection-bar"
 
 type TableDataSectionProps = {
   table: ReactTable<typeof features, DataTableRow>
   dataIds: UniqueIdentifier[]
   labels: DataTableLabels
   onDragEnd: (event: DragEndEvent) => void
+  onDeleteSelected: () => void
   reorderable?: boolean
 }
 
@@ -55,6 +57,7 @@ export function TableDataSection({
   dataIds,
   labels,
   onDragEnd,
+  onDeleteSelected,
   reorderable = true,
 }: TableDataSectionProps) {
   const sortableId = React.useId()
@@ -64,6 +67,7 @@ export function TableDataSection({
     useSensor(KeyboardSensor, {}),
   )
   const rows = table.getRowModel().rows
+  const selectedCount = table.getFilteredSelectedRowModel().rows.length
 
   const tableElement = (
     <Table>
@@ -134,13 +138,16 @@ export function TableDataSection({
         pageCount={table.getPageCount()}
         canPreviousPage={table.getCanPreviousPage()}
         canNextPage={table.getCanNextPage()}
-        selectedCount={table.getFilteredSelectedRowModel().rows.length}
-        totalCount={table.getFilteredRowModel().rows.length}
         onPageSizeChange={(pageSize) => table.setPageSize(pageSize)}
         onFirstPage={() => table.setPageIndex(0)}
         onPreviousPage={() => table.previousPage()}
         onNextPage={() => table.nextPage()}
         onLastPage={() => table.setPageIndex(table.getPageCount() - 1)}
+      />
+      <TableSelectionBar
+        labels={labels}
+        selectedCount={selectedCount}
+        onDelete={onDeleteSelected}
       />
     </>
   )
