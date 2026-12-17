@@ -33,7 +33,7 @@ export function TableSelectionBar({
     >
       <span>{label}</span>
       <Button
-        variant="outline"
+        variant="ghost"
         size="icon"
         aria-label={labels.clearSelection}
         onClick={onClearSelection}
