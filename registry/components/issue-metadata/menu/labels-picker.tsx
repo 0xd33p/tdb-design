@@ -70,7 +70,7 @@ export function LabelsPicker({
                 ? `Edit labels: ${selectedOptions.map((option) => option.label).join(", ")}`
                 : "Edit labels"
             }
-            className="h-auto min-h-7 w-full flex-wrap justify-start gap-1.5 rounded-md px-1 py-0.5 font-normal text-foreground"
+            className="h-auto min-h-7 w-fit max-w-full flex-wrap justify-start gap-1.5 rounded-full border-0 px-1 py-0.5 font-normal text-foreground"
           >
             {selectedOptions.map((option) => (
               <span

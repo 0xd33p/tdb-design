@@ -23,7 +23,7 @@ export function DueDatePicker({
           aria-label={
             dueDate ? `Due date ${formatRelativeDueDate(dueDate)}` : "Set due date"
           }
-          className="h-7 w-full justify-start gap-2 rounded-md px-1 font-normal text-foreground"
+          className="h-7 w-fit max-w-full justify-start gap-2 rounded-full border-0 px-1 font-normal text-foreground"
         >
           <CalendarIcon
             className={dueDate ? "text-destructive" : "text-muted-foreground"}

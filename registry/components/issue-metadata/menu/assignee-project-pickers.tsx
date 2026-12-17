@@ -18,7 +18,7 @@ import type { IssueOption, IssuePerson } from "../types"
 type PickerVariant = "pill" | "row"
 
 const rowTriggerClassName =
-  "h-7 w-full justify-start gap-2 rounded-md px-1 font-normal text-foreground"
+  "h-7 w-fit max-w-full justify-start gap-2 rounded-full border-0 px-1 font-normal text-foreground"
 
 function pickerTriggerProps(variant: PickerVariant) {
   return variant === "row"
