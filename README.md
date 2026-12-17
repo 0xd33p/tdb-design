@@ -177,3 +177,7 @@ npx storybook tools test run
 `bun run registry:build` writes static JSON files to `public/r/` for hosting the
 registry as a static endpoint. The GitHub Actions workflow deploys those files
 to GitHub Pages under `https://0xd33p.github.io/tdb-design/r/`.
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
