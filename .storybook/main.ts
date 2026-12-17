@@ -11,4 +11,15 @@ export default defineMain({
   ],
   addons: ['@storybook/addon-vitest', '@storybook/addon-a11y'],
   framework: '@storybook/react-vite',
+  viteFinal: async (config) => {
+    config.optimizeDeps = {
+      ...config.optimizeDeps,
+      include: [
+        ...(config.optimizeDeps?.include ?? []),
+        '@tiptap/pm/state',
+        '@tiptap/pm/tables',
+      ],
+    }
+    return config
+  },
 })

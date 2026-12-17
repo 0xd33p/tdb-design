@@ -179,8 +179,9 @@ npx shadcn@latest add 0xd33p/tdb-design/markdown-editor
 
 `MarkdownEditor` parses markdown `value` content into a WYSIWYG surface, emits
 markdown through `onChange`, and keeps markdown syntax out of the editing
-surface. Type `/` for block commands or select text for the floating formatting
-toolbar. To replace content after mount, pass a new React `key` or call
+surface. Type `/` for block commands, select text for the floating formatting
+toolbar, or right-click a table for row, column, move, format, copy, select and
+delete actions. To replace content after mount, pass a new React `key` or call
 `setMarkdown` through the editor ref.
 
 Then render the installed block from your route:

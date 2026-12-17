@@ -9,8 +9,11 @@ import {
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react"
 import { BubbleMenu } from "@tiptap/react/menus"
 
+import { ContextMenu, ContextMenuTrigger } from "@/components/ui/context-menu"
 import { cn } from "@/lib/utils"
 import { createMarkdownExtensions } from "./extensions"
+import { prepareTableSelection } from "./table/table-actions"
+import { TableContextMenu } from "./table/table-context-menu"
 import { BubbleToolbar } from "./toolbar/bubble-toolbar"
 import { MediaDialog } from "./toolbar/media-dialog"
 import type { MarkdownEditorProps } from "./types"
@@ -103,43 +106,61 @@ export function MarkdownEditor({
         }
       }}
     >
-      <div className="relative">
-        <EditorContent
-          editor={editor}
-          data-slot="markdown-editor-content"
-          className="markdown-editor-content"
-        />
-        {editorState.isEmpty && editor.isEditable ? (
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-1.5 text-sm leading-[1.6] text-muted-foreground">
-            {placeholder.includes("/") ? (
-              <>
-                <span>{placeholder.split("/")[0].trim()}</span>
-                <kbd className="inline-flex h-4 min-w-4 items-center justify-center rounded border border-border bg-muted px-1 text-[0.625rem] leading-none text-muted-foreground">
-                  /
-                </kbd>
-                <span>
-                  {placeholder.split("/").slice(1).join("/").trim()}
-                </span>
-              </>
-            ) : (
-              <span>{placeholder}</span>
-            )}
-          </div>
-        ) : null}
-        <BubbleMenu
-          editor={editor}
-          className="z-50"
-          updateDelay={0}
-          shouldShow={({ editor: current, from, to }) =>
-            current.isEditable &&
-            from !== to &&
-            !current.isActive("codeBlock")
-          }
-          options={{ placement: "top", offset: 8 }}
-        >
-          <BubbleToolbar editor={editor} />
-        </BubbleMenu>
-      </div>
+      <ContextMenu>
+        <div className="relative">
+          <ContextMenuTrigger render={<div />}>
+            <div
+              onContextMenu={(event) => {
+                if (
+                  !(event.target instanceof Element) ||
+                  !event.target.closest("table")
+                ) {
+                  event.stopPropagation()
+                  return
+                }
+                prepareTableSelection(editor, event.clientX, event.clientY)
+              }}
+            >
+              <EditorContent
+                editor={editor}
+                data-slot="markdown-editor-content"
+                className="markdown-editor-content"
+              />
+            </div>
+          </ContextMenuTrigger>
+          {editorState.isEmpty && editor.isEditable ? (
+            <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-1.5 text-sm leading-[1.6] text-muted-foreground">
+              {placeholder.includes("/") ? (
+                <>
+                  <span>{placeholder.split("/")[0].trim()}</span>
+                  <kbd className="inline-flex h-4 min-w-4 items-center justify-center rounded border border-border bg-muted px-1 text-[0.625rem] leading-none text-muted-foreground">
+                    /
+                  </kbd>
+                  <span>
+                    {placeholder.split("/").slice(1).join("/").trim()}
+                  </span>
+                </>
+              ) : (
+                <span>{placeholder}</span>
+              )}
+            </div>
+          ) : null}
+          <BubbleMenu
+            editor={editor}
+            className="z-50"
+            updateDelay={0}
+            shouldShow={({ editor: current, from, to }) =>
+              current.isEditable &&
+              from !== to &&
+              !current.isActive("codeBlock")
+            }
+            options={{ placement: "top", offset: 8 }}
+          >
+            <BubbleToolbar editor={editor} />
+          </BubbleMenu>
+        </div>
+        <TableContextMenu editor={editor} />
+      </ContextMenu>
       <input
         id={fileInputId}
         type="file"

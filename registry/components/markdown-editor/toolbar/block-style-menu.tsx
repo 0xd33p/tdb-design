@@ -8,6 +8,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 type BlockStyle = "paragraph" | "h1" | "h2" | "h3"
 
@@ -41,21 +46,28 @@ export function BlockStyleMenu({ editor }: { editor: Editor }) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            aria-label="Text style"
-            className="h-8 gap-1 rounded-full px-2 font-medium text-muted-foreground"
-            onMouseDown={(event) => event.preventDefault()}
-          />
-        }
-      >
-        <span className="text-xs">{activeItem?.short ?? "Aa"}</span>
-        <ChevronDownIcon className="size-3" />
-      </DropdownMenuTrigger>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  aria-label="Text style"
+                  className="h-8 gap-1 rounded-full px-2 font-medium text-muted-foreground"
+                  onMouseDown={(event) => event.preventDefault()}
+                />
+              }
+            >
+              <span className="text-xs">{activeItem?.short ?? "Aa"}</span>
+              <ChevronDownIcon className="size-3" />
+            </DropdownMenuTrigger>
+          }
+        />
+        <TooltipContent>Text style</TooltipContent>
+      </Tooltip>
       <DropdownMenuContent align="start" className="w-36">
         {blockStyles.map((style) => (
           <DropdownMenuItem

@@ -25,5 +25,6 @@ floating selection bar to clear or delete them, and the filter menu above the
 list filters by status or assignee. Issue and sub-issue descriptions use the
 markdown editor, so drafts submitted from the create dialog carry markdown in
 `description` while the editing surface stays WYSIWYG. Type `/` for block
-commands or select text for the floating formatting toolbar. Do not edit those
-component files when customizing a page.
+commands, select text for the floating formatting toolbar or right-click a
+table for table actions. Do not edit those component files when customizing a
+page.

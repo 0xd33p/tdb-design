@@ -39,7 +39,9 @@ export function createMarkdownExtensions({
     TaskItem.configure({ nested: true }),
     Highlight,
     Image,
-    TableKit.configure({ table: { resizable: false } }),
+    TableKit.configure({
+      table: { resizable: false, allowTableNodeSelection: true },
+    }),
     Callout,
     CollapsibleSection,
     CollapsibleTitle,

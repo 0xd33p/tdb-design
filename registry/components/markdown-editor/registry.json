@@ -5,7 +5,7 @@
       "name": "markdown-editor",
       "type": "registry:component",
       "title": "Markdown Editor",
-      "description": "WYSIWYG markdown editor with slash commands, a floating formatting toolbar and markdown serialization.",
+      "description": "WYSIWYG markdown editor with slash commands, a floating formatting toolbar with tooltips, a table context menu and markdown serialization.",
       "categories": [
         "application"
       ],
@@ -24,10 +24,12 @@
       ],
       "registryDependencies": [
         "button",
+        "context-menu",
         "dialog",
         "dropdown-menu",
         "input",
-        "label"
+        "label",
+        "tooltip"
       ],
       "files": [
         {
@@ -74,6 +76,16 @@
           "path": "slash/slash-menu.tsx",
           "type": "registry:component",
           "target": "@components/markdown-editor/slash/slash-menu.tsx"
+        },
+        {
+          "path": "table/table-actions.ts",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/table/table-actions.ts"
+        },
+        {
+          "path": "table/table-context-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-editor/table/table-context-menu.tsx"
         },
         {
           "path": "toolbar/bubble-toolbar.tsx",

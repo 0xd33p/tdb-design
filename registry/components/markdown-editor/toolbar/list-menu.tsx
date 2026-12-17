@@ -13,6 +13,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 type ListStyle = "bullet" | "ordered" | "task"
 
@@ -33,22 +38,29 @@ export function ListMenu({ editor }: { editor: Editor }) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            aria-label="List style"
-            data-active={active !== null}
-            className="h-8 gap-0.5 rounded-full px-1.5 text-muted-foreground data-[active=true]:bg-muted data-[active=true]:text-foreground"
-            onMouseDown={(event) => event.preventDefault()}
-          />
-        }
-      >
-        <ListIcon className="size-4" />
-        <ChevronDownIcon className="size-3" />
-      </DropdownMenuTrigger>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  aria-label="List style"
+                  data-active={active !== null}
+                  className="h-8 gap-0.5 rounded-full px-1.5 text-muted-foreground data-[active=true]:bg-muted data-[active=true]:text-foreground"
+                  onMouseDown={(event) => event.preventDefault()}
+                />
+              }
+            >
+              <ListIcon className="size-4" />
+              <ChevronDownIcon className="size-3" />
+            </DropdownMenuTrigger>
+          }
+        />
+        <TooltipContent>List style</TooltipContent>
+      </Tooltip>
       <DropdownMenuContent align="start" className="w-40">
         <DropdownMenuItem
           data-active={active === "bullet"}
