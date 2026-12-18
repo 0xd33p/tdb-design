@@ -15,6 +15,7 @@ import type {
   IssueOption,
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
+import { SearchInput } from "@/registry/components/search-input/search-input"
 import { ProjectFilterMenu } from "./project-filter-menu"
 import { ProjectList } from "./project-list"
 import type { Project } from "./schema"
@@ -30,9 +31,11 @@ type ProjectListPageProps = {
   statusFilter: string | null
   leadFilter: string | null
   healthFilter: string | null
+  searchQuery: string
   onStatusFilterChange: (value: string | null) => void
   onLeadFilterChange: (value: string | null) => void
   onHealthFilterChange: (value: string | null) => void
+  onSearchQueryChange: (value: string) => void
   onProjectsChange: (projects: Project[]) => void
   onStatusChange?: (project: Project, status: string) => void
   onProjectOpen: (project: Project) => void
@@ -53,9 +56,11 @@ export function ProjectListPage({
   statusFilter,
   leadFilter,
   healthFilter,
+  searchQuery,
   onStatusFilterChange,
   onLeadFilterChange,
   onHealthFilterChange,
+  onSearchQueryChange,
   onProjectsChange,
   onStatusChange,
   onProjectOpen,
@@ -77,32 +82,41 @@ export function ProjectListPage({
       data-slot="project-list-page"
       className="@container/main flex flex-1 flex-col gap-4 p-4 md:gap-6 md:p-6"
     >
-      <div className="flex items-center justify-between gap-2">
-        <Select
-          value={statusFilter ?? "all"}
-          onValueChange={(value) => {
-            if (value !== null) {
-              onStatusFilterChange(value === "all" ? null : value)
-            }
-          }}
-          items={filterItems}
-        >
-          <SelectTrigger
-            aria-label="Filter projects by status"
-            className="min-w-32"
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <Select
+            value={statusFilter ?? "all"}
+            onValueChange={(value) => {
+              if (value !== null) {
+                onStatusFilterChange(value === "all" ? null : value)
+              }
+            }}
+            items={filterItems}
           >
-            <SelectValue placeholder="All projects" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              {filterItems.map((item) => (
-                <SelectItem key={item.value} value={item.value}>
-                  {item.label}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
+            <SelectTrigger
+              aria-label="Filter projects by status"
+              className="min-w-32"
+            >
+              <SelectValue placeholder="All projects" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {filterItems.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <SearchInput
+            aria-label="Search projects"
+            placeholder="Search projects..."
+            variant="inline"
+            className="h-8 w-40 sm:w-56"
+            onValueChange={onSearchQueryChange}
+          />
+        </div>
         <div className="flex items-center gap-1.5">
           <ProjectFilterMenu
             statuses={projectStatuses}
@@ -123,7 +137,7 @@ export function ProjectListPage({
         </div>
       </div>
       <ProjectList
-        key={`${statusFilter ?? "all"}:${leadFilter ?? "all"}:${healthFilter ?? "all"}`}
+        key={`${statusFilter ?? "all"}:${leadFilter ?? "all"}:${healthFilter ?? "all"}:${searchQuery}`}
         projects={visibleProjects}
         statuses={visibleStatuses}
         healthOptions={healthOptions}

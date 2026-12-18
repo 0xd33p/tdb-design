@@ -28,8 +28,9 @@ the detail page; the `Issues` breadcrumb returns to the list.
 On the list page, each status group's add button opens the dialog with that
 status preselected, submitted issues are appended to the list, status groups
 collapse from the chevron on each header, row checkboxes select multiple issues
-with a floating selection bar to clear or delete them, and the filter menu
-above the list filters by status or assignee.
+with a floating selection bar to clear or delete them, the search field beside
+the status select filters by issue key or title, and the filter menu above the
+list filters by status or assignee.
 
 On the detail page, the title and description are editable, both the
 description and the comment composer are WYSIWYG markdown editors, files can be

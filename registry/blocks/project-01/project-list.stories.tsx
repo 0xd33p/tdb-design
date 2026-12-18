@@ -162,6 +162,36 @@ export const ReorderProjects = meta.story({
   },
 })
 
+export const SearchProjects = meta.story({
+  name: "Search projects",
+  render: () => <Project01 />,
+  play: async ({ canvas, userEvent }) => {
+    const search = canvas.getByRole("textbox", { name: "Search projects" })
+    await userEvent.type(search, "offline")
+    await waitFor(() => {
+      expect(canvas.getByRole("region", { name: "Planned" })).toHaveTextContent(
+        "Mobile offline mode",
+      )
+      expect(canvas.queryByText("Orbit analytics redesign")).toBeNull()
+    })
+    await userEvent.click(canvas.getByRole("button", { name: "Clear search" }))
+    await waitFor(() =>
+      expect(canvas.getByText("Orbit analytics redesign")).toBeVisible(),
+    )
+    await userEvent.type(search, "saved views")
+    await waitFor(() => {
+      expect(
+        canvas.getByRole("region", { name: "In Progress" }),
+      ).toHaveTextContent("Orbit analytics redesign")
+      expect(canvas.queryByText("Billing usage alerts")).toBeNull()
+    })
+    await userEvent.click(canvas.getByRole("button", { name: "Clear search" }))
+    await waitFor(() =>
+      expect(canvas.getByText("Billing usage alerts")).toBeVisible(),
+    )
+  },
+})
+
 export const FilterProjectMenu = meta.story({
   name: "Filter projects menu",
   render: () => <Project01 />,

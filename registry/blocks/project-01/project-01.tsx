@@ -147,9 +147,11 @@ export function Project01({
             statusFilter={state.statusFilter}
             leadFilter={state.leadFilter}
             healthFilter={state.healthFilter}
+            searchQuery={state.searchQuery}
             onStatusFilterChange={state.handleStatusFilterChange}
             onLeadFilterChange={state.handleLeadFilterChange}
             onHealthFilterChange={state.handleHealthFilterChange}
+            onSearchQueryChange={state.handleSearchQueryChange}
             onProjectsChange={state.handleProjectsChange}
             onStatusChange={onStatusChange}
             onProjectOpen={state.openProject}

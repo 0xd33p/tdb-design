@@ -11,6 +11,7 @@ import {
   IssueList,
   type IssueListItem,
 } from "@/registry/components/issue-list/issue-list"
+import { SearchInput } from "@/registry/components/search-input/search-input"
 import type { Issues01Data } from "./schema"
 
 type IssueListPageProps = {
@@ -20,8 +21,10 @@ type IssueListPageProps = {
   issueList: Issues01Data["issueList"]
   statusFilter: string | null
   assigneeFilter: string | null
+  searchQuery: string
   onStatusFilterChange: (value: string | null) => void
   onAssigneeFilterChange: (value: string | null) => void
+  onSearchQueryChange: (value: string) => void
   onIssuesChange: (issues: IssueListItem[]) => void
   onStatusChange?: (issue: IssueListItem, status: string) => void
   onIssueOpen: (issue: IssueListItem) => void
@@ -37,8 +40,10 @@ export function IssueListPage({
   issueList,
   statusFilter,
   assigneeFilter,
+  searchQuery,
   onStatusFilterChange,
   onAssigneeFilterChange,
+  onSearchQueryChange,
   onIssuesChange,
   onStatusChange,
   onIssueOpen,
@@ -56,32 +61,41 @@ export function IssueListPage({
 
   return (
     <div className="@container/main flex flex-1 flex-col gap-4 p-4 md:gap-6 md:p-6">
-      <div className="flex items-center justify-between gap-2">
-        <Select
-          value={statusFilter ?? "all"}
-          onValueChange={(value) => {
-            if (value !== null) {
-              onStatusFilterChange(value === "all" ? null : value)
-            }
-          }}
-          items={filterItems}
-        >
-          <SelectTrigger
-            aria-label="Filter issues by status"
-            className="min-w-32"
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <Select
+            value={statusFilter ?? "all"}
+            onValueChange={(value) => {
+              if (value !== null) {
+                onStatusFilterChange(value === "all" ? null : value)
+              }
+            }}
+            items={filterItems}
           >
-            <SelectValue placeholder="All issues" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              {filterItems.map((item) => (
-                <SelectItem key={item.value} value={item.value}>
-                  {item.label}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
+            <SelectTrigger
+              aria-label="Filter issues by status"
+              className="min-w-32"
+            >
+              <SelectValue placeholder="All issues" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {filterItems.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <SearchInput
+            aria-label="Search issues"
+            placeholder="Search issues..."
+            variant="inline"
+            className="h-8 w-40 sm:w-56"
+            onValueChange={onSearchQueryChange}
+          />
+        </div>
         <IssueFilterMenu
           statuses={issueList.statuses}
           people={issueList.people}
@@ -93,7 +107,7 @@ export function IssueListPage({
         />
       </div>
       <IssueList
-        key={`${statusFilter ?? "all"}:${assigneeFilter ?? "all"}`}
+        key={`${statusFilter ?? "all"}:${assigneeFilter ?? "all"}:${searchQuery}`}
         issues={visibleIssues}
         statuses={visibleStatuses}
         priorities={issueList.priorities}

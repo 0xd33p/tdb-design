@@ -64,10 +64,12 @@ export function Issues01({
     setCreateStatus,
     statusFilter,
     assigneeFilter,
+    searchQuery,
     visibleIssues,
     visibleStatuses,
     handleStatusFilterChange,
     handleAssigneeFilterChange,
+    handleSearchQueryChange,
     handleIssuesChange,
     handleCreateIssue,
     openIssue,
@@ -161,8 +163,10 @@ export function Issues01({
             issueList={issueList}
             statusFilter={statusFilter}
             assigneeFilter={assigneeFilter}
+            searchQuery={searchQuery}
             onStatusFilterChange={handleStatusFilterChange}
             onAssigneeFilterChange={handleAssigneeFilterChange}
+            onSearchQueryChange={handleSearchQueryChange}
             onIssuesChange={handleIssuesChange}
             onStatusChange={onStatusChange}
             onIssueOpen={openIssue}

@@ -54,6 +54,7 @@ export function useIssuesState({
   const [createStatus, setCreateStatus] = useState<string | null>(null)
   const [statusFilter, setStatusFilter] = useState<string | null>(null)
   const [assigneeFilter, setAssigneeFilter] = useState<string | null>(null)
+  const [searchQuery, setSearchQuery] = useState("")
 
   const selectedIssue =
     issues.find((issue) => issue.id === selectedIssueId) ?? null
@@ -62,14 +63,15 @@ export function useIssuesState({
     selectedIssue !== null
       ? (details[selectedIssue.id] ?? createEmptyIssueDetail(currentUser.id))
       : null
-  const visibleIssues =
-    statusFilter === null && assigneeFilter === null
-      ? issues
-      : issues.filter(
-          (issue) =>
-            (statusFilter === null || issue.status === statusFilter) &&
-            (assigneeFilter === null || issue.assignee === assigneeFilter),
-        )
+  const normalizedSearch = searchQuery.trim().toLowerCase()
+  const visibleIssues = issues.filter(
+    (issue) =>
+      (statusFilter === null || issue.status === statusFilter) &&
+      (assigneeFilter === null || issue.assignee === assigneeFilter) &&
+      (normalizedSearch === "" ||
+        issue.title.toLowerCase().includes(normalizedSearch) ||
+        issue.key.toLowerCase().includes(normalizedSearch)),
+  )
   const visibleStatuses =
     statusFilter === null
       ? issueList.statuses
@@ -85,8 +87,17 @@ export function useIssuesState({
     onSelectionChange?.([])
   }
 
+  function handleSearchQueryChange(value: string) {
+    setSearchQuery(value)
+    onSelectionChange?.([])
+  }
+
   function handleIssuesChange(nextVisibleIssues: IssueListItem[]) {
-    if (statusFilter === null && assigneeFilter === null) {
+    if (
+      statusFilter === null &&
+      assigneeFilter === null &&
+      normalizedSearch === ""
+    ) {
       setIssues(nextVisibleIssues)
       onIssuesChange?.(nextVisibleIssues)
       return
@@ -149,10 +160,12 @@ export function useIssuesState({
     setCreateStatus,
     statusFilter,
     assigneeFilter,
+    searchQuery,
     visibleIssues,
     visibleStatuses,
     handleStatusFilterChange,
     handleAssigneeFilterChange,
+    handleSearchQueryChange,
     handleIssuesChange,
     handleCreateIssue,
     openIssue,

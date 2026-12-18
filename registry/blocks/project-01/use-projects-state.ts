@@ -42,6 +42,7 @@ export function useProjectsState({
   const [statusFilter, setStatusFilter] = useState<string | null>(null)
   const [leadFilter, setLeadFilter] = useState<string | null>(null)
   const [healthFilter, setHealthFilter] = useState<string | null>(null)
+  const [searchQuery, setSearchQuery] = useState("")
   const [createProjectOpen, setCreateProjectOpenState] = useState(false)
   const [createProjectStatus, setCreateProjectStatus] = useState<string | null>(
     null,
@@ -50,11 +51,15 @@ export function useProjectsState({
   const selectedProject =
     projects.find((project) => project.id === selectedProjectId) ?? null
   const showingDetail = view === "detail" && selectedProject !== null
+  const normalizedSearch = searchQuery.trim().toLowerCase()
   const visibleProjects = projects.filter(
     (project) =>
       (statusFilter === null || project.status === statusFilter) &&
       (leadFilter === null || project.lead === leadFilter) &&
-      (healthFilter === null || project.health === healthFilter),
+      (healthFilter === null || project.health === healthFilter) &&
+      (normalizedSearch === "" ||
+        project.name.toLowerCase().includes(normalizedSearch) ||
+        project.summary.toLowerCase().includes(normalizedSearch)),
   )
   const visibleStatuses =
     statusFilter === null
@@ -78,9 +83,17 @@ export function useProjectsState({
     onSelectionChange?.([])
   }
 
+  function handleSearchQueryChange(value: string) {
+    setSearchQuery(value)
+    onSelectionChange?.([])
+  }
+
   function handleProjectsChange(nextVisibleProjects: Project[]) {
     const nextProjects =
-      statusFilter === null && leadFilter === null && healthFilter === null
+      statusFilter === null &&
+      leadFilter === null &&
+      healthFilter === null &&
+      normalizedSearch === ""
         ? nextVisibleProjects
         : (() => {
             const visibleIds = new Set(
@@ -177,6 +190,7 @@ export function useProjectsState({
     statusFilter,
     leadFilter,
     healthFilter,
+    searchQuery,
     visibleProjects,
     visibleStatuses,
     createProjectOpen,
@@ -186,6 +200,7 @@ export function useProjectsState({
     handleStatusFilterChange,
     handleLeadFilterChange,
     handleHealthFilterChange,
+    handleSearchQueryChange,
     handleProjectsChange,
     openProject,
     updateProject,

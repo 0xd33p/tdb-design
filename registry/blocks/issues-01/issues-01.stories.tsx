@@ -263,6 +263,38 @@ export const DeleteSelected = meta.story({
   },
 })
 
+export const SearchIssues = meta.story({
+  name: "Search issues",
+  render: () => <Issues01 />,
+  play: async ({ canvas, userEvent }) => {
+    const search = canvas.getByRole("textbox", { name: "Search issues" })
+    await userEvent.type(search, "roadmap")
+    await waitFor(() => {
+      expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
+        "Plan Q3 roadmap review",
+      )
+      expect(canvas.queryByText("Refine issue list drag interactions")).toBeNull()
+    })
+    await userEvent.click(canvas.getByRole("button", { name: "Clear search" }))
+    await waitFor(() =>
+      expect(
+        canvas.getByText("Refine issue list drag interactions"),
+      ).toBeVisible(),
+    )
+    await userEvent.type(search, "DIN-118")
+    await waitFor(() => {
+      expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
+        "Audit empty states across settings",
+      )
+      expect(canvas.queryByText("Plan Q3 roadmap review")).toBeNull()
+    })
+    await userEvent.click(canvas.getByRole("button", { name: "Clear search" }))
+    await waitFor(() =>
+      expect(canvas.getByText("Plan Q3 roadmap review")).toBeVisible(),
+    )
+  },
+})
+
 export const FilterByStatus = meta.story({
   name: "Filter by status",
   render: () => <Issues01 />,

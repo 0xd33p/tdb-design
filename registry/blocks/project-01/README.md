@@ -33,8 +33,9 @@ The list mirrors `IssueList`: every visible lifecycle status renders a group
 with a collapse chevron, status icon, count and per-group add button; rows show
 the health icon, project icon, name, labels, progress, lead avatar and target
 date. Rows drag between statuses or reorder within a status, checkboxes select
-multiple projects with the floating selection bar to clear or delete them, and
-the toolbar combines a status select with the filter menu for status, lead and
+multiple projects with the floating selection bar to clear or delete them, the
+search field beside the status select filters by project name or summary, and
+the toolbar combines that select with the filter menu for status, lead and
 health. Empty groups read `No projects`. Each group's add button opens the
 create dialog with that status preselected. The `New project` action in the
 sidebar and list toolbar opens the dialog with the default status. The page
