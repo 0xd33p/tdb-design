@@ -34,6 +34,7 @@ bun run dev                         # start Vite dev server
 bun run storybook                   # start Storybook on port 6006
 bun run lint                        # lint with oxlint
 bunx tsc --noEmit -p tsconfig.app.json  # typecheck app code
+bun run check:contract              # verify the pinned VCC OpenAPI contract
 bun run check:registry              # verify registry layering and tokens
 bun run build                       # typecheck and build the app
 bun run registry:build              # generate registry JSON into public/r

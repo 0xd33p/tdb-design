@@ -12,6 +12,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "registry:build": "shadcn build",
+    "check:contract": "bun scripts/check-contract.ts",
     "check:registry": "bun scripts/check-registry.ts",
     "check:presets": "bun scripts/check-ui-presets.ts",
     "test-storybook": "storybook tools test run"
