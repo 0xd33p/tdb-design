@@ -23,6 +23,7 @@
 - Avoid overriding default component styles with `className`: variant classes such as `dark:bg-*` or `data-[...]` can survive plain overrides and drift between themes. Choose the right variant/size or change the base component instead.
 - Use theme tokens and token utilities from `index.css` (for example `bg-danger`, `text-danger-foreground`) instead of hardcoded colors so theme changes update the UI.
 - When changing a shared Block/Component, review the whole group in the same change.
+- Blocks in the same group must reuse AppSidebar, SiteHeader and the same navigation layout.
 - Do not rebuild custom styles with hardcoded colors or sizes when a shared token or component exists.
 
 ## Quick commands
