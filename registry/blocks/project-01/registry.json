@@ -11,6 +11,10 @@
         "project"
       ],
       "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/modifiers",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
         "lucide-react",
         "zod"
       ],
@@ -19,9 +23,11 @@
         "breadcrumb",
         "button",
         "calendar",
+        "checkbox",
         "dialog",
         "dropdown-menu",
         "input",
+        "popover",
         "progress",
         "select",
         "separator",
@@ -33,6 +39,7 @@
         "0xd33p/tdb-design/issue-metadata",
         "0xd33p/tdb-design/markdown-editor",
         "0xd33p/tdb-design/person-avatar",
+        "0xd33p/tdb-design/selection-bar",
         "0xd33p/tdb-design/site-header"
       ],
       "files": [
@@ -45,6 +52,31 @@
           "path": "project-list-page.tsx",
           "type": "registry:component",
           "target": "@components/blocks/project-01/project-list-page.tsx"
+        },
+        {
+          "path": "project-list.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-list.tsx"
+        },
+        {
+          "path": "project-list-group.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-list-group.tsx"
+        },
+        {
+          "path": "project-list-state.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-list-state.ts"
+        },
+        {
+          "path": "project-list-types.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-list-types.ts"
+        },
+        {
+          "path": "project-filter-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-filter-menu.tsx"
         },
         {
           "path": "project-row.tsx",

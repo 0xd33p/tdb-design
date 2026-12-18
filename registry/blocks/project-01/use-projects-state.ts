@@ -13,6 +13,7 @@ type UseProjectsStateOptions = {
   defaultProjectId?: string
   onProjectsChange?: (projects: Project[]) => void
   onProjectOpen?: (project: Project) => void
+  onSelectionChange?: (selectedIds: string[]) => void
 }
 
 export function useProjectsState({
@@ -21,6 +22,7 @@ export function useProjectsState({
   defaultProjectId,
   onProjectsChange,
   onProjectOpen,
+  onSelectionChange,
 }: UseProjectsStateOptions) {
   const { projectList } = data
   const currentUser: IssuePerson = projectList.people.find(
@@ -38,15 +40,22 @@ export function useProjectsState({
     defaultProjectId ?? projectList.projects[0]?.id ?? null,
   )
   const [statusFilter, setStatusFilter] = useState<string | null>(null)
-  const [createProjectOpen, setCreateProjectOpen] = useState(false)
+  const [leadFilter, setLeadFilter] = useState<string | null>(null)
+  const [healthFilter, setHealthFilter] = useState<string | null>(null)
+  const [createProjectOpen, setCreateProjectOpenState] = useState(false)
+  const [createProjectStatus, setCreateProjectStatus] = useState<string | null>(
+    null,
+  )
 
   const selectedProject =
     projects.find((project) => project.id === selectedProjectId) ?? null
   const showingDetail = view === "detail" && selectedProject !== null
-  const visibleProjects =
-    statusFilter === null
-      ? projects
-      : projects.filter((project) => project.status === statusFilter)
+  const visibleProjects = projects.filter(
+    (project) =>
+      (statusFilter === null || project.status === statusFilter) &&
+      (leadFilter === null || project.lead === leadFilter) &&
+      (healthFilter === null || project.health === healthFilter),
+  )
   const visibleStatuses =
     statusFilter === null
       ? projectList.projectStatuses
@@ -56,6 +65,51 @@ export function useProjectsState({
 
   function handleStatusFilterChange(value: string | null) {
     setStatusFilter(value)
+    onSelectionChange?.([])
+  }
+
+  function handleLeadFilterChange(value: string | null) {
+    setLeadFilter(value)
+    onSelectionChange?.([])
+  }
+
+  function handleHealthFilterChange(value: string | null) {
+    setHealthFilter(value)
+    onSelectionChange?.([])
+  }
+
+  function handleProjectsChange(nextVisibleProjects: Project[]) {
+    const nextProjects =
+      statusFilter === null && leadFilter === null && healthFilter === null
+        ? nextVisibleProjects
+        : (() => {
+            const visibleIds = new Set(
+              visibleProjects.map((project) => project.id),
+            )
+            const nextById = new Map(
+              nextVisibleProjects.map((project) => [project.id, project]),
+            )
+            return projects
+              .filter(
+                (project) =>
+                  !visibleIds.has(project.id) || nextById.has(project.id),
+              )
+              .map((project) => nextById.get(project.id) ?? project)
+          })()
+    setProjects(nextProjects)
+    onProjectsChange?.(nextProjects)
+  }
+
+  function setCreateProjectOpen(nextOpen: boolean) {
+    setCreateProjectOpenState(nextOpen)
+    if (!nextOpen) {
+      setCreateProjectStatus(null)
+    }
+  }
+
+  function openCreateProject(status?: string) {
+    setCreateProjectStatus(status ?? null)
+    setCreateProjectOpenState(true)
   }
 
   function openProject(project: Project) {
@@ -122,11 +176,18 @@ export function useProjectsState({
     selectedProject,
     showingDetail,
     statusFilter,
+    leadFilter,
+    healthFilter,
     visibleProjects,
     visibleStatuses,
     createProjectOpen,
+    createProjectStatus,
     setCreateProjectOpen,
+    openCreateProject,
     handleStatusFilterChange,
+    handleLeadFilterChange,
+    handleHealthFilterChange,
+    handleProjectsChange,
     openProject,
     updateProject,
     createProject,

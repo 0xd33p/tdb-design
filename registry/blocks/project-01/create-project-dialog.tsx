@@ -61,6 +61,7 @@ type CreateProjectDialogProps = {
   labelOptions: IssueOption[]
   people: IssuePerson[]
   projects: IssueOption[]
+  defaultStatus?: string | null
   defaultLead?: string | null
   onCreate: (draft: CreateProjectDraft) => void
 }
@@ -74,11 +75,16 @@ export function CreateProjectDialog({
   labelOptions,
   people,
   projects,
+  defaultStatus = null,
   defaultLead = null,
   onCreate,
 }: CreateProjectDialogProps) {
   const nameId = useId()
   const initialStatus =
+    (defaultStatus !== null &&
+    statuses.some((status) => status.value === defaultStatus)
+      ? defaultStatus
+      : undefined) ??
     statuses.find((status) => status.value === "backlog")?.value ??
     statuses[0]?.value ??
     "backlog"

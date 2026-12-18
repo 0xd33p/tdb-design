@@ -34,6 +34,9 @@ export type Project01Props = {
   defaultView?: Project01View
   defaultProjectId?: string
   onProjectsChange?: (projects: Project[]) => void
+  onStatusChange?: (project: Project, status: string) => void
+  onSelectionChange?: (selectedIds: string[]) => void
+  onDeleteProjects?: (projects: Project[]) => void
   onProjectOpen?: (project: Project) => void
 }
 
@@ -42,6 +45,9 @@ export function Project01({
   defaultView,
   defaultProjectId,
   onProjectsChange,
+  onStatusChange,
+  onSelectionChange,
+  onDeleteProjects,
   onProjectOpen,
 }: Project01Props) {
   const { projectList } = data
@@ -51,12 +57,13 @@ export function Project01({
     defaultProjectId,
     onProjectsChange,
     onProjectOpen,
+    onSelectionChange,
   })
   const navMain = {
     createAction: data.navMain.createAction
       ? {
           ...withIcon(data.navMain.createAction),
-          onClick: () => state.setCreateProjectOpen(true),
+          onClick: () => state.openCreateProject(),
         }
       : undefined,
     items: data.navMain.items.map((item) => withIcon(item)),
@@ -135,11 +142,21 @@ export function Project01({
             projectStatuses={projectList.projectStatuses}
             visibleStatuses={state.visibleStatuses}
             healthOptions={projectList.healthOptions}
+            labelOptions={projectList.labelOptions}
             people={projectList.people}
             statusFilter={state.statusFilter}
+            leadFilter={state.leadFilter}
+            healthFilter={state.healthFilter}
             onStatusFilterChange={state.handleStatusFilterChange}
+            onLeadFilterChange={state.handleLeadFilterChange}
+            onHealthFilterChange={state.handleHealthFilterChange}
+            onProjectsChange={state.handleProjectsChange}
+            onStatusChange={onStatusChange}
             onProjectOpen={state.openProject}
-            onNewProject={() => state.setCreateProjectOpen(true)}
+            onAddProject={state.openCreateProject}
+            onSelectionChange={onSelectionChange}
+            onDeleteProjects={onDeleteProjects}
+            onNewProject={() => state.openCreateProject()}
           />
         )}
       </SidebarInset>
@@ -160,6 +177,7 @@ export function Project01({
             value: project.id,
             label: project.name,
           }))}
+          defaultStatus={state.createProjectStatus}
           defaultLead={state.currentUser.id}
           onCreate={state.createProject}
         />

@@ -1,83 +1,148 @@
-import { CalendarIcon, FolderIcon } from "lucide-react"
+import { useSortable } from "@dnd-kit/sortable"
+import { CSS } from "@dnd-kit/utilities"
+import { FolderIcon } from "lucide-react"
 
-import { Progress } from "@/components/ui/progress"
-import type { IssueOption, IssuePerson } from "@/registry/components/issue-metadata/types"
+import { Checkbox } from "@/components/ui/checkbox"
+import { labelDotClassName } from "@/registry/components/issue-metadata/label-colors"
+import { optionLabel } from "@/registry/components/issue-metadata/menu/option-label"
+import type {
+  IssueOption,
+  IssuePerson,
+} from "@/registry/components/issue-metadata/types"
 import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
 import { resolveIcon } from "./icons"
-import { HealthBadge } from "./project-shared"
+import { HealthIcon } from "./project-shared"
 import { formatTargetDate, projectProgress } from "./project-utils"
 import type { Project } from "./schema"
 
 type ProjectRowProps = {
   project: Project
   healthOptions: IssueOption[]
+  labelOptions: IssueOption[]
   people: IssuePerson[]
-  onOpen: (project: Project) => void
+  selected: boolean
+  onSelectedChange: (projectId: string, selected: boolean) => void
+  onProjectOpen?: (project: Project) => void
 }
 
 export function ProjectRow({
   project,
   healthOptions,
+  labelOptions,
   people,
-  onOpen,
+  selected,
+  onSelectedChange,
+  onProjectOpen,
 }: ProjectRowProps) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: project.id })
   const lead = people.find((person) => person.id === project.lead)
   const { total, completed, percent } = projectProgress(project.issues)
   const targetDate = formatTargetDate(project.targetDate)
+  const projectLabels = (project.labels ?? [])
+    .map((value) => labelOptions.find((option) => option.value === value))
+    .filter((option): option is IssueOption => option !== undefined)
 
   return (
-    <li data-slot="project-row">
-      <button
-        type="button"
-        onClick={() => onOpen(project)}
-        className="group flex w-full flex-col gap-3 rounded-xl border border-border bg-card p-3 text-left transition-colors outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring/30 md:flex-row md:items-center md:justify-between"
+    <li
+      ref={setNodeRef}
+      data-slot="project-row"
+      data-dragging={isDragging}
+      className="group/row relative z-0 list-none data-[dragging=true]:z-10 data-[dragging=true]:opacity-60"
+      style={{
+        transform: CSS.Transform.toString(transform),
+        transition,
+      }}
+    >
+      <div
+        {...listeners}
+        {...attributes}
+        role="group"
+        aria-label={project.name}
+        data-dragging={isDragging}
+        data-selected={selected}
+        className="flex h-9 cursor-grab items-center gap-1.5 rounded-md pr-2 outline-none transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring/30 active:cursor-grabbing data-[dragging=true]:bg-muted data-[selected=true]:bg-muted/20"
       >
-        <span className="flex min-w-0 items-start gap-2.5">
-          <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted [&_svg]:size-4">
-            {resolveIcon(project.icon, "size-4") ?? (
-              <FolderIcon className="size-4" />
-            )}
+        <span
+          className="ml-2 flex size-4 shrink-0 items-center justify-center"
+          onPointerDown={(event) => event.stopPropagation()}
+          onMouseDown={(event) => event.stopPropagation()}
+          onTouchStart={(event) => event.stopPropagation()}
+        >
+          <Checkbox
+            checked={selected}
+            aria-label={`Select ${project.name}`}
+            onCheckedChange={(checked) =>
+              onSelectedChange(project.id, checked === true)
+            }
+          />
+        </span>
+        <span className="flex size-4 shrink-0 items-center justify-center">
+          <HealthIcon value={project.health} />
+          <span className="sr-only">
+            {optionLabel(healthOptions, project.health, project.health)}
           </span>
-          <span className="flex min-w-0 flex-col gap-1">
-            <span className="flex flex-wrap items-center gap-2">
-              <span className="truncate text-sm font-medium">
-                {project.name}
+        </span>
+        <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-3.5">
+          {resolveIcon(project.icon, "size-3.5") ?? (
+            <FolderIcon className="size-3.5" />
+          )}
+        </span>
+        {onProjectOpen ? (
+          <button
+            type="button"
+            className="min-w-0 flex-1 truncate rounded-sm text-left text-[13px] font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/30"
+            onClick={(event) => {
+              event.stopPropagation()
+              onProjectOpen(project)
+            }}
+          >
+            {project.name}
+          </button>
+        ) : (
+          <span className="min-w-0 flex-1 truncate text-[13px] font-medium">
+            {project.name}
+          </span>
+        )}
+        {projectLabels.length > 0 ? (
+          <span className="hidden shrink-0 items-center gap-1.5 md:flex">
+            {projectLabels.map((label) => (
+              <span
+                key={label.value}
+                className="flex h-5 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-1.5 text-xs text-muted-foreground"
+              >
+                <span
+                  className={`size-2 shrink-0 rounded-full ${labelDotClassName(label.color)}`}
+                  aria-hidden="true"
+                />
+                {label.label}
               </span>
-              <HealthBadge
-                health={project.health}
-                healthOptions={healthOptions}
-              />
-            </span>
-            <span className="line-clamp-2 text-xs text-muted-foreground md:line-clamp-1">
-              {project.summary}
-            </span>
+            ))}
           </span>
+        ) : null}
+        <span
+          className="hidden shrink-0 text-xs text-muted-foreground tabular-nums sm:inline"
+          aria-label={`${project.name} progress: ${completed} of ${total} issues`}
+        >
+          {percent}%
         </span>
-        <span className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 pl-10 md:justify-end md:pl-0">
-          <span className="flex items-center gap-2">
-            <Progress
-              value={percent}
-              aria-label={`${project.name} progress: ${completed} of ${total} issues`}
-              className="w-20"
-            />
-            <span className="w-8 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
-              {percent}%
-            </span>
+        {lead ? (
+          <PersonAvatar person={lead} className="size-5 shrink-0" />
+        ) : (
+          <span className="size-5 shrink-0" aria-hidden="true" />
+        )}
+        {targetDate ? (
+          <span className="hidden shrink-0 text-xs text-muted-foreground tabular-nums lg:inline">
+            {targetDate}
           </span>
-          {lead ? (
-            <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <PersonAvatar person={lead} className="size-5 shrink-0" />
-              <span className="max-w-24 truncate">{lead.name}</span>
-            </span>
-          ) : null}
-          {targetDate ? (
-            <span className="flex items-center gap-1 text-xs text-muted-foreground tabular-nums">
-              <CalendarIcon className="size-3.5" />
-              {targetDate}
-            </span>
-          ) : null}
-        </span>
-      </button>
+        ) : null}
+      </div>
     </li>
   )
 }

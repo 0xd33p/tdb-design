@@ -25,21 +25,31 @@ page without editing the block.
 `CreateIssueDialog`, `IssueDetailActivity` and `MarkdownEditor` components
 installed as registry dependencies. The block has two pages: `Project List` and
 `Project Detail`. On desktop, clicking the rail along the sidebar's right edge
-toggles it open or collapsed. The list groups projects by lifecycle status,
-filters by status, shows progress, health, lead and target date, and opens the
-detail page from a project row.
+toggles it open or collapsed.
 
-The `New project` action in the sidebar and the list toolbar opens a
-Linear-style project dialog for the name, summary, status, priority, health,
-lead, members, start and target dates, labels, dependencies, markdown
-description and milestones. The dialog reuses the issue editor conventions:
-hidden header for accessibility, inline borderless title and summary fields,
-property pills and a footer action. Markdown editors inside the dialog and the
-inline milestone editor do not render drag handles. The `+ Add` action in the
-Milestones section opens the Create milestone editor inline inside the project
-dialog, following the sub-issue editor pattern, to add a milestone name and
-optional description to the project draft. Creating a project adds it to the
-list and opens its detail page. The `Projects` breadcrumb returns to the list.
+The list mirrors `IssueList`: every visible lifecycle status renders a group
+with a collapse chevron, status icon, count and per-group add button; rows show
+the health icon, project icon, name, labels, progress, lead avatar and target
+date. Rows drag between statuses or reorder within a status, checkboxes select
+multiple projects with the floating selection bar to clear or delete them, and
+the toolbar combines a status select with the filter menu for status, lead and
+health. Empty groups read `No projects`. Each group's add button opens the
+create dialog with that status preselected. The `New project` action in the
+sidebar and list toolbar opens the dialog with the default status. The page
+accepts `onProjectsChange`, `onStatusChange`, `onSelectionChange`,
+`onDeleteProjects` and `onProjectOpen` callbacks.
+
+The dialog edits the name, summary, status, priority, health, lead, members,
+start and target dates, labels, dependencies, markdown description and
+milestones. It reuses the issue editor conventions: hidden header for
+accessibility, inline borderless title and summary fields, property pills and a
+footer action.
+Markdown editors inside the dialog and the inline milestone editor do not
+render drag handles. The `+ Add` action in the Milestones section opens the
+Create milestone editor inline inside the project dialog, following the
+sub-issue editor pattern, to add a milestone name and optional description to
+the project draft. Creating a project adds it to the list and opens its detail
+page. The `Projects` breadcrumb returns to the list.
 
 On the detail page, the name and markdown description are editable and the
 description editor renders block drag handles. Progress and milestone
