@@ -1,6 +1,11 @@
 "use client"
 
-import { LayoutGridIcon, ListIcon, SlidersHorizontalIcon } from "lucide-react"
+import {
+  ChartGanttIcon,
+  LayoutGridIcon,
+  ListIcon,
+  SlidersHorizontalIcon,
+} from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -11,26 +16,41 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-export type ListDisplay = "list" | "board"
+export type ListDisplay = "list" | "board" | "timeline"
 
-export type DisplayOptionsMenuProps = {
-  value: ListDisplay
-  onValueChange: (value: ListDisplay) => void
+export type DisplayOptionsMenuProps<T extends ListDisplay = ListDisplay> = {
+  value: T
+  onValueChange: (value: T) => void
+  layouts?: readonly T[]
   triggerLabel?: string
   listLabel?: string
   boardLabel?: string
+  timelineLabel?: string
 }
 
 const optionClassName =
   "h-8 gap-2 rounded-full px-3 text-sm font-medium text-muted-foreground data-checked:bg-muted data-checked:text-foreground focus:data-checked:bg-muted focus:data-checked:text-foreground [&_[data-slot=dropdown-menu-radio-item-indicator]]:hidden"
 
-export function DisplayOptionsMenu({
+export function DisplayOptionsMenu<T extends ListDisplay = ListDisplay>({
   value,
   onValueChange,
+  layouts,
   triggerLabel = "Display options",
   listLabel = "List",
   boardLabel = "Board",
-}: DisplayOptionsMenuProps) {
+  timelineLabel = "Timeline",
+}: DisplayOptionsMenuProps<T>) {
+  const visibleLayouts: readonly ListDisplay[] = layouts ?? ["list", "board"]
+  const options = [
+    { value: "list" as const, label: listLabel, icon: <ListIcon /> },
+    { value: "board" as const, label: boardLabel, icon: <LayoutGridIcon /> },
+    {
+      value: "timeline" as const,
+      label: timelineLabel,
+      icon: <ChartGanttIcon />,
+    },
+  ].filter((option) => visibleLayouts.includes(option.value))
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -54,28 +74,24 @@ export function DisplayOptionsMenu({
         <DropdownMenuRadioGroup
           value={value}
           onValueChange={(next) => {
-            if (next === "list" || next === "board") {
-              onValueChange(next)
+            const option = options.find((candidate) => candidate.value === next)
+            if (option) {
+              onValueChange(option.value as T)
             }
           }}
           className="flex items-center gap-1"
         >
-          <DropdownMenuRadioItem
-            value="list"
-            closeOnClick
-            className={optionClassName}
-          >
-            <ListIcon />
-            {listLabel}
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem
-            value="board"
-            closeOnClick
-            className={optionClassName}
-          >
-            <LayoutGridIcon />
-            {boardLabel}
-          </DropdownMenuRadioItem>
+          {options.map((option) => (
+            <DropdownMenuRadioItem
+              key={option.value}
+              value={option.value}
+              closeOnClick
+              className={optionClassName}
+            >
+              {option.icon}
+              {option.label}
+            </DropdownMenuRadioItem>
+          ))}
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

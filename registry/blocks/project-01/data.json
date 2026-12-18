@@ -361,7 +361,8 @@
         ],
         "subscribed": true,
         "createdBy": "maya-johnson",
-        "createdAt": "Jan 8"
+        "createdAt": "Jan 8",
+        "startDate": "2026-01-20"
       },
       {
         "id": "mobile-offline",
@@ -437,7 +438,8 @@
         "comments": [],
         "subscribed": true,
         "createdBy": "carlos-rodriguez",
-        "createdAt": "Jan 20"
+        "createdAt": "Jan 20",
+        "startDate": "2026-03-02"
       },
       {
         "id": "billing-usage-alerts",
@@ -554,7 +556,8 @@
         ],
         "subscribed": true,
         "createdBy": "emily-whalen",
-        "createdAt": "Feb 4"
+        "createdAt": "Feb 4",
+        "startDate": "2026-03-02"
       },
       {
         "id": "design-system-tokens",
@@ -653,7 +656,8 @@
         ],
         "subscribed": true,
         "createdBy": "luyen-bui",
-        "createdAt": "Dec 18"
+        "createdAt": "Dec 18",
+        "startDate": "2026-01-05"
       },
       {
         "id": "onboarding-checklist",
@@ -711,7 +715,8 @@
         "comments": [],
         "subscribed": true,
         "createdBy": "jamik-tashpulatov",
-        "createdAt": "Feb 2"
+        "createdAt": "Feb 2",
+        "startDate": "2026-04-20"
       }
     ]
   }

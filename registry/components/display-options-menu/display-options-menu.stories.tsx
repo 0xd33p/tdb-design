@@ -33,6 +33,25 @@ export const Default = meta.story({
   },
 })
 
+export const DefaultHidesTimeline = meta.story({
+  name: "Default hides timeline",
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    expect(
+      await screen.findByRole("menuitemradio", { name: "List" }),
+    ).toHaveAttribute("aria-checked", "true")
+    expect(screen.getByRole("menuitemradio", { name: "Board" })).toHaveAttribute(
+      "aria-checked",
+      "false",
+    )
+    expect(
+      screen.queryByRole("menuitemradio", { name: "Timeline" }),
+    ).toBeNull()
+  },
+})
+
 export const BoardSelected = meta.story({
   args: {
     value: "board",
@@ -52,6 +71,55 @@ export const BoardSelected = meta.story({
       expect(
         screen.queryByRole("menuitemradio", { name: "Board" }),
       ).toBeNull(),
+    )
+  },
+})
+
+export const TimelineOption = meta.story({
+  args: {
+    layouts: ["list", "board", "timeline"],
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    const listOption = await screen.findByRole("menuitemradio", {
+      name: "List",
+    })
+    expect(listOption).toHaveAttribute("aria-checked", "true")
+    expect(screen.getByRole("menuitemradio", { name: "Board" })).toHaveAttribute(
+      "aria-checked",
+      "false",
+    )
+    const timelineOption = screen.getByRole("menuitemradio", {
+      name: "Timeline",
+    })
+    expect(timelineOption).toHaveAttribute("aria-checked", "false")
+    await userEvent.click(timelineOption)
+    await expect(args.onValueChange).toHaveBeenCalledWith("timeline")
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("menuitemradio", { name: "Timeline" }),
+      ).toBeNull(),
+    )
+  },
+})
+
+export const TimelineSelected = meta.story({
+  args: {
+    value: "timeline",
+    layouts: ["list", "board", "timeline"],
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    expect(
+      await screen.findByRole("menuitemradio", { name: "Timeline" }),
+    ).toHaveAttribute("aria-checked", "true")
+    expect(screen.getByRole("menuitemradio", { name: "List" })).toHaveAttribute(
+      "aria-checked",
+      "false",
     )
   },
 })

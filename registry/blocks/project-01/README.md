@@ -39,15 +39,22 @@ multiple projects with the floating selection bar to clear or delete them, the
 search field beside the status select filters by project name or summary, and
 the toolbar combines that select with the filter menu for status, lead and
 health. The display options menu beside the filter switches the same filtered
-projects between the status list and a horizontal kanban board. Board columns
-share the status order with counts and add buttons, cards show health icon,
-project icon, name, summary, labels, progress, linked issue count, lead and
-target date, drag between columns or reorder within a column; board cards do
-not include selection checkboxes. Empty groups and columns read `No projects`. Each group's add
-button opens the create dialog with that status preselected. The `New project`
-action in the sidebar and list toolbar opens the dialog with the default status.
-The page accepts `onProjectsChange`, `onStatusChange`, `onSelectionChange`,
-`onDeleteProjects` and `onProjectOpen` callbacks.
+projects between the status list, a Gantt timeline and a horizontal kanban
+board. The timeline plots months across the top with a today marker when in
+range, draws project bars from start to target dates with progress fill and
+milestone markers, falls back to the earliest milestone or target date when
+start date is missing, and opens the project detail page from the name or bar.
+Projects without any dates read `No dates`, and a timeline with no matching
+projects reads `No projects`. The timeline has no selection checkboxes. Board
+columns share the status order with counts and add buttons, cards show health
+icon, project icon, name, summary, labels, progress, linked issue count, lead
+and target date, drag between columns or reorder within a column; board cards
+do not include selection checkboxes. Empty groups and columns read `No
+projects`. Each group's add button opens the create dialog with that status
+preselected. The `New project` action in the sidebar and list toolbar opens the
+dialog with the default status. The page accepts `onProjectsChange`,
+`onStatusChange`, `onSelectionChange`, `onDeleteProjects` and `onProjectOpen`
+callbacks.
 
 The dialog edits the name, summary, status, priority, health, lead, members,
 start and target dates, labels, dependencies, markdown description and

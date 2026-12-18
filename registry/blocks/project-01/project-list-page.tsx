@@ -21,6 +21,7 @@ import { ProjectBoard } from "./project-board"
 import { ProjectFilterMenu } from "./project-filter-menu"
 import { ProjectList } from "./project-list"
 import type { ProjectListLayout } from "./project-list-types"
+import { ProjectTimeline } from "./timeline/timeline"
 import type { Project } from "./schema"
 
 type ProjectListPageProps = {
@@ -141,6 +142,7 @@ export function ProjectListPage({
             <DisplayOptionsMenu
               value={listLayout}
               onValueChange={onListLayoutChange}
+              layouts={["list", "board", "timeline"]}
             />
           </div>
           <Button type="button" size="sm" onClick={onNewProject}>
@@ -161,6 +163,14 @@ export function ProjectListPage({
           onStatusChange={onStatusChange}
           onProjectOpen={onProjectOpen}
           onAddProject={onAddProject}
+        />
+      ) : listLayout === "timeline" ? (
+        <ProjectTimeline
+          projects={visibleProjects}
+          statuses={projectStatuses}
+          healthOptions={healthOptions}
+          people={people}
+          onProjectOpen={onProjectOpen}
         />
       ) : (
         <ProjectList

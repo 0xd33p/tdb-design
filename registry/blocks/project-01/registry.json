@@ -5,7 +5,7 @@
       "name": "project-01",
       "type": "registry:block",
       "title": "Project 01",
-      "description": "Application projects block with a project list or kanban board grouped by status and a project detail page composed from a sidebar, site header, display options menu, markdown description, progress, milestones, issue list, activity timeline and project properties.",
+      "description": "Application projects block with a project list, timeline or kanban board and a project detail page composed from a sidebar, site header, display options menu, markdown description, progress, milestones, issue list, activity timeline and project properties.",
       "categories": [
         "application",
         "project"
@@ -89,6 +89,26 @@
           "path": "project-list-types.ts",
           "type": "registry:component",
           "target": "@components/blocks/project-01/project-list-types.ts"
+        },
+        {
+          "path": "timeline/timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/timeline/timeline.tsx"
+        },
+        {
+          "path": "timeline/row.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/timeline/row.tsx"
+        },
+        {
+          "path": "timeline/grid.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/timeline/grid.tsx"
+        },
+        {
+          "path": "timeline/range.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/timeline/range.ts"
         },
         {
           "path": "project-filter-menu.tsx",

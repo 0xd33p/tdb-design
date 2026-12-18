@@ -13,7 +13,7 @@ registry/
   components/                      # reusable composite components
     app-sidebar/
     chart-area-interactive/
-    display-options-menu/          # List and Board display layout dropdown
+    display-options-menu/          # List, Board and Timeline display layout dropdown
     issue-detail/                  # issue detail page with markdown description and comments, vertical activity timeline, sub-issue editor and properties sidebar
     issue-filter-menu/             # header filter dropdown for issues
     issue-form/
@@ -60,10 +60,15 @@ registry/
       schema.ts
       icons.tsx
       README.md
-    project-01/                    # projects block with project list and project detail pages
+    project-01/                    # projects block with project list, timeline, board and detail pages
       project-01.tsx
       project-list-page.tsx
       project-row.tsx
+      timeline/
+        timeline.tsx
+        row.tsx
+        grid.tsx
+        range.ts
       project-detail-page.tsx
       project-properties.tsx
       project-milestones.tsx
@@ -175,8 +180,8 @@ create-issue dialog and shadcn UI dependencies:
 npx shadcn@latest add 0xd33p/tdb-design/issues-01
 ```
 
-Install the projects block with its project list and project detail pages,
-components, create-project dialog and shadcn UI dependencies:
+Install the projects block with its list, timeline and board views, project
+detail page, components, create-project dialog and shadcn UI dependencies:
 
 ```bash
 npx shadcn@latest add 0xd33p/tdb-design/project-01

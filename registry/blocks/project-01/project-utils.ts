@@ -95,14 +95,35 @@ export function parseProjectDate(value?: string | null) {
   if (!value) {
     return null
   }
-  const date = new Date(value)
+  const trimmed = value.trim()
+  const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed)
+  if (isoMatch) {
+    const year = Number(isoMatch[1])
+    const month = Number(isoMatch[2])
+    const day = Number(isoMatch[3])
+    const date = new Date(year, month - 1, day)
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month - 1 ||
+      date.getDate() !== day
+    ) {
+      return null
+    }
+    return date
+  }
+  const date = new Date(trimmed)
   return Number.isNaN(date.getTime()) ? null : date
 }
 
-export function formatProjectDate(date: Date) {
+export function formatProjectDate(
+  date: Date,
+  options: { year?: boolean; timeZone?: string } = {},
+) {
   return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "short",
+    ...(options.year ? { year: "numeric" } : {}),
+    ...(options.timeZone ? { timeZone: options.timeZone } : {}),
   }).format(date)
 }
 

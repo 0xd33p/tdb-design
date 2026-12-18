@@ -348,7 +348,15 @@ export const BoardView = meta.story({
     const boardOption = screen.getByRole("menuitemradio", { name: "Board" })
     expect(listOption).toHaveAttribute("aria-checked", "true")
     expect(boardOption).toHaveAttribute("aria-checked", "false")
+    expect(
+      screen.queryByRole("menuitemradio", { name: "Timeline" }),
+    ).toBeNull()
     await userEvent.click(boardOption)
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("menuitemradio", { name: "Board" }),
+      ).toBeNull(),
+    )
     await waitFor(() =>
       expect(
         document.querySelector('[data-slot="issue-board"]'),

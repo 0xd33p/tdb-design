@@ -301,6 +301,11 @@ export const BoardView = meta.story({
     await userEvent.click(boardOption)
     await waitFor(() =>
       expect(
+        screen.queryByRole("menuitemradio", { name: "Board" }),
+      ).toBeNull(),
+    )
+    await waitFor(() =>
+      expect(
         document.querySelector('[data-slot="project-board"]'),
       ).not.toBeNull(),
     )
@@ -328,6 +333,11 @@ export const BoardView = meta.story({
     ).toHaveAttribute("aria-checked", "true")
     await userEvent.click(
       await screen.findByRole("menuitemradio", { name: "List" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("menuitemradio", { name: "List" }),
+      ).toBeNull(),
     )
     await waitFor(() =>
       expect(document.querySelector('[data-slot="project-board"]')).toBeNull(),
