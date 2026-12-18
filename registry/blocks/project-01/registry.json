@@ -1,0 +1,114 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "project-01",
+      "type": "registry:block",
+      "title": "Project 01",
+      "description": "Application projects block with a project list grouped by status and a project detail page composed from a sidebar, site header, markdown description, progress, milestones, issue list, activity timeline and project properties.",
+      "categories": [
+        "application",
+        "project"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "zod"
+      ],
+      "registryDependencies": [
+        "badge",
+        "breadcrumb",
+        "button",
+        "calendar",
+        "dialog",
+        "input",
+        "label",
+        "progress",
+        "select",
+        "separator",
+        "sidebar",
+        "textarea",
+        "0xd33p/tdb-design/app-sidebar",
+        "0xd33p/tdb-design/create-issue-dialog",
+        "0xd33p/tdb-design/issue-detail",
+        "0xd33p/tdb-design/issue-list",
+        "0xd33p/tdb-design/issue-metadata",
+        "0xd33p/tdb-design/markdown-editor",
+        "0xd33p/tdb-design/person-avatar",
+        "0xd33p/tdb-design/site-header"
+      ],
+      "files": [
+        {
+          "path": "project-01.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-01.tsx"
+        },
+        {
+          "path": "project-list-page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-list-page.tsx"
+        },
+        {
+          "path": "project-row.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-row.tsx"
+        },
+        {
+          "path": "project-detail-page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-detail-page.tsx"
+        },
+        {
+          "path": "project-properties.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-properties.tsx"
+        },
+        {
+          "path": "project-milestones.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-milestones.tsx"
+        },
+        {
+          "path": "project-shared.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-shared.tsx"
+        },
+        {
+          "path": "create-project-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/create-project-dialog.tsx"
+        },
+        {
+          "path": "use-projects-state.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/use-projects-state.ts"
+        },
+        {
+          "path": "project-utils.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-utils.ts"
+        },
+        {
+          "path": "schema.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/schema.ts"
+        },
+        {
+          "path": "icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/icons.tsx"
+        },
+        {
+          "path": "data.json",
+          "type": "registry:file",
+          "target": "@components/blocks/project-01/data.json"
+        },
+        {
+          "path": "README.md",
+          "type": "registry:file",
+          "target": "@components/blocks/project-01/README.md"
+        }
+      ],
+      "docs": "Edit only data.json to change the projects page content. Keep components, schema and icons unchanged."
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import {
   CircleDashedIcon,
   CircleDotIcon,
   CircleIcon,
+  CirclePauseIcon,
   CircleXIcon,
   MinusIcon,
   SignalHighIcon,
@@ -20,8 +21,11 @@ export function StatusIcon({ value }: { value: string }) {
   if (value === "in-progress") {
     return <CircleDotIcon className="text-warning" />
   }
-  if (value === "done") {
+  if (value === "done" || value === "completed") {
     return <CircleCheckIcon className="text-success" />
+  }
+  if (value === "paused") {
+    return <CirclePauseIcon className="text-muted-foreground" />
   }
   if (value === "canceled") {
     return <CircleXIcon className="text-muted-foreground" />

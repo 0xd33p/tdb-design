@@ -1,0 +1,718 @@
+{
+  "brand": {
+    "name": "Acme Inc.",
+    "url": "#",
+    "icon": "command"
+  },
+  "user": {
+    "name": "Luyen Bui",
+    "email": "luyen@example.com",
+    "avatar": "/avatars/person-1.webp"
+  },
+  "userMenu": {
+    "items": [
+      {
+        "label": "Account",
+        "icon": "circle-user-round"
+      },
+      {
+        "label": "Billing",
+        "icon": "credit-card"
+      },
+      {
+        "label": "Notifications",
+        "icon": "bell"
+      },
+      {
+        "label": "Log out",
+        "icon": "log-out",
+        "separatorBefore": true
+      }
+    ]
+  },
+  "navMain": {
+    "createAction": {
+      "label": "New project",
+      "icon": "circle-plus"
+    },
+    "items": [
+      {
+        "title": "Inbox",
+        "url": "#inbox",
+        "icon": "mail"
+      },
+      {
+        "title": "My Issues",
+        "url": "#my-issues",
+        "icon": "circle-user-round"
+      },
+      {
+        "title": "Issues",
+        "url": "#issues",
+        "icon": "circle-dot"
+      },
+      {
+        "title": "Projects",
+        "url": "#projects",
+        "icon": "folder",
+        "isActive": true
+      },
+      {
+        "title": "Views",
+        "url": "#views",
+        "icon": "list"
+      }
+    ]
+  },
+  "navSecondary": {
+    "items": [
+      {
+        "title": "Settings",
+        "url": "#settings",
+        "icon": "settings-2"
+      },
+      {
+        "title": "Get Help",
+        "url": "#help",
+        "icon": "circle-help"
+      },
+      {
+        "title": "Search",
+        "url": "#search",
+        "icon": "search"
+      }
+    ]
+  },
+  "header": {
+    "title": "Projects"
+  },
+  "projectList": {
+    "projectStatuses": [
+      {
+        "value": "backlog",
+        "label": "Backlog"
+      },
+      {
+        "value": "planned",
+        "label": "Planned"
+      },
+      {
+        "value": "in-progress",
+        "label": "In Progress"
+      },
+      {
+        "value": "paused",
+        "label": "Paused"
+      },
+      {
+        "value": "completed",
+        "label": "Completed"
+      },
+      {
+        "value": "canceled",
+        "label": "Canceled"
+      }
+    ],
+    "healthOptions": [
+      {
+        "value": "on-track",
+        "label": "On track"
+      },
+      {
+        "value": "at-risk",
+        "label": "At risk"
+      },
+      {
+        "value": "off-track",
+        "label": "Off track"
+      }
+    ],
+    "issueStatuses": [
+      {
+        "value": "backlog",
+        "label": "Backlog"
+      },
+      {
+        "value": "todo",
+        "label": "Todo"
+      },
+      {
+        "value": "in-progress",
+        "label": "In Progress"
+      },
+      {
+        "value": "done",
+        "label": "Done"
+      },
+      {
+        "value": "canceled",
+        "label": "Canceled"
+      }
+    ],
+    "priorities": [
+      {
+        "value": "none",
+        "label": "No priority"
+      },
+      {
+        "value": "urgent",
+        "label": "Urgent"
+      },
+      {
+        "value": "high",
+        "label": "High"
+      },
+      {
+        "value": "medium",
+        "label": "Medium"
+      },
+      {
+        "value": "low",
+        "label": "Low"
+      }
+    ],
+    "labelOptions": [
+      {
+        "value": "feature",
+        "label": "Feature",
+        "group": "Frequently used",
+        "color": "accent"
+      },
+      {
+        "value": "bug",
+        "label": "Bug",
+        "group": "Workspace labels",
+        "color": "danger"
+      },
+      {
+        "value": "improvement",
+        "label": "Improvement",
+        "group": "Workspace labels",
+        "color": "muted"
+      }
+    ],
+    "people": [
+      {
+        "id": "luyen-bui",
+        "name": "Luyen Bui",
+        "avatarUrl": "/avatars/person-1.webp"
+      },
+      {
+        "id": "eddie-lake",
+        "name": "Eddie Lake",
+        "avatarUrl": "/avatars/person-2.webp"
+      },
+      {
+        "id": "jamik-tashpulatov",
+        "name": "Jamik Tashpulatov",
+        "avatarUrl": "/avatars/person-3.webp"
+      },
+      {
+        "id": "emily-whalen",
+        "name": "Emily Whalen",
+        "avatarUrl": "/avatars/person-4.webp"
+      },
+      {
+        "id": "maya-johnson",
+        "name": "Maya Johnson",
+        "avatarUrl": "/avatars/person-5.webp"
+      },
+      {
+        "id": "carlos-rodriguez",
+        "name": "Carlos Rodriguez",
+        "avatarUrl": "/avatars/person-6.webp"
+      },
+      {
+        "id": "sarah-chen",
+        "name": "Sarah Chen",
+        "avatarUrl": "/avatars/person-7.webp"
+      },
+      {
+        "id": "linear",
+        "name": "Linear",
+        "kind": "bot"
+      }
+    ],
+    "projects": [
+      {
+        "id": "orbit-analytics",
+        "name": "Orbit analytics redesign",
+        "icon": "layout-dashboard",
+        "summary": "Rebuild the analytics workspace around team dashboards and saved views.",
+        "status": "in-progress",
+        "priority": "high",
+        "health": "on-track",
+        "lead": "maya-johnson",
+        "targetDate": "2026-03-31",
+        "description": "## Overview\nGive every product team a shared view of activation, retention and revenue without exporting CSVs.\n\n## Goals\n- Ship configurable dashboard widgets\n- Cut time-to-insight for new teams below five minutes\n- Keep every chart on semantic theme tokens",
+        "milestones": [
+          {
+            "id": "dashboard-builder",
+            "name": "Dashboard builder",
+            "targetDate": "2026-02-15"
+          },
+          {
+            "id": "shared-views",
+            "name": "Shared views",
+            "targetDate": "2026-03-10"
+          }
+        ],
+        "issues": [
+          {
+            "id": "DIN-201",
+            "key": "DIN-201",
+            "title": "Design saved view toolbar",
+            "status": "done",
+            "priority": "high",
+            "assignee": "maya-johnson",
+            "labels": [
+              "feature"
+            ],
+            "dueDate": "Feb 6",
+            "milestone": "dashboard-builder"
+          },
+          {
+            "id": "DIN-202",
+            "key": "DIN-202",
+            "title": "Wire dashboard widget grid",
+            "status": "in-progress",
+            "priority": "high",
+            "assignee": "carlos-rodriguez",
+            "labels": [
+              "feature"
+            ],
+            "dueDate": "Feb 12",
+            "milestone": "dashboard-builder"
+          },
+          {
+            "id": "DIN-203",
+            "key": "DIN-203",
+            "title": "Add share link permissions",
+            "status": "todo",
+            "priority": "medium",
+            "assignee": "eddie-lake",
+            "labels": [
+              "feature"
+            ],
+            "dueDate": "Mar 4",
+            "milestone": "shared-views"
+          },
+          {
+            "id": "DIN-204",
+            "key": "DIN-204",
+            "title": "Fix chart resize flicker",
+            "status": "backlog",
+            "priority": "urgent",
+            "assignee": "emily-whalen",
+            "labels": [
+              "bug"
+            ],
+            "dueDate": "Feb 20",
+            "milestone": "dashboard-builder"
+          },
+          {
+            "id": "DIN-205",
+            "key": "DIN-205",
+            "title": "Polish empty analytics states",
+            "status": "done",
+            "priority": "low",
+            "assignee": "luyen-bui",
+            "labels": [
+              "improvement"
+            ],
+            "dueDate": "Feb 2",
+            "milestone": "dashboard-builder"
+          }
+        ],
+        "events": [
+          {
+            "id": "event-orbit-created",
+            "type": "created",
+            "actor": "maya-johnson",
+            "createdAt": "Jan 8"
+          },
+          {
+            "id": "event-orbit-priority",
+            "type": "priority",
+            "actor": "maya-johnson",
+            "priority": "high",
+            "createdAt": "Jan 9"
+          },
+          {
+            "id": "event-orbit-started",
+            "type": "status",
+            "actor": "maya-johnson",
+            "from": "planned",
+            "to": "in-progress",
+            "createdAt": "Jan 12"
+          }
+        ],
+        "comments": [
+          {
+            "id": "comment-orbit-1",
+            "author": "luyen-bui",
+            "body": "Shared views is the current focus for design review.",
+            "createdAt": "2d ago"
+          }
+        ],
+        "subscribed": true,
+        "createdBy": "maya-johnson",
+        "createdAt": "Jan 8"
+      },
+      {
+        "id": "mobile-offline",
+        "name": "Mobile offline mode",
+        "icon": "shield-check",
+        "summary": "Let field teams capture updates without a connection and sync cleanly later.",
+        "status": "planned",
+        "priority": "high",
+        "health": "at-risk",
+        "lead": "carlos-rodriguez",
+        "targetDate": "2026-04-18",
+        "description": "## Why\nField teams lose signal in warehouses and basements. Offline capture keeps work moving and resolves edits on reconnect.\n\n## Scope\n- Local draft queue\n- Conflict review sheet\n- Background sync indicator",
+        "milestones": [
+          {
+            "id": "offline-queue",
+            "name": "Offline queue",
+            "targetDate": "2026-04-02"
+          },
+          {
+            "id": "sync-conflicts",
+            "name": "Sync conflict handling",
+            "targetDate": "2026-04-15"
+          }
+        ],
+        "issues": [
+          {
+            "id": "DIN-301",
+            "key": "DIN-301",
+            "title": "Sketch offline draft state",
+            "status": "todo",
+            "priority": "medium",
+            "assignee": "sarah-chen",
+            "labels": [
+              "feature"
+            ],
+            "dueDate": "Mar 20",
+            "milestone": "offline-queue"
+          },
+          {
+            "id": "DIN-302",
+            "key": "DIN-302",
+            "title": "Define conflict resolution rules",
+            "status": "backlog",
+            "priority": "high",
+            "assignee": "carlos-rodriguez",
+            "labels": [
+              "feature"
+            ],
+            "dueDate": "Mar 27",
+            "milestone": "sync-conflicts"
+          },
+          {
+            "id": "DIN-303",
+            "key": "DIN-303",
+            "title": "Audit mobile storage limits",
+            "status": "backlog",
+            "priority": "low",
+            "assignee": "jamik-tashpulatov",
+            "labels": [
+              "improvement"
+            ],
+            "dueDate": "Mar 12",
+            "milestone": "offline-queue"
+          }
+        ],
+        "events": [
+          {
+            "id": "event-mobile-created",
+            "type": "created",
+            "actor": "carlos-rodriguez",
+            "createdAt": "Jan 20"
+          }
+        ],
+        "comments": [],
+        "subscribed": true,
+        "createdBy": "carlos-rodriguez",
+        "createdAt": "Jan 20"
+      },
+      {
+        "id": "billing-usage-alerts",
+        "name": "Billing usage alerts",
+        "icon": "sparkles",
+        "summary": "Notify workspace admins before they hit usage limits and offer a clear upgrade path.",
+        "status": "in-progress",
+        "priority": "medium",
+        "health": "at-risk",
+        "lead": "emily-whalen",
+        "targetDate": "2026-05-05",
+        "description": "## Summary\nHelp workspace admins understand usage before they reach a limit.\n\n## Success signals\n- Alert email opens above 40 percent\n- Upgrade link click-through above 12 percent\n- Fewer support requests about sudden limits",
+        "milestones": [
+          {
+            "id": "usage-thresholds",
+            "name": "Usage thresholds",
+            "targetDate": "2026-04-12"
+          },
+          {
+            "id": "admin-digest",
+            "name": "Admin digest",
+            "targetDate": "2026-04-28"
+          }
+        ],
+        "issues": [
+          {
+            "id": "DIN-401",
+            "key": "DIN-401",
+            "title": "Model usage threshold rules",
+            "status": "done",
+            "priority": "high",
+            "assignee": "emily-whalen",
+            "labels": [
+              "feature"
+            ],
+            "dueDate": "Mar 14",
+            "milestone": "usage-thresholds"
+          },
+          {
+            "id": "DIN-402",
+            "key": "DIN-402",
+            "title": "Send 80 percent alert email",
+            "status": "in-progress",
+            "priority": "high",
+            "assignee": "luyen-bui",
+            "labels": [
+              "feature"
+            ],
+            "dueDate": "Mar 28",
+            "milestone": "usage-thresholds"
+          },
+          {
+            "id": "DIN-403",
+            "key": "DIN-403",
+            "title": "Build weekly admin digest",
+            "status": "todo",
+            "priority": "medium",
+            "assignee": "maya-johnson",
+            "labels": [
+              "feature"
+            ],
+            "dueDate": "Apr 18",
+            "milestone": "admin-digest"
+          },
+          {
+            "id": "DIN-404",
+            "key": "DIN-404",
+            "title": "Add upgrade link tracking",
+            "status": "backlog",
+            "priority": "low",
+            "assignee": "eddie-lake",
+            "labels": [
+              "improvement"
+            ],
+            "dueDate": "Apr 22",
+            "milestone": "admin-digest"
+          },
+          {
+            "id": "DIN-405",
+            "key": "DIN-405",
+            "title": "Cancel unused alert experiment",
+            "status": "canceled",
+            "priority": "low",
+            "assignee": "jamik-tashpulatov",
+            "labels": [
+              "improvement"
+            ],
+            "dueDate": "Feb 28",
+            "milestone": null
+          }
+        ],
+        "events": [
+          {
+            "id": "event-billing-created",
+            "type": "created",
+            "actor": "emily-whalen",
+            "createdAt": "Feb 4"
+          },
+          {
+            "id": "event-billing-started",
+            "type": "status",
+            "actor": "emily-whalen",
+            "from": "planned",
+            "to": "in-progress",
+            "createdAt": "Feb 9"
+          }
+        ],
+        "comments": [
+          {
+            "id": "comment-billing-1",
+            "author": "emily-whalen",
+            "body": "Threshold email copy is ready for a final review.",
+            "createdAt": "1d ago"
+          }
+        ],
+        "subscribed": true,
+        "createdBy": "emily-whalen",
+        "createdAt": "Feb 4"
+      },
+      {
+        "id": "design-system-tokens",
+        "name": "Design system tokens",
+        "icon": "layers",
+        "summary": "Unify light and dark tokens across every dashboard and issue surface.",
+        "status": "completed",
+        "priority": "medium",
+        "health": "on-track",
+        "lead": "luyen-bui",
+        "targetDate": "2026-01-30",
+        "description": "## Outcome\nEvery dashboard, issue and project surface now reads from the same semantic token set.\n\n## Notes\n- Removed hardcoded chart palettes\n- Added semantic danger and success tokens\n- Verified contrast in light and dark themes",
+        "milestones": [
+          {
+            "id": "token-audit",
+            "name": "Token audit",
+            "targetDate": "2026-01-15"
+          },
+          {
+            "id": "component-rollout",
+            "name": "Component rollout",
+            "targetDate": "2026-01-28"
+          }
+        ],
+        "issues": [
+          {
+            "id": "DIN-501",
+            "key": "DIN-501",
+            "title": "Audit hardcoded chart colors",
+            "status": "done",
+            "priority": "high",
+            "assignee": "luyen-bui",
+            "labels": [
+              "improvement"
+            ],
+            "dueDate": "Jan 9",
+            "milestone": "token-audit"
+          },
+          {
+            "id": "DIN-502",
+            "key": "DIN-502",
+            "title": "Map Mermaid series tokens",
+            "status": "done",
+            "priority": "medium",
+            "assignee": "luyen-bui",
+            "labels": [
+              "improvement"
+            ],
+            "dueDate": "Jan 14",
+            "milestone": "token-audit"
+          },
+          {
+            "id": "DIN-503",
+            "key": "DIN-503",
+            "title": "Verify dashboard contrast",
+            "status": "done",
+            "priority": "medium",
+            "assignee": "sarah-chen",
+            "labels": [
+              "bug"
+            ],
+            "dueDate": "Jan 24",
+            "milestone": "component-rollout"
+          }
+        ],
+        "events": [
+          {
+            "id": "event-tokens-created",
+            "type": "created",
+            "actor": "luyen-bui",
+            "createdAt": "Dec 18"
+          },
+          {
+            "id": "event-tokens-started",
+            "type": "status",
+            "actor": "luyen-bui",
+            "from": "planned",
+            "to": "in-progress",
+            "createdAt": "Jan 2"
+          },
+          {
+            "id": "event-tokens-completed",
+            "type": "status",
+            "actor": "luyen-bui",
+            "from": "in-progress",
+            "to": "completed",
+            "createdAt": "Jan 28"
+          }
+        ],
+        "comments": [
+          {
+            "id": "comment-tokens-1",
+            "author": "maya-johnson",
+            "body": "All dashboard and issue surfaces now follow the semantic token set.",
+            "createdAt": "Jan 28"
+          }
+        ],
+        "subscribed": true,
+        "createdBy": "luyen-bui",
+        "createdAt": "Dec 18"
+      },
+      {
+        "id": "onboarding-checklist",
+        "name": "Onboarding checklist refresh",
+        "icon": "rocket",
+        "summary": "Rework the first-run checklist around workspace setup and the first tracked issue.",
+        "status": "backlog",
+        "priority": "low",
+        "health": "on-track",
+        "lead": "jamik-tashpulatov",
+        "targetDate": "2026-06-01",
+        "description": "## Intent\nMake the first session useful before asking a new team to configure advanced settings.\n\n## Open questions\n- Which setup step predicts retention best?\n- Should the checklist follow workspace templates?",
+        "milestones": [
+          {
+            "id": "checklist-copy",
+            "name": "Checklist copy",
+            "targetDate": "2026-05-20"
+          }
+        ],
+        "issues": [
+          {
+            "id": "DIN-601",
+            "key": "DIN-601",
+            "title": "Interview new workspace owners",
+            "status": "backlog",
+            "priority": "low",
+            "assignee": "jamik-tashpulatov",
+            "labels": [
+              "improvement"
+            ],
+            "dueDate": "May 8",
+            "milestone": "checklist-copy"
+          },
+          {
+            "id": "DIN-602",
+            "key": "DIN-602",
+            "title": "Draft revised setup steps",
+            "status": "todo",
+            "priority": "low",
+            "assignee": "luyen-bui",
+            "labels": [
+              "improvement"
+            ],
+            "dueDate": "May 20",
+            "milestone": "checklist-copy"
+          }
+        ],
+        "events": [
+          {
+            "id": "event-onboarding-created",
+            "type": "created",
+            "actor": "jamik-tashpulatov",
+            "createdAt": "Feb 2"
+          }
+        ],
+        "comments": [],
+        "subscribed": true,
+        "createdBy": "jamik-tashpulatov",
+        "createdAt": "Feb 2"
+      }
+    ]
+  }
+}

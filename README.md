@@ -59,6 +59,18 @@ registry/
       schema.ts
       icons.tsx
       README.md
+    project-01/                    # projects block with project list and project detail pages
+      project-01.tsx
+      project-list-page.tsx
+      project-row.tsx
+      project-detail-page.tsx
+      project-properties.tsx
+      project-milestones.tsx
+      project-utils.ts
+      data.json
+      schema.ts
+      icons.tsx
+      README.md
   themes/
     taupe/                         # installable theme tokens
       registry.json
@@ -86,6 +98,8 @@ Block > Application > Data Table > Default
 Block > Application > Dashboard > Dashboard 01
 Block > Application > Issues > Issue Detail
 Block > Application > Issues > Issue List
+Block > Application > Projects > Project List
+Block > Application > Projects > Project Detail
 ```
 
 The Storybook toolbar also provides Mobile (390×844), Tablet (768×1024) and
@@ -152,6 +166,13 @@ create-issue dialog and shadcn UI dependencies:
 npx shadcn@latest add 0xd33p/tdb-design/issues-01
 ```
 
+Install the projects block with its project list and project detail pages,
+components, create-project dialog and shadcn UI dependencies:
+
+```bash
+npx shadcn@latest add 0xd33p/tdb-design/project-01
+```
+
 Install the dashboard page with its components and shadcn UI dependencies:
 
 ```bash
@@ -198,7 +219,8 @@ export function DashboardRoute() {
 }
 ```
 
-Edit only `src/components/blocks/issues-01/data.json` or
+Edit only `src/components/blocks/issues-01/data.json`,
+`src/components/blocks/project-01/data.json` or
 `src/components/blocks/dashboard-01/data.json` to customize each page. Keep
 `components/`, `schema.ts` and `icons.tsx` unchanged.
 
