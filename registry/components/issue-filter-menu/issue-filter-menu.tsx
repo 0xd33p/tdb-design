@@ -108,7 +108,7 @@ export function IssueFilterMenu({
           <Button
             type="button"
             variant="ghost"
-            size="icon-sm"
+            size="icon"
             aria-label="Filter issues"
             data-active={hasActiveFilters}
             className="text-muted-foreground data-[active=true]:bg-muted data-[active=true]:text-foreground"

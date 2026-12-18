@@ -10,7 +10,6 @@ import {
   LayoutDashboardIcon,
   ListIcon,
   LogOutIcon,
-  MailIcon,
   SearchIcon,
   Settings2Icon,
 } from "lucide-react"
@@ -27,7 +26,6 @@ export const icons = {
   "layout-dashboard": LayoutDashboardIcon,
   list: ListIcon,
   "log-out": LogOutIcon,
-  mail: MailIcon,
   search: SearchIcon,
   "settings-2": Settings2Icon,
 } as const

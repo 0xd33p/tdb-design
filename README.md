@@ -61,6 +61,15 @@ registry/
       schema.ts
       icons.tsx
       README.md
+    notification-01/               # notification inbox with mentions, comments and status updates
+      notification-01.tsx
+      notification-list-page.tsx
+      notification-group.tsx
+      notification-row.tsx
+      data.json
+      schema.ts
+      icons.tsx
+      README.md
     project-01/                    # projects block with project list, timeline, board and detail pages
       project-01.tsx
       project-list-page.tsx
@@ -105,17 +114,21 @@ Block > Application > Data Table > Default
 Block > Application > Dashboard > Dashboard 01
 Block > Application > Issues > Issue Detail
 Block > Application > Issues > Issue List
+Block > Application > Notification > Notification List
 Block > Application > Projects > Project List
 Block > Application > Projects > Project Detail
 ```
 
-The Dashboard 01, Issues 01 and Project 01 blocks share the same workspace
-sidebar style: brand, user account, search, navigation links for Dashboard,
-Inbox, My Issues, Issues, Projects and Views with the current page active, and
-Settings, Get Help and Search in the secondary group. In Storybook, the
-Dashboard, Issues and Projects sidebar links open the matching existing block
-stories so the three pages can be clicked back and forth with the same sidebar
-menu. The three blocks share `WorkspaceLayout`, which locks the sidebar inset to
+The Dashboard 01, Issues 01, Notification 01 and Project 01 blocks share the same
+workspace sidebar style: brand, user account, search, navigation links for
+Dashboard, Notification, My Issues and Views, plus a flat Work group with Issues
+and Projects links, with the current page active, a page action button on the
+right of the header, and Settings, Get Help and Search in the secondary group.
+The Notification link carries an optional unread count badge; Notification 01
+derives it from unread items and updates or hides it as notifications are read.
+In Storybook, the Dashboard, Notification, Issues and Projects sidebar links
+open the matching existing block stories so the four pages can be clicked back
+and forth with the same sidebar menu. The four blocks share `WorkspaceLayout`, which locks the sidebar inset to
 the viewport height on tablet and desktop with a fixed site header and a
 vertically scrolling content area; horizontal scrolling stays inside boards,
 timelines and tables. On mobile the page scrolls normally.
@@ -191,6 +204,13 @@ detail page, components, create-project dialog and shadcn UI dependencies:
 npx shadcn@latest add 0xd33p/tdb-design/project-01
 ```
 
+Install the notifications block with its grouped inbox, filters, search and
+empty states:
+
+```bash
+npx shadcn@latest add 0xd33p/tdb-design/notification-01
+```
+
 Install the dashboard page with its components and shadcn UI dependencies:
 
 ```bash
@@ -238,7 +258,8 @@ export function DashboardRoute() {
 ```
 
 Edit only `src/components/blocks/issues-01/data.json`,
-`src/components/blocks/project-01/data.json` or
+`src/components/blocks/project-01/data.json`,
+`src/components/blocks/notification-01/data.json` or
 `src/components/blocks/dashboard-01/data.json` to customize each page. Keep
 `components/`, `schema.ts` and `icons.tsx` unchanged.
 

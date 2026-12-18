@@ -1,5 +1,6 @@
 "use client"
 
+import { Button } from "@/components/ui/button"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
 import { ChartAreaInteractive } from "@/registry/components/chart-area-interactive/chart-area-interactive"
 import { SectionCards } from "@/registry/components/section-cards/section-cards"
@@ -22,10 +23,14 @@ export type Dashboard01Props = {
 
 export function Dashboard01({ data = defaultData }: Dashboard01Props) {
   const navMain = {
-    createAction: data.navMain.createAction
-      ? withIcon(data.navMain.createAction)
-      : undefined,
     items: data.navMain.items.map((item) => withIcon(item)),
+  }
+  const headerAction = data.header.action
+    ? withIcon(data.header.action)
+    : undefined
+  const navWork = {
+    ...data.navWork,
+    items: data.navWork.items.map((item) => withIcon(item)),
   }
   const navSecondary = {
     items: data.navSecondary.items.map((item) => withIcon(item)),
@@ -42,13 +47,26 @@ export function Dashboard01({ data = defaultData }: Dashboard01Props) {
             icon: resolveIcon(data.brand.icon, "size-5!"),
           }}
           navMain={navMain}
+          navWork={navWork}
           navSecondary={navSecondary}
           user={data.user}
           userMenu={userMenu}
           rail
         />
       }
-      header={<SiteHeader title={data.header.title} />}
+      header={
+        <SiteHeader
+          title={data.header.title}
+          actions={
+            headerAction ? (
+              <Button type="button" size="sm">
+                {headerAction.icon}
+                {headerAction.label}
+              </Button>
+            ) : undefined
+          }
+        />
+      }
     >
       <div className="@container/main flex flex-1 flex-col gap-2">
         <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">

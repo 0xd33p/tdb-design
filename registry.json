@@ -31,6 +31,7 @@
     "registry/blocks/dashboard-01/registry.json",
     "registry/blocks/data-table/registry.json",
     "registry/blocks/issues-01/registry.json",
+    "registry/blocks/notification-01/registry.json",
     "registry/blocks/project-01/registry.json",
     "registry/themes/taupe/registry.json"
   ]

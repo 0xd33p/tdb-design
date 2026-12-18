@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react"
+import { CirclePlusIcon } from "lucide-react"
 import { expect } from "storybook/test"
 
+import { Button } from "@/components/ui/button"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -37,6 +39,24 @@ export const Default = meta.story({
     expect(canvas.queryByRole("separator")).toBeNull()
     await userEvent.click(canvas.getByRole("button", { name: "Toggle Sidebar" }))
     expect(document.cookie).toContain("sidebar_state=false")
+  },
+})
+
+export const HeaderAction = meta.story({
+  name: "With action",
+  args: {
+    title: "Issues",
+    actions: (
+      <Button type="button" size="sm">
+        <CirclePlusIcon />
+        New issue
+      </Button>
+    ),
+  },
+  play: async ({ canvas }) => {
+    const action = canvas.getByRole("button", { name: "New issue" })
+    expect(action).toBeVisible()
+    expect(action.closest("header")).not.toBeNull()
   },
 })
 

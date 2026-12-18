@@ -9,9 +9,10 @@ const navMainItemSchema = z.object({
   url: z.string(),
   icon: iconSchema.optional(),
   isActive: z.boolean().optional(),
+  badge: z.number().int().nonnegative().optional(),
 })
 
-const navMainActionSchema = z.object({
+const headerActionSchema = z.object({
   label: z.string(),
   icon: iconSchema.optional(),
 })
@@ -146,7 +147,10 @@ export const project01DataSchema = z.object({
     items: z.array(navUserMenuItemSchema),
   }),
   navMain: z.object({
-    createAction: navMainActionSchema.optional(),
+    items: z.array(navMainItemSchema),
+  }),
+  navWork: z.object({
+    label: z.string().optional(),
     items: z.array(navMainItemSchema),
   }),
   navSecondary: z.object({
@@ -154,6 +158,7 @@ export const project01DataSchema = z.object({
   }),
   header: z.object({
     title: z.string(),
+    action: headerActionSchema.optional(),
   }),
   projectList: projectListSchema,
 })

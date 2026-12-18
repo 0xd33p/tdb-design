@@ -31,10 +31,6 @@
     ]
   },
   "navMain": {
-    "createAction": {
-      "label": "New issue",
-      "icon": "circle-plus"
-    },
     "items": [
       {
         "title": "Dashboard",
@@ -42,15 +38,26 @@
         "icon": "layout-dashboard"
       },
       {
-        "title": "Inbox",
-        "url": "#inbox",
-        "icon": "mail"
+        "title": "Notification",
+        "url": "#notification",
+        "icon": "bell",
+        "badge": 4
       },
       {
         "title": "My Issues",
         "url": "#my-issues",
         "icon": "circle-user-round"
       },
+      {
+        "title": "Views",
+        "url": "#views",
+        "icon": "list"
+      }
+    ]
+  },
+  "navWork": {
+    "label": "Work",
+    "items": [
       {
         "title": "Issues",
         "url": "#issues",
@@ -61,11 +68,6 @@
         "title": "Projects",
         "url": "#projects",
         "icon": "folder"
-      },
-      {
-        "title": "Views",
-        "url": "#views",
-        "icon": "list"
       }
     ]
   },
@@ -89,7 +91,11 @@
     ]
   },
   "header": {
-    "title": "Issues"
+    "title": "Issues",
+    "action": {
+      "label": "New issue",
+      "icon": "circle-plus"
+    }
   },
   "issueList": {
     "statuses": [

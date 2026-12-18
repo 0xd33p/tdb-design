@@ -3,7 +3,6 @@ import {
   BellIcon,
   ChartBarIcon,
   CircleHelpIcon,
-  CirclePlusIcon,
   CircleUserRoundIcon,
   CommandIcon,
   CreditCardIcon,
@@ -15,7 +14,6 @@ import {
   LayoutDashboardIcon,
   ListIcon,
   LogOutIcon,
-  MailIcon,
   SearchIcon,
   Settings2Icon,
   ShareIcon,
@@ -38,14 +36,19 @@ const teams = [
 ]
 
 const navMain = {
-  createAction: { label: "Quick Create", icon: <CirclePlusIcon /> },
-  secondaryAction: { label: "Inbox", icon: <MailIcon /> },
   items: [
     { title: "Dashboard", url: "#dashboard", icon: <LayoutDashboardIcon /> },
     { title: "Lifecycle", url: "#lifecycle", icon: <ListIcon /> },
     { title: "Analytics", url: "#analytics", icon: <ChartBarIcon /> },
-    { title: "Projects", url: "#projects", icon: <FolderIcon /> },
     { title: "Team", url: "#team", icon: <UsersIcon /> },
+  ],
+}
+
+const navWork = {
+  label: "Work",
+  items: [
+    { title: "Issues", url: "#issues", icon: <ListIcon /> },
+    { title: "Projects", url: "#projects", icon: <FolderIcon /> },
   ],
 }
 
@@ -105,12 +108,16 @@ export const Default = meta.story({
   args: {
     brand: { name: "Acme Inc.", url: "#", icon: <CommandIcon className="size-5!" /> },
     navMain,
+    navWork,
     navDocuments,
     navSecondary,
     user,
     userMenu,
   },
   play: async ({ canvas, userEvent }) => {
+    expect(canvas.getByText("Work")).toBeVisible()
+    expect(canvas.getByRole("link", { name: "Issues" })).toBeVisible()
+    expect(canvas.getByRole("link", { name: "Projects" })).toBeVisible()
     const search = canvas.getByRole("textbox", { name: "Search workspace" })
     await expect(
       canvas.queryByRole("button", { name: "Clear search" }),

@@ -1,4 +1,4 @@
-import { ChartBarIcon, LayoutDashboardIcon, ListIcon } from "lucide-react"
+import { BellIcon, ChartBarIcon, LayoutDashboardIcon, ListIcon } from "lucide-react"
 import { expect } from "storybook/test"
 
 import { SidebarProvider } from "@/components/ui/sidebar"
@@ -17,6 +17,34 @@ const meta = preview.meta({
       </SidebarProvider>
     ),
   ],
+})
+
+export const UnreadBadge = meta.story({
+  name: "With unread badge",
+  args: {
+    label: "Workspace",
+    items: [
+      {
+        title: "Notification",
+        url: "#notification",
+        icon: <BellIcon />,
+        isActive: true,
+        badge: 4,
+      },
+      { title: "Lifecycle", url: "#lifecycle", icon: <ListIcon />, badge: 0 },
+      { title: "Analytics", url: "#analytics", icon: <ChartBarIcon /> },
+    ],
+  },
+  play: async ({ canvas }) => {
+    const notification = canvas.getByRole("link", { name: "Notification" })
+    expect(notification).toHaveAttribute("data-active")
+    expect(
+      notification
+        .closest("li")
+        ?.querySelector('[data-slot="sidebar-menu-badge"]'),
+    ).toHaveTextContent("4")
+    expect(canvas.queryByText("0")).toBeNull()
+  },
 })
 
 export const Default = meta.story({

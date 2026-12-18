@@ -1,5 +1,6 @@
 "use client"
 
+import { Button } from "@/components/ui/button"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -85,10 +86,14 @@ export function Issues01({
     onIssueOpen,
   })
   const navMain = {
-    createAction: data.navMain.createAction
-      ? withIcon(data.navMain.createAction)
-      : undefined,
     items: data.navMain.items.map((item) => withIcon(item)),
+  }
+  const headerAction = data.header.action
+    ? withIcon(data.header.action)
+    : undefined
+  const navWork = {
+    ...data.navWork,
+    items: data.navWork.items.map((item) => withIcon(item)),
   }
   const navSecondary = {
     items: data.navSecondary.items.map((item) => withIcon(item)),
@@ -105,6 +110,7 @@ export function Issues01({
             icon: resolveIcon(data.brand.icon, "size-5!"),
           }}
           navMain={navMain}
+          navWork={navWork}
           navSecondary={navSecondary}
           user={data.user}
           userMenu={userMenu}
@@ -114,6 +120,20 @@ export function Issues01({
       header={
         <SiteHeader
           title={showingDetail ? undefined : data.header.title}
+          actions={
+            headerAction ? (
+              <Button
+                type="button"
+                size="sm"
+                onClick={() =>
+                  setCreateStatus(issueList.statuses[0]?.value ?? "backlog")
+                }
+              >
+                {headerAction.icon}
+                {headerAction.label}
+              </Button>
+            ) : undefined
+          }
           breadcrumb={
             showingDetail && selectedIssue ? (
               <Breadcrumb>

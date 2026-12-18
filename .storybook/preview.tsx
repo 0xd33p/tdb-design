@@ -11,6 +11,7 @@ import '../src/index.css'
 
 const workspaceStoryByHref: Record<string, string> = {
   '#dashboard': 'block-application-dashboard--dashboard-01-page',
+  '#notification': 'block-application-notification--notification-list',
   '#issues': 'block-application-issues--issue-list',
   '#projects': 'block-application-projects--project-list',
 }

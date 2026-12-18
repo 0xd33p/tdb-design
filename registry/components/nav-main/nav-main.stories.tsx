@@ -1,11 +1,11 @@
 import {
+  BellIcon,
   BotIcon,
   ChartBarIcon,
   CirclePlusIcon,
   FolderIcon,
   LayoutDashboardIcon,
   ListIcon,
-  MailIcon,
   SquareTerminalIcon,
   UsersIcon,
 } from "lucide-react"
@@ -38,7 +38,7 @@ export const Default = meta.story({
       icon: <CirclePlusIcon />,
       onClick: createClick,
     },
-    secondaryAction: { label: "Inbox", icon: <MailIcon /> },
+    secondaryAction: { label: "Notification", icon: <BellIcon /> },
     items: [
       { title: "Dashboard", url: "#dashboard", icon: <LayoutDashboardIcon /> },
       { title: "Lifecycle", url: "#lifecycle", icon: <ListIcon /> },

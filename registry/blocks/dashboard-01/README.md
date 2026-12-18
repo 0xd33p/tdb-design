@@ -6,8 +6,9 @@ icons are fixed so the page keeps the design system tokens of the host project.
 `data.json` contains:
 
 - `brand`, `user`, `userMenu`: sidebar identity and account menu
-- `navMain`, `navSecondary`: sidebar navigation and actions
-- `header`: page header title
+- `navMain`, `navWork`, `navSecondary`: sidebar navigation, flat Work links and
+  actions
+- `header`: page header title and right-side action button
 - `cards`: summary cards
 - `chart`: chart title, series, ranges and data points
 - `table`: columns, rows, views, actions, labels and detail drawer

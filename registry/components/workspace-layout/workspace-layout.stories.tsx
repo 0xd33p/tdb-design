@@ -9,6 +9,7 @@ import {
 } from "lucide-react"
 import { expect } from "storybook/test"
 
+import { Button } from "@/components/ui/button"
 import preview from "../../../.storybook/preview"
 import {
   expectWorkspaceInternalScroll,
@@ -37,7 +38,6 @@ function sidebar() {
         icon: <LayoutDashboardIcon className="size-5!" />,
       }}
       navMain={{
-        createAction: { label: "New issue", icon: <CirclePlusIcon /> },
         items: [
           {
             title: "Dashboard",
@@ -113,7 +113,17 @@ function workspace(content: ReactNode = longContent()) {
   return (
     <WorkspaceLayout
       sidebar={sidebar()}
-      header={<SiteHeader title="Workspace" />}
+      header={
+        <SiteHeader
+          title="Workspace"
+          actions={
+            <Button type="button" size="sm">
+              <CirclePlusIcon />
+              New issue
+            </Button>
+          }
+        />
+      }
     >
       {content}
     </WorkspaceLayout>

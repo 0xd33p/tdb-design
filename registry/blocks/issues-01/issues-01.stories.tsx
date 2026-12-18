@@ -6,6 +6,7 @@ import {
   findWorkspaceScrollViewport,
 } from "../../../.storybook/workspace-layout"
 import { dragWithMouse } from "../../../.storybook/pointer-drag"
+import { expectToolbarControlHeights } from "../../../.storybook/toolbar"
 import { Issues01 } from "./issues-01"
 
 const meta = preview.meta({
@@ -23,6 +24,18 @@ export const IssueList = meta.story({
     expect(
       canvas.getByRole("heading", { name: "Issues", level: 1 }),
     ).toBeVisible()
+    const searchControl = window.matchMedia("(max-width: 767px)").matches
+      ? canvas.getByRole("button", { name: "Search issues" })
+      : canvas.getByRole("textbox", { name: "Search issues" })
+    expectToolbarControlHeights([
+      canvas.getByRole("combobox", { name: "Filter issues by status" }),
+      searchControl.closest('[data-slot="input-group"]'),
+      canvas.getByRole("button", { name: "Filter issues" }),
+      canvas.getByRole("button", { name: "Display options" }),
+    ])
+    const createIssue = canvas.getByRole("button", { name: "New issue" })
+    expect(createIssue.closest("header")).not.toBeNull()
+    expect(canvas.getAllByRole("button", { name: "New issue" })).toHaveLength(1)
     if (!window.matchMedia("(max-width: 767px)").matches) {
       expectWorkspaceViewportLocked()
       const sidebar = document.querySelector(
@@ -245,6 +258,41 @@ export const CreateIssue = meta.story({
     expect(
       canvas.getByRole("combobox", { name: "Filter issues by status" }),
     ).toHaveTextContent("All issues")
+  },
+})
+
+export const CreateIssueFromHeader = meta.story({
+  name: "Create issue from header",
+  render: () => <Issues01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "New issue" }),
+    )
+    await waitFor(() => {
+      expect(
+        screen.getByRole("dialog", { name: "Create issue" }),
+      ).toBeVisible()
+    })
+    expect(
+      screen.getByRole("button", { name: "Backlog", expanded: false }),
+    ).toBeVisible()
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Issue title" }),
+      "Create issue from header",
+    )
+    await userEvent.click(
+      screen.getByRole("button", { name: "Create Issue" }),
+    )
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("dialog", { name: "Create issue" }),
+      ).toBeNull()
+    })
+    await waitFor(() => {
+      expect(
+        canvas.getByRole("region", { name: "Backlog" }),
+      ).toHaveTextContent("Create issue from header")
+    })
   },
 })
 

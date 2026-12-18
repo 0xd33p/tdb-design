@@ -1,0 +1,72 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "notification-01",
+      "type": "registry:block",
+      "title": "Notification 01",
+      "description": "Application notifications block with a grouped inbox for mentions, comments, assignments and status updates, a filter select, search field, collapsible date groups, mark all read action and empty states.",
+      "categories": [
+        "application",
+        "notification"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "zod"
+      ],
+      "registryDependencies": [
+        "button",
+        "empty",
+        "select",
+        "0xd33p/tdb-design/app-sidebar",
+        "0xd33p/tdb-design/person-avatar",
+        "0xd33p/tdb-design/search-input",
+        "0xd33p/tdb-design/site-header",
+        "0xd33p/tdb-design/workspace-layout"
+      ],
+      "files": [
+        {
+          "path": "notification-01.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/notification-01/notification-01.tsx"
+        },
+        {
+          "path": "notification-list-page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/notification-01/notification-list-page.tsx"
+        },
+        {
+          "path": "notification-group.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/notification-01/notification-group.tsx"
+        },
+        {
+          "path": "notification-row.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/notification-01/notification-row.tsx"
+        },
+        {
+          "path": "schema.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/notification-01/schema.ts"
+        },
+        {
+          "path": "icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/notification-01/icons.tsx"
+        },
+        {
+          "path": "data.json",
+          "type": "registry:file",
+          "target": "@components/blocks/notification-01/data.json"
+        },
+        {
+          "path": "README.md",
+          "type": "registry:file",
+          "target": "@components/blocks/notification-01/README.md"
+        }
+      ],
+      "docs": "Edit only data.json to change the notification page content. Keep components, schema and icons unchanged."
+    }
+  ]
+}

@@ -122,7 +122,7 @@ export function ProjectFilterMenu({
           <Button
             type="button"
             variant="ghost"
-            size="icon-sm"
+            size="icon"
             aria-label="Filter projects"
             data-active={hasActiveFilters}
             className="text-muted-foreground data-[active=true]:bg-muted data-[active=true]:text-foreground"

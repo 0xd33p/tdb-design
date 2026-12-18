@@ -1,8 +1,5 @@
 "use client"
 
-import { PlusIcon } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
 import {
   Select,
   SelectContent,
@@ -48,7 +45,6 @@ type ProjectListPageProps = {
   onAddProject: (status: string) => void
   onSelectionChange?: (selectedIds: string[]) => void
   onDeleteProjects?: (projects: Project[]) => void
-  onNewProject: () => void
 }
 
 export function ProjectListPage({
@@ -75,7 +71,6 @@ export function ProjectListPage({
   onAddProject,
   onSelectionChange,
   onDeleteProjects,
-  onNewProject,
 }: ProjectListPageProps) {
   const filterItems = [
     { value: "all", label: "All projects" },
@@ -121,7 +116,7 @@ export function ProjectListPage({
             aria-label="Search projects"
             placeholder="Search projects..."
             variant="inline"
-            className="h-8 w-40 sm:w-56"
+            className="h-7 w-40 sm:w-56"
             onValueChange={onSearchQueryChange}
           />
         </div>
@@ -145,10 +140,6 @@ export function ProjectListPage({
               layouts={["list", "board", "timeline"]}
             />
           </div>
-          <Button type="button" size="sm" onClick={onNewProject}>
-            <PlusIcon />
-            New project
-          </Button>
         </div>
       </div>
       {listLayout === "board" ? (

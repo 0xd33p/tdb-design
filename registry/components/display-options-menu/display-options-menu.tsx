@@ -58,7 +58,7 @@ export function DisplayOptionsMenu<T extends ListDisplay = ListDisplay>({
           <Button
             type="button"
             variant="ghost"
-            size="icon-sm"
+            size="icon"
             aria-label={triggerLabel}
             className="text-muted-foreground data-[popup-open]:bg-muted data-[popup-open]:text-foreground"
           />

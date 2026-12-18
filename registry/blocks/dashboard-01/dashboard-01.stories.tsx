@@ -20,9 +20,13 @@ export const Dashboard01Page = meta.story({
       canvas.getByRole("heading", { name: "Dashboard", level: 1 }),
     ).toBeVisible()
     expect(canvas.getByText("Total Visitors")).toBeVisible()
-    for (const link of ["Dashboard", "Inbox", "My Issues", "Issues", "Projects", "Views"]) {
+    for (const link of ["Dashboard", "Notification", "My Issues", "Issues", "Projects", "Views"]) {
       expect(canvas.getByRole("link", { name: link })).toBeVisible()
     }
+    expect(canvas.getByText("Work")).toBeVisible()
+    const createIssue = canvas.getByRole("button", { name: "New issue" })
+    expect(createIssue.closest("header")).not.toBeNull()
+    expect(canvas.getAllByRole("button", { name: "New issue" })).toHaveLength(1)
     expect(canvas.queryByText("Documents")).toBeNull()
     expect(canvas.queryByText("Lifecycle")).toBeNull()
     expect(canvas.getByRole("button", { name: /Luyen Bui/i })).toBeVisible()

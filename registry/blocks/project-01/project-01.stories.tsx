@@ -6,6 +6,7 @@ import {
   expectWorkspaceViewportLocked,
 } from "../../../.storybook/workspace-layout"
 import { dragWithMouse } from "../../../.storybook/pointer-drag"
+import { expectToolbarControlHeights } from "../../../.storybook/toolbar"
 import { Project01 } from "./project-01"
 
 const meta = preview.meta({
@@ -23,6 +24,22 @@ export const ProjectList = meta.story({
     expect(
       canvas.getByRole("heading", { name: "Projects", level: 1 }),
     ).toBeVisible()
+    const searchControl = window.matchMedia("(max-width: 767px)").matches
+      ? canvas.getByRole("button", { name: "Search projects" })
+      : canvas.getByRole("textbox", { name: "Search projects" })
+    expectToolbarControlHeights([
+      canvas.getByRole("combobox", { name: "Filter projects by status" }),
+      searchControl.closest('[data-slot="input-group"]'),
+      canvas.getByRole("button", { name: "Filter projects" }),
+      canvas.getByRole("button", { name: "Display options" }),
+    ])
+    const createProject = canvas.getByRole("button", {
+      name: "New project",
+    })
+    expect(createProject.closest("header")).not.toBeNull()
+    expect(
+      canvas.getAllByRole("button", { name: "New project" }),
+    ).toHaveLength(1)
     if (!window.matchMedia("(max-width: 767px)").matches) {
       expectWorkspaceViewportLocked()
       const sidebar = document.querySelector(

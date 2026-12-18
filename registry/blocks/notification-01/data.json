@@ -1,0 +1,318 @@
+{
+  "brand": {
+    "name": "Acme Inc.",
+    "url": "#",
+    "icon": "command"
+  },
+  "user": {
+    "name": "Luyen Bui",
+    "email": "luyen@example.com",
+    "avatar": "/avatars/person-1.webp"
+  },
+  "userMenu": {
+    "items": [
+      {
+        "label": "Account",
+        "icon": "circle-user-round"
+      },
+      {
+        "label": "Billing",
+        "icon": "credit-card"
+      },
+      {
+        "label": "Notifications",
+        "icon": "bell"
+      },
+      {
+        "label": "Log out",
+        "icon": "log-out",
+        "separatorBefore": true
+      }
+    ]
+  },
+  "navMain": {
+    "items": [
+      {
+        "title": "Dashboard",
+        "url": "#dashboard",
+        "icon": "layout-dashboard"
+      },
+      {
+        "title": "Notification",
+        "url": "#notification",
+        "icon": "bell",
+        "isActive": true
+      },
+      {
+        "title": "My Issues",
+        "url": "#my-issues",
+        "icon": "circle-user-round"
+      },
+      {
+        "title": "Views",
+        "url": "#views",
+        "icon": "list"
+      }
+    ]
+  },
+  "navWork": {
+    "label": "Work",
+    "items": [
+      {
+        "title": "Issues",
+        "url": "#issues",
+        "icon": "circle-dot"
+      },
+      {
+        "title": "Projects",
+        "url": "#projects",
+        "icon": "folder"
+      }
+    ]
+  },
+  "navSecondary": {
+    "items": [
+      {
+        "title": "Settings",
+        "url": "#settings",
+        "icon": "settings-2"
+      },
+      {
+        "title": "Get Help",
+        "url": "#help",
+        "icon": "circle-help"
+      },
+      {
+        "title": "Search",
+        "url": "#search",
+        "icon": "search"
+      }
+    ]
+  },
+  "header": {
+    "title": "Notification",
+    "action": {
+      "label": "Mark all read",
+      "icon": "check-check"
+    }
+  },
+  "notifications": {
+    "people": [
+      {
+        "id": "maya-johnson",
+        "name": "Maya Johnson",
+        "avatarUrl": "/avatars/person-5.webp"
+      },
+      {
+        "id": "eddie-lake",
+        "name": "Eddie Lake",
+        "avatarUrl": "/avatars/person-2.webp"
+      },
+      {
+        "id": "jamik-tashpulatov",
+        "name": "Jamik Tashpulatov",
+        "avatarUrl": "/avatars/person-3.webp"
+      },
+      {
+        "id": "emily-whalen",
+        "name": "Emily Whalen",
+        "avatarUrl": "/avatars/person-4.webp"
+      },
+      {
+        "id": "sarah-chen",
+        "name": "Sarah Chen",
+        "avatarUrl": "/avatars/person-7.webp"
+      },
+      {
+        "id": "carlos-rodriguez",
+        "name": "Carlos Rodriguez",
+        "avatarUrl": "/avatars/person-6.webp"
+      }
+    ],
+    "filters": [
+      {
+        "value": "all",
+        "label": "All notifications"
+      },
+      {
+        "value": "mention",
+        "label": "Mentions"
+      },
+      {
+        "value": "comment",
+        "label": "Comments"
+      },
+      {
+        "value": "assigned",
+        "label": "Assigned"
+      },
+      {
+        "value": "status",
+        "label": "Status changes"
+      }
+    ],
+    "groups": [
+      {
+        "id": "today",
+        "label": "Today",
+        "icon": "sun"
+      },
+      {
+        "id": "yesterday",
+        "label": "Yesterday",
+        "icon": "history"
+      },
+      {
+        "id": "earlier",
+        "label": "Earlier",
+        "icon": "archive"
+      }
+    ],
+    "items": [
+      {
+        "id": "notification-mention-101",
+        "type": "mention",
+        "actor": "maya-johnson",
+        "createdAt": "12m ago",
+        "group": "today",
+        "unread": true,
+        "issue": {
+          "key": "DIN-101",
+          "title": "Refine issue list drag interactions"
+        },
+        "comment": "@Luyen Bui can you check the empty states before we hand this off?"
+      },
+      {
+        "id": "notification-comment-112",
+        "type": "comment",
+        "actor": "eddie-lake",
+        "createdAt": "35m ago",
+        "group": "today",
+        "unread": true,
+        "issue": {
+          "key": "DIN-112",
+          "title": "Plan Q3 roadmap review"
+        },
+        "comment": "I moved the roadmap notes into the project description. Open questions are at the bottom."
+      },
+      {
+        "id": "notification-assigned-107",
+        "type": "assigned",
+        "actor": "jamik-tashpulatov",
+        "createdAt": "1h ago",
+        "group": "today",
+        "unread": true,
+        "issue": {
+          "key": "DIN-107",
+          "title": "Polish sub-issue editor spacing"
+        }
+      },
+      {
+        "id": "notification-mention-104",
+        "type": "mention",
+        "actor": "emily-whalen",
+        "createdAt": "2h ago",
+        "group": "today",
+        "unread": true,
+        "issue": {
+          "key": "DIN-104",
+          "title": "Add issue filters to project view"
+        },
+        "comment": "@Luyen Bui the filter menu is ready for review. Could you check keyboard focus before standup?"
+      },
+      {
+        "id": "notification-status-111",
+        "type": "status",
+        "actor": "sarah-chen",
+        "createdAt": "3h ago",
+        "group": "today",
+        "issue": {
+          "key": "DIN-111",
+          "title": "Write release notes for v2.4"
+        },
+        "from": "Todo",
+        "to": "In Progress"
+      },
+      {
+        "id": "notification-comment-109",
+        "type": "comment",
+        "actor": "carlos-rodriguez",
+        "createdAt": "1d ago",
+        "group": "yesterday",
+        "issue": {
+          "key": "DIN-109",
+          "title": "Sync avatar photos with workspace profile"
+        },
+        "comment": "The new avatar fallback handles long names without clipping."
+      },
+      {
+        "id": "notification-mention-096",
+        "type": "mention",
+        "actor": "eddie-lake",
+        "createdAt": "1d ago",
+        "group": "yesterday",
+        "issue": {
+          "key": "DIN-096",
+          "title": "Add reusable person avatars"
+        },
+        "comment": "@Luyen Bui the person avatar is now shared across boards and lists."
+      },
+      {
+        "id": "notification-assigned-118",
+        "type": "assigned",
+        "actor": "maya-johnson",
+        "createdAt": "1d ago",
+        "group": "yesterday",
+        "issue": {
+          "key": "DIN-118",
+          "title": "Audit empty states across settings"
+        }
+      },
+      {
+        "id": "notification-status-099",
+        "type": "status",
+        "actor": "emily-whalen",
+        "createdAt": "Dec 16",
+        "group": "earlier",
+        "issue": {
+          "key": "DIN-099",
+          "title": "Fix mobile search input collapse"
+        },
+        "from": "In Progress",
+        "to": "Done"
+      },
+      {
+        "id": "notification-comment-088",
+        "type": "comment",
+        "actor": "sarah-chen",
+        "createdAt": "Dec 15",
+        "group": "earlier",
+        "issue": {
+          "key": "DIN-088",
+          "title": "Replace sidebar icons with outlined set"
+        },
+        "comment": "All icons now use the same outline set in the sidebar and header."
+      },
+      {
+        "id": "notification-mention-114",
+        "type": "mention",
+        "actor": "carlos-rodriguez",
+        "createdAt": "Dec 14",
+        "group": "earlier",
+        "issue": {
+          "key": "DIN-114",
+          "title": "Audit notification settings copy"
+        },
+        "comment": "@Luyen Bui I drafted the empty state and digest copy for the notification settings."
+      }
+    ],
+    "labels": {
+      "unreadOnly": "Unread only",
+      "emptyTitle": "You're all caught up",
+      "emptyDescription": "New mentions, comments and assignment updates will show up here.",
+      "emptyFilterTitle": "No notifications match your filters",
+      "emptyFilterDescription": "Try a different filter or clear your search to see everything.",
+      "clearFilters": "Clear filters"
+    }
+  }
+}

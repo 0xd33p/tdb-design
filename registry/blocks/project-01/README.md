@@ -7,8 +7,9 @@ project.
 `data.json` contains:
 
 - `brand`, `user`, `userMenu`: sidebar identity and account menu
-- `navMain`, `navSecondary`: sidebar navigation and actions
-- `header`: page header title
+- `navMain`, `navWork`, `navSecondary`: sidebar navigation, flat Work links and
+  actions
+- `header`: page header title and right-side action button
 - `projectList.projectStatuses`, `projectList.healthOptions`: project lifecycle and
   health options
 - `projectList.issueStatuses`, `projectList.priorities`, `projectList.labelOptions`,
@@ -54,8 +55,8 @@ icon, project icon, name, summary, labels, progress, linked issue count, lead
 and target date, drag between columns or reorder within a column; board cards
 do not include selection checkboxes. Empty groups and columns read `No
 projects`. Each group's add button opens the create dialog with that status
-preselected. The `New project` action in the sidebar and list toolbar opens the
-dialog with the default status. The page accepts `onProjectsChange`,
+preselected. The `New project` action in the header opens the dialog with the
+default status. The page accepts `onProjectsChange`,
 `onStatusChange`, `onSelectionChange`, `onDeleteProjects` and `onProjectOpen`
 callbacks.
 
