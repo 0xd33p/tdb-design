@@ -91,6 +91,8 @@ registry/
     taupe/                         # installable theme tokens
       registry.json
 registry.json                      # registry catalog
+contracts/                         # pinned VCC Inside OpenAPI snapshot and refresh notes
+scripts/check-contract.ts          # Task and Project contract checks
 scripts/check-registry.ts          # layering and token checks
 ```
 
@@ -102,6 +104,13 @@ Page blocks keep their editable content in `data.json`, validated with zod in
 `create-issue-dialog` keep their typed defaults in `defaults.ts` and accept
 overrides through component props instead. The `data-table` block exposes its
 columns, rows, labels and change callbacks through props.
+
+## API contract
+
+`contracts/openapi.json` pins the VCC Inside OpenAPI used by the Task/Issue and
+Project blocks. See [`contracts/README.md`](contracts/README.md) for the source
+commit and refresh steps, and run `bun run check:contract` to verify the required
+operations and schemas.
 
 ## Storybook classification
 
@@ -276,6 +285,7 @@ Verify changes:
 ```bash
 bun run lint
 bunx tsc --noEmit -p tsconfig.app.json
+bun run check:contract
 bun run check:registry
 bun run check:presets
 bun run build
