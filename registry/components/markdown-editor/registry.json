@@ -85,6 +85,21 @@
           "target": "@components/markdown-editor/mermaid/code-block.css"
         },
         {
+          "path": "mermaid/theme/tokens.css",
+          "type": "registry:file",
+          "target": "@components/markdown-editor/mermaid/theme/tokens.css"
+        },
+        {
+          "path": "mermaid/theme/graphs.css",
+          "type": "registry:file",
+          "target": "@components/markdown-editor/mermaid/theme/graphs.css"
+        },
+        {
+          "path": "mermaid/theme/charts.css",
+          "type": "registry:file",
+          "target": "@components/markdown-editor/mermaid/theme/charts.css"
+        },
+        {
           "path": "mermaid/detect.ts",
           "type": "registry:component",
           "target": "@components/markdown-editor/mermaid/detect.ts"

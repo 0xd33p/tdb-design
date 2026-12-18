@@ -2,9 +2,15 @@ type MermaidDiagramProps = {
   svg: string
 }
 
+function hasOwnTitle(svg: SVGSVGElement) {
+  return [...svg.children].some(
+    (child) => child.tagName.toLowerCase() === "title",
+  )
+}
+
 function labelDiagram(container: HTMLDivElement | null) {
   const svg = container?.querySelector("svg")
-  if (!svg || svg.getAttribute("aria-label") || svg.querySelector("title")) {
+  if (!svg || svg.getAttribute("aria-label") || hasOwnTitle(svg)) {
     return
   }
   const kind = svg.getAttribute("aria-roledescription")

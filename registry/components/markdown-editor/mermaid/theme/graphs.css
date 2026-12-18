@@ -1,0 +1,144 @@
+.markdown-editor-code-block {
+  --mermaid-flowchartEdgeLabelBackground: var(--background);
+  --mermaid-flowchartEdgeLabelColor: var(--foreground);
+  --mermaid-flowchartSymbolColor: var(--muted-foreground);
+  --mermaid-flowchartEmbedFrameBkg: var(--background);
+  --mermaid-agentflowEdgeLabelBackground: var(--background);
+  --mermaid-agentflowEdgeLabelColor: var(--foreground);
+  --mermaid-blockEdgeLabelBackground: var(--background);
+  --mermaid-blockEdgeLabelColor: var(--foreground);
+  --mermaid-activationBkgColor: var(--muted);
+  --mermaid-activationBorderColor: var(--border);
+  --mermaid-actorLineColor: var(--border);
+  --mermaid-actorTextColor: var(--foreground);
+  --mermaid-labelBoxBkgColor: var(--muted);
+  --mermaid-labelBoxBorderColor: var(--border);
+  --mermaid-labelTextColor: var(--foreground);
+  --mermaid-loopTextColor: var(--muted-foreground);
+  --mermaid-signalColor: var(--muted-foreground);
+  --mermaid-signalTextColor: var(--foreground);
+  --mermaid-sequenceNumberColor: var(--background);
+  --mermaid-rectBkgColor: var(--muted);
+  --mermaid-classEdgeLabelBackground: var(--background);
+  --mermaid-classEdgeLabelColor: var(--foreground);
+  --mermaid-classText: var(--foreground);
+  --mermaid-altBackground: var(--muted);
+  --mermaid-compositeBackground: var(--card);
+  --mermaid-compositeTitleBackground: var(--muted);
+  --mermaid-compositeTitleColor: var(--foreground);
+  --mermaid-stateBkg: var(--card);
+  --mermaid-stateEdgeLabelBackground: var(--background);
+  --mermaid-stateEdgeLabelColor: var(--foreground);
+  --mermaid-stateEmbedFrameBkg: var(--background);
+  --mermaid-stateLabelColor: var(--foreground);
+  --mermaid-transitionColor: var(--muted-foreground);
+  --mermaid-transitionLabelColor: var(--foreground);
+  --mermaid-rowEven: var(--card);
+  --mermaid-rowOdd: var(--muted);
+  --mermaid-erEdgeLabelBackground: var(--background);
+  --mermaid-erEdgeLabelColor: var(--foreground);
+  --mermaid-erMarkerFill: var(--card);
+  --mermaid-erRowEvenTextColor: var(--foreground);
+  --mermaid-erRowOddTextColor: var(--foreground);
+  --mermaid-activeTaskBkgColor: var(--secondary);
+  --mermaid-activeTaskBorderColor: var(--primary);
+  --mermaid-altSectionBkgColor: var(--muted);
+  --mermaid-critBkgColor: var(--danger);
+  --mermaid-critBorderColor: var(--danger);
+  --mermaid-critTextColor: var(--danger-foreground);
+  --mermaid-doneTaskBkgColor: var(--muted);
+  --mermaid-doneTaskBorderColor: var(--border);
+  --mermaid-excludeBkgColor: var(--muted);
+  --mermaid-gridColor: var(--border);
+  --mermaid-sectionBkgColor: var(--card);
+  --mermaid-sectionBkgColor2: var(--muted);
+  --mermaid-taskBkgColor: var(--secondary);
+  --mermaid-taskBorderColor: var(--border);
+  --mermaid-taskTextColor: var(--foreground);
+  --mermaid-taskTextDarkColor: var(--foreground);
+  --mermaid-taskTextOutsideColor: var(--foreground);
+  --mermaid-todayLineColor: var(--danger);
+  --mermaid-vertLineColor: var(--border);
+  --mermaid-faceColor: var(--muted);
+  --mermaid-actor0: var(--mermaid-series-1);
+  --mermaid-actor1: var(--mermaid-series-2);
+  --mermaid-actor2: var(--mermaid-series-3);
+  --mermaid-actor3: var(--mermaid-series-4);
+  --mermaid-actor4: var(--mermaid-series-5);
+  --mermaid-actor5: var(--mermaid-series-1);
+  --mermaid-fillType0: var(--mermaid-series-soft-1);
+  --mermaid-fillType1: var(--mermaid-series-soft-2);
+  --mermaid-fillType2: var(--mermaid-series-soft-3);
+  --mermaid-fillType3: var(--mermaid-series-soft-4);
+  --mermaid-fillType4: var(--mermaid-series-soft-5);
+  --mermaid-fillType5: var(--mermaid-series-soft-1);
+  --mermaid-fillType6: var(--mermaid-series-soft-2);
+  --mermaid-fillType7: var(--mermaid-series-soft-3);
+  --mermaid-commitLabelBackground: var(--muted);
+  --mermaid-commitLabelColor: var(--foreground);
+  --mermaid-commitLineColor: var(--muted-foreground);
+  --mermaid-gitInk: var(--muted-foreground);
+  --mermaid-gitTextInk: var(--foreground);
+  --mermaid-gitCherryPickInk: var(--foreground);
+  --mermaid-tagBorder: var(--border);
+  --mermaid-tagLabelBackground: var(--secondary);
+  --mermaid-tagLabelBorder: var(--border);
+  --mermaid-tagLabelColor: var(--secondary-foreground);
+}
+
+.markdown-editor-code-block-diagram svg .journey-section rect,
+.markdown-editor-code-block-diagram svg .task rect {
+  stroke: var(--border);
+}
+
+.markdown-editor-code-block-diagram svg .task-line {
+  stroke: var(--border);
+}
+
+.markdown-editor-code-block-diagram svg .activity-line {
+  stroke: var(--muted-foreground);
+}
+
+.markdown-editor-code-block-diagram svg .arrowhead {
+  fill: var(--muted-foreground);
+}
+
+.markdown-editor-code-block-diagram svg .face {
+  stroke: var(--border);
+}
+
+.markdown-editor-code-block-diagram svg .eye,
+.markdown-editor-code-block-diagram svg .mouth {
+  fill: var(--muted-foreground);
+  stroke: var(--muted-foreground);
+}
+
+.markdown-editor-code-block-diagram svg .actor-0 {
+  fill: var(--mermaid-series-1);
+  stroke: var(--border);
+}
+
+.markdown-editor-code-block-diagram svg .actor-1 {
+  fill: var(--mermaid-series-2);
+  stroke: var(--border);
+}
+
+.markdown-editor-code-block-diagram svg .actor-2 {
+  fill: var(--mermaid-series-3);
+  stroke: var(--border);
+}
+
+.markdown-editor-code-block-diagram svg .actor-3 {
+  fill: var(--mermaid-series-4);
+  stroke: var(--border);
+}
+
+.markdown-editor-code-block-diagram svg .actor-4 {
+  fill: var(--mermaid-series-5);
+  stroke: var(--border);
+}
+
+.markdown-editor-code-block-diagram svg .actor-5 {
+  fill: var(--mermaid-series-1);
+  stroke: var(--border);
+}

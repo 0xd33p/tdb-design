@@ -21,6 +21,9 @@ import { MediaDialog } from "./toolbar/media-dialog"
 import type { MarkdownEditorProps } from "./types"
 import "./markdown-editor.css"
 import "./mermaid/code-block.css"
+import "./mermaid/theme/tokens.css"
+import "./mermaid/theme/graphs.css"
+import "./mermaid/theme/charts.css"
 
 export type {
   MarkdownEditorHandle,
