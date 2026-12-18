@@ -139,6 +139,7 @@ export const CreateProject = meta.story({
       ).toBeVisible()
     })
     const dialog = screen.getByRole("dialog", { name: "New project" })
+    expect(dialog.querySelector(".lucide-box")).not.toBeNull()
     const description = screen.getByRole("textbox", {
       name: "Project description",
     })

@@ -19,7 +19,9 @@ project.
 
 `icons.tsx` maps the icon names in `data.json` to fixed lucide icons. The block
 uses semantic theme tokens only, so changing the host project's preset updates the
-page without editing the block.
+page without editing the block. Project icons use the shared `ProjectIcon` cube
+from issue metadata across the list, detail page, create dialog and dependency
+menu.
 
 `project-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `IssueList`,
 `CreateIssueDialog`, `IssueDetailActivity` and `MarkdownEditor` components

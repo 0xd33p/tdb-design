@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useState, type FormEvent } from "react"
-import { DiamondIcon, PlusIcon, RocketIcon, XIcon } from "lucide-react"
+import { DiamondIcon, PlusIcon, XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
+import { ProjectIcon } from "@/registry/components/issue-metadata/issue-icons"
 import { LabelsPicker } from "@/registry/components/issue-metadata/menu/labels-picker"
 import {
   PriorityPicker,
@@ -176,8 +177,8 @@ export function CreateProjectDialog({
             <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 pt-5 pb-4">
               <div className="flex flex-col gap-2">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-muted">
-                    <RocketIcon className="size-4" />
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-muted [&_svg]:size-4">
+                    <ProjectIcon highlighted />
                   </span>
                   <Button
                     type="button"

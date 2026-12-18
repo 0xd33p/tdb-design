@@ -237,7 +237,6 @@
       {
         "id": "orbit-analytics",
         "name": "Orbit analytics redesign",
-        "icon": "layout-dashboard",
         "summary": "Rebuild the analytics workspace around team dashboards and saved views.",
         "status": "in-progress",
         "priority": "high",
@@ -362,7 +361,6 @@
       {
         "id": "mobile-offline",
         "name": "Mobile offline mode",
-        "icon": "shield-check",
         "summary": "Let field teams capture updates without a connection and sync cleanly later.",
         "status": "planned",
         "priority": "high",
@@ -439,7 +437,6 @@
       {
         "id": "billing-usage-alerts",
         "name": "Billing usage alerts",
-        "icon": "sparkles",
         "summary": "Notify workspace admins before they hit usage limits and offer a clear upgrade path.",
         "status": "in-progress",
         "priority": "medium",
@@ -557,7 +554,6 @@
       {
         "id": "design-system-tokens",
         "name": "Design system tokens",
-        "icon": "layers",
         "summary": "Unify light and dark tokens across every dashboard and issue surface.",
         "status": "completed",
         "priority": "medium",
@@ -657,7 +653,6 @@
       {
         "id": "onboarding-checklist",
         "name": "Onboarding checklist refresh",
-        "icon": "rocket",
         "summary": "Rework the first-run checklist around workspace setup and the first tracked issue.",
         "status": "backlog",
         "priority": "low",

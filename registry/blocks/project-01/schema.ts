@@ -101,7 +101,6 @@ const projectCommentSchema = z.object({
 const projectSchema = z.object({
   id: z.string(),
   name: z.string(),
-  icon: iconSchema.optional(),
   summary: z.string(),
   status: z.string(),
   priority: z.string().nullable().optional(),

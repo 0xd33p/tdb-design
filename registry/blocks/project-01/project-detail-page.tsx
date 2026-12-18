@@ -1,16 +1,15 @@
 "use client"
 
 import { useId, useState } from "react"
-import { FolderIcon } from "lucide-react"
 
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { CreateIssueDialog } from "@/registry/blocks/create-issue-dialog/create-issue-dialog"
 import { IssueDetailActivity } from "@/registry/components/issue-detail/activity"
+import { ProjectIcon } from "@/registry/components/issue-metadata/issue-icons"
 import { IssueList } from "@/registry/components/issue-list/issue-list"
 import type { IssuePerson } from "@/registry/components/issue-metadata/types"
 import { MarkdownEditor } from "@/registry/components/markdown-editor/markdown-editor"
-import { resolveIcon } from "./icons"
 import { ProjectMilestones } from "./project-milestones"
 import { ProjectProperties } from "./project-properties"
 import { ProjectProgress } from "./project-shared"
@@ -47,9 +46,7 @@ export function ProjectDetailPage({
         <div className="flex flex-col gap-3">
           <div className="flex items-start gap-3">
             <span className="mt-1.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted [&_svg]:size-4.5">
-              {resolveIcon(project.icon, "size-4") ?? (
-                <FolderIcon className="size-4" />
-              )}
+              <ProjectIcon highlighted />
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <Input

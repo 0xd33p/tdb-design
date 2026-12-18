@@ -1,8 +1,8 @@
 import { useSortable } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
-import { FolderIcon } from "lucide-react"
 
 import { Checkbox } from "@/components/ui/checkbox"
+import { ProjectIcon } from "@/registry/components/issue-metadata/issue-icons"
 import { labelDotClassName } from "@/registry/components/issue-metadata/label-colors"
 import { optionLabel } from "@/registry/components/issue-metadata/menu/option-label"
 import type {
@@ -10,7 +10,6 @@ import type {
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
 import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
-import { resolveIcon } from "./icons"
 import { HealthIcon } from "./project-shared"
 import { formatTargetDate, projectProgress } from "./project-utils"
 import type { Project } from "./schema"
@@ -89,10 +88,8 @@ export function ProjectRow({
             {optionLabel(healthOptions, project.health, project.health)}
           </span>
         </span>
-        <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-3.5">
-          {resolveIcon(project.icon, "size-3.5") ?? (
-            <FolderIcon className="size-3.5" />
-          )}
+        <span className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-3.5">
+          <ProjectIcon highlighted />
         </span>
         {onProjectOpen ? (
           <button

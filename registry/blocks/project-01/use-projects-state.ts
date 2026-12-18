@@ -132,7 +132,6 @@ export function useProjectsState({
     const project: Project = {
       id,
       name: draft.name,
-      icon: "rocket",
       summary: draft.summary,
       status: draft.status,
       priority: draft.priority,

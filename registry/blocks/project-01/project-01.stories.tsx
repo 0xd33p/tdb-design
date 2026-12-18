@@ -51,6 +51,11 @@ export const ProjectList = meta.story({
     expect(
       canvas.getByRole("button", { name: /Orbit analytics redesign/ }),
     ).toBeVisible()
+    expect(
+      canvas
+        .getByRole("region", { name: "In Progress" })
+        .querySelector(".lucide-box"),
+    ).not.toBeNull()
     await userEvent.click(
       canvas.getByRole("button", { name: /Orbit analytics redesign/ }),
     )
@@ -109,6 +114,9 @@ export const ProjectDetail = meta.story({
     expect(canvas.getByRole("button", { name: "Unsubscribe" })).toBeVisible()
     expect(
       canvas.getByLabelText("Drag to reorder").closest(".markdown-editor-drag-handle"),
+    ).not.toBeNull()
+    expect(
+      document.querySelector('[data-slot="project-detail"] .lucide-box'),
     ).not.toBeNull()
   },
 })

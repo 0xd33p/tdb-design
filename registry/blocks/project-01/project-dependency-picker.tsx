@@ -94,7 +94,7 @@ export function DependencyPicker({
                         key={project.value}
                         onClick={() => toggle(option.type, project.value)}
                       >
-                        <ProjectIcon />
+                        <ProjectIcon highlighted />
                         <span className="min-w-0 flex-1 truncate">
                           {project.label}
                         </span>
