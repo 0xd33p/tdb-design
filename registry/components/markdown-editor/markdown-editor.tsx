@@ -24,6 +24,7 @@ import "./mermaid/code-block.css"
 import "./mermaid/theme/tokens.css"
 import "./mermaid/theme/graphs.css"
 import "./mermaid/theme/charts.css"
+import "./mermaid/theme/mindmap.css"
 
 export type {
   MarkdownEditorHandle,

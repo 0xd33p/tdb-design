@@ -1,0 +1,108 @@
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-0,
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .edge.section-edge-0 {
+  --mermaid-mindmap-strong: var(--mermaid-series-1);
+  --mermaid-mindmap-soft: var(--mermaid-series-soft-1);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-1,
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .edge.section-edge-1 {
+  --mermaid-mindmap-strong: var(--mermaid-series-2);
+  --mermaid-mindmap-soft: var(--mermaid-series-soft-2);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-2,
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .edge.section-edge-2 {
+  --mermaid-mindmap-strong: var(--mermaid-series-3);
+  --mermaid-mindmap-soft: var(--mermaid-series-soft-3);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-3,
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .edge.section-edge-3 {
+  --mermaid-mindmap-strong: var(--mermaid-series-4);
+  --mermaid-mindmap-soft: var(--mermaid-series-soft-4);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-4,
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .edge.section-edge-4 {
+  --mermaid-mindmap-strong: var(--mermaid-series-5);
+  --mermaid-mindmap-soft: var(--mermaid-series-soft-5);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-5,
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .edge.section-edge-5 {
+  --mermaid-mindmap-strong: var(--mermaid-series-1);
+  --mermaid-mindmap-soft: var(--mermaid-series-soft-1);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-6,
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .edge.section-edge-6 {
+  --mermaid-mindmap-strong: var(--mermaid-series-2);
+  --mermaid-mindmap-soft: var(--mermaid-series-soft-2);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-7,
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .edge.section-edge-7 {
+  --mermaid-mindmap-strong: var(--mermaid-series-3);
+  --mermaid-mindmap-soft: var(--mermaid-series-soft-3);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-8,
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .edge.section-edge-8 {
+  --mermaid-mindmap-strong: var(--mermaid-series-4);
+  --mermaid-mindmap-soft: var(--mermaid-series-soft-4);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-9,
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .edge.section-edge-9 {
+  --mermaid-mindmap-strong: var(--mermaid-series-5);
+  --mermaid-mindmap-soft: var(--mermaid-series-soft-5);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-10,
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .edge.section-edge-10 {
+  --mermaid-mindmap-strong: var(--mermaid-series-1);
+  --mermaid-mindmap-soft: var(--mermaid-series-soft-1);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-edges .edge {
+  stroke: color-mix(
+    in oklab,
+    var(--mermaid-mindmap-strong) 55%,
+    var(--mermaid-textColor)
+  );
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node:not(.section-root) .node-bkg {
+  fill: var(--mermaid-mindmap-soft);
+  stroke: color-mix(
+    in oklab,
+    var(--mermaid-mindmap-strong) 55%,
+    var(--mermaid-textColor)
+  );
+  stroke-width: 1px;
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node:not(.section-root) line {
+  stroke: color-mix(
+    in oklab,
+    var(--mermaid-mindmap-strong) 55%,
+    var(--mermaid-textColor)
+  );
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node:not(.section-root) .mindmap-node-label {
+  fill: var(--mermaid-textColor);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-root .node-bkg {
+  fill: var(--primary);
+  stroke: var(--primary);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-root line {
+  stroke: var(--primary-foreground);
+}
+
+.markdown-editor-code-block-diagram svg.mermaid-mindmap .mindmap-node.section-root .mindmap-node-label {
+  fill: var(--primary-foreground);
+}
