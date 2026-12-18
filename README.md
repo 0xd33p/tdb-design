@@ -96,7 +96,6 @@ Stories are grouped by layer and intended use:
 Shadcn UI > button > Default
 Component > Application > Section Cards > Default
 Block > Application > Data Table > Default
-Block > Application > Concept > Workspace
 Block > Application > Dashboard > Dashboard 01
 Block > Application > Issues > Issue Detail
 Block > Application > Issues > Issue List
@@ -105,11 +104,9 @@ Block > Application > Projects > Project Detail
 ```
 
 The Dashboard 01, Issues 01 and Project 01 blocks share the same workspace
-sidebar concept: brand, user account, search, navigation links for Dashboard,
+sidebar style: brand, user account, search, navigation links for Dashboard,
 Inbox, My Issues, Issues, Projects and Views with the current page active, and
-Settings, Get Help and Search in the secondary group. The Concept story links
-the sidebar entries so reviewers can click between Dashboard, Issues and
-Projects in one place.
+Settings, Get Help and Search in the secondary group.
 
 The Storybook toolbar also provides Mobile (390×844), Tablet (768×1024) and
 Desktop (1440×900) viewport options alongside the light/dark mode and preset
