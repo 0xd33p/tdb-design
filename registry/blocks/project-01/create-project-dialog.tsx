@@ -24,7 +24,7 @@ import type {
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
 import { MarkdownEditor } from "@/registry/components/markdown-editor/markdown-editor"
-import { CreateMilestoneDialog } from "./create-milestone-dialog"
+import { CreateMilestoneEditor } from "./create-milestone-editor"
 import { DependencyPicker } from "./project-dependency-picker"
 import {
   HealthPicker,
@@ -99,7 +99,7 @@ export function CreateProjectDialog({
   const [labels, setLabels] = useState<string[]>([])
   const [dependencies, setDependencies] = useState<ProjectDependency[]>([])
   const [milestones, setMilestones] = useState<ProjectMilestone[]>([])
-  const [milestoneDialogOpen, setMilestoneDialogOpen] = useState(false)
+  const [milestoneEditorOpen, setMilestoneEditorOpen] = useState(false)
 
   function reset() {
     setName("")
@@ -115,7 +115,7 @@ export function CreateProjectDialog({
     setLabels([])
     setDependencies([])
     setMilestones([])
-    setMilestoneDialogOpen(false)
+    setMilestoneEditorOpen(false)
   }
 
   function handleOpenChange(nextOpen: boolean) {
@@ -151,8 +151,7 @@ export function CreateProjectDialog({
   }
 
   return (
-    <>
-      <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent
           showCloseButton={false}
           className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-4xl"
@@ -254,64 +253,80 @@ export function CreateProjectDialog({
               <MarkdownEditor
                 value={description}
                 ariaLabel="Project description"
-                placeholder="Add project description..."
+                placeholder="Write a description, a project brief, or collect ideas..."
                 minHeightClassName="min-h-40"
                 dragHandle={false}
                 onChange={setDescription}
               />
-              <section
-                aria-label="Milestones"
-                className="flex flex-col gap-1 rounded-xl border border-border p-1.5"
-              >
-                <div className="flex items-center justify-between gap-2 px-1.5">
-                  <span className="text-sm font-medium">Milestones</span>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setMilestoneDialogOpen(true)}
-                  >
-                    <PlusIcon />
-                    Add
-                  </Button>
-                </div>
-                {milestones.length > 0 ? (
-                  <ul className="flex flex-col gap-0.5 px-1 pb-1">
-                    {milestones.map((milestone) => (
-                      <li
-                        key={milestone.id}
-                        className="flex items-center gap-2 rounded-lg px-1.5 py-1"
+              <section aria-label="Milestones">
+                {milestoneEditorOpen ? (
+                  <CreateMilestoneEditor
+                    onCancel={() => setMilestoneEditorOpen(false)}
+                    onAdd={(draft) => {
+                      setMilestones((current) => [
+                        ...current,
+                        {
+                          id: nextMilestoneId(draft.name, current),
+                          name: draft.name,
+                          description: draft.description || undefined,
+                        },
+                      ])
+                      setMilestoneEditorOpen(false)
+                    }}
+                  />
+                ) : (
+                  <div className="flex flex-col gap-1 rounded-xl border border-border p-1.5">
+                    <div className="flex items-center justify-between gap-2 px-1.5">
+                      <span className="text-sm font-medium">Milestones</span>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setMilestoneEditorOpen(true)}
                       >
-                        <DiamondIcon className="size-3.5 shrink-0 text-warning" />
-                        <span className="flex min-w-0 flex-1 flex-col">
-                          <span className="truncate text-sm">
-                            {milestone.name}
-                          </span>
-                          {milestone.description ? (
-                            <span className="truncate text-xs text-muted-foreground">
-                              {milestone.description}
+                        <PlusIcon />
+                        Add
+                      </Button>
+                    </div>
+                    {milestones.length > 0 ? (
+                      <ul className="flex flex-col gap-0.5 px-1 pb-1">
+                        {milestones.map((milestone) => (
+                          <li
+                            key={milestone.id}
+                            className="flex items-center gap-2 rounded-lg px-1.5 py-1"
+                          >
+                            <DiamondIcon className="size-3.5 shrink-0 text-warning" />
+                            <span className="flex min-w-0 flex-1 flex-col">
+                              <span className="truncate text-sm">
+                                {milestone.name}
+                              </span>
+                              {milestone.description ? (
+                                <span className="truncate text-xs text-muted-foreground">
+                                  {milestone.description}
+                                </span>
+                              ) : null}
                             </span>
-                          ) : null}
-                        </span>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon-xs"
-                          aria-label={`Remove ${milestone.name}`}
-                          onClick={() =>
-                            setMilestones((current) =>
-                              current.filter(
-                                (item) => item.id !== milestone.id,
-                              ),
-                            )
-                          }
-                        >
-                          <XIcon />
-                        </Button>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon-xs"
+                              aria-label={`Remove ${milestone.name}`}
+                              onClick={() =>
+                                setMilestones((current) =>
+                                  current.filter(
+                                    (item) => item.id !== milestone.id,
+                                  ),
+                                )
+                              }
+                            >
+                              <XIcon />
+                            </Button>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                )}
               </section>
             </div>
             <DialogFooter className="m-0 shrink-0 flex-row items-center justify-end gap-2 border-t border-border px-5 py-3">
@@ -322,20 +337,5 @@ export function CreateProjectDialog({
           </form>
         </DialogContent>
       </Dialog>
-      <CreateMilestoneDialog
-        open={milestoneDialogOpen}
-        onOpenChange={setMilestoneDialogOpen}
-        onAdd={(draft) =>
-          setMilestones((current) => [
-            ...current,
-            {
-              id: nextMilestoneId(draft.name, current),
-              name: draft.name,
-              description: draft.description || undefined,
-            },
-          ])
-        }
-      />
-    </>
   )
 }

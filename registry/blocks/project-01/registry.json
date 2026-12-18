@@ -92,9 +92,9 @@
           "target": "@components/blocks/project-01/create-project-dialog.tsx"
         },
         {
-          "path": "create-milestone-dialog.tsx",
+          "path": "create-milestone-editor.tsx",
           "type": "registry:component",
-          "target": "@components/blocks/project-01/create-milestone-dialog.tsx"
+          "target": "@components/blocks/project-01/create-milestone-editor.tsx"
         },
         {
           "path": "use-projects-state.ts",

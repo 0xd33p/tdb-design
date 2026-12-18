@@ -35,10 +35,11 @@ lead, members, start and target dates, labels, dependencies, markdown
 description and milestones. The dialog reuses the issue editor conventions:
 hidden header for accessibility, inline borderless title and summary fields,
 property pills and a footer action. Markdown editors inside the dialog and the
-create milestone dialog do not render drag handles. The milestone dialog adds a
-milestone name and optional description to the project draft. Creating a
-project adds it to the list and opens its detail page. The `Projects`
-breadcrumb returns to the list.
+inline milestone editor do not render drag handles. The `+ Add` action in the
+Milestones section opens the Create milestone editor inline inside the project
+dialog, following the sub-issue editor pattern, to add a milestone name and
+optional description to the project draft. Creating a project adds it to the
+list and opens its detail page. The `Projects` breadcrumb returns to the list.
 
 On the detail page, the name and markdown description are editable and the
 description editor renders block drag handles. Progress and milestone

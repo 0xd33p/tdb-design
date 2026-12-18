@@ -160,14 +160,19 @@ export const CreateProject = meta.story({
     await userEvent.click(screen.getByRole("button", { name: "Add" }))
     await waitFor(() =>
       expect(
-        screen.getByRole("dialog", { name: "Create milestone" }),
-      ).toBeVisible(),
+        document.querySelector('[data-slot="create-milestone-editor"]'),
+      ).not.toBeNull(),
     )
-    const milestoneDialog = screen.getByRole("dialog", {
-      name: "Create milestone",
-    })
     expect(
-      milestoneDialog.querySelector('[aria-label="Drag to reorder"]'),
+      screen.getByRole("dialog", { name: "New project" }),
+    ).toBeVisible()
+    expect(
+      screen.queryByRole("dialog", { name: "Create milestone" }),
+    ).toBeNull()
+    expect(
+      document
+        .querySelector('[data-slot="create-milestone-editor"]')
+        ?.querySelector('[aria-label="Drag to reorder"]'),
     ).toBeNull()
     await userEvent.type(
       screen.getByRole("textbox", { name: "Milestone name" }),
@@ -183,7 +188,7 @@ export const CreateProject = meta.story({
     )
     await waitFor(() =>
       expect(
-        screen.queryByRole("dialog", { name: "Create milestone" }),
+        document.querySelector('[data-slot="create-milestone-editor"]'),
       ).toBeNull(),
     )
     expect(screen.getByText("Search index")).toBeVisible()
