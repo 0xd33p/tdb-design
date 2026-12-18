@@ -111,6 +111,7 @@ export function Issues01({
         navSecondary={navSecondary}
         user={data.user}
         userMenu={userMenu}
+        rail
       />
       <SidebarInset className="border border-border">
         <SiteHeader

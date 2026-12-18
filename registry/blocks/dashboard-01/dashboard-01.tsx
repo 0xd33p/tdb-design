@@ -61,6 +61,7 @@ export function Dashboard01({ data = defaultData }: Dashboard01Props) {
         navSecondary={navSecondary}
         user={data.user}
         userMenu={userMenu}
+        rail
       />
       <SidebarInset>
         <SiteHeader title={data.header.title} />

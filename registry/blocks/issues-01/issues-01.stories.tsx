@@ -15,10 +15,30 @@ const meta = preview.meta({
 export const IssueList = meta.story({
   name: "Issue List",
   render: () => <Issues01 />,
-  play: async ({ canvas }) => {
+  play: async ({ canvas, userEvent }) => {
     expect(
       canvas.getByRole("heading", { name: "Issues", level: 1 }),
     ).toBeVisible()
+    if (!window.matchMedia("(max-width: 767px)").matches) {
+      const sidebar = document.querySelector(
+        '[data-slot="sidebar"][data-state]',
+      )
+      const rail = document.querySelector<HTMLButtonElement>(
+        '[data-slot="sidebar-rail"]',
+      )
+      expect(sidebar).toHaveAttribute("data-state", "expanded")
+      expect(rail).not.toBeNull()
+      if (rail) {
+        await userEvent.click(rail)
+        await waitFor(() =>
+          expect(sidebar).toHaveAttribute("data-state", "collapsed"),
+        )
+        await userEvent.click(rail)
+        await waitFor(() =>
+          expect(sidebar).toHaveAttribute("data-state", "expanded"),
+        )
+      }
+    }
     expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
       "Plan Q3 roadmap review",
     )

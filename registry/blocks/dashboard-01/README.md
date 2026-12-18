@@ -17,4 +17,6 @@ uses semantic theme tokens only, so changing the host project's preset updates t
 page without editing the block.
 
 `dashboard-01.tsx` composes the reusable components and blocks installed as
-registry dependencies. Do not edit those files when customizing a page.
+registry dependencies. On desktop, clicking the rail along the sidebar's right
+edge toggles it open or collapsed. Do not edit those files when customizing a
+page.
