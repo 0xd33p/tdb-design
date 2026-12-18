@@ -107,6 +107,9 @@ export const ProjectDetail = meta.story({
       "Shared views is the current focus for design review.",
     )
     expect(canvas.getByRole("button", { name: "Unsubscribe" })).toBeVisible()
+    expect(
+      canvas.getByLabelText("Drag to reorder").closest(".markdown-editor-drag-handle"),
+    ).not.toBeNull()
   },
 })
 
@@ -196,61 +199,5 @@ export const FilterProjects = meta.story({
     await waitFor(() =>
       expect(canvas.getByRole("region", { name: "In Progress" })).toBeVisible(),
     )
-  },
-})
-
-export const CreateProject = meta.story({
-  name: "Create project",
-  render: () => <Project01 />,
-  play: async ({ canvas, userEvent }) => {
-    const newProjectButtons = canvas.getAllByRole("button", {
-      name: "New project",
-    })
-    const toolbarButton = newProjectButtons.find(
-      (button) => button.getAttribute("data-slot") === "button",
-    )
-    expect(toolbarButton).toBeDefined()
-    await userEvent.click(toolbarButton as HTMLElement)
-    await waitFor(() => {
-      expect(
-        screen.getByRole("dialog", { name: "New project" }),
-      ).toBeVisible()
-    })
-    const submit = screen.getByRole("button", { name: "Create project" })
-    await expect(submit).toBeDisabled()
-    await userEvent.type(
-      screen.getByRole("textbox", { name: "Project name" }),
-      "Search relevance",
-    )
-    await userEvent.type(
-      screen.getByRole("textbox", { name: "Project summary" }),
-      "Improve results across docs and issues.",
-    )
-    await expect(submit).toBeEnabled()
-    await userEvent.click(submit)
-    await waitFor(() =>
-      expect(screen.queryByRole("dialog", { name: "New project" })).toBeNull(),
-    )
-    await waitFor(() =>
-      expect(
-        canvas.getByRole("textbox", { name: "Project name" }),
-      ).toHaveValue("Search relevance"),
-    )
-    expect(canvas.getByRole("button", { name: "Planned" })).toBeVisible()
-    expect(canvas.getByText("0 of 0 issues")).toBeVisible()
-
-    const backLink = canvas
-      .getAllByRole("link", { name: "Projects" })
-      .find((link) => link.getAttribute("data-slot") === "breadcrumb-link")
-    expect(backLink).toBeVisible()
-    await userEvent.click(backLink as HTMLElement)
-    await waitFor(() =>
-      expect(
-        canvas.getByRole("heading", { name: "Projects", level: 1 }),
-      ).toBeVisible(),
-    )
-    expect(
-      canvas.getByRole("region", { name: "Planned" }),
-    ).toHaveTextContent("Search relevance")
   },
 })

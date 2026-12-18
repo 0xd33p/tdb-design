@@ -59,6 +59,22 @@ export function projectIssueFromDraft(
   }
 }
 
+export function nextMilestoneId(name: string, milestones: { id: string }[]) {
+  const base =
+    name
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "milestone"
+  let id = base
+  let suffix = 2
+  while (milestones.some((milestone) => milestone.id === id)) {
+    id = `${base}-${suffix}`
+    suffix += 1
+  }
+  return id
+}
+
 export function nextProjectId(name: string, projects: { id: string }[]) {
   const base =
     name

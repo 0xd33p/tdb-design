@@ -19,6 +19,7 @@ import type { Project, Project01Data } from "./schema"
 
 type ProjectDetailPageProps = {
   project: Project
+  projects: Project[]
   projectList: Project01Data["projectList"]
   currentUser: IssuePerson
   teamName: string
@@ -27,6 +28,7 @@ type ProjectDetailPageProps = {
 
 export function ProjectDetailPage({
   project,
+  projects,
   projectList,
   currentUser,
   teamName,
@@ -132,19 +134,11 @@ export function ProjectDetailPage({
         statuses={projectList.projectStatuses}
         priorities={projectList.priorities}
         healthOptions={projectList.healthOptions}
+        labelOptions={projectList.labelOptions}
         people={projectList.people}
+        projects={projects}
         teamName={teamName}
-        onStatusChange={(status) => onProjectChange({ status })}
-        onPriorityChange={(priority) =>
-          onProjectChange({
-            priority: priority === "none" ? null : priority,
-          })
-        }
-        onHealthChange={(health) => onProjectChange({ health })}
-        onLeadChange={(lead) => onProjectChange({ lead })}
-        onTargetDateChange={(targetDate) =>
-          onProjectChange({ targetDate })
-        }
+        onChange={onProjectChange}
       />
 
       {createStatus ? (

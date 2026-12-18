@@ -45,15 +45,22 @@ export function ProjectMilestones({
               data-slot="project-milestone"
               className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3 sm:flex-row sm:items-center sm:justify-between"
             >
-              <div className="flex min-w-0 items-center gap-2">
-                <DiamondIcon className="size-4 shrink-0 text-warning" />
-                <span className="truncate text-sm font-medium">
-                  {milestone.name}
-                </span>
-                {targetDate ? (
-                  <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-                    {targetDate}
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <div className="flex min-w-0 items-center gap-2">
+                  <DiamondIcon className="size-4 shrink-0 text-warning" />
+                  <span className="truncate text-sm font-medium">
+                    {milestone.name}
                   </span>
+                  {targetDate ? (
+                    <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                      {targetDate}
+                    </span>
+                  ) : null}
+                </div>
+                {milestone.description ? (
+                  <p className="line-clamp-1 pl-6 text-xs text-muted-foreground">
+                    {milestone.description}
+                  </p>
                 ) : null}
               </div>
               <div className="flex items-center gap-2 sm:w-40">

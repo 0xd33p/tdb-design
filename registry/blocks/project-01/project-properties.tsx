@@ -1,23 +1,9 @@
 "use client"
 
-import { useId, useState } from "react"
-import {
-  CalendarIcon,
-  ChevronDownIcon,
-  PlayIcon,
-  UserRoundIcon,
-} from "lucide-react"
+import { useId } from "react"
+import { ChevronDownIcon, PlayIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
-import { optionLabel } from "@/registry/components/issue-metadata/menu/option-label"
-import {
-  IssuePicker,
-  PickerEmpty,
-  PickerItem,
-  PickerList,
-  PickerSearch,
-} from "@/registry/components/issue-metadata/menu/issue-menu"
+import { LabelsPicker } from "@/registry/components/issue-metadata/menu/labels-picker"
 import {
   PriorityPicker,
   StatusPicker,
@@ -26,236 +12,26 @@ import type {
   IssueOption,
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
-import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
-import { HealthIcon } from "./project-shared"
+import { DependencyPicker } from "./project-dependency-picker"
 import {
-  formatTargetDate,
-  parseProjectDate,
-  toDateValue,
-} from "./project-utils"
+  HealthPicker,
+  LeadPicker,
+  MembersPicker,
+  StartDatePicker,
+  TargetDatePicker,
+} from "./project-pickers"
 import type { Project } from "./schema"
-
-const rowTriggerClassName =
-  "h-7 w-fit max-w-full justify-start gap-2 rounded-full border-0 px-1 font-normal text-foreground"
-
-function HealthPicker({
-  health,
-  healthOptions,
-  onChange,
-}: {
-  health: string
-  healthOptions: IssueOption[]
-  onChange: (value: string) => void
-}) {
-  const [query, setQuery] = useState("")
-  const normalized = query.trim().toLowerCase()
-  const filtered = healthOptions.filter((option) =>
-    option.label.toLowerCase().includes(normalized),
-  )
-
-  return (
-    <IssuePicker
-      trigger={
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className={rowTriggerClassName}
-        >
-          <HealthIcon value={health} />
-          {optionLabel(healthOptions, health, "Health")}
-        </Button>
-      }
-    >
-      {(close) => (
-        <>
-          <PickerSearch
-            label="Set health"
-            placeholder="Set health..."
-            shortcut="H"
-            value={query}
-            onChange={setQuery}
-          />
-          <PickerList>
-            {filtered.length === 0 ? (
-              <PickerEmpty>No health options found.</PickerEmpty>
-            ) : (
-              filtered.map((option) => (
-                <PickerItem
-                  key={option.value}
-                  icon={<HealthIcon value={option.value} />}
-                  label={option.label}
-                  selected={option.value === health}
-                  onSelect={() => {
-                    onChange(option.value)
-                    setQuery("")
-                    close()
-                  }}
-                />
-              ))
-            )}
-          </PickerList>
-        </>
-      )}
-    </IssuePicker>
-  )
-}
-
-function LeadPicker({
-  lead,
-  people,
-  onChange,
-}: {
-  lead: string | null
-  people: IssuePerson[]
-  onChange: (value: string | null) => void
-}) {
-  const [query, setQuery] = useState("")
-  const normalized = query.trim().toLowerCase()
-  const person = people.find((candidate) => candidate.id === lead)
-  const candidates = people.filter((candidate) => candidate.kind !== "bot")
-  const filtered = candidates.filter((candidate) =>
-    candidate.name.toLowerCase().includes(normalized),
-  )
-  const showNoLead = "no lead".includes(normalized)
-
-  return (
-    <IssuePicker
-      trigger={
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className={rowTriggerClassName}
-        >
-          {person ? (
-            <PersonAvatar person={person} />
-          ) : (
-            <UserRoundIcon className="text-muted-foreground" />
-          )}
-          {person?.name ?? "Lead"}
-        </Button>
-      }
-    >
-      {(close) => (
-        <>
-          <PickerSearch
-            label="Set lead"
-            placeholder="Set lead..."
-            shortcut="L"
-            value={query}
-            onChange={setQuery}
-          />
-          <PickerList>
-            {showNoLead ? (
-              <PickerItem
-                icon={<UserRoundIcon className="text-muted-foreground" />}
-                label="No lead"
-                selected={lead === null}
-                shortcut="0"
-                onSelect={() => {
-                  onChange(null)
-                  setQuery("")
-                  close()
-                }}
-              />
-            ) : null}
-            {filtered.map((candidate) => (
-              <PickerItem
-                key={candidate.id}
-                icon={<PersonAvatar person={candidate} />}
-                label={candidate.name}
-                selected={candidate.id === lead}
-                onSelect={() => {
-                  onChange(candidate.id)
-                  setQuery("")
-                  close()
-                }}
-              />
-            ))}
-            {!showNoLead && filtered.length === 0 ? (
-              <PickerEmpty>No people found.</PickerEmpty>
-            ) : null}
-          </PickerList>
-        </>
-      )}
-    </IssuePicker>
-  )
-}
-
-function TargetDatePicker({
-  targetDate,
-  onChange,
-}: {
-  targetDate: string | null
-  onChange: (value: string | null) => void
-}) {
-  const date = parseProjectDate(targetDate)
-  const formatted = formatTargetDate(targetDate)
-
-  return (
-    <IssuePicker
-      width="w-auto"
-      trigger={
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          aria-label={
-            date ? `Target date ${formatted}` : "Set target date"
-          }
-          className={rowTriggerClassName}
-        >
-          <CalendarIcon
-            className={date ? "text-warning" : "text-muted-foreground"}
-          />
-          {formatted ?? "Target date"}
-        </Button>
-      }
-    >
-      {(close) => (
-        <div className="flex flex-col">
-          <Calendar
-            mode="single"
-            selected={date ?? undefined}
-            onSelect={(nextDate) => {
-              onChange(nextDate ? toDateValue(nextDate) : null)
-              close()
-            }}
-            className="p-1"
-          />
-          {date ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="m-1 justify-start"
-              onClick={() => {
-                onChange(null)
-                close()
-              }}
-            >
-              Clear target date
-            </Button>
-          ) : null}
-        </div>
-      )}
-    </IssuePicker>
-  )
-}
 
 type ProjectPropertiesProps = {
   project: Project
   statuses: IssueOption[]
   priorities: IssueOption[]
   healthOptions: IssueOption[]
+  labelOptions: IssueOption[]
   people: IssuePerson[]
+  projects: Project[]
   teamName: string
-  onStatusChange: (value: string) => void
-  onPriorityChange: (value: string) => void
-  onHealthChange: (value: string) => void
-  onLeadChange: (value: string | null) => void
-  onTargetDateChange: (value: string | null) => void
+  onChange: (patch: Partial<Project>) => void
 }
 
 export function ProjectProperties({
@@ -263,15 +39,16 @@ export function ProjectProperties({
   statuses,
   priorities,
   healthOptions,
+  labelOptions,
   people,
+  projects,
   teamName,
-  onStatusChange,
-  onPriorityChange,
-  onHealthChange,
-  onLeadChange,
-  onTargetDateChange,
+  onChange,
 }: ProjectPropertiesProps) {
   const propertiesId = useId()
+  const dependencyProjects = projects
+    .filter((candidate) => candidate.id !== project.id)
+    .map((candidate) => ({ value: candidate.id, label: candidate.name }))
 
   return (
     <aside
@@ -302,27 +79,55 @@ export function ProjectProperties({
             status={project.status}
             statuses={statuses}
             variant="row"
-            onChange={onStatusChange}
+            onChange={(status) => onChange({ status })}
           />
           <PriorityPicker
             priority={project.priority ?? "none"}
             priorities={priorities}
             variant="row"
-            onChange={onPriorityChange}
+            onChange={(priority) =>
+              onChange({ priority: priority === "none" ? null : priority })
+            }
           />
           <HealthPicker
             health={project.health}
             healthOptions={healthOptions}
-            onChange={onHealthChange}
+            variant="row"
+            onChange={(health) => onChange({ health })}
           />
           <LeadPicker
             lead={project.lead ?? null}
             people={people}
-            onChange={onLeadChange}
+            variant="row"
+            onChange={(lead) => onChange({ lead })}
+          />
+          <MembersPicker
+            members={project.members ?? []}
+            people={people}
+            variant="row"
+            onChange={(members) => onChange({ members })}
+          />
+          <StartDatePicker
+            startDate={project.startDate ?? null}
+            variant="row"
+            onChange={(startDate) => onChange({ startDate })}
           />
           <TargetDatePicker
             targetDate={project.targetDate ?? null}
-            onChange={onTargetDateChange}
+            variant="row"
+            onChange={(targetDate) => onChange({ targetDate })}
+          />
+          <LabelsPicker
+            labels={project.labels ?? []}
+            labelOptions={labelOptions}
+            variant="property"
+            onChange={(labels) => onChange({ labels })}
+          />
+          <DependencyPicker
+            dependencies={project.dependencies ?? []}
+            projects={dependencyProjects}
+            variant="row"
+            onChange={(dependencies) => onChange({ dependencies })}
           />
         </div>
       </section>

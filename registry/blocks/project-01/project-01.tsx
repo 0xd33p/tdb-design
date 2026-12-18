@@ -119,6 +119,7 @@ export function Project01({
             <ProjectDetailPage
               key={detailProject.id}
               project={detailProject}
+              projects={state.projects}
               projectList={projectList}
               currentUser={state.currentUser}
               teamName={data.brand.name}
@@ -151,7 +152,14 @@ export function Project01({
             }
           }}
           statuses={projectList.projectStatuses}
+          priorities={projectList.priorities}
+          healthOptions={projectList.healthOptions}
+          labelOptions={projectList.labelOptions}
           people={projectList.people}
+          projects={state.projects.map((project) => ({
+            value: project.id,
+            label: project.name,
+          }))}
           defaultLead={state.currentUser.id}
           onCreate={state.createProject}
         />

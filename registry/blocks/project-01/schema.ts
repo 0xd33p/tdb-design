@@ -45,7 +45,13 @@ const personSchema = z.object({
 const projectMilestoneSchema = z.object({
   id: z.string(),
   name: z.string(),
+  description: z.string().optional(),
   targetDate: z.string().nullable().optional(),
+})
+
+const projectDependencySchema = z.object({
+  type: z.enum(["blocked-by", "blocking"]),
+  projectId: z.string(),
 })
 
 const projectIssueSchema = z.object({
@@ -101,7 +107,11 @@ const projectSchema = z.object({
   priority: z.string().nullable().optional(),
   health: z.string(),
   lead: z.string().nullable().optional(),
+  members: z.array(z.string()).optional(),
+  startDate: z.string().nullable().optional(),
   targetDate: z.string().nullable().optional(),
+  labels: z.array(z.string()).optional(),
+  dependencies: z.array(projectDependencySchema).optional(),
   description: z.string().optional(),
   milestones: z.array(projectMilestoneSchema).optional(),
   issues: z.array(projectIssueSchema).optional(),
@@ -150,6 +160,7 @@ export const project01DataSchema = z.object({
 })
 
 export type ProjectMilestone = z.infer<typeof projectMilestoneSchema>
+export type ProjectDependency = z.infer<typeof projectDependencySchema>
 export type ProjectIssue = z.infer<typeof projectIssueSchema>
 export type ProjectEvent = z.infer<typeof projectEventSchema>
 export type ProjectComment = z.infer<typeof projectCommentSchema>

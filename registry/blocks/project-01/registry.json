@@ -20,13 +20,12 @@
         "button",
         "calendar",
         "dialog",
+        "dropdown-menu",
         "input",
-        "label",
         "progress",
         "select",
         "separator",
         "sidebar",
-        "textarea",
         "0xd33p/tdb-design/app-sidebar",
         "0xd33p/tdb-design/create-issue-dialog",
         "0xd33p/tdb-design/issue-detail",
@@ -63,6 +62,21 @@
           "target": "@components/blocks/project-01/project-properties.tsx"
         },
         {
+          "path": "project-pickers.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-pickers.tsx"
+        },
+        {
+          "path": "project-dependency-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-dependency-picker.tsx"
+        },
+        {
+          "path": "picker-trigger.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/picker-trigger.ts"
+        },
+        {
           "path": "project-milestones.tsx",
           "type": "registry:component",
           "target": "@components/blocks/project-01/project-milestones.tsx"
@@ -76,6 +90,11 @@
           "path": "create-project-dialog.tsx",
           "type": "registry:component",
           "target": "@components/blocks/project-01/create-project-dialog.tsx"
+        },
+        {
+          "path": "create-milestone-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/create-milestone-dialog.tsx"
         },
         {
           "path": "use-projects-state.ts",

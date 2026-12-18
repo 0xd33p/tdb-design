@@ -1,6 +1,7 @@
 "use client"
 
 import { useId, useState, type FormEvent } from "react"
+import { DiamondIcon, PlusIcon, RocketIcon, XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -12,30 +13,54 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { Separator } from "@/components/ui/separator"
+import { LabelsPicker } from "@/registry/components/issue-metadata/menu/labels-picker"
 import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
-import type { IssueOption, IssuePerson } from "@/registry/components/issue-metadata/types"
+  PriorityPicker,
+  StatusPicker,
+} from "@/registry/components/issue-metadata/menu/status-priority-pickers"
+import type {
+  IssueOption,
+  IssuePerson,
+} from "@/registry/components/issue-metadata/types"
+import { MarkdownEditor } from "@/registry/components/markdown-editor/markdown-editor"
+import { CreateMilestoneDialog } from "./create-milestone-dialog"
+import { DependencyPicker } from "./project-dependency-picker"
+import {
+  HealthPicker,
+  LeadPicker,
+  MembersPicker,
+  StartDatePicker,
+  TargetDatePicker,
+} from "./project-pickers"
+import { nextMilestoneId } from "./project-utils"
+import type { ProjectDependency, ProjectMilestone } from "./schema"
 
 export type CreateProjectDraft = {
   name: string
   summary: string
+  description: string
   status: string
+  priority: string | null
+  health: string
   lead: string | null
+  members: string[]
+  startDate: string | null
+  targetDate: string | null
+  labels: string[]
+  dependencies: ProjectDependency[]
+  milestones: ProjectMilestone[]
 }
 
 type CreateProjectDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   statuses: IssueOption[]
+  priorities: IssueOption[]
+  healthOptions: IssueOption[]
+  labelOptions: IssueOption[]
   people: IssuePerson[]
+  projects: IssueOption[]
   defaultLead?: string | null
   onCreate: (draft: CreateProjectDraft) => void
 }
@@ -44,38 +69,53 @@ export function CreateProjectDialog({
   open,
   onOpenChange,
   statuses,
+  priorities,
+  healthOptions,
+  labelOptions,
   people,
+  projects,
   defaultLead = null,
   onCreate,
 }: CreateProjectDialogProps) {
   const nameId = useId()
-  const summaryId = useId()
-  const statusId = useId()
-  const leadId = useId()
   const initialStatus =
-    statuses.find((status) => status.value === "planned")?.value ??
+    statuses.find((status) => status.value === "backlog")?.value ??
     statuses[0]?.value ??
-    "planned"
+    "backlog"
+  const initialHealth =
+    healthOptions.find((option) => option.value === "on-track")?.value ??
+    healthOptions[0]?.value ??
+    "on-track"
   const [name, setName] = useState("")
   const [summary, setSummary] = useState("")
+  const [description, setDescription] = useState("")
   const [status, setStatus] = useState(initialStatus)
+  const [priority, setPriority] = useState("none")
+  const [health, setHealth] = useState(initialHealth)
   const [lead, setLead] = useState(defaultLead ?? "none")
-  const statusItems = statuses.map((option) => ({
-    value: option.value,
-    label: option.label,
-  }))
-  const leadItems = [
-    { value: "none", label: "No lead" },
-    ...people
-      .filter((person) => person.kind !== "bot")
-      .map((person) => ({ value: person.id, label: person.name })),
-  ]
+  const [members, setMembers] = useState<string[]>([])
+  const [startDate, setStartDate] = useState<string | null>(null)
+  const [targetDate, setTargetDate] = useState<string | null>(null)
+  const [labels, setLabels] = useState<string[]>([])
+  const [dependencies, setDependencies] = useState<ProjectDependency[]>([])
+  const [milestones, setMilestones] = useState<ProjectMilestone[]>([])
+  const [milestoneDialogOpen, setMilestoneDialogOpen] = useState(false)
 
   function reset() {
     setName("")
     setSummary("")
+    setDescription("")
     setStatus(initialStatus)
+    setPriority("none")
+    setHealth(initialHealth)
     setLead(defaultLead ?? "none")
+    setMembers([])
+    setStartDate(null)
+    setTargetDate(null)
+    setLabels([])
+    setDependencies([])
+    setMilestones([])
+    setMilestoneDialogOpen(false)
   }
 
   function handleOpenChange(nextOpen: boolean) {
@@ -94,122 +134,208 @@ export function CreateProjectDialog({
     onCreate({
       name: trimmedName,
       summary: summary.trim(),
+      description: description.trim(),
       status,
+      priority: priority === "none" || priority === "" ? null : priority,
+      health,
       lead: lead === "none" || lead === "" ? null : lead,
+      members,
+      startDate,
+      targetDate,
+      labels,
+      dependencies,
+      milestones,
     })
     reset()
     onOpenChange(false)
   }
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent showCloseButton={false} className="sm:max-w-md">
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <DialogHeader>
+    <>
+      <Dialog open={open} onOpenChange={handleOpenChange}>
+        <DialogContent
+          showCloseButton={false}
+          className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-4xl"
+        >
+          <DialogHeader className="sr-only">
             <DialogTitle>New project</DialogTitle>
             <DialogDescription>
-              Create a project to group issues, milestones and progress.
+              Create a project with a summary, properties, description and
+              milestones.
             </DialogDescription>
           </DialogHeader>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor={nameId}>Project name</Label>
-            <Input
-              id={nameId}
-              name="name"
-              aria-label="Project name"
-              placeholder="e.g. Analytics redesign"
-              autoComplete="off"
-              autoFocus
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor={summaryId}>Summary</Label>
-            <Textarea
-              id={summaryId}
-              name="summary"
-              aria-label="Project summary"
-              placeholder="What is this project about?"
-              value={summary}
-              onChange={(event) => setSummary(event.target.value)}
-              className="min-h-16"
-            />
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor={statusId}>Status</Label>
-              <Select
-                value={status}
-                onValueChange={(value) => {
-                  if (typeof value === "string") {
-                    setStatus(value)
-                  }
-                }}
-                items={statusItems}
+          <form
+            onSubmit={handleSubmit}
+            className="flex min-h-0 flex-1 flex-col"
+          >
+            <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 pt-5 pb-4">
+              <div className="flex flex-col gap-2">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-muted">
+                    <RocketIcon className="size-4" />
+                  </span>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label="Close"
+                    onClick={() => handleOpenChange(false)}
+                  >
+                    <XIcon />
+                  </Button>
+                </div>
+                <Input
+                  id={nameId}
+                  name="name"
+                  aria-label="Project name"
+                  placeholder="Project name"
+                  autoComplete="off"
+                  autoFocus
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  className="h-auto border-0 bg-transparent px-0 text-2xl font-semibold tracking-tight shadow-none focus-visible:ring-0 md:text-2xl dark:bg-transparent"
+                />
+                <Input
+                  name="summary"
+                  aria-label="Project summary"
+                  placeholder="Add a short summary..."
+                  autoComplete="off"
+                  value={summary}
+                  onChange={(event) => setSummary(event.target.value)}
+                  className="h-7 border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
+                />
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <StatusPicker
+                  status={status}
+                  statuses={statuses}
+                  onChange={setStatus}
+                />
+                <PriorityPicker
+                  priority={priority}
+                  priorities={priorities}
+                  onChange={setPriority}
+                />
+                <HealthPicker
+                  health={health}
+                  healthOptions={healthOptions}
+                  onChange={setHealth}
+                />
+                <LeadPicker
+                  lead={lead === "none" ? null : lead}
+                  people={people}
+                  onChange={(value) => setLead(value ?? "none")}
+                />
+                <MembersPicker
+                  members={members}
+                  people={people}
+                  onChange={setMembers}
+                />
+                <StartDatePicker
+                  startDate={startDate}
+                  onChange={setStartDate}
+                />
+                <TargetDatePicker
+                  targetDate={targetDate}
+                  onChange={setTargetDate}
+                />
+                <LabelsPicker
+                  labels={labels}
+                  labelOptions={labelOptions}
+                  onChange={setLabels}
+                />
+                <DependencyPicker
+                  dependencies={dependencies}
+                  projects={projects}
+                  onChange={setDependencies}
+                />
+              </div>
+              <Separator />
+              <MarkdownEditor
+                value={description}
+                ariaLabel="Project description"
+                placeholder="Add project description..."
+                minHeightClassName="min-h-40"
+                dragHandle={false}
+                onChange={setDescription}
+              />
+              <section
+                aria-label="Milestones"
+                className="flex flex-col gap-1 rounded-xl border border-border p-1.5"
               >
-                <SelectTrigger
-                  id={statusId}
-                  aria-label="Project status"
-                  className="w-full"
-                >
-                  <SelectValue placeholder="Choose status" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {statusItems.map((item) => (
-                      <SelectItem key={item.value} value={item.value}>
-                        {item.label}
-                      </SelectItem>
+                <div className="flex items-center justify-between gap-2 px-1.5">
+                  <span className="text-sm font-medium">Milestones</span>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setMilestoneDialogOpen(true)}
+                  >
+                    <PlusIcon />
+                    Add
+                  </Button>
+                </div>
+                {milestones.length > 0 ? (
+                  <ul className="flex flex-col gap-0.5 px-1 pb-1">
+                    {milestones.map((milestone) => (
+                      <li
+                        key={milestone.id}
+                        className="flex items-center gap-2 rounded-lg px-1.5 py-1"
+                      >
+                        <DiamondIcon className="size-3.5 shrink-0 text-warning" />
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="truncate text-sm">
+                            {milestone.name}
+                          </span>
+                          {milestone.description ? (
+                            <span className="truncate text-xs text-muted-foreground">
+                              {milestone.description}
+                            </span>
+                          ) : null}
+                        </span>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-xs"
+                          aria-label={`Remove ${milestone.name}`}
+                          onClick={() =>
+                            setMilestones((current) =>
+                              current.filter(
+                                (item) => item.id !== milestone.id,
+                              ),
+                            )
+                          }
+                        >
+                          <XIcon />
+                        </Button>
+                      </li>
                     ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
+                  </ul>
+                ) : null}
+              </section>
             </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor={leadId}>Lead</Label>
-              <Select
-                value={lead}
-                onValueChange={(value) => {
-                  if (typeof value === "string") {
-                    setLead(value)
-                  }
-                }}
-                items={leadItems}
-              >
-                <SelectTrigger
-                  id={leadId}
-                  aria-label="Project lead"
-                  className="w-full"
-                >
-                  <SelectValue placeholder="Choose lead" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {leadItems.map((item) => (
-                      <SelectItem key={item.value} value={item.value}>
-                        {item.label}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => handleOpenChange(false)}
-            >
-              Cancel
-            </Button>
-            <Button type="submit" disabled={!name.trim()}>
-              Create project
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+            <DialogFooter className="m-0 shrink-0 flex-row items-center justify-end gap-2 border-t border-border px-5 py-3">
+              <Button type="submit" disabled={!name.trim()}>
+                Create project
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+      <CreateMilestoneDialog
+        open={milestoneDialogOpen}
+        onOpenChange={setMilestoneDialogOpen}
+        onAdd={(draft) =>
+          setMilestones((current) => [
+            ...current,
+            {
+              id: nextMilestoneId(draft.name, current),
+              name: draft.name,
+              description: draft.description || undefined,
+            },
+          ])
+        }
+      />
+    </>
   )
 }
