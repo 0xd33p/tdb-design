@@ -36,3 +36,22 @@ export function loadAndValidateSample(
   })
   return { failures, data }
 }
+
+export function loadSamples(
+  root: string,
+  snapshot: OpenApiDocument,
+  definitions: SampleDefinition[],
+): { failures: string[]; loaded: Record<string, unknown>; sampleCount: number } {
+  const failures: string[] = []
+  const loaded: Record<string, unknown> = {}
+  for (const definition of definitions) {
+    const result = loadAndValidateSample(root, snapshot, definition)
+    failures.push(
+      ...result.failures.map((failure) => `sample ${definition.file}: ${failure}`),
+    )
+    if (result.data !== undefined) {
+      loaded[definition.file] = result.data
+    }
+  }
+  return { failures, loaded, sampleCount: definitions.length }
+}

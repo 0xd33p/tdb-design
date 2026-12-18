@@ -1,0 +1,148 @@
+{
+  "projectStatuses": [
+    {
+      "value": "backlog",
+      "label": "Backlog"
+    },
+    {
+      "value": "planned",
+      "label": "Planned"
+    },
+    {
+      "value": "in-progress",
+      "label": "In Progress"
+    },
+    {
+      "value": "paused",
+      "label": "Paused"
+    },
+    {
+      "value": "completed",
+      "label": "Completed"
+    },
+    {
+      "value": "canceled",
+      "label": "Canceled"
+    }
+  ],
+  "priorities": [
+    {
+      "value": "none",
+      "label": "No priority"
+    },
+    {
+      "value": "urgent",
+      "label": "Urgent"
+    },
+    {
+      "value": "high",
+      "label": "High"
+    },
+    {
+      "value": "medium",
+      "label": "Medium"
+    },
+    {
+      "value": "low",
+      "label": "Low"
+    }
+  ],
+  "healthValues": [
+    {
+      "value": "on-track",
+      "label": "On track"
+    },
+    {
+      "value": "at-risk",
+      "label": "At risk"
+    },
+    {
+      "value": "off-track",
+      "label": "Off track"
+    }
+  ],
+  "dependencyTypes": [
+    {
+      "value": "blocked-by",
+      "label": "Blocked by"
+    },
+    {
+      "value": "blocking",
+      "label": "Blocking"
+    }
+  ],
+  "issueStatuses": [
+    {
+      "value": "backlog",
+      "label": "Backlog"
+    },
+    {
+      "value": "todo",
+      "label": "Todo"
+    },
+    {
+      "value": "in-progress",
+      "label": "In Progress"
+    },
+    {
+      "value": "blocked",
+      "label": "Blocked"
+    },
+    {
+      "value": "review",
+      "label": "In Review"
+    },
+    {
+      "value": "done",
+      "label": "Done"
+    },
+    {
+      "value": "canceled",
+      "label": "Canceled"
+    }
+  ],
+  "riskLevels": [
+    {
+      "value": "low",
+      "label": "Low"
+    },
+    {
+      "value": "medium",
+      "label": "Medium"
+    },
+    {
+      "value": "high",
+      "label": "High"
+    }
+  ],
+  "riskStatuses": [
+    {
+      "value": "open",
+      "label": "Open"
+    },
+    {
+      "value": "mitigated",
+      "label": "Mitigated"
+    },
+    {
+      "value": "closed",
+      "label": "Closed"
+    }
+  ],
+  "sources": {
+    "labels": {
+      "operationId": "labels-read_labels",
+      "method": "GET",
+      "path": "/api/v1/labels/",
+      "responseSchema": "LabelsPublic",
+      "itemSchema": "LabelPublic"
+    },
+    "people": {
+      "operationId": "tasks-read_assignees",
+      "method": "GET",
+      "path": "/api/v1/tasks/assignees",
+      "responseSchema": "AssigneesPublic",
+      "itemSchema": "AssigneePublic"
+    }
+  }
+}

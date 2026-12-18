@@ -6,6 +6,8 @@ import {
   requiredSchemas,
 } from './contract'
 import { checkOperation } from './contract/operations'
+import { checkProjectOptions } from './contract/project-options'
+import { checkProjectSamples } from './contract/project-samples'
 import { checkTaskOptions } from './contract/task-options'
 import { checkTaskSamples } from './contract/task-samples'
 import type { OpenApiDocument } from './contract/types'
@@ -52,8 +54,11 @@ for (const [group, schemaNames] of Object.entries(requiredSchemas)) {
 }
 
 failures.push(...checkTaskOptions(snapshot, root))
+failures.push(...checkProjectOptions(snapshot, root))
 const taskSamples = checkTaskSamples(snapshot, root)
+const projectSamples = checkProjectSamples(snapshot, root)
 failures.push(...taskSamples.failures)
+failures.push(...projectSamples.failures)
 
 if (failures.length > 0) {
   console.error(failures.join('\n'))
@@ -63,5 +68,5 @@ if (failures.length > 0) {
 const operationCount = Object.values(requiredOperations).flat().length
 const schemaCount = Object.values(requiredSchemas).flat().length
 console.log(
-  `Contract check passed: ${operationCount} operations, ${schemaCount} schemas, Task options and ${taskSamples.sampleCount} samples verified.`,
+  `Contract check passed: ${operationCount} operations, ${schemaCount} schemas, Task options, ${taskSamples.sampleCount} Task samples, Project options and ${projectSamples.sampleCount} Project samples verified.`,
 )

@@ -1,0 +1,29 @@
+{
+  "count": 3,
+  "page": 1,
+  "size": 25,
+  "pages": 1,
+  "data": [
+    {
+      "id": "62000000-0000-4000-8000-000000000001",
+      "title": "CRM contact import delays the internal beta",
+      "level": "high",
+      "status": "open",
+      "mitigation": "Run the import in batches and review failed records daily."
+    },
+    {
+      "id": "62000000-0000-4000-8000-000000000002",
+      "title": "Duplicate customer profiles confuse sales",
+      "level": "medium",
+      "status": "mitigated",
+      "mitigation": "Review duplicate pairs before merging."
+    },
+    {
+      "id": "62000000-0000-4000-8000-000000000003",
+      "title": "Legacy CSV schema lacks phone numbers",
+      "level": "low",
+      "status": "closed",
+      "mitigation": null
+    }
+  ]
+}

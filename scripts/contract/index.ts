@@ -1,4 +1,5 @@
-import { projectOperations, projectSchemaProperties, projectSchemas } from './project'
+import { projectOperations } from './project/operations'
+import { projectSchemaProperties, projectSchemas } from './project/schemas'
 import {
   supportingOperations,
   supportingSchemaProperties,
