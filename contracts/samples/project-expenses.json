@@ -1,0 +1,20 @@
+{
+  "count": 2,
+  "page": 1,
+  "size": 25,
+  "pages": 1,
+  "data": [
+    {
+      "id": "61000000-0000-4000-8000-000000000002",
+      "title": "Customer research incentive",
+      "amount": 8500,
+      "spent_on": "2026-12-12"
+    },
+    {
+      "id": "61000000-0000-4000-8000-000000000001",
+      "title": "Cloud hosting for staging",
+      "amount": 12000,
+      "spent_on": "2026-12-05"
+    }
+  ]
+}

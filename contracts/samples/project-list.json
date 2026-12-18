@@ -1,0 +1,355 @@
+{
+  "count": 2,
+  "page": 1,
+  "size": 25,
+  "pages": 1,
+  "data": [
+    {
+      "name": "Customer 360 platform",
+      "summary": "Unified customer profiles and dashboards for every department.",
+      "description": "## Context\nCustomer data is spread across CRM, support and sales systems.\n\n## Goals\n- Ship unified customer profiles\n- Give every department a shared dashboard",
+      "priority": "high",
+      "health": "at-risk",
+      "start_date": "2026-12-01",
+      "target_date": "2027-03-31",
+      "budget": 50000,
+      "id": "c1000000-0000-4000-8000-000000000001",
+      "key": "VCC",
+      "status": "in-progress",
+      "owner_id": "a1000000-0000-4000-8000-000000000001",
+      "owner_name": "Maya Johnson",
+      "owner_gender": "female",
+      "owner_avatar_url": "/avatars/maya-johnson.webp",
+      "lead_id": "a1000000-0000-4000-8000-000000000002",
+      "lead_name": "An Nguyen",
+      "lead_gender": "male",
+      "lead_avatar_url": "/avatars/an-nguyen.webp",
+      "lead_kind": "person",
+      "created_by_id": "a1000000-0000-4000-8000-000000000001",
+      "created_by_name": "Maya Johnson",
+      "labels": [
+        {
+          "id": "d1000000-0000-4000-8000-000000000001",
+          "name": "feature",
+          "color": "info"
+        },
+        {
+          "id": "d1000000-0000-4000-8000-000000000003",
+          "name": "urgent",
+          "color": "orange"
+        }
+      ],
+      "dependencies": [
+        {
+          "type": "blocked-by",
+          "project_id": "c1000000-0000-4000-8000-000000000002"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "c2000000-0000-4000-8000-000000000001",
+          "name": "Internal beta",
+          "description": "Release profile search to internal teams.",
+          "target_date": "2026-12-20",
+          "done": false
+        },
+        {
+          "id": "c2000000-0000-4000-8000-000000000002",
+          "name": "Phase 1 rollout",
+          "description": null,
+          "target_date": "2027-01-31",
+          "done": false
+        }
+      ],
+      "issues": [
+        {
+          "id": "0c5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f",
+          "key": "VCC-101",
+          "title": "Design customer profile schema",
+          "status": "done",
+          "priority": "medium",
+          "assignee_id": "a1000000-0000-4000-8000-000000000002",
+          "assignee_name": "An Nguyen",
+          "assignee_kind": "person",
+          "labels": [
+            {
+              "id": "d1000000-0000-4000-8000-000000000001",
+              "name": "feature",
+              "color": "info"
+            }
+          ],
+          "due_date": "2026-12-05",
+          "milestone_id": null,
+          "milestone_name": null
+        },
+        {
+          "id": "0d5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f",
+          "key": "VCC-105",
+          "title": "Import legacy CSV contacts",
+          "status": "canceled",
+          "priority": "low",
+          "assignee_id": null,
+          "assignee_name": null,
+          "assignee_kind": null,
+          "labels": [
+            {
+              "id": "d1000000-0000-4000-8000-000000000004",
+              "name": "tech-debt",
+              "color": "purple"
+            }
+          ],
+          "due_date": "2026-12-03",
+          "milestone_id": null,
+          "milestone_name": null
+        },
+        {
+          "id": "0a5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f",
+          "key": "VCC-118",
+          "title": "Publish customer profile search API",
+          "status": "review",
+          "priority": "high",
+          "assignee_id": "a1000000-0000-4000-8000-000000000002",
+          "assignee_name": "An Nguyen",
+          "assignee_kind": "person",
+          "labels": [
+            {
+              "id": "d1000000-0000-4000-8000-000000000001",
+              "name": "feature",
+              "color": "info"
+            },
+            {
+              "id": "d1000000-0000-4000-8000-000000000003",
+              "name": "urgent",
+              "color": "orange"
+            }
+          ],
+          "due_date": "2026-12-20",
+          "milestone_id": "c2000000-0000-4000-8000-000000000001",
+          "milestone_name": "Internal beta"
+        },
+        {
+          "id": "0b5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f",
+          "key": "VCC-142",
+          "title": "Sync CRM contacts into customer profiles",
+          "status": "blocked",
+          "priority": "urgent",
+          "assignee_id": "a1000000-0000-4000-8000-000000000003",
+          "assignee_name": "Atlas",
+          "assignee_kind": "bot",
+          "labels": [
+            {
+              "id": "d1000000-0000-4000-8000-000000000002",
+              "name": "bug",
+              "color": "danger"
+            },
+            {
+              "id": "d1000000-0000-4000-8000-000000000003",
+              "name": "urgent",
+              "color": "orange"
+            }
+          ],
+          "due_date": "2026-12-19",
+          "milestone_id": "c2000000-0000-4000-8000-000000000001",
+          "milestone_name": "Internal beta"
+        }
+      ],
+      "events": [
+        {
+          "id": "71000000-0000-4000-8000-000000000001",
+          "type": "created",
+          "actor_id": "a1000000-0000-4000-8000-000000000001",
+          "actor_name": "Maya Johnson",
+          "actor_avatar_url": "/avatars/maya-johnson.webp",
+          "priority": null,
+          "from": null,
+          "to": null,
+          "created_at": "2026-12-01T09:00:00Z"
+        },
+        {
+          "id": "71000000-0000-4000-8000-000000000002",
+          "type": "priority",
+          "actor_id": "a1000000-0000-4000-8000-000000000001",
+          "actor_name": "Maya Johnson",
+          "actor_avatar_url": "/avatars/maya-johnson.webp",
+          "priority": "high",
+          "from": null,
+          "to": null,
+          "created_at": "2026-12-02T10:00:00Z"
+        },
+        {
+          "id": "71000000-0000-4000-8000-000000000003",
+          "type": "status",
+          "actor_id": "a1000000-0000-4000-8000-000000000001",
+          "actor_name": "Maya Johnson",
+          "actor_avatar_url": "/avatars/maya-johnson.webp",
+          "priority": null,
+          "from": "planned",
+          "to": "in-progress",
+          "created_at": "2026-12-02T10:05:00Z"
+        }
+      ],
+      "comments": [
+        {
+          "id": "72000000-0000-4000-8000-000000000001",
+          "project_id": "c1000000-0000-4000-8000-000000000001",
+          "author_id": "a1000000-0000-4000-8000-000000000001",
+          "author_name": "Maya Johnson",
+          "author_gender": "female",
+          "author_avatar_url": "/avatars/maya-johnson.webp",
+          "body": "Phase 1 scope is confirmed; CRM sync comes before the internal beta.",
+          "created_at": "2026-12-03T09:15:00Z",
+          "edited_at": null,
+          "can": {
+            "update": true,
+            "delete": true
+          }
+        },
+        {
+          "id": "72000000-0000-4000-8000-000000000002",
+          "project_id": "c1000000-0000-4000-8000-000000000001",
+          "author_id": "a1000000-0000-4000-8000-000000000002",
+          "author_name": "An Nguyen",
+          "author_gender": "male",
+          "author_avatar_url": "/avatars/an-nguyen.webp",
+          "body": "Search API is ready for review; duplicate handling is next.",
+          "created_at": "2026-12-04T14:30:00Z",
+          "edited_at": "2026-12-04T14:45:00Z",
+          "can": {
+            "update": false,
+            "delete": true
+          }
+        }
+      ],
+      "member_count": 3,
+      "task_count": 3,
+      "done_task_count": 1,
+      "progress": 33,
+      "budget_spent": 20500,
+      "members": [
+        {
+          "user_id": "a1000000-0000-4000-8000-000000000002",
+          "name": "An Nguyen",
+          "gender": "male",
+          "avatar_url": "/avatars/an-nguyen.webp"
+        },
+        {
+          "user_id": "a1000000-0000-4000-8000-000000000003",
+          "name": "Atlas",
+          "gender": null,
+          "avatar_url": null
+        },
+        {
+          "user_id": "a1000000-0000-4000-8000-000000000001",
+          "name": "Maya Johnson",
+          "gender": "female",
+          "avatar_url": "/avatars/maya-johnson.webp"
+        }
+      ],
+      "created_at": "2026-12-01T09:00:00Z",
+      "can": {
+        "update": true,
+        "delete": true
+      }
+    },
+    {
+      "name": "CRM migration",
+      "summary": "Move legacy CRM data into the customer platform.",
+      "description": "## Scope\n- Import legacy CRM accounts, contacts and notes\n- Retire the old CRM export",
+      "priority": "medium",
+      "health": "on-track",
+      "start_date": "2027-01-05",
+      "target_date": "2027-04-30",
+      "budget": null,
+      "id": "c1000000-0000-4000-8000-000000000002",
+      "key": "CRM",
+      "status": "planned",
+      "owner_id": "a1000000-0000-4000-8000-000000000002",
+      "owner_name": "An Nguyen",
+      "owner_gender": "male",
+      "owner_avatar_url": "/avatars/an-nguyen.webp",
+      "lead_id": null,
+      "lead_name": null,
+      "lead_gender": null,
+      "lead_avatar_url": null,
+      "lead_kind": null,
+      "created_by_id": "a1000000-0000-4000-8000-000000000001",
+      "created_by_name": "Maya Johnson",
+      "labels": [
+        {
+          "id": "d1000000-0000-4000-8000-000000000004",
+          "name": "tech-debt",
+          "color": "purple"
+        }
+      ],
+      "dependencies": [
+        {
+          "type": "blocking",
+          "project_id": "c1000000-0000-4000-8000-000000000001"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "c2000000-0000-4000-8000-000000000003",
+          "name": "Data audit",
+          "description": null,
+          "target_date": "2026-12-28",
+          "done": true
+        }
+      ],
+      "issues": [
+        {
+          "id": "0e5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f",
+          "key": "CRM-1",
+          "title": "Map legacy CRM account fields",
+          "status": "todo",
+          "priority": "medium",
+          "assignee_id": "a1000000-0000-4000-8000-000000000002",
+          "assignee_name": "An Nguyen",
+          "assignee_kind": "person",
+          "labels": [
+            {
+              "id": "d1000000-0000-4000-8000-000000000004",
+              "name": "tech-debt",
+              "color": "purple"
+            }
+          ],
+          "due_date": "2027-01-20",
+          "milestone_id": "c2000000-0000-4000-8000-000000000003",
+          "milestone_name": "Data audit"
+        }
+      ],
+      "events": [
+        {
+          "id": "71000000-0000-4000-8000-000000000004",
+          "type": "created",
+          "actor_id": "a1000000-0000-4000-8000-000000000001",
+          "actor_name": "Maya Johnson",
+          "actor_avatar_url": "/avatars/maya-johnson.webp",
+          "priority": null,
+          "from": null,
+          "to": null,
+          "created_at": "2026-12-10T08:00:00Z"
+        }
+      ],
+      "comments": [],
+      "member_count": 1,
+      "task_count": 1,
+      "done_task_count": 0,
+      "progress": 0,
+      "budget_spent": 0,
+      "members": [
+        {
+          "user_id": "a1000000-0000-4000-8000-000000000002",
+          "name": "An Nguyen",
+          "gender": "male",
+          "avatar_url": "/avatars/an-nguyen.webp"
+        }
+      ],
+      "created_at": "2026-12-10T08:00:00Z",
+      "can": {
+        "update": false,
+        "delete": false
+      }
+    }
+  ]
+}

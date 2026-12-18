@@ -1,0 +1,53 @@
+{
+  "count": 3,
+  "page": 1,
+  "size": 25,
+  "pages": 1,
+  "data": [
+    {
+      "user_id": "a1000000-0000-4000-8000-000000000002",
+      "name": "An Nguyen",
+      "email": "an.nguyen@example.com",
+      "title": "Software engineer",
+      "status": "active",
+      "gender": "male",
+      "avatar_url": "/avatars/an-nguyen.webp",
+      "is_owner": false,
+      "kind": "human",
+      "joined_at": "2026-12-02T09:00:00Z",
+      "can": {
+        "remove": true
+      }
+    },
+    {
+      "user_id": "a1000000-0000-4000-8000-000000000003",
+      "name": "Atlas",
+      "email": "atlas@example.com",
+      "title": null,
+      "status": "active",
+      "gender": null,
+      "avatar_url": null,
+      "is_owner": false,
+      "kind": "ai",
+      "joined_at": "2026-12-05T09:00:00Z",
+      "can": {
+        "remove": true
+      }
+    },
+    {
+      "user_id": "a1000000-0000-4000-8000-000000000001",
+      "name": "Maya Johnson",
+      "email": "maya.johnson@example.com",
+      "title": "Product lead",
+      "status": "active",
+      "gender": "female",
+      "avatar_url": "/avatars/maya-johnson.webp",
+      "is_owner": true,
+      "kind": "human",
+      "joined_at": "2026-12-01T09:00:00Z",
+      "can": {
+        "remove": false
+      }
+    }
+  ]
+}

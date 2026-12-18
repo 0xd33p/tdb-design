@@ -1,4 +1,4 @@
-import { loadAndValidateSample, type SampleDefinition } from './samples'
+import { loadSamples, type SampleDefinition } from './samples'
 import type { OpenApiDocument } from './types'
 
 const taskSamples: SampleDefinition[] = [
@@ -72,24 +72,16 @@ export function checkTaskSamples(
   snapshot: OpenApiDocument,
   root: string,
 ): { failures: string[]; sampleCount: number } {
-  const failures: string[] = []
-  const loaded: Record<string, unknown> = {}
-  for (const definition of taskSamples) {
-    const result = loadAndValidateSample(root, snapshot, definition)
-    failures.push(
-      ...result.failures.map(
-        (failure) => `sample ${definition.file}: ${failure}`,
-      ),
-    )
-    if (result.data !== undefined) {
-      loaded[definition.file] = result.data
-    }
-  }
+  const { failures, loaded, sampleCount } = loadSamples(
+    root,
+    snapshot,
+    taskSamples,
+  )
   failures.push(
     ...checkTaskExtras(
       loaded['task-list.json'] as TaskRecord | undefined,
       loaded['task-detail.json'] as TaskRecord | undefined,
     ),
   )
-  return { failures, sampleCount: taskSamples.length }
+  return { failures, sampleCount }
 }
