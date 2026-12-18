@@ -34,6 +34,7 @@ export const Default = meta.story({
     title: "Documents",
   },
   play: async ({ canvas, userEvent }) => {
+    expect(canvas.queryByRole("separator")).toBeNull()
     await userEvent.click(canvas.getByRole("button", { name: "Toggle Sidebar" }))
     expect(document.cookie).toContain("sidebar_state=false")
   },
