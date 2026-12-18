@@ -1,5 +1,7 @@
 "use client"
 
+import type { ReactNode } from "react"
+
 import { Button } from "@/components/ui/button"
 import {
   Breadcrumb,
@@ -30,6 +32,7 @@ export type { Project01View } from "./use-projects-state"
 
 export type Project01Props = {
   data?: Project01Data
+  brandLogo?: ReactNode
   defaultView?: Project01View
   defaultProjectId?: string
   onProjectsChange?: (projects: Project[]) => void
@@ -41,6 +44,7 @@ export type Project01Props = {
 
 export function Project01({
   data = defaultData,
+  brandLogo,
   defaultView,
   defaultProjectId,
   onProjectsChange,
@@ -82,6 +86,7 @@ export function Project01({
           brand={{
             ...data.brand,
             icon: resolveIcon(data.brand.icon, "size-5!"),
+            logo: brandLogo,
           }}
           navMain={navMain}
           navWork={navWork}

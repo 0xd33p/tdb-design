@@ -1,5 +1,7 @@
 "use client"
 
+import type { ReactNode } from "react"
+
 import { Button } from "@/components/ui/button"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
 import { ChartAreaInteractive } from "@/registry/components/chart-area-interactive/chart-area-interactive"
@@ -19,9 +21,13 @@ function withIcon<T extends { icon?: IconName }>(item: T) {
 
 export type Dashboard01Props = {
   data?: DashboardData
+  brandLogo?: ReactNode
 }
 
-export function Dashboard01({ data = defaultData }: Dashboard01Props) {
+export function Dashboard01({
+  data = defaultData,
+  brandLogo,
+}: Dashboard01Props) {
   const navMain = {
     items: data.navMain.items.map((item) => withIcon(item)),
   }
@@ -45,6 +51,7 @@ export function Dashboard01({ data = defaultData }: Dashboard01Props) {
           brand={{
             ...data.brand,
             icon: resolveIcon(data.brand.icon, "size-5!"),
+            logo: brandLogo,
           }}
           navMain={navMain}
           navWork={navWork}

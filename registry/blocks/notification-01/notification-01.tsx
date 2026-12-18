@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
@@ -24,12 +24,14 @@ function withIcon<T extends { icon?: IconName }>(item: T) {
 
 export type Notification01Props = {
   data?: Notification01Data
+  brandLogo?: ReactNode
   onNotificationsChange?: (notifications: NotificationItem[]) => void
   onNotificationOpen?: (notification: NotificationItem) => void
 }
 
 export function Notification01({
   data = defaultData,
+  brandLogo,
   onNotificationsChange,
   onNotificationOpen,
 }: Notification01Props) {
@@ -156,6 +158,7 @@ export function Notification01({
           brand={{
             ...data.brand,
             icon: resolveIcon(data.brand.icon, "size-5!"),
+            logo: brandLogo,
           }}
           navMain={navMain}
           navWork={navWork}

@@ -24,6 +24,7 @@ export type AppSidebarBrand = {
   name: string
   url: string
   icon?: React.ReactNode
+  logo?: React.ReactNode
 }
 
 export type AppSidebarSearch = {
@@ -70,9 +71,16 @@ export function AppSidebar({
                 <SidebarMenuButton
                   className="data-[slot=sidebar-menu-button]:p-1.5!"
                   render={<a href={brand.url} />}
+                  aria-label={brand.logo ? brand.name : undefined}
                 >
-                  {brand.icon}
-                  <span className="text-base font-semibold">{brand.name}</span>
+                  {brand.logo ?? (
+                    <>
+                      {brand.icon}
+                      <span className="text-base font-semibold">
+                        {brand.name}
+                      </span>
+                    </>
+                  )}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>

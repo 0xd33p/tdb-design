@@ -140,6 +140,26 @@ export const Default = meta.story({
   },
 })
 
+export const CustomLogo = meta.story({
+  name: "Custom logo",
+  args: {
+    brand: {
+      name: "Acme Inc.",
+      url: "#",
+      logo: <img src={avatar} alt="" className="h-6 w-auto rounded" />,
+    },
+    navMain,
+    navWork,
+    navSecondary,
+    user,
+    userMenu,
+  },
+  play: async ({ canvas }) => {
+    expect(canvas.getByRole("link", { name: "Acme Inc." })).toBeVisible()
+    expect(canvas.queryByText("Acme Inc.")).toBeNull()
+  },
+})
+
 export const Workspace = meta.story({
   name: "Team Workspace",
   args: {
