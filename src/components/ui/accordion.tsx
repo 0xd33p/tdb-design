@@ -4,10 +4,9 @@ import * as maia from './presets/maia/accordion'
 import * as mira from './presets/mira/accordion'
 import * as nova from './presets/nova/accordion'
 import * as rhea from './presets/rhea/accordion'
-import * as sera from './presets/sera/accordion'
 import * as vega from './presets/vega/accordion'
 import { createPresetProxy } from './preset-runtime'
 
-const preset = createPresetProxy({ luma, lyra, maia, mira, nova, rhea, sera, vega })
+const preset = createPresetProxy({ luma, lyra, maia, mira, nova, rhea, vega })
 
 export const { Accordion, AccordionItem, AccordionTrigger, AccordionContent } = preset

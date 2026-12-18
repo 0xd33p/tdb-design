@@ -69,7 +69,7 @@ const colorPatterns = [
   /\b(?:bg|text|border|fill|stroke|ring|from|via|to)-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone)-\d+/,
   /\b(?:bg|text|border|fill|stroke|ring|from|via|to)-(?:white|black)\b/,
   /\b(?:bg|text|border|fill|stroke|ring)-\[(?:#|rgb|hsl|oklch)[^\]]*\]/,
-  /\b(?:luma|lyra|maia|mira|nova|rhea|sera|vega)\b/,
+  /\b(?:luma|lyra|maia|mira|nova|rhea|vega)\b/,
   /\bdata-brand\b/,
 ]
 

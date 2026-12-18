@@ -5,7 +5,6 @@ export const presetNames = [
   'mira',
   'nova',
   'rhea',
-  'sera',
   'vega',
 ] as const
 

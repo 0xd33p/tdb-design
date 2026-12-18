@@ -6,10 +6,9 @@ import * as maia from './presets/maia/toggle'
 import * as mira from './presets/mira/toggle'
 import * as nova from './presets/nova/toggle'
 import * as rhea from './presets/rhea/toggle'
-import * as sera from './presets/sera/toggle'
 import * as vega from './presets/vega/toggle'
 import { createPresetProxy } from './preset-runtime'
 
-const preset = createPresetProxy({ luma, lyra, maia, mira, nova, rhea, sera, vega })
+const preset = createPresetProxy({ luma, lyra, maia, mira, nova, rhea, vega })
 
 export const { Toggle, toggleVariants } = preset
