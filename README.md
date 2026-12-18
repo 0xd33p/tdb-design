@@ -138,6 +138,10 @@ workspace sidebar style: brand, user account, search, navigation links for
 Dashboard, Notification, My Issues and Views, plus a flat Work group with Issues
 and Projects links, with the current page active, a page action button on the
 right of the header, and Settings, Get Help and Search in the secondary group.
+`AppSidebar` also accepts `nav` and `footer` nodes for an app's existing
+navigation and footer, and each block accepts `sidebar` and `headerActions`
+props to reuse that shell. Pass `scroll={false}` to `WorkspaceLayout` when the
+consumer owns vertical scrolling.
 The Notification link carries an optional unread count badge; Notification 01
 derives it from unread items and updates or hides it as notifications are read.
 In Storybook, the Dashboard, Notification, Issues and Projects sidebar links

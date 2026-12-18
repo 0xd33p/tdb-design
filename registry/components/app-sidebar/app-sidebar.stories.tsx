@@ -160,6 +160,27 @@ export const CustomLogo = meta.story({
   },
 })
 
+export const CustomSlots = meta.story({
+  name: "Custom navigation and footer",
+  args: {
+    brand: { name: "Acme Inc.", url: "#", icon: <CommandIcon className="size-5!" /> },
+    search: false,
+    nav: (
+      <nav aria-label="Custom navigation">
+        <a href="#custom">Custom link</a>
+      </nav>
+    ),
+    footer: <div>Custom footer</div>,
+  },
+  play: async ({ canvas }) => {
+    expect(
+      canvas.getByRole("link", { name: "Custom link" }),
+    ).toBeVisible()
+    expect(canvas.getByText("Custom footer")).toBeVisible()
+    expect(canvas.queryByRole("textbox")).toBeNull()
+  },
+})
+
 export const Workspace = meta.story({
   name: "Team Workspace",
   args: {
