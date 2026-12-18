@@ -27,15 +27,7 @@ export function Dashboard01({ data = defaultData }: Dashboard01Props) {
     createAction: data.navMain.createAction
       ? withIcon(data.navMain.createAction)
       : undefined,
-    secondaryAction: data.navMain.secondaryAction
-      ? withIcon(data.navMain.secondaryAction)
-      : undefined,
     items: data.navMain.items.map((item) => withIcon(item)),
-  }
-  const navDocuments = {
-    ...data.navDocuments,
-    actions: data.navDocuments.actions.map((action) => withIcon(action)),
-    items: data.navDocuments.items.map((item) => withIcon(item)),
   }
   const navSecondary = {
     items: data.navSecondary.items.map((item) => withIcon(item)),
@@ -57,13 +49,12 @@ export function Dashboard01({ data = defaultData }: Dashboard01Props) {
           icon: resolveIcon(data.brand.icon, "size-5!"),
         }}
         navMain={navMain}
-        navDocuments={navDocuments}
         navSecondary={navSecondary}
         user={data.user}
         userMenu={userMenu}
         rail
       />
-      <SidebarInset>
+      <SidebarInset className="border border-border">
         <SiteHeader title={data.header.title} />
         <div className="flex flex-1 flex-col">
           <div className="@container/main flex flex-1 flex-col gap-2">

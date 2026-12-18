@@ -37,6 +37,11 @@
     },
     "items": [
       {
+        "title": "Dashboard",
+        "url": "#dashboard",
+        "icon": "layout-dashboard"
+      },
+      {
         "title": "Inbox",
         "url": "#inbox",
         "icon": "mail"

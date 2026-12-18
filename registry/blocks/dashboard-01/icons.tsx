@@ -1,14 +1,11 @@
 import {
   BellIcon,
-  ChartBarIcon,
+  CircleDotIcon,
   CircleHelpIcon,
   CirclePlusIcon,
   CircleUserRoundIcon,
   CommandIcon,
   CreditCardIcon,
-  DatabaseIcon,
-  FileChartColumnIcon,
-  FileIcon,
   FolderIcon,
   LayoutDashboardIcon,
   ListIcon,
@@ -16,22 +13,16 @@ import {
   MailIcon,
   SearchIcon,
   Settings2Icon,
-  ShareIcon,
-  Trash2Icon,
-  UsersIcon,
 } from "lucide-react"
 
 export const icons = {
   bell: BellIcon,
-  "chart-bar": ChartBarIcon,
+  "circle-dot": CircleDotIcon,
   "circle-help": CircleHelpIcon,
   "circle-plus": CirclePlusIcon,
   "circle-user-round": CircleUserRoundIcon,
   command: CommandIcon,
   "credit-card": CreditCardIcon,
-  database: DatabaseIcon,
-  file: FileIcon,
-  "file-chart-column": FileChartColumnIcon,
   folder: FolderIcon,
   "layout-dashboard": LayoutDashboardIcon,
   list: ListIcon,
@@ -39,9 +30,6 @@ export const icons = {
   mail: MailIcon,
   search: SearchIcon,
   "settings-2": Settings2Icon,
-  share: ShareIcon,
-  trash: Trash2Icon,
-  users: UsersIcon,
 } as const
 
 export type IconName = keyof typeof icons

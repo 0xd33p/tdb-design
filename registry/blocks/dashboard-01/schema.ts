@@ -9,24 +9,12 @@ const navMainItemSchema = z.object({
   title: z.string(),
   url: z.string(),
   icon: iconSchema.optional(),
+  isActive: z.boolean().optional(),
 })
 
 const navMainActionSchema = z.object({
   label: z.string(),
   icon: iconSchema.optional(),
-})
-
-const navDocumentsItemSchema = z.object({
-  name: z.string(),
-  url: z.string(),
-  icon: iconSchema.optional(),
-})
-
-const navDocumentsActionSchema = z.object({
-  label: z.string(),
-  icon: iconSchema.optional(),
-  destructive: z.boolean().optional(),
-  separatorBefore: z.boolean().optional(),
 })
 
 const navSecondaryItemSchema = z.object({
@@ -93,14 +81,7 @@ export const dashboardDataSchema = z.object({
   }),
   navMain: z.object({
     createAction: navMainActionSchema.optional(),
-    secondaryAction: navMainActionSchema.optional(),
     items: z.array(navMainItemSchema),
-  }),
-  navDocuments: z.object({
-    label: z.string(),
-    moreLabel: z.string(),
-    actions: z.array(navDocumentsActionSchema),
-    items: z.array(navDocumentsItemSchema),
   }),
   navSecondary: z.object({
     items: z.array(navSecondaryItemSchema),

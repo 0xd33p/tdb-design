@@ -21,7 +21,8 @@ page without editing the block.
 `issues-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`,
 `IssueFilterMenu`, `DisplayOptionsMenu`, `IssueList`, `IssueBoard`,
 `IssueDetail` and `CreateIssueDialog` components installed as registry
-dependencies. The block has two pages:
+dependencies. Its sidebar shares the workspace navigation of Dashboard 01 and
+Project 01 with Issues active. The block has two pages:
 `Issue List` and `Issue Detail`. On desktop, clicking the rail along the
 sidebar's right edge toggles it open or collapsed. Clicking an issue title opens
 the detail page; the `Issues` breadcrumb returns to the list.

@@ -6,7 +6,7 @@ icons are fixed so the page keeps the design system tokens of the host project.
 `data.json` contains:
 
 - `brand`, `user`, `userMenu`: sidebar identity and account menu
-- `navMain`, `navDocuments`, `navSecondary`: sidebar navigation and actions
+- `navMain`, `navSecondary`: sidebar navigation and actions
 - `header`: page header title
 - `cards`: summary cards
 - `chart`: chart title, series, ranges and data points
@@ -17,6 +17,7 @@ uses semantic theme tokens only, so changing the host project's preset updates t
 page without editing the block.
 
 `dashboard-01.tsx` composes the reusable components and blocks installed as
-registry dependencies. On desktop, clicking the rail along the sidebar's right
-edge toggles it open or collapsed. Do not edit those files when customizing a
-page.
+registry dependencies. Its sidebar uses the shared workspace navigation from the
+Issues 01 and Project 01 blocks with Dashboard active. On desktop, clicking the
+rail along the sidebar's right edge toggles it open or collapsed. Do not edit
+those files when customizing a page.

@@ -15,7 +15,16 @@ export const Dashboard01Page = meta.story({
   name: "Dashboard 01",
   render: () => <Dashboard01 />,
   play: async ({ canvas, userEvent }) => {
+    expect(
+      canvas.getByRole("heading", { name: "Dashboard", level: 1 }),
+    ).toBeVisible()
     expect(canvas.getByText("Total Visitors")).toBeVisible()
+    for (const link of ["Dashboard", "Inbox", "My Issues", "Issues", "Projects", "Views"]) {
+      expect(canvas.getByRole("link", { name: link })).toBeVisible()
+    }
+    expect(canvas.queryByText("Documents")).toBeNull()
+    expect(canvas.queryByText("Lifecycle")).toBeNull()
+    expect(canvas.getByRole("button", { name: /Luyen Bui/i })).toBeVisible()
     if (window.matchMedia("(max-width: 767px)").matches) {
       return
     }

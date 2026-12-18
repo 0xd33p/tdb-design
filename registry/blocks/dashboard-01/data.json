@@ -5,9 +5,9 @@
     "icon": "command"
   },
   "user": {
-    "name": "shadcn",
-    "email": "m@example.com",
-    "avatar": "/shadcn.jpg"
+    "name": "Luyen Bui",
+    "email": "luyen@example.com",
+    "avatar": "/avatars/person-1.webp"
   },
   "userMenu": {
     "items": [
@@ -32,75 +32,40 @@
   },
   "navMain": {
     "createAction": {
-      "label": "Quick Create",
+      "label": "New issue",
       "icon": "circle-plus"
-    },
-    "secondaryAction": {
-      "label": "Inbox",
-      "icon": "mail"
     },
     "items": [
       {
         "title": "Dashboard",
-        "url": "#",
-        "icon": "layout-dashboard"
+        "url": "#dashboard",
+        "icon": "layout-dashboard",
+        "isActive": true
       },
       {
-        "title": "Lifecycle",
-        "url": "#",
-        "icon": "list"
+        "title": "Inbox",
+        "url": "#inbox",
+        "icon": "mail"
       },
       {
-        "title": "Analytics",
-        "url": "#",
-        "icon": "chart-bar"
+        "title": "My Issues",
+        "url": "#my-issues",
+        "icon": "circle-user-round"
+      },
+      {
+        "title": "Issues",
+        "url": "#issues",
+        "icon": "circle-dot"
       },
       {
         "title": "Projects",
-        "url": "#",
+        "url": "#projects",
         "icon": "folder"
       },
       {
-        "title": "Team",
-        "url": "#",
-        "icon": "users"
-      }
-    ]
-  },
-  "navDocuments": {
-    "label": "Documents",
-    "moreLabel": "More",
-    "actions": [
-      {
-        "label": "Open",
-        "icon": "folder"
-      },
-      {
-        "label": "Share",
-        "icon": "share"
-      },
-      {
-        "label": "Delete",
-        "icon": "trash",
-        "destructive": true,
-        "separatorBefore": true
-      }
-    ],
-    "items": [
-      {
-        "name": "Data Library",
-        "url": "#",
-        "icon": "database"
-      },
-      {
-        "name": "Reports",
-        "url": "#",
-        "icon": "file-chart-column"
-      },
-      {
-        "name": "Word Assistant",
-        "url": "#",
-        "icon": "file"
+        "title": "Views",
+        "url": "#views",
+        "icon": "list"
       }
     ]
   },
@@ -108,23 +73,23 @@
     "items": [
       {
         "title": "Settings",
-        "url": "#",
+        "url": "#settings",
         "icon": "settings-2"
       },
       {
         "title": "Get Help",
-        "url": "#",
+        "url": "#help",
         "icon": "circle-help"
       },
       {
         "title": "Search",
-        "url": "#",
+        "url": "#search",
         "icon": "search"
       }
     ]
   },
   "header": {
-    "title": "Documents"
+    "title": "Dashboard"
   },
   "cards": [
     {
