@@ -1,0 +1,134 @@
+{
+  "count": 6,
+  "page": 1,
+  "size": 25,
+  "pages": 1,
+  "data": [
+    {
+      "id": "53000000-0000-4000-8000-000000000001",
+      "created_at": "2026-12-07T09:00:00Z",
+      "kind": "created",
+      "actor": {
+        "id": "a1000000-0000-4000-8000-000000000001",
+        "name": "Maya Johnson",
+        "gender": "female",
+        "avatar_url": "/avatars/maya-johnson.webp",
+        "system": false
+      },
+      "data": {}
+    },
+    {
+      "id": "53000000-0000-4000-8000-000000000002",
+      "created_at": "2026-12-07T09:05:00Z",
+      "kind": "priority_changed",
+      "actor": {
+        "id": "a1000000-0000-4000-8000-000000000001",
+        "name": "Maya Johnson",
+        "gender": "female",
+        "avatar_url": "/avatars/maya-johnson.webp",
+        "system": false
+      },
+      "data": {
+        "from": "high",
+        "to": "urgent"
+      }
+    },
+    {
+      "id": "52000000-0000-4000-8000-000000000001",
+      "created_at": "2026-12-07T09:10:00Z",
+      "kind": "attachment_added",
+      "actor": {
+        "id": "a1000000-0000-4000-8000-000000000001",
+        "name": "Maya Johnson",
+        "gender": "female",
+        "avatar_url": "/avatars/maya-johnson.webp",
+        "system": false
+      },
+      "data": {
+        "attachment": {
+          "id": "52000000-0000-4000-8000-000000000001",
+          "filename": "kickoff-notes.txt"
+        }
+      }
+    },
+    {
+      "id": "51000000-0000-4000-8000-000000000001",
+      "created_at": "2026-12-08T10:30:00Z",
+      "kind": "comment",
+      "comment": {
+        "id": "51000000-0000-4000-8000-000000000001",
+        "task_id": "0b5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f",
+        "author_id": "a1000000-0000-4000-8000-000000000001",
+        "author_name": "Maya Johnson",
+        "author_gender": "female",
+        "author_avatar_url": "/avatars/maya-johnson.webp",
+        "body": "Scope is confirmed with the sales team; CRM sync comes before the internal beta.",
+        "created_at": "2026-12-08T10:30:00Z",
+        "edited_at": null,
+        "attachments": [
+          {
+            "id": "52000000-0000-4000-8000-000000000002",
+            "task_id": "0b5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f",
+            "comment_id": "51000000-0000-4000-8000-000000000001",
+            "task_key": "VCC-142",
+            "task_title": "Sync CRM contacts into customer profiles",
+            "filename": "api-review-notes.txt",
+            "size": 64,
+            "content_type": "text/plain",
+            "uploader_id": "a1000000-0000-4000-8000-000000000001",
+            "uploader_name": "Maya Johnson",
+            "created_at": "2026-12-08T10:35:00Z",
+            "can": {
+              "update": false,
+              "delete": true
+            }
+          }
+        ],
+        "mention_ids": [
+          "a1000000-0000-4000-8000-000000000003"
+        ],
+        "can": {
+          "update": true,
+          "delete": true
+        }
+      }
+    },
+    {
+      "id": "53000000-0000-4000-8000-000000000003",
+      "created_at": "2026-12-09T08:00:00Z",
+      "kind": "status_changed",
+      "actor": {
+        "id": "a1000000-0000-4000-8000-000000000003",
+        "name": "Atlas",
+        "gender": null,
+        "avatar_url": null,
+        "system": false
+      },
+      "data": {
+        "from": "in-progress",
+        "to": "blocked"
+      }
+    },
+    {
+      "id": "53000000-0000-4000-8000-000000000004",
+      "created_at": "2026-12-10T11:20:00Z",
+      "kind": "labels_changed",
+      "actor": {
+        "id": "a1000000-0000-4000-8000-000000000002",
+        "name": "An Nguyen",
+        "gender": "male",
+        "avatar_url": "/avatars/an-nguyen.webp",
+        "system": false
+      },
+      "data": {
+        "added": [
+          {
+            "id": "d1000000-0000-4000-8000-000000000003",
+            "name": "urgent"
+          }
+        ],
+        "removed": []
+      }
+    }
+  ]
+}

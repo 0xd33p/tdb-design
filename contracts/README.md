@@ -6,6 +6,9 @@ Task/Issue and Project blocks.
 - Source repository: `0xd33p/vcc-inside`
 - Source commit: `42eea253d4cf418f4c9ca03f14fa7ff6c626750a`
 - Source issue: `0xd33p/vcc-inside#518` (PR `#519`)
+- Task/Issue reference: [`task-api.md`](task-api.md) and
+  [`task-issues-01.md`](task-issues-01.md), with option values in
+  [`options/task.json`](options/task.json) and payload samples in `samples/`
 
 ## Refresh
 
@@ -23,4 +26,4 @@ git -C ../vcc-inside checkout --detach <source-commit>
 Replace `<source-commit>` with the commit being snapshotted, update the source
 commit above, and run `bun run check:contract` to verify the required Task and
 Project operations, response schemas, schema properties and supporting
-endpoints.
+endpoints, plus Task option values and sample payloads.
