@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "display-options-menu",
+      "type": "registry:component",
+      "title": "Display Options Menu",
+      "description": "Compact display options dropdown with List and Board layout choices in a horizontal segmented popover.",
+      "categories": [
+        "application"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "display-options-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/display-options-menu/display-options-menu.tsx"
+        }
+      ]
+    }
+  ]
+}

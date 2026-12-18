@@ -5,6 +5,8 @@ import type { CreateProjectDraft } from "./create-project-dialog"
 import { nextProjectId } from "./project-utils"
 import type { Project, Project01Data } from "./schema"
 
+import type { ProjectListLayout } from "./project-list-types"
+
 export type Project01View = "list" | "detail"
 
 type UseProjectsStateOptions = {
@@ -43,6 +45,7 @@ export function useProjectsState({
   const [leadFilter, setLeadFilter] = useState<string | null>(null)
   const [healthFilter, setHealthFilter] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
+  const [listLayout, setListLayout] = useState<ProjectListLayout>("list")
   const [createProjectOpen, setCreateProjectOpenState] = useState(false)
   const [createProjectStatus, setCreateProjectStatus] = useState<string | null>(
     null,
@@ -85,6 +88,11 @@ export function useProjectsState({
 
   function handleSearchQueryChange(value: string) {
     setSearchQuery(value)
+    onSelectionChange?.([])
+  }
+
+  function handleListLayoutChange(value: ProjectListLayout) {
+    setListLayout(value)
     onSelectionChange?.([])
   }
 
@@ -191,6 +199,7 @@ export function useProjectsState({
     leadFilter,
     healthFilter,
     searchQuery,
+    listLayout,
     visibleProjects,
     visibleStatuses,
     createProjectOpen,
@@ -201,6 +210,7 @@ export function useProjectsState({
     handleLeadFilterChange,
     handleHealthFilterChange,
     handleSearchQueryChange,
+    handleListLayoutChange,
     handleProjectsChange,
     openProject,
     updateProject,

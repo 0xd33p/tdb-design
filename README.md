@@ -13,10 +13,11 @@ registry/
   components/                      # reusable composite components
     app-sidebar/
     chart-area-interactive/
+    display-options-menu/          # List and Board display layout dropdown
     issue-detail/                  # issue detail page with markdown description and comments, vertical activity timeline, sub-issue editor and properties sidebar
     issue-filter-menu/             # header filter dropdown for issues
     issue-form/
-    issue-list/                    # collapsible status-grouped drag-and-drop issue list with multi-select
+    issue-list/                    # collapsible status list and kanban board with drag-and-drop and multi-select
     issue-metadata/
     markdown-editor/               # WYSIWYG markdown editor with slash commands, drag handles and floating toolbar
     nav-documents/

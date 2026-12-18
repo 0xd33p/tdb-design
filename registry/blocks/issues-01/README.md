@@ -19,8 +19,9 @@ uses semantic theme tokens only, so changing the host project's preset updates t
 page without editing the block.
 
 `issues-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`,
-`IssueFilterMenu`, `IssueList`, `IssueDetail` and `CreateIssueDialog`
-components installed as registry dependencies. The block has two pages:
+`IssueFilterMenu`, `DisplayOptionsMenu`, `IssueList`, `IssueBoard`,
+`IssueDetail` and `CreateIssueDialog` components installed as registry
+dependencies. The block has two pages:
 `Issue List` and `Issue Detail`. On desktop, clicking the rail along the
 sidebar's right edge toggles it open or collapsed. Clicking an issue title opens
 the detail page; the `Issues` breadcrumb returns to the list.
@@ -30,7 +31,11 @@ status preselected, submitted issues are appended to the list, status groups
 collapse from the chevron on each header, row checkboxes select multiple issues
 with a floating selection bar to clear or delete them, the search field beside
 the status select filters by issue key or title, and the filter menu above the
-list filters by status or assignee.
+list filters by status or assignee. The display options menu beside the filter
+switches the same filtered issues between the status list and a horizontal
+kanban board. Board columns share the status order with counts and add buttons,
+cards show priority, key, title, labels, assignee and due date, drag between
+columns or reorder within a column, and keep the selection bar.
 
 On the detail page, the title and description are editable, both the
 description and the comment composer are WYSIWYG markdown editors, files can be

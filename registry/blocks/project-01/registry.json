@@ -5,7 +5,7 @@
       "name": "project-01",
       "type": "registry:block",
       "title": "Project 01",
-      "description": "Application projects block with a project list grouped by status and a project detail page composed from a sidebar, site header, markdown description, progress, milestones, issue list, activity timeline and project properties.",
+      "description": "Application projects block with a project list or kanban board grouped by status and a project detail page composed from a sidebar, site header, display options menu, markdown description, progress, milestones, issue list, activity timeline and project properties.",
       "categories": [
         "application",
         "project"
@@ -34,6 +34,7 @@
         "sidebar",
         "0xd33p/tdb-design/app-sidebar",
         "0xd33p/tdb-design/create-issue-dialog",
+        "0xd33p/tdb-design/display-options-menu",
         "0xd33p/tdb-design/issue-detail",
         "0xd33p/tdb-design/issue-list",
         "0xd33p/tdb-design/issue-metadata",
@@ -68,6 +69,21 @@
           "path": "project-list-state.ts",
           "type": "registry:component",
           "target": "@components/blocks/project-01/project-list-state.ts"
+        },
+        {
+          "path": "project-board.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-board.tsx"
+        },
+        {
+          "path": "project-board-column.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-board-column.tsx"
+        },
+        {
+          "path": "project-board-card.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-01/project-board-card.tsx"
         },
         {
           "path": "project-list-types.ts",

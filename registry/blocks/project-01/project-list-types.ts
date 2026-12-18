@@ -5,6 +5,8 @@ import type {
 } from "@/registry/components/issue-metadata/types"
 import type { Project } from "./schema"
 
+export type ProjectListLayout = "list" | "board"
+
 export type ProjectListProps = {
   projects: Project[]
   statuses: IssueOption[]

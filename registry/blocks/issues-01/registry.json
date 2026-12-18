@@ -5,7 +5,7 @@
       "name": "issues-01",
       "type": "registry:block",
       "title": "Issues 01",
-      "description": "Application issues block with an issue list page and a separate issue detail page, composed from a sidebar, site header, issue filter menu, collapsible drag-and-drop status list, issue detail view and markdown create-issue dialog.",
+      "description": "Application issues block with an issue list page in list or kanban board layout and a separate issue detail page, composed from a sidebar, site header, issue filter menu, display options menu, collapsible drag-and-drop status list, issue detail view and markdown create-issue dialog.",
       "categories": [
         "application",
         "issue"
@@ -20,6 +20,7 @@
         "sidebar",
         "0xd33p/tdb-design/app-sidebar",
         "0xd33p/tdb-design/create-issue-dialog",
+        "0xd33p/tdb-design/display-options-menu",
         "0xd33p/tdb-design/issue-detail",
         "0xd33p/tdb-design/issue-filter-menu",
         "0xd33p/tdb-design/issue-list",

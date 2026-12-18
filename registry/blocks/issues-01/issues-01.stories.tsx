@@ -334,3 +334,205 @@ export const FilterByStatus = meta.story({
     expect(canvas.getByRole("region", { name: "Todo" })).toBeVisible()
   },
 })
+
+export const BoardView = meta.story({
+  name: "Board view",
+  render: () => <Issues01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    const listOption = await screen.findByRole("menuitemradio", {
+      name: "List",
+    })
+    const boardOption = screen.getByRole("menuitemradio", { name: "Board" })
+    expect(listOption).toHaveAttribute("aria-checked", "true")
+    expect(boardOption).toHaveAttribute("aria-checked", "false")
+    await userEvent.click(boardOption)
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="issue-board"]'),
+      ).not.toBeNull(),
+    )
+    expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
+      "Plan Q3 roadmap review",
+    )
+    expect(
+      canvas.getByRole("region", { name: "In Progress" }),
+    ).toHaveTextContent("Refine issue list drag interactions")
+    expect(canvas.getByRole("region", { name: "Done" })).toHaveTextContent(
+      "Add reusable person avatars",
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    expect(
+      await screen.findByRole("menuitemradio", { name: "Board" }),
+    ).toHaveAttribute("aria-checked", "true")
+    await userEvent.click(
+      await screen.findByRole("menuitemradio", { name: "List" }),
+    )
+    await waitFor(() =>
+      expect(document.querySelector('[data-slot="issue-board"]')).toBeNull(),
+    )
+    expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
+      "Plan Q3 roadmap review",
+    )
+  },
+})
+
+export const BoardOpenIssue = meta.story({
+  name: "Open issue from board",
+  render: () => <Issues01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("menuitemradio", { name: "Board" }),
+    )
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="issue-board"]'),
+      ).not.toBeNull(),
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Refine issue list drag interactions" }),
+    )
+    await waitFor(() => {
+      expect(
+        canvas.getByRole("textbox", { name: "Issue title" }),
+      ).toHaveValue("Refine issue list drag interactions")
+    })
+    const backLink = canvas
+      .getAllByRole("link", { name: "Issues" })
+      .find((link) => link.getAttribute("data-slot") === "breadcrumb-link")
+    await userEvent.click(backLink as HTMLElement)
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="issue-board"]'),
+      ).not.toBeNull(),
+    )
+    expect(
+      canvas.getByRole("region", { name: "In Progress" }),
+    ).toHaveTextContent("Refine issue list drag interactions")
+  },
+})
+
+export const BoardMoveIssue = meta.story({
+  name: "Move issue on board",
+  render: () => <Issues01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("menuitemradio", { name: "Board" }),
+    )
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="issue-board"]'),
+      ).not.toBeNull(),
+    )
+    const source = canvas.getByText("Plan Q3 roadmap review")
+    const target = canvas
+      .getByText("Refine issue list drag interactions")
+      .closest("li")
+    expect(target).not.toBeNull()
+    if (!target) {
+      return
+    }
+    dragWithMouse(source, target)
+    await waitFor(() => {
+      expect(
+        canvas.getByRole("region", { name: "In Progress" }),
+      ).toHaveTextContent("Plan Q3 roadmap review")
+      expect(
+        canvas.getByRole("region", { name: "Backlog" }),
+      ).not.toHaveTextContent("Plan Q3 roadmap review")
+    })
+  },
+})
+
+export const BoardDeleteSelected = meta.story({
+  name: "Delete selected issues on board",
+  render: () => <Issues01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("menuitemradio", { name: "Board" }),
+    )
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="issue-board"]'),
+      ).not.toBeNull(),
+    )
+    await userEvent.click(
+      canvas.getByRole("checkbox", { name: "Select DIN-112" }),
+    )
+    await userEvent.click(
+      canvas.getByRole("checkbox", { name: "Select DIN-118" }),
+    )
+    await userEvent.click(
+      canvas.getByRole("checkbox", { name: "Select DIN-121" }),
+    )
+    expect(await canvas.findByText("3 issues selected")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Delete" }))
+    await waitFor(() =>
+      expect(canvas.queryByText("3 issues selected")).toBeNull(),
+    )
+    expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
+      "No issues",
+    )
+    expect(canvas.queryByText("Plan Q3 roadmap review")).toBeNull()
+    expect(canvas.queryByText("Audit empty states across settings")).toBeNull()
+    expect(canvas.queryByText("Improve keyboard shortcuts help")).toBeNull()
+  },
+})
+
+export const BoardCreateIssue = meta.story({
+  name: "Create issue on board",
+  render: () => <Issues01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("menuitemradio", { name: "Board" }),
+    )
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="issue-board"]'),
+      ).not.toBeNull(),
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Add issue to Backlog" }),
+    )
+    await waitFor(() => {
+      expect(
+        screen.getByRole("dialog", { name: "Create issue" }),
+      ).toBeVisible()
+    })
+    expect(
+      screen.getByRole("button", { name: "Backlog", expanded: false }),
+    ).toBeVisible()
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Issue title" }),
+      "Triage board backlog",
+    )
+    await userEvent.click(
+      screen.getByRole("button", { name: "Create Issue" }),
+    )
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("dialog", { name: "Create issue" }),
+      ).toBeNull()
+    })
+    expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
+      "Triage board backlog",
+    )
+    expect(document.querySelector('[data-slot="issue-board"]')).not.toBeNull()
+  },
+})

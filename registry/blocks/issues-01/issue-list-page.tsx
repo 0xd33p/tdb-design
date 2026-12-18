@@ -7,10 +7,13 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { IssueFilterMenu } from "@/registry/components/issue-filter-menu/issue-filter-menu"
+import { DisplayOptionsMenu } from "@/registry/components/display-options-menu/display-options-menu"
+import { IssueBoard } from "@/registry/components/issue-list/issue-board"
 import {
   IssueList,
   type IssueListItem,
 } from "@/registry/components/issue-list/issue-list"
+import type { IssueListLayout } from "@/registry/components/issue-list/types"
 import { SearchInput } from "@/registry/components/search-input/search-input"
 import type { Issues01Data } from "./schema"
 
@@ -22,9 +25,11 @@ type IssueListPageProps = {
   statusFilter: string | null
   assigneeFilter: string | null
   searchQuery: string
+  listLayout: IssueListLayout
   onStatusFilterChange: (value: string | null) => void
   onAssigneeFilterChange: (value: string | null) => void
   onSearchQueryChange: (value: string) => void
+  onListLayoutChange: (value: IssueListLayout) => void
   onIssuesChange: (issues: IssueListItem[]) => void
   onStatusChange?: (issue: IssueListItem, status: string) => void
   onIssueOpen: (issue: IssueListItem) => void
@@ -41,9 +46,11 @@ export function IssueListPage({
   statusFilter,
   assigneeFilter,
   searchQuery,
+  listLayout,
   onStatusFilterChange,
   onAssigneeFilterChange,
   onSearchQueryChange,
+  onListLayoutChange,
   onIssuesChange,
   onStatusChange,
   onIssueOpen,
@@ -96,30 +103,53 @@ export function IssueListPage({
             onValueChange={onSearchQueryChange}
           />
         </div>
-        <IssueFilterMenu
-          statuses={issueList.statuses}
-          people={issueList.people}
-          issues={issues}
-          statusFilter={statusFilter}
-          assigneeFilter={assigneeFilter}
-          onStatusFilterChange={onStatusFilterChange}
-          onAssigneeFilterChange={onAssigneeFilterChange}
-        />
+        <div className="flex items-center gap-1">
+          <IssueFilterMenu
+            statuses={issueList.statuses}
+            people={issueList.people}
+            issues={issues}
+            statusFilter={statusFilter}
+            assigneeFilter={assigneeFilter}
+            onStatusFilterChange={onStatusFilterChange}
+            onAssigneeFilterChange={onAssigneeFilterChange}
+          />
+          <DisplayOptionsMenu
+            value={listLayout}
+            onValueChange={onListLayoutChange}
+          />
+        </div>
       </div>
-      <IssueList
-        key={`${statusFilter ?? "all"}:${assigneeFilter ?? "all"}:${searchQuery}`}
-        issues={visibleIssues}
-        statuses={visibleStatuses}
-        priorities={issueList.priorities}
-        labelOptions={issueList.labelOptions}
-        people={issueList.people}
-        onIssuesChange={onIssuesChange}
-        onStatusChange={onStatusChange}
-        onIssueOpen={onIssueOpen}
-        onAddIssue={onAddIssue}
-        onSelectionChange={onSelectionChange}
-        onDeleteIssues={onDeleteIssues}
-      />
+      {listLayout === "board" ? (
+        <IssueBoard
+          key={`${statusFilter ?? "all"}:${assigneeFilter ?? "all"}:${searchQuery}`}
+          issues={visibleIssues}
+          statuses={visibleStatuses}
+          priorities={issueList.priorities}
+          labelOptions={issueList.labelOptions}
+          people={issueList.people}
+          onIssuesChange={onIssuesChange}
+          onStatusChange={onStatusChange}
+          onIssueOpen={onIssueOpen}
+          onAddIssue={onAddIssue}
+          onSelectionChange={onSelectionChange}
+          onDeleteIssues={onDeleteIssues}
+        />
+      ) : (
+        <IssueList
+          key={`${statusFilter ?? "all"}:${assigneeFilter ?? "all"}:${searchQuery}`}
+          issues={visibleIssues}
+          statuses={visibleStatuses}
+          priorities={issueList.priorities}
+          labelOptions={issueList.labelOptions}
+          people={issueList.people}
+          onIssuesChange={onIssuesChange}
+          onStatusChange={onStatusChange}
+          onIssueOpen={onIssueOpen}
+          onAddIssue={onAddIssue}
+          onSelectionChange={onSelectionChange}
+          onDeleteIssues={onDeleteIssues}
+        />
+      )}
     </div>
   )
 }

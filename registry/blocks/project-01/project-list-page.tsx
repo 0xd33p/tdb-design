@@ -11,13 +11,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { DisplayOptionsMenu } from "@/registry/components/display-options-menu/display-options-menu"
 import type {
   IssueOption,
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
 import { SearchInput } from "@/registry/components/search-input/search-input"
+import { ProjectBoard } from "./project-board"
 import { ProjectFilterMenu } from "./project-filter-menu"
 import { ProjectList } from "./project-list"
+import type { ProjectListLayout } from "./project-list-types"
 import type { Project } from "./schema"
 
 type ProjectListPageProps = {
@@ -32,10 +35,12 @@ type ProjectListPageProps = {
   leadFilter: string | null
   healthFilter: string | null
   searchQuery: string
+  listLayout: ProjectListLayout
   onStatusFilterChange: (value: string | null) => void
   onLeadFilterChange: (value: string | null) => void
   onHealthFilterChange: (value: string | null) => void
   onSearchQueryChange: (value: string) => void
+  onListLayoutChange: (value: ProjectListLayout) => void
   onProjectsChange: (projects: Project[]) => void
   onStatusChange?: (project: Project, status: string) => void
   onProjectOpen: (project: Project) => void
@@ -57,10 +62,12 @@ export function ProjectListPage({
   leadFilter,
   healthFilter,
   searchQuery,
+  listLayout,
   onStatusFilterChange,
   onLeadFilterChange,
   onHealthFilterChange,
   onSearchQueryChange,
+  onListLayoutChange,
   onProjectsChange,
   onStatusChange,
   onProjectOpen,
@@ -118,38 +125,61 @@ export function ProjectListPage({
           />
         </div>
         <div className="flex items-center gap-1.5">
-          <ProjectFilterMenu
-            statuses={projectStatuses}
-            healthOptions={healthOptions}
-            people={people}
-            projects={projects}
-            statusFilter={statusFilter}
-            leadFilter={leadFilter}
-            healthFilter={healthFilter}
-            onStatusFilterChange={onStatusFilterChange}
-            onLeadFilterChange={onLeadFilterChange}
-            onHealthFilterChange={onHealthFilterChange}
-          />
+          <div className="flex items-center gap-1">
+            <ProjectFilterMenu
+              statuses={projectStatuses}
+              healthOptions={healthOptions}
+              people={people}
+              projects={projects}
+              statusFilter={statusFilter}
+              leadFilter={leadFilter}
+              healthFilter={healthFilter}
+              onStatusFilterChange={onStatusFilterChange}
+              onLeadFilterChange={onLeadFilterChange}
+              onHealthFilterChange={onHealthFilterChange}
+            />
+            <DisplayOptionsMenu
+              value={listLayout}
+              onValueChange={onListLayoutChange}
+            />
+          </div>
           <Button type="button" size="sm" onClick={onNewProject}>
             <PlusIcon />
             New project
           </Button>
         </div>
       </div>
-      <ProjectList
-        key={`${statusFilter ?? "all"}:${leadFilter ?? "all"}:${healthFilter ?? "all"}:${searchQuery}`}
-        projects={visibleProjects}
-        statuses={visibleStatuses}
-        healthOptions={healthOptions}
-        labelOptions={labelOptions}
-        people={people}
-        onProjectsChange={onProjectsChange}
-        onStatusChange={onStatusChange}
-        onProjectOpen={onProjectOpen}
-        onAddProject={onAddProject}
-        onSelectionChange={onSelectionChange}
-        onDeleteProjects={onDeleteProjects}
-      />
+      {listLayout === "board" ? (
+        <ProjectBoard
+          key={`${statusFilter ?? "all"}:${leadFilter ?? "all"}:${healthFilter ?? "all"}:${searchQuery}`}
+          projects={visibleProjects}
+          statuses={visibleStatuses}
+          healthOptions={healthOptions}
+          labelOptions={labelOptions}
+          people={people}
+          onProjectsChange={onProjectsChange}
+          onStatusChange={onStatusChange}
+          onProjectOpen={onProjectOpen}
+          onAddProject={onAddProject}
+          onSelectionChange={onSelectionChange}
+          onDeleteProjects={onDeleteProjects}
+        />
+      ) : (
+        <ProjectList
+          key={`${statusFilter ?? "all"}:${leadFilter ?? "all"}:${healthFilter ?? "all"}:${searchQuery}`}
+          projects={visibleProjects}
+          statuses={visibleStatuses}
+          healthOptions={healthOptions}
+          labelOptions={labelOptions}
+          people={people}
+          onProjectsChange={onProjectsChange}
+          onStatusChange={onStatusChange}
+          onProjectOpen={onProjectOpen}
+          onAddProject={onAddProject}
+          onSelectionChange={onSelectionChange}
+          onDeleteProjects={onDeleteProjects}
+        />
+      )}
     </div>
   )
 }

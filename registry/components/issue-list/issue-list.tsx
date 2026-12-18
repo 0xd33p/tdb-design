@@ -2,15 +2,12 @@
 
 import { useId, useRef, useState } from "react"
 import {
-  closestCorners,
   DndContext,
   KeyboardSensor,
   MouseSensor,
-  pointerWithin,
   TouchSensor,
   useSensor,
   useSensors,
-  type CollisionDetection,
   type DragEndEvent,
   type DragOverEvent,
 } from "@dnd-kit/core"
@@ -24,6 +21,7 @@ import {
   issuesHaveChanged,
   moveIssueToStatus,
   reorderIssueInStatus,
+  statusCollisionDetection,
   statusFromDroppableId,
 } from "./list-state"
 import type { IssueListProps, IssueListItem } from "./types"
@@ -35,18 +33,6 @@ const defaultSelectionLabels = {
   selectedOne: "{selected} issue selected",
   deleteSelected: "Delete",
   clearSelection: "Clear selection",
-}
-
-const collisionDetection: CollisionDetection = (args) => {
-  const pointerCollisions = pointerWithin(args)
-  if (pointerCollisions.length === 0) {
-    return closestCorners(args)
-  }
-  return [...pointerCollisions].sort((a, b) => {
-    const aIsGroup = statusFromDroppableId(String(a.id)) === null ? 0 : 1
-    const bIsGroup = statusFromDroppableId(String(b.id)) === null ? 0 : 1
-    return aIsGroup - bIsGroup
-  })
 }
 
 export function IssueList({
@@ -243,7 +229,7 @@ export function IssueList({
     <>
       <DndContext
         id={dndId}
-        collisionDetection={collisionDetection}
+        collisionDetection={statusCollisionDetection}
         modifiers={[restrictToVerticalAxis]}
         sensors={sensors}
         onDragStart={handleDragStart}

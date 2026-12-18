@@ -2,6 +2,7 @@ import { useState } from "react"
 
 import type { IssueDraft } from "@/registry/blocks/create-issue-dialog/types"
 import type { IssueListItem } from "@/registry/components/issue-list/issue-list"
+import type { IssueListLayout } from "@/registry/components/issue-list/types"
 import type { IssuePerson } from "@/registry/components/issue-metadata/types"
 import { issueDraftToListItem } from "./create-issue"
 import {
@@ -55,6 +56,7 @@ export function useIssuesState({
   const [statusFilter, setStatusFilter] = useState<string | null>(null)
   const [assigneeFilter, setAssigneeFilter] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
+  const [listLayout, setListLayout] = useState<IssueListLayout>("list")
 
   const selectedIssue =
     issues.find((issue) => issue.id === selectedIssueId) ?? null
@@ -89,6 +91,11 @@ export function useIssuesState({
 
   function handleSearchQueryChange(value: string) {
     setSearchQuery(value)
+    onSelectionChange?.([])
+  }
+
+  function handleListLayoutChange(value: IssueListLayout) {
+    setListLayout(value)
     onSelectionChange?.([])
   }
 
@@ -161,11 +168,13 @@ export function useIssuesState({
     statusFilter,
     assigneeFilter,
     searchQuery,
+    listLayout,
     visibleIssues,
     visibleStatuses,
     handleStatusFilterChange,
     handleAssigneeFilterChange,
     handleSearchQueryChange,
+    handleListLayoutChange,
     handleIssuesChange,
     handleCreateIssue,
     openIssue,

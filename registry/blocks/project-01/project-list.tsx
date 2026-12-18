@@ -2,15 +2,12 @@
 
 import { useId, useRef, useState } from "react"
 import {
-  closestCorners,
   DndContext,
   KeyboardSensor,
   MouseSensor,
-  pointerWithin,
   TouchSensor,
   useSensor,
   useSensors,
-  type CollisionDetection,
   type DragEndEvent,
   type DragOverEvent,
 } from "@dnd-kit/core"
@@ -24,6 +21,7 @@ import {
   moveProjectToStatus,
   projectsHaveChanged,
   reorderProjectInStatus,
+  statusCollisionDetection,
   statusFromDroppableId,
 } from "./project-list-state"
 import type { ProjectListProps } from "./project-list-types"
@@ -35,18 +33,6 @@ const defaultSelectionLabels = {
   selectedOne: "{selected} project selected",
   deleteSelected: "Delete",
   clearSelection: "Clear selection",
-}
-
-const collisionDetection: CollisionDetection = (args) => {
-  const pointerCollisions = pointerWithin(args)
-  if (pointerCollisions.length === 0) {
-    return closestCorners(args)
-  }
-  return [...pointerCollisions].sort((a, b) => {
-    const aIsGroup = statusFromDroppableId(String(a.id)) === null ? 0 : 1
-    const bIsGroup = statusFromDroppableId(String(b.id)) === null ? 0 : 1
-    return aIsGroup - bIsGroup
-  })
 }
 
 export function ProjectList({
@@ -260,7 +246,7 @@ export function ProjectList({
     <>
       <DndContext
         id={dndId}
-        collisionDetection={collisionDetection}
+        collisionDetection={statusCollisionDetection}
         modifiers={[restrictToVerticalAxis]}
         sensors={sensors}
         onDragStart={handleDragStart}

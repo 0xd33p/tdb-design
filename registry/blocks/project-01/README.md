@@ -24,8 +24,9 @@ from issue metadata across the list, detail page, create dialog and dependency
 menu.
 
 `project-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `IssueList`,
-`CreateIssueDialog`, `IssueDetailActivity` and `MarkdownEditor` components
-installed as registry dependencies. The block has two pages: `Project List` and
+`DisplayOptionsMenu`, `CreateIssueDialog`, `IssueDetailActivity` and
+`MarkdownEditor` components installed as registry dependencies. The block has
+two pages: `Project List` and
 `Project Detail`. On desktop, clicking the rail along the sidebar's right edge
 toggles it open or collapsed.
 
@@ -36,10 +37,15 @@ date. Rows drag between statuses or reorder within a status, checkboxes select
 multiple projects with the floating selection bar to clear or delete them, the
 search field beside the status select filters by project name or summary, and
 the toolbar combines that select with the filter menu for status, lead and
-health. Empty groups read `No projects`. Each group's add button opens the
-create dialog with that status preselected. The `New project` action in the
-sidebar and list toolbar opens the dialog with the default status. The page
-accepts `onProjectsChange`, `onStatusChange`, `onSelectionChange`,
+health. The display options menu beside the filter switches the same filtered
+projects between the status list and a horizontal kanban board. Board columns
+share the status order with counts and add buttons, cards show health icon,
+project icon, name, summary, labels, progress, linked issue count, lead and
+target date, drag between columns or reorder within a column, and keep the
+selection bar. Empty groups and columns read `No projects`. Each group's add
+button opens the create dialog with that status preselected. The `New project`
+action in the sidebar and list toolbar opens the dialog with the default status.
+The page accepts `onProjectsChange`, `onStatusChange`, `onSelectionChange`,
 `onDeleteProjects` and `onProjectOpen` callbacks.
 
 The dialog edits the name, summary, status, priority, health, lead, members,

@@ -4,6 +4,8 @@ import type {
 } from "@/registry/components/issue-metadata/types"
 import type { SelectionBarLabels } from "@/registry/components/selection-bar/selection-bar"
 
+export type IssueListLayout = "list" | "board"
+
 export type IssueListItem = {
   id: string
   key: string

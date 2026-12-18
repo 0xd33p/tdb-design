@@ -5,7 +5,7 @@
       "name": "issue-list",
       "type": "registry:component",
       "title": "Issue List",
-      "description": "Collapsible status-grouped issue list with multi-select checkboxes, drag and drop between statuses, in-group reordering, optional add action, issue opening, labels, priority, due dates and assignee avatars.",
+      "description": "Collapsible status-grouped issue list and horizontal kanban board with multi-select checkboxes, drag and drop between statuses, in-group reordering, optional add action, issue opening, labels, priority, due dates and assignee avatars.",
       "categories": [
         "application",
         "issue"
@@ -39,6 +39,21 @@
           "path": "issue-row.tsx",
           "type": "registry:component",
           "target": "@components/issue-list/issue-row.tsx"
+        },
+        {
+          "path": "issue-board.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-list/issue-board.tsx"
+        },
+        {
+          "path": "issue-board-column.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-list/issue-board-column.tsx"
+        },
+        {
+          "path": "issue-board-card.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-list/issue-board-card.tsx"
         },
         {
           "path": "list-state.ts",

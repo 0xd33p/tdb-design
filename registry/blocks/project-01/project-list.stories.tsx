@@ -284,3 +284,211 @@ export const FilterProjectMenu = meta.story({
     })
   },
 })
+
+export const BoardView = meta.story({
+  name: "Board view",
+  render: () => <Project01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    const listOption = await screen.findByRole("menuitemradio", {
+      name: "List",
+    })
+    const boardOption = screen.getByRole("menuitemradio", { name: "Board" })
+    expect(listOption).toHaveAttribute("aria-checked", "true")
+    expect(boardOption).toHaveAttribute("aria-checked", "false")
+    await userEvent.click(boardOption)
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="project-board"]'),
+      ).not.toBeNull(),
+    )
+    expect(
+      canvas.getByRole("region", { name: "In Progress" }),
+    ).toHaveTextContent("Orbit analytics redesign")
+    expect(
+      canvas.getByRole("region", { name: "In Progress" }),
+    ).toHaveTextContent("Rebuild the analytics workspace")
+    expect(canvas.getByRole("region", { name: "Planned" })).toHaveTextContent(
+      "Mobile offline mode",
+    )
+    expect(canvas.getByRole("region", { name: "Completed" })).toHaveTextContent(
+      "Design system tokens",
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    expect(
+      await screen.findByRole("menuitemradio", { name: "Board" }),
+    ).toHaveAttribute("aria-checked", "true")
+    await userEvent.click(
+      await screen.findByRole("menuitemradio", { name: "List" }),
+    )
+    await waitFor(() =>
+      expect(document.querySelector('[data-slot="project-board"]')).toBeNull(),
+    )
+    expect(
+      canvas.getByRole("region", { name: "In Progress" }),
+    ).toHaveTextContent("Orbit analytics redesign")
+  },
+})
+
+export const BoardOpenProject = meta.story({
+  name: "Open project from board",
+  render: () => <Project01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("menuitemradio", { name: "Board" }),
+    )
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="project-board"]'),
+      ).not.toBeNull(),
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Orbit analytics redesign" }),
+    )
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("textbox", { name: "Project name" }),
+      ).toHaveValue("Orbit analytics redesign"),
+    )
+    const backLink = canvas
+      .getAllByRole("link", { name: "Projects" })
+      .find((link) => link.getAttribute("data-slot") === "breadcrumb-link")
+    await userEvent.click(backLink as HTMLElement)
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="project-board"]'),
+      ).not.toBeNull(),
+    )
+    expect(
+      canvas.getByRole("region", { name: "In Progress" }),
+    ).toHaveTextContent("Orbit analytics redesign")
+  },
+})
+
+export const BoardMoveProject = meta.story({
+  name: "Move project on board",
+  render: () => <Project01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("menuitemradio", { name: "Board" }),
+    )
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="project-board"]'),
+      ).not.toBeNull(),
+    )
+    const source = canvas.getByText("Orbit analytics redesign")
+    const target = canvas.getByText("Design system tokens").closest("li")
+    expect(target).not.toBeNull()
+    if (!target) {
+      return
+    }
+    dragWithMouse(source, target)
+    await waitFor(() => {
+      expect(
+        canvas.getByRole("region", { name: "Completed" }),
+      ).toHaveTextContent("Orbit analytics redesign")
+      expect(
+        canvas.getByRole("region", { name: "In Progress" }),
+      ).not.toHaveTextContent("Orbit analytics redesign")
+    })
+  },
+})
+
+export const BoardDeleteSelected = meta.story({
+  name: "Delete selected projects on board",
+  render: () => <Project01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("menuitemradio", { name: "Board" }),
+    )
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="project-board"]'),
+      ).not.toBeNull(),
+    )
+    await userEvent.click(
+      canvas.getByRole("checkbox", { name: "Select Orbit analytics redesign" }),
+    )
+    await userEvent.click(
+      canvas.getByRole("checkbox", { name: "Select Billing usage alerts" }),
+    )
+    expect(await canvas.findByText("2 projects selected")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Delete" }))
+    await waitFor(() =>
+      expect(canvas.queryByText("2 projects selected")).toBeNull(),
+    )
+    expect(
+      canvas.getByRole("region", { name: "In Progress" }),
+    ).toHaveTextContent("No projects")
+    expect(canvas.queryByText("Orbit analytics redesign")).toBeNull()
+    expect(canvas.queryByText("Billing usage alerts")).toBeNull()
+  },
+})
+
+export const BoardCreateProject = meta.story({
+  name: "Create project on board",
+  render: () => <Project01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Display options" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("menuitemradio", { name: "Board" }),
+    )
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="project-board"]'),
+      ).not.toBeNull(),
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Add project to Planned" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("dialog", { name: "New project" }),
+      ).toBeVisible(),
+    )
+    expect(screen.getByRole("button", { name: "Planned" })).toBeVisible()
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Project name" }),
+      "Board onboarding",
+    )
+    await userEvent.click(
+      screen.getByRole("button", { name: "Create project" }),
+    )
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog", { name: "New project" })).toBeNull(),
+    )
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("textbox", { name: "Project name" }),
+      ).toHaveValue("Board onboarding"),
+    )
+    const backLink = canvas
+      .getAllByRole("link", { name: "Projects" })
+      .find((link) => link.getAttribute("data-slot") === "breadcrumb-link")
+    await userEvent.click(backLink as HTMLElement)
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="project-board"]'),
+      ).not.toBeNull(),
+    )
+    expect(canvas.getByRole("region", { name: "Planned" })).toHaveTextContent(
+      "Board onboarding",
+    )
+  },
+})

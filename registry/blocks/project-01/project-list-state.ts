@@ -1,3 +1,9 @@
+import {
+  closestCorners,
+  pointerWithin,
+  type CollisionDetection,
+} from "@dnd-kit/core"
+
 import type { IssueOption } from "@/registry/components/issue-metadata/types"
 import type { Project } from "./schema"
 
@@ -17,6 +23,18 @@ export function statusFromDroppableId(id: string) {
     return null
   }
   return id.slice(statusDroppablePrefix.length)
+}
+
+export const statusCollisionDetection: CollisionDetection = (args) => {
+  const pointerCollisions = pointerWithin(args)
+  if (pointerCollisions.length === 0) {
+    return closestCorners(args)
+  }
+  return [...pointerCollisions].sort((a, b) => {
+    const aIsGroup = statusFromDroppableId(String(a.id)) === null ? 0 : 1
+    const bIsGroup = statusFromDroppableId(String(b.id)) === null ? 0 : 1
+    return aIsGroup - bIsGroup
+  })
 }
 
 export function groupProjects(
