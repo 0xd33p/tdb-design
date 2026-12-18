@@ -59,12 +59,6 @@ registry/
       schema.ts
       icons.tsx
       README.md
-    sidebar-07/                    # page assembled from components
-      sidebar-07.tsx
-      data.json
-      schema.ts
-      icons.tsx
-      README.md
   themes/
     taupe/                         # installable theme tokens
       registry.json
@@ -92,7 +86,6 @@ Block > Application > Data Table > Default
 Block > Application > Dashboard > Dashboard 01
 Block > Application > Issues > Issue Detail
 Block > Application > Issues > Issue List
-Block > Application > Sidebar > Sidebar 07
 ```
 
 The Storybook toolbar also provides Mobile (390×844), Tablet (768×1024) and
@@ -165,12 +158,6 @@ Install the dashboard page with its components and shadcn UI dependencies:
 npx shadcn@latest add 0xd33p/tdb-design/dashboard-01
 ```
 
-Install the sidebar page with its components and shadcn UI dependencies:
-
-```bash
-npx shadcn@latest add 0xd33p/tdb-design/sidebar-07
-```
-
 Install the create-issue dialog with its issue components and shadcn UI dependencies:
 
 ```bash
@@ -211,9 +198,8 @@ export function DashboardRoute() {
 }
 ```
 
-Edit only `src/components/blocks/issues-01/data.json`,
-`src/components/blocks/dashboard-01/data.json` or
-`src/components/blocks/sidebar-07/data.json` to customize each page. Keep
+Edit only `src/components/blocks/issues-01/data.json` or
+`src/components/blocks/dashboard-01/data.json` to customize each page. Keep
 `components/`, `schema.ts` and `icons.tsx` unchanged.
 
 ## Develop
