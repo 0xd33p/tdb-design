@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react'
 import addonA11y from '@storybook/addon-a11y'
 import { definePreview } from '@storybook/react-vite'
 import type { ViewportMap } from 'storybook/viewport'
@@ -7,6 +8,39 @@ import {
   setActivePreset,
 } from '../src/components/ui/preset-runtime'
 import '../src/index.css'
+
+const workspaceStoryByHref: Record<string, string> = {
+  '#dashboard': 'block-application-dashboard--dashboard-01-page',
+  '#issues': 'block-application-issues--issue-list',
+  '#projects': 'block-application-projects--project-list',
+}
+
+function navigateWorkspace(event: MouseEvent<HTMLDivElement>) {
+  const target = event.target
+  if (!(target instanceof Element)) {
+    return
+  }
+  const link = target.closest('[data-slot="sidebar"] a')
+  if (!(link instanceof HTMLAnchorElement)) {
+    return
+  }
+  const storyId = workspaceStoryByHref[link.getAttribute('href') ?? '']
+  if (!storyId) {
+    return
+  }
+  event.preventDefault()
+  const topWindow = window.top
+  if (!topWindow) {
+    return
+  }
+  try {
+    const url = new URL(topWindow.location.href)
+    url.searchParams.set('path', `/story/${storyId}`)
+    topWindow.location.assign(url.toString())
+  } catch {
+    window.location.assign(`?path=/story/${storyId}`)
+  }
+}
 
 const viewportOptions: ViewportMap = {
   mobile: {
@@ -58,6 +92,7 @@ const preview = definePreview({
               ? 'bg-background text-foreground min-h-screen'
               : 'bg-background text-foreground min-h-screen p-6'
           }
+          onClickCapture={navigateWorkspace}
         >
           <Story />
         </div>

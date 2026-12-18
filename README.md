@@ -106,7 +106,10 @@ Block > Application > Projects > Project Detail
 The Dashboard 01, Issues 01 and Project 01 blocks share the same workspace
 sidebar style: brand, user account, search, navigation links for Dashboard,
 Inbox, My Issues, Issues, Projects and Views with the current page active, and
-Settings, Get Help and Search in the secondary group.
+Settings, Get Help and Search in the secondary group. In Storybook, the
+Dashboard, Issues and Projects sidebar links open the matching existing block
+stories so the three pages can be clicked back and forth with the same sidebar
+menu.
 
 The Storybook toolbar also provides Mobile (390×844), Tablet (768×1024) and
 Desktop (1440×900) viewport options alongside the light/dark mode and preset
