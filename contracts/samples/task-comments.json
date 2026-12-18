@@ -1,0 +1,62 @@
+{
+  "count": 2,
+  "page": 1,
+  "size": 25,
+  "pages": 1,
+  "data": [
+    {
+      "id": "51000000-0000-4000-8000-000000000001",
+      "task_id": "0b5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f",
+      "author_id": "a1000000-0000-4000-8000-000000000001",
+      "author_name": "Maya Johnson",
+      "author_gender": "female",
+      "author_avatar_url": "/avatars/maya-johnson.webp",
+      "body": "Scope is confirmed with the sales team; CRM sync comes before the internal beta.",
+      "created_at": "2026-12-08T10:30:00Z",
+      "edited_at": null,
+      "attachments": [
+        {
+          "id": "52000000-0000-4000-8000-000000000002",
+          "task_id": "0b5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f",
+          "comment_id": "51000000-0000-4000-8000-000000000001",
+          "task_key": "VCC-142",
+          "task_title": "Sync CRM contacts into customer profiles",
+          "filename": "api-review-notes.txt",
+          "size": 64,
+          "content_type": "text/plain",
+          "uploader_id": "a1000000-0000-4000-8000-000000000001",
+          "uploader_name": "Maya Johnson",
+          "created_at": "2026-12-08T10:35:00Z",
+          "can": {
+            "update": false,
+            "delete": true
+          }
+        }
+      ],
+      "mention_ids": [
+        "a1000000-0000-4000-8000-000000000003"
+      ],
+      "can": {
+        "update": true,
+        "delete": true
+      }
+    },
+    {
+      "id": "51000000-0000-4000-8000-000000000002",
+      "task_id": "0b5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f",
+      "author_id": "a1000000-0000-4000-8000-000000000002",
+      "author_name": "An Nguyen",
+      "author_gender": "male",
+      "author_avatar_url": "/avatars/an-nguyen.webp",
+      "body": "API review notes are attached to the first comment.",
+      "created_at": "2026-12-17T14:05:00Z",
+      "edited_at": "2026-12-17T14:20:00Z",
+      "attachments": [],
+      "mention_ids": [],
+      "can": {
+        "update": false,
+        "delete": true
+      }
+    }
+  ]
+}

@@ -109,8 +109,10 @@ columns, rows, labels and change callbacks through props.
 
 `contracts/openapi.json` pins the VCC Inside OpenAPI used by the Task/Issue and
 Project blocks. See [`contracts/README.md`](contracts/README.md) for the source
-commit and refresh steps, and run `bun run check:contract` to verify the required
-operations and schemas.
+commit and refresh steps, [`contracts/task-api.md`](contracts/task-api.md) and
+[`contracts/task-issues-01.md`](contracts/task-issues-01.md) for the Task API
+reference, `issues-01` field mapping, option values and sample payloads, and run
+`bun run check:contract` to verify operations, schemas, options and samples.
 
 ## Storybook classification
 

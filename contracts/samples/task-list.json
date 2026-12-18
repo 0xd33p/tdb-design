@@ -1,0 +1,166 @@
+{
+  "count": 2,
+  "page": 1,
+  "size": 25,
+  "pages": 1,
+  "data": [
+    {
+      "title": "Sync CRM contacts into customer profiles",
+      "description": "## Context\nCRM contacts must appear in the unified profile before the internal beta.\n\n## Scope\n- Import new CRM contacts\n- Flag duplicate matches for review",
+      "expected_result": "- [ ] CRM contacts appear in the profile\n- [ ] Duplicate records are flagged for manual review",
+      "id": "0b5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f",
+      "key": "VCC-142",
+      "number": 142,
+      "status": "blocked",
+      "priority": "urgent",
+      "position": 3,
+      "start_date": "2026-12-08",
+      "start_time": "09:00:00",
+      "due_date": "2026-12-19",
+      "due_time": "17:00:00",
+      "creator_id": "a1000000-0000-4000-8000-000000000001",
+      "creator_name": "Maya Johnson",
+      "creator_gender": "female",
+      "creator_avatar_url": "/avatars/maya-johnson.webp",
+      "assignee_id": "a1000000-0000-4000-8000-000000000003",
+      "assignee_name": "Atlas",
+      "assignee_gender": null,
+      "assignee_avatar_url": null,
+      "assignee_kind": "bot",
+      "department_id": "b1000000-0000-4000-8000-000000000001",
+      "department_name": "Engineering",
+      "project_id": "c1000000-0000-4000-8000-000000000001",
+      "project_key": "VCC",
+      "project_name": "Customer 360 platform",
+      "milestone_id": "c2000000-0000-4000-8000-000000000001",
+      "milestone_name": "Internal beta",
+      "parent_id": null,
+      "labels": [
+        {
+          "id": "d1000000-0000-4000-8000-000000000002",
+          "name": "bug",
+          "color": "danger"
+        },
+        {
+          "id": "d1000000-0000-4000-8000-000000000003",
+          "name": "urgent",
+          "color": "orange"
+        }
+      ],
+      "depends_on_ids": [
+        "0a5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f"
+      ],
+      "blocking_ids": [],
+      "is_blocked": true,
+      "subtask_count": 2,
+      "subtask_done_count": 1,
+      "sub_issues": [
+        {
+          "id": "f1000000-0000-4000-8000-000000000003",
+          "key": "VCC-143",
+          "title": "Map CRM contact fields",
+          "status": "done",
+          "assignee_id": "a1000000-0000-4000-8000-000000000003",
+          "assignee_name": "Atlas",
+          "assignee_kind": "bot"
+        },
+        {
+          "id": "f1000000-0000-4000-8000-000000000004",
+          "key": "VCC-144",
+          "title": "Queue duplicate review records",
+          "status": "in-progress",
+          "assignee_id": "a1000000-0000-4000-8000-000000000003",
+          "assignee_name": "Atlas",
+          "assignee_kind": "bot"
+        }
+      ],
+      "created_at": "2026-12-07T09:00:00Z",
+      "completed_at": null,
+      "updated_at": "2026-12-18T16:45:00Z",
+      "can": {
+        "update": true,
+        "delete": true
+      }
+    },
+    {
+      "title": "Publish customer profile search API",
+      "description": "## Context\nExpose the customer profile search endpoint for internal consumers.\n\n## Scope\n- Paginate and filter profiles by department\n- Return the unified profile shape",
+      "expected_result": "- [ ] Search endpoint returns paginated results\n- [ ] Filters match the profile list",
+      "id": "0a5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f",
+      "key": "VCC-118",
+      "number": 118,
+      "status": "review",
+      "priority": "high",
+      "position": 2,
+      "start_date": "2026-12-02",
+      "start_time": "09:00:00",
+      "due_date": "2026-12-20",
+      "due_time": "17:00:00",
+      "creator_id": "a1000000-0000-4000-8000-000000000001",
+      "creator_name": "Maya Johnson",
+      "creator_gender": "female",
+      "creator_avatar_url": "/avatars/maya-johnson.webp",
+      "assignee_id": "a1000000-0000-4000-8000-000000000002",
+      "assignee_name": "An Nguyen",
+      "assignee_gender": "male",
+      "assignee_avatar_url": "/avatars/an-nguyen.webp",
+      "assignee_kind": "person",
+      "department_id": "b1000000-0000-4000-8000-000000000001",
+      "department_name": "Engineering",
+      "project_id": "c1000000-0000-4000-8000-000000000001",
+      "project_key": "VCC",
+      "project_name": "Customer 360 platform",
+      "milestone_id": "c2000000-0000-4000-8000-000000000001",
+      "milestone_name": "Internal beta",
+      "parent_id": null,
+      "labels": [
+        {
+          "id": "d1000000-0000-4000-8000-000000000001",
+          "name": "feature",
+          "color": "info"
+        },
+        {
+          "id": "d1000000-0000-4000-8000-000000000003",
+          "name": "urgent",
+          "color": "orange"
+        }
+      ],
+      "depends_on_ids": [
+        "e1000000-0000-4000-8000-000000000001"
+      ],
+      "blocking_ids": [
+        "0b5c9f6e-2f1a-4c8e-9d3a-6f7b8c9d0e1f"
+      ],
+      "is_blocked": false,
+      "subtask_count": 2,
+      "subtask_done_count": 1,
+      "sub_issues": [
+        {
+          "id": "f1000000-0000-4000-8000-000000000001",
+          "key": "VCC-119",
+          "title": "Endpoint create and update profile",
+          "status": "done",
+          "assignee_id": "a1000000-0000-4000-8000-000000000002",
+          "assignee_name": "An Nguyen",
+          "assignee_kind": "person"
+        },
+        {
+          "id": "f1000000-0000-4000-8000-000000000002",
+          "key": "VCC-120",
+          "title": "Endpoint search and filter profiles",
+          "status": "review",
+          "assignee_id": "a1000000-0000-4000-8000-000000000002",
+          "assignee_name": "An Nguyen",
+          "assignee_kind": "person"
+        }
+      ],
+      "created_at": "2026-12-01T08:30:00Z",
+      "completed_at": null,
+      "updated_at": "2026-12-18T10:15:00Z",
+      "can": {
+        "update": true,
+        "delete": true
+      }
+    }
+  ]
+}

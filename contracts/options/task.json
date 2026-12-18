@@ -1,0 +1,117 @@
+{
+  "statuses": [
+    {
+      "value": "backlog",
+      "label": "Backlog"
+    },
+    {
+      "value": "todo",
+      "label": "Todo"
+    },
+    {
+      "value": "in-progress",
+      "label": "In Progress"
+    },
+    {
+      "value": "blocked",
+      "label": "Blocked"
+    },
+    {
+      "value": "review",
+      "label": "In Review"
+    },
+    {
+      "value": "done",
+      "label": "Done"
+    },
+    {
+      "value": "canceled",
+      "label": "Canceled"
+    }
+  ],
+  "priorities": [
+    {
+      "value": "none",
+      "label": "No priority"
+    },
+    {
+      "value": "urgent",
+      "label": "Urgent"
+    },
+    {
+      "value": "high",
+      "label": "High"
+    },
+    {
+      "value": "medium",
+      "label": "Medium"
+    },
+    {
+      "value": "low",
+      "label": "Low"
+    }
+  ],
+  "assigneeKinds": [
+    {
+      "value": "person",
+      "label": "Person"
+    },
+    {
+      "value": "bot",
+      "label": "Bot"
+    }
+  ],
+  "labelColors": [
+    {
+      "value": "danger",
+      "label": "Danger"
+    },
+    {
+      "value": "orange",
+      "label": "Orange"
+    },
+    {
+      "value": "warning",
+      "label": "Warning"
+    },
+    {
+      "value": "success",
+      "label": "Success"
+    },
+    {
+      "value": "info",
+      "label": "Info"
+    },
+    {
+      "value": "purple",
+      "label": "Purple"
+    },
+    {
+      "value": "neutral",
+      "label": "Neutral"
+    }
+  ],
+  "sources": {
+    "labels": {
+      "operationId": "labels-read_labels",
+      "method": "GET",
+      "path": "/api/v1/labels/",
+      "responseSchema": "LabelsPublic",
+      "itemSchema": "LabelPublic"
+    },
+    "projects": {
+      "operationId": "projects-read_projects",
+      "method": "GET",
+      "path": "/api/v1/projects/",
+      "responseSchema": "ProjectsPublic",
+      "itemSchema": "ProjectPublic"
+    },
+    "milestones": {
+      "operationId": "projects-read_milestones",
+      "method": "GET",
+      "path": "/api/v1/projects/{id}/milestones",
+      "responseSchema": "MilestonesPublic",
+      "itemSchema": "MilestonePublic"
+    }
+  }
+}
