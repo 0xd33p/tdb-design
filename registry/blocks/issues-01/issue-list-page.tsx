@@ -131,8 +131,6 @@ export function IssueListPage({
           onStatusChange={onStatusChange}
           onIssueOpen={onIssueOpen}
           onAddIssue={onAddIssue}
-          onSelectionChange={onSelectionChange}
-          onDeleteIssues={onDeleteIssues}
         />
       ) : (
         <IssueList

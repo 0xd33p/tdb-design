@@ -56,6 +56,13 @@ export const ProjectList = meta.story({
         .getByRole("region", { name: "In Progress" })
         .querySelector(".lucide-box"),
     ).not.toBeNull()
+  },
+})
+
+export const OpenProjectFromList = meta.story({
+  name: "Open project from list",
+  render: () => <Project01 />,
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(
       canvas.getByRole("button", { name: /Orbit analytics redesign/ }),
     )

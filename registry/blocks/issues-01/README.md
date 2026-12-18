@@ -36,7 +36,7 @@ list filters by status or assignee. The display options menu beside the filter
 switches the same filtered issues between the status list and a horizontal
 kanban board. Board columns share the status order with counts and add buttons,
 cards show priority, key, title, labels, assignee and due date, drag between
-columns or reorder within a column, and keep the selection bar.
+columns or reorder within a column; board cards do not include selection checkboxes.
 
 On the detail page, the title and description are editable, both the
 description and the comment composer are WYSIWYG markdown editors, files can be

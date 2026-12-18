@@ -22,8 +22,6 @@ type IssueBoardColumnProps = {
   priorities: IssueOption[]
   labelOptions: IssueOption[]
   people: IssuePerson[]
-  selectedIds: string[]
-  onSelectedChange: (issueId: string, selected: boolean) => void
   onIssueOpen?: (issue: IssueListItem) => void
   onAddIssue?: (status: string) => void
 }
@@ -34,8 +32,6 @@ export function IssueBoardColumn({
   priorities,
   labelOptions,
   people,
-  selectedIds,
-  onSelectedChange,
   onIssueOpen,
   onAddIssue,
 }: IssueBoardColumnProps) {
@@ -90,8 +86,6 @@ export function IssueBoardColumn({
               priorities={priorities}
               labelOptions={labelOptions}
               people={people}
-              selected={selectedIds.includes(issue.id)}
-              onSelectedChange={onSelectedChange}
               onIssueOpen={onIssueOpen}
             />
           ))}

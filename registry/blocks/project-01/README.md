@@ -42,8 +42,8 @@ health. The display options menu beside the filter switches the same filtered
 projects between the status list and a horizontal kanban board. Board columns
 share the status order with counts and add buttons, cards show health icon,
 project icon, name, summary, labels, progress, linked issue count, lead and
-target date, drag between columns or reorder within a column, and keep the
-selection bar. Empty groups and columns read `No projects`. Each group's add
+target date, drag between columns or reorder within a column; board cards do
+not include selection checkboxes. Empty groups and columns read `No projects`. Each group's add
 button opens the create dialog with that status preselected. The `New project`
 action in the sidebar and list toolbar opens the dialog with the default status.
 The page accepts `onProjectsChange`, `onStatusChange`, `onSelectionChange`,

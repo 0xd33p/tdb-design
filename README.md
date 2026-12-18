@@ -17,7 +17,7 @@ registry/
     issue-detail/                  # issue detail page with markdown description and comments, vertical activity timeline, sub-issue editor and properties sidebar
     issue-filter-menu/             # header filter dropdown for issues
     issue-form/
-    issue-list/                    # collapsible status list and kanban board with drag-and-drop and multi-select
+    issue-list/                    # collapsible status list with multi-select and kanban board with drag-and-drop
     issue-metadata/
     markdown-editor/               # WYSIWYG markdown editor with slash commands, drag handles and floating toolbar
     nav-documents/
@@ -161,8 +161,8 @@ Install the data table block:
 npx shadcn@latest add 0xd33p/tdb-design/data-table
 ```
 
-Install the issue list component with multi-select checkboxes and drag and drop
-between statuses:
+Install the issue list component with list multi-select checkboxes and board
+drag and drop between statuses:
 
 ```bash
 npx shadcn@latest add 0xd33p/tdb-design/issue-list

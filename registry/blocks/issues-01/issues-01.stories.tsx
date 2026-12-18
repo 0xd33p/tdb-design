@@ -354,6 +354,10 @@ export const BoardView = meta.story({
         document.querySelector('[data-slot="issue-board"]'),
       ).not.toBeNull(),
     )
+    expect(canvas.queryByRole("checkbox")).toBeNull()
+    expect(
+      document.querySelector('[data-slot="selection-bar"]'),
+    ).toBeNull()
     expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
       "Plan Q3 roadmap review",
     )
@@ -451,44 +455,6 @@ export const BoardMoveIssue = meta.story({
         canvas.getByRole("region", { name: "Backlog" }),
       ).not.toHaveTextContent("Plan Q3 roadmap review")
     })
-  },
-})
-
-export const BoardDeleteSelected = meta.story({
-  name: "Delete selected issues on board",
-  render: () => <Issues01 />,
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Display options" }),
-    )
-    await userEvent.click(
-      await screen.findByRole("menuitemradio", { name: "Board" }),
-    )
-    await waitFor(() =>
-      expect(
-        document.querySelector('[data-slot="issue-board"]'),
-      ).not.toBeNull(),
-    )
-    await userEvent.click(
-      canvas.getByRole("checkbox", { name: "Select DIN-112" }),
-    )
-    await userEvent.click(
-      canvas.getByRole("checkbox", { name: "Select DIN-118" }),
-    )
-    await userEvent.click(
-      canvas.getByRole("checkbox", { name: "Select DIN-121" }),
-    )
-    expect(await canvas.findByText("3 issues selected")).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Delete" }))
-    await waitFor(() =>
-      expect(canvas.queryByText("3 issues selected")).toBeNull(),
-    )
-    expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
-      "No issues",
-    )
-    expect(canvas.queryByText("Plan Q3 roadmap review")).toBeNull()
-    expect(canvas.queryByText("Audit empty states across settings")).toBeNull()
-    expect(canvas.queryByText("Improve keyboard shortcuts help")).toBeNull()
   },
 })
 

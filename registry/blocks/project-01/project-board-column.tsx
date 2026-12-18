@@ -22,8 +22,6 @@ type ProjectBoardColumnProps = {
   healthOptions: IssueOption[]
   labelOptions: IssueOption[]
   people: IssuePerson[]
-  selectedIds: string[]
-  onSelectedChange: (projectId: string, selected: boolean) => void
   onProjectOpen?: (project: Project) => void
   onAddProject?: (status: string) => void
 }
@@ -34,8 +32,6 @@ export function ProjectBoardColumn({
   healthOptions,
   labelOptions,
   people,
-  selectedIds,
-  onSelectedChange,
   onProjectOpen,
   onAddProject,
 }: ProjectBoardColumnProps) {
@@ -90,8 +86,6 @@ export function ProjectBoardColumn({
               healthOptions={healthOptions}
               labelOptions={labelOptions}
               people={people}
-              selected={selectedIds.includes(project.id)}
-              onSelectedChange={onSelectedChange}
               onProjectOpen={onProjectOpen}
             />
           ))}

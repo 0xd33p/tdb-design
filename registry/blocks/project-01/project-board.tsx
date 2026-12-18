@@ -13,7 +13,6 @@ import {
 } from "@dnd-kit/core"
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable"
 
-import { SelectionBar } from "@/registry/components/selection-bar/selection-bar"
 import { ProjectBoardColumn } from "./project-board-column"
 import {
   groupProjects,
@@ -25,12 +24,10 @@ import {
 } from "./project-list-state"
 import type { ProjectListProps } from "./project-list-types"
 
-const defaultSelectionLabels = {
-  selected: "{selected} projects selected",
-  selectedOne: "{selected} project selected",
-  deleteSelected: "Delete",
-  clearSelection: "Clear selection",
-}
+type ProjectBoardProps = Omit<
+  ProjectListProps,
+  "onSelectionChange" | "onDeleteProjects" | "selectionLabels"
+>
 
 export function ProjectBoard({
   projects: initialProjects,
@@ -42,13 +39,9 @@ export function ProjectBoard({
   onStatusChange,
   onProjectOpen,
   onAddProject,
-  onSelectionChange,
-  onDeleteProjects,
-  selectionLabels,
-}: ProjectListProps) {
+}: ProjectBoardProps) {
   const dndId = useId()
   const [projects, setProjects] = useState(initialProjects)
-  const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [syncedProjects, setSyncedProjects] = useState(initialProjects)
   if (syncedProjects !== initialProjects) {
     setSyncedProjects(initialProjects)
@@ -65,9 +58,6 @@ export function ProjectBoard({
     }),
   )
   const groups = groupProjects(projects, statuses)
-  const selectedProjects = projects.filter((project) =>
-    selectedIds.includes(project.id),
-  )
 
   function handleDragStart() {
     dragStartProjects.current = projects
@@ -204,78 +194,33 @@ export function ProjectBoard({
     }
   }
 
-  function handleSelectedChange(projectId: string, selected: boolean) {
-    const next = selected
-      ? selectedIds.includes(projectId)
-        ? selectedIds
-        : [...selectedIds, projectId]
-      : selectedIds.filter((id) => id !== projectId)
-    if (next === selectedIds) {
-      return
-    }
-    setSelectedIds(next)
-    onSelectionChange?.(next)
-  }
-
-  function handleClearSelection() {
-    if (selectedIds.length === 0) {
-      return
-    }
-    setSelectedIds([])
-    onSelectionChange?.([])
-  }
-
-  function handleDeleteSelected() {
-    if (selectedProjects.length === 0) {
-      return
-    }
-    const nextProjects = projects.filter(
-      (project) => !selectedIds.includes(project.id),
-    )
-    setProjects(nextProjects)
-    setSelectedIds([])
-    onSelectionChange?.([])
-    onDeleteProjects?.(selectedProjects)
-    onProjectsChange?.(nextProjects)
-  }
-
   return (
-    <>
-      <DndContext
-        id={dndId}
-        collisionDetection={statusCollisionDetection}
-        sensors={sensors}
-        onDragStart={handleDragStart}
-        onDragOver={handleDragOver}
-        onDragEnd={handleDragEnd}
-        onDragCancel={handleDragCancel}
+    <DndContext
+      id={dndId}
+      collisionDetection={statusCollisionDetection}
+      sensors={sensors}
+      onDragStart={handleDragStart}
+      onDragOver={handleDragOver}
+      onDragEnd={handleDragEnd}
+      onDragCancel={handleDragCancel}
+    >
+      <div
+        data-slot="project-board"
+        className="flex items-start gap-3 overflow-x-auto pb-2"
       >
-        <div
-          data-slot="project-board"
-          className="flex items-start gap-3 overflow-x-auto pb-2"
-        >
-          {groups.map((group) => (
-            <ProjectBoardColumn
-              key={group.status.value}
-              status={group.status}
-              projects={group.projects}
-              healthOptions={healthOptions}
-              labelOptions={labelOptions}
-              people={people}
-              selectedIds={selectedIds}
-              onSelectedChange={handleSelectedChange}
-              onProjectOpen={onProjectOpen}
-              onAddProject={onAddProject}
-            />
-          ))}
-        </div>
-      </DndContext>
-      <SelectionBar
-        selectedCount={selectedProjects.length}
-        labels={{ ...defaultSelectionLabels, ...selectionLabels }}
-        onDelete={handleDeleteSelected}
-        onClearSelection={handleClearSelection}
-      />
-    </>
+        {groups.map((group) => (
+          <ProjectBoardColumn
+            key={group.status.value}
+            status={group.status}
+            projects={group.projects}
+            healthOptions={healthOptions}
+            labelOptions={labelOptions}
+            people={people}
+            onProjectOpen={onProjectOpen}
+            onAddProject={onAddProject}
+          />
+        ))}
+      </div>
+    </DndContext>
   )
 }

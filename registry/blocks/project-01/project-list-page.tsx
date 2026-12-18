@@ -161,8 +161,6 @@ export function ProjectListPage({
           onStatusChange={onStatusChange}
           onProjectOpen={onProjectOpen}
           onAddProject={onAddProject}
-          onSelectionChange={onSelectionChange}
-          onDeleteProjects={onDeleteProjects}
         />
       ) : (
         <ProjectList

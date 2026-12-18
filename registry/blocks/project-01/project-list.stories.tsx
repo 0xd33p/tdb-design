@@ -304,6 +304,10 @@ export const BoardView = meta.story({
         document.querySelector('[data-slot="project-board"]'),
       ).not.toBeNull(),
     )
+    expect(canvas.queryByRole("checkbox")).toBeNull()
+    expect(
+      document.querySelector('[data-slot="selection-bar"]'),
+    ).toBeNull()
     expect(
       canvas.getByRole("region", { name: "In Progress" }),
     ).toHaveTextContent("Orbit analytics redesign")
@@ -402,40 +406,6 @@ export const BoardMoveProject = meta.story({
         canvas.getByRole("region", { name: "In Progress" }),
       ).not.toHaveTextContent("Orbit analytics redesign")
     })
-  },
-})
-
-export const BoardDeleteSelected = meta.story({
-  name: "Delete selected projects on board",
-  render: () => <Project01 />,
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Display options" }),
-    )
-    await userEvent.click(
-      await screen.findByRole("menuitemradio", { name: "Board" }),
-    )
-    await waitFor(() =>
-      expect(
-        document.querySelector('[data-slot="project-board"]'),
-      ).not.toBeNull(),
-    )
-    await userEvent.click(
-      canvas.getByRole("checkbox", { name: "Select Orbit analytics redesign" }),
-    )
-    await userEvent.click(
-      canvas.getByRole("checkbox", { name: "Select Billing usage alerts" }),
-    )
-    expect(await canvas.findByText("2 projects selected")).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Delete" }))
-    await waitFor(() =>
-      expect(canvas.queryByText("2 projects selected")).toBeNull(),
-    )
-    expect(
-      canvas.getByRole("region", { name: "In Progress" }),
-    ).toHaveTextContent("No projects")
-    expect(canvas.queryByText("Orbit analytics redesign")).toBeNull()
-    expect(canvas.queryByText("Billing usage alerts")).toBeNull()
   },
 })
 

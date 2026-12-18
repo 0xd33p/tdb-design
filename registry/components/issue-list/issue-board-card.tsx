@@ -1,7 +1,6 @@
 import { useSortable } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 
-import { Checkbox } from "@/components/ui/checkbox"
 import { PriorityIcon } from "@/registry/components/issue-metadata/issue-icons"
 import { labelDotClassName } from "@/registry/components/issue-metadata/label-colors"
 import type {
@@ -16,8 +15,6 @@ type IssueBoardCardProps = {
   priorities: IssueOption[]
   labelOptions: IssueOption[]
   people: IssuePerson[]
-  selected: boolean
-  onSelectedChange: (issueId: string, selected: boolean) => void
   onIssueOpen?: (issue: IssueListItem) => void
 }
 
@@ -26,8 +23,6 @@ export function IssueBoardCard({
   priorities,
   labelOptions,
   people,
-  selected,
-  onSelectedChange,
   onIssueOpen,
 }: IssueBoardCardProps) {
   const {
@@ -66,8 +61,7 @@ export function IssueBoardCard({
         role="group"
         aria-label={`${issue.key} ${issue.title}`}
         data-dragging={isDragging}
-        data-selected={selected}
-        className="flex cursor-grab flex-col gap-2 rounded-lg border border-border bg-card p-2.5 text-card-foreground shadow-xs outline-none transition-colors hover:bg-accent/30 focus-visible:ring-2 focus-visible:ring-ring/30 active:cursor-grabbing data-[dragging=true]:bg-muted data-[selected=true]:border-primary/50 data-[selected=true]:bg-muted/40"
+        className="flex cursor-grab flex-col gap-2 rounded-lg border border-border bg-card p-2.5 text-card-foreground shadow-xs outline-none transition-colors hover:bg-accent/30 focus-visible:ring-2 focus-visible:ring-ring/30 active:cursor-grabbing data-[dragging=true]:bg-muted"
       >
         <div className="flex items-center gap-1.5">
           {hasPriority ? (
@@ -80,20 +74,6 @@ export function IssueBoardCard({
           )}
           <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
             {issue.key}
-          </span>
-          <span
-            className="ml-auto flex size-5 shrink-0 items-center justify-center"
-            onPointerDown={(event) => event.stopPropagation()}
-            onMouseDown={(event) => event.stopPropagation()}
-            onTouchStart={(event) => event.stopPropagation()}
-          >
-            <Checkbox
-              checked={selected}
-              aria-label={`Select ${issue.key}`}
-              onCheckedChange={(checked) =>
-                onSelectedChange(issue.id, checked === true)
-              }
-            />
           </span>
         </div>
         {onIssueOpen ? (

@@ -13,7 +13,6 @@ import {
 } from "@dnd-kit/core"
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable"
 
-import { SelectionBar } from "@/registry/components/selection-bar/selection-bar"
 import { IssueBoardColumn } from "./issue-board-column"
 import {
   groupIssues,
@@ -25,12 +24,10 @@ import {
 } from "./list-state"
 import type { IssueListItem, IssueListProps } from "./types"
 
-const defaultSelectionLabels = {
-  selected: "{selected} issues selected",
-  selectedOne: "{selected} issue selected",
-  deleteSelected: "Delete",
-  clearSelection: "Clear selection",
-}
+type IssueBoardProps = Omit<
+  IssueListProps,
+  "onSelectionChange" | "onDeleteIssues" | "selectionLabels"
+>
 
 export function IssueBoard({
   issues: initialIssues,
@@ -42,13 +39,9 @@ export function IssueBoard({
   onStatusChange,
   onIssueOpen,
   onAddIssue,
-  onSelectionChange,
-  onDeleteIssues,
-  selectionLabels,
-}: IssueListProps) {
+}: IssueBoardProps) {
   const dndId = useId()
   const [issues, setIssues] = useState(initialIssues)
-  const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [syncedIssues, setSyncedIssues] = useState(initialIssues)
   if (syncedIssues !== initialIssues) {
     setSyncedIssues(initialIssues)
@@ -65,9 +58,6 @@ export function IssueBoard({
     }),
   )
   const groups = groupIssues(issues, statuses)
-  const selectedIssues = issues.filter((issue) =>
-    selectedIds.includes(issue.id),
-  )
 
   function handleDragStart() {
     dragStartIssues.current = issues
@@ -187,78 +177,33 @@ export function IssueBoard({
     }
   }
 
-  function handleSelectedChange(issueId: string, selected: boolean) {
-    const next = selected
-      ? selectedIds.includes(issueId)
-        ? selectedIds
-        : [...selectedIds, issueId]
-      : selectedIds.filter((id) => id !== issueId)
-    if (next === selectedIds) {
-      return
-    }
-    setSelectedIds(next)
-    onSelectionChange?.(next)
-  }
-
-  function handleClearSelection() {
-    if (selectedIds.length === 0) {
-      return
-    }
-    setSelectedIds([])
-    onSelectionChange?.([])
-  }
-
-  function handleDeleteSelected() {
-    if (selectedIssues.length === 0) {
-      return
-    }
-    const nextIssues = issues.filter(
-      (issue) => !selectedIds.includes(issue.id),
-    )
-    setIssues(nextIssues)
-    setSelectedIds([])
-    onSelectionChange?.([])
-    onDeleteIssues?.(selectedIssues)
-    onIssuesChange?.(nextIssues)
-  }
-
   return (
-    <>
-      <DndContext
-        id={dndId}
-        collisionDetection={statusCollisionDetection}
-        sensors={sensors}
-        onDragStart={handleDragStart}
-        onDragOver={handleDragOver}
-        onDragEnd={handleDragEnd}
-        onDragCancel={handleDragCancel}
+    <DndContext
+      id={dndId}
+      collisionDetection={statusCollisionDetection}
+      sensors={sensors}
+      onDragStart={handleDragStart}
+      onDragOver={handleDragOver}
+      onDragEnd={handleDragEnd}
+      onDragCancel={handleDragCancel}
+    >
+      <div
+        data-slot="issue-board"
+        className="flex items-start gap-3 overflow-x-auto pb-2"
       >
-        <div
-          data-slot="issue-board"
-          className="flex items-start gap-3 overflow-x-auto pb-2"
-        >
-          {groups.map((group) => (
-            <IssueBoardColumn
-              key={group.status.value}
-              status={group.status}
-              issues={group.issues}
-              priorities={priorities}
-              labelOptions={labelOptions}
-              people={people}
-              selectedIds={selectedIds}
-              onSelectedChange={handleSelectedChange}
-              onIssueOpen={onIssueOpen}
-              onAddIssue={onAddIssue}
-            />
-          ))}
-        </div>
-      </DndContext>
-      <SelectionBar
-        selectedCount={selectedIssues.length}
-        labels={{ ...defaultSelectionLabels, ...selectionLabels }}
-        onDelete={handleDeleteSelected}
-        onClearSelection={handleClearSelection}
-      />
-    </>
+        {groups.map((group) => (
+          <IssueBoardColumn
+            key={group.status.value}
+            status={group.status}
+            issues={group.issues}
+            priorities={priorities}
+            labelOptions={labelOptions}
+            people={people}
+            onIssueOpen={onIssueOpen}
+            onAddIssue={onAddIssue}
+          />
+        ))}
+      </div>
+    </DndContext>
   )
 }

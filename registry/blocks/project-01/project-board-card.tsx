@@ -1,7 +1,6 @@
 import { useSortable } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 
-import { Checkbox } from "@/components/ui/checkbox"
 import { Progress } from "@/components/ui/progress"
 import { ProjectIcon } from "@/registry/components/issue-metadata/issue-icons"
 import { labelDotClassName } from "@/registry/components/issue-metadata/label-colors"
@@ -20,8 +19,6 @@ type ProjectBoardCardProps = {
   healthOptions: IssueOption[]
   labelOptions: IssueOption[]
   people: IssuePerson[]
-  selected: boolean
-  onSelectedChange: (projectId: string, selected: boolean) => void
   onProjectOpen?: (project: Project) => void
 }
 
@@ -30,8 +27,6 @@ export function ProjectBoardCard({
   healthOptions,
   labelOptions,
   people,
-  selected,
-  onSelectedChange,
   onProjectOpen,
 }: ProjectBoardCardProps) {
   const {
@@ -66,8 +61,7 @@ export function ProjectBoardCard({
         role="group"
         aria-label={project.name}
         data-dragging={isDragging}
-        data-selected={selected}
-        className="flex cursor-grab flex-col gap-2 rounded-lg border border-border bg-card p-2.5 text-card-foreground shadow-xs outline-none transition-colors hover:bg-accent/30 focus-visible:ring-2 focus-visible:ring-ring/30 active:cursor-grabbing data-[dragging=true]:bg-muted data-[selected=true]:border-primary/50 data-[selected=true]:bg-muted/40"
+        className="flex cursor-grab flex-col gap-2 rounded-lg border border-border bg-card p-2.5 text-card-foreground shadow-xs outline-none transition-colors hover:bg-accent/30 focus-visible:ring-2 focus-visible:ring-ring/30 active:cursor-grabbing data-[dragging=true]:bg-muted"
       >
         <div className="flex items-center gap-1.5">
           <span className="flex size-4 shrink-0 items-center justify-center">
@@ -78,20 +72,6 @@ export function ProjectBoardCard({
           </span>
           <span className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-3.5">
             <ProjectIcon highlighted />
-          </span>
-          <span
-            className="ml-auto flex size-5 shrink-0 items-center justify-center"
-            onPointerDown={(event) => event.stopPropagation()}
-            onMouseDown={(event) => event.stopPropagation()}
-            onTouchStart={(event) => event.stopPropagation()}
-          >
-            <Checkbox
-              checked={selected}
-              aria-label={`Select ${project.name}`}
-              onCheckedChange={(checked) =>
-                onSelectedChange(project.id, checked === true)
-              }
-            />
           </span>
         </div>
         {onProjectOpen ? (
