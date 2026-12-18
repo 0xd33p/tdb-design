@@ -1,5 +1,7 @@
 "use client"
 
+import type { ReactNode } from "react"
+
 import { Button } from "@/components/ui/button"
 import {
   Breadcrumb,
@@ -32,6 +34,7 @@ export type { Issues01View } from "./use-issues-state"
 
 export type Issues01Props = {
   data?: Issues01Data
+  brandLogo?: ReactNode
   defaultView?: Issues01View
   defaultIssueId?: string
   onIssuesChange?: (issues: IssueListItem[]) => void
@@ -43,6 +46,7 @@ export type Issues01Props = {
 
 export function Issues01({
   data = defaultData,
+  brandLogo,
   defaultView,
   defaultIssueId,
   onIssuesChange,
@@ -108,6 +112,7 @@ export function Issues01({
           brand={{
             ...data.brand,
             icon: resolveIcon(data.brand.icon, "size-5!"),
+            logo: brandLogo,
           }}
           navMain={navMain}
           navWork={navWork}
