@@ -23,13 +23,16 @@ page without editing the block. Project icons use the shared `ProjectIcon` cube
 from issue metadata across the list, detail page, create dialog and dependency
 menu.
 
-`project-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `IssueList`,
-`DisplayOptionsMenu`, `CreateIssueDialog`, `IssueDetailActivity` and
-`MarkdownEditor` components installed as registry dependencies. Its sidebar
-shares the workspace navigation of Dashboard 01 and Issues 01 with Projects
-active. The block has two pages: `Project List` and `Project Detail`. On
-desktop, clicking the rail along the sidebar's right edge toggles it open or
-collapsed.
+`project-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `ScrollArea`,
+`IssueList`, `DisplayOptionsMenu`, `CreateIssueDialog`, `IssueDetailActivity`
+and `MarkdownEditor` components installed as registry dependencies through
+`WorkspaceLayout`. On tablet and desktop, the sidebar inset fills the viewport
+with a fixed site header and a vertically scrolling content area, while boards
+and the timeline keep their own horizontal scrolling; on mobile the page scrolls
+normally. Its sidebar shares the workspace navigation of Dashboard 01 and
+Issues 01 with Projects active. The block has two pages: `Project List` and
+`Project Detail`. On desktop, clicking the rail along the sidebar's right edge
+toggles it open or collapsed.
 
 The list mirrors `IssueList`: every visible lifecycle status renders a group
 with a collapse chevron, status icon, count and per-group add button; rows show

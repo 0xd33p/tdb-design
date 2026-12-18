@@ -17,7 +17,10 @@ uses semantic theme tokens only, so changing the host project's preset updates t
 page without editing the block.
 
 `dashboard-01.tsx` composes the reusable components and blocks installed as
-registry dependencies. Its sidebar uses the shared workspace navigation from the
-Issues 01 and Project 01 blocks with Dashboard active. On desktop, clicking the
-rail along the sidebar's right edge toggles it open or collapsed. Do not edit
-those files when customizing a page.
+registry dependencies. It uses `WorkspaceLayout` so the sidebar inset fills the
+viewport on tablet and desktop, the site header stays fixed, and the content
+scrolls vertically inside a `ScrollArea`; horizontal scrolling stays inside the
+table. On mobile the page scrolls normally. Its sidebar uses the shared
+workspace navigation from the Issues 01 and Project 01 blocks with Dashboard
+active. On desktop, clicking the rail along the sidebar's right edge toggles it
+open or collapsed. Do not edit those files when customizing a page.

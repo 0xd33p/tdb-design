@@ -1,6 +1,10 @@
 import { expect, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import {
+  expectWorkspaceInternalScroll,
+  expectWorkspaceViewportLocked,
+} from "../../../.storybook/workspace-layout"
 import { dragWithMouse } from "../../../.storybook/pointer-drag"
 import { Project01 } from "./project-01"
 
@@ -20,6 +24,7 @@ export const ProjectList = meta.story({
       canvas.getByRole("heading", { name: "Projects", level: 1 }),
     ).toBeVisible()
     if (!window.matchMedia("(max-width: 767px)").matches) {
+      expectWorkspaceViewportLocked()
       const sidebar = document.querySelector(
         '[data-slot="sidebar"][data-state]',
       )
@@ -85,6 +90,9 @@ export const ProjectDetail = meta.story({
   name: "Project Detail",
   render: () => <Project01 defaultView="detail" defaultProjectId="orbit-analytics" />,
   play: async ({ canvas }) => {
+    if (!window.matchMedia("(max-width: 767px)").matches) {
+      await expectWorkspaceInternalScroll()
+    }
     expect(
       canvas.getByRole("textbox", { name: "Project name" }),
     ).toHaveValue("Orbit analytics redesign")

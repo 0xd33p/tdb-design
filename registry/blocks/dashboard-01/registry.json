@@ -15,12 +15,12 @@
         "zod"
       ],
       "registryDependencies": [
-        "sidebar",
         "0xd33p/tdb-design/app-sidebar",
         "0xd33p/tdb-design/chart-area-interactive",
         "0xd33p/tdb-design/data-table",
         "0xd33p/tdb-design/section-cards",
-        "0xd33p/tdb-design/site-header"
+        "0xd33p/tdb-design/site-header",
+        "0xd33p/tdb-design/workspace-layout"
       ],
       "files": [
         {

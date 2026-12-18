@@ -34,6 +34,7 @@ registry/
     sub-issue-editor/
     sub-issues-card/
     team-switcher/
+    workspace-layout/              # viewport-locked sidebar inset layout with fixed header and vertical content scroll
   blocks/                          # reusable blocks and assembled pages
     create-issue-dialog/           # dialog assembled from issue components
       create-issue-dialog.tsx
@@ -114,7 +115,10 @@ Inbox, My Issues, Issues, Projects and Views with the current page active, and
 Settings, Get Help and Search in the secondary group. In Storybook, the
 Dashboard, Issues and Projects sidebar links open the matching existing block
 stories so the three pages can be clicked back and forth with the same sidebar
-menu.
+menu. The three blocks share `WorkspaceLayout`, which locks the sidebar inset to
+the viewport height on tablet and desktop with a fixed site header and a
+vertically scrolling content area; horizontal scrolling stays inside boards,
+timelines and tables. On mobile the page scrolls normally.
 
 The Storybook toolbar also provides Mobile (390×844), Tablet (768×1024) and
 Desktop (1440×900) viewport options alongside the light/dark mode and preset

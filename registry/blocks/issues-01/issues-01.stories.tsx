@@ -1,6 +1,10 @@
 import { expect, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import {
+  expectWorkspaceViewportLocked,
+  findWorkspaceScrollViewport,
+} from "../../../.storybook/workspace-layout"
 import { dragWithMouse } from "../../../.storybook/pointer-drag"
 import { Issues01 } from "./issues-01"
 
@@ -20,6 +24,7 @@ export const IssueList = meta.story({
       canvas.getByRole("heading", { name: "Issues", level: 1 }),
     ).toBeVisible()
     if (!window.matchMedia("(max-width: 767px)").matches) {
+      expectWorkspaceViewportLocked()
       const sidebar = document.querySelector(
         '[data-slot="sidebar"][data-state]',
       )
@@ -70,6 +75,9 @@ export const IssueDetail = meta.story({
   name: "Issue Detail",
   render: () => <Issues01 defaultView="detail" defaultIssueId="DIN-101" />,
   play: async ({ canvas }) => {
+    if (!window.matchMedia("(max-width: 767px)").matches) {
+      expectWorkspaceViewportLocked()
+    }
     expect(
       canvas.getByRole("textbox", { name: "Issue title" }),
     ).toHaveValue("Refine issue list drag interactions")
@@ -362,6 +370,16 @@ export const BoardView = meta.story({
         document.querySelector('[data-slot="issue-board"]'),
       ).not.toBeNull(),
     )
+    expect(getComputedStyle(findWorkspaceScrollViewport()).overflowX).toBe(
+      "hidden",
+    )
+    const board = document.querySelector<HTMLElement>(
+      '[data-slot="issue-board"]',
+    )
+    expect(board).not.toBeNull()
+    if (board) {
+      expect(getComputedStyle(board).overflowX).toBe("auto")
+    }
     expect(canvas.queryByRole("checkbox")).toBeNull()
     expect(
       document.querySelector('[data-slot="selection-bar"]'),

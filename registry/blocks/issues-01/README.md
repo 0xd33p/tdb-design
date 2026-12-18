@@ -18,14 +18,17 @@ project.
 uses semantic theme tokens only, so changing the host project's preset updates the
 page without editing the block.
 
-`issues-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`,
+`issues-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `ScrollArea`,
 `IssueFilterMenu`, `DisplayOptionsMenu`, `IssueList`, `IssueBoard`,
 `IssueDetail` and `CreateIssueDialog` components installed as registry
-dependencies. Its sidebar shares the workspace navigation of Dashboard 01 and
-Project 01 with Issues active. The block has two pages:
-`Issue List` and `Issue Detail`. On desktop, clicking the rail along the
-sidebar's right edge toggles it open or collapsed. Clicking an issue title opens
-the detail page; the `Issues` breadcrumb returns to the list.
+dependencies through `WorkspaceLayout`. On tablet and desktop, the sidebar inset
+fills the viewport with a fixed site header and a vertically scrolling content
+area, while boards keep their own horizontal scrolling; on mobile the page
+scrolls normally. Its sidebar shares the workspace navigation of Dashboard 01
+and Project 01 with Issues active. The block has two pages: `Issue List` and
+`Issue Detail`. On desktop, clicking the rail along the sidebar's right edge
+toggles it open or collapsed. Clicking an issue title opens the detail page;
+the `Issues` breadcrumb returns to the list.
 
 On the list page, each status group's add button opens the dialog with that
 status preselected, submitted issues are appended to the list, status groups

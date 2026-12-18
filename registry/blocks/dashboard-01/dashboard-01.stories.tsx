@@ -1,6 +1,7 @@
 import { expect, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { expectWorkspaceInternalScroll } from "../../../.storybook/workspace-layout"
 import { Dashboard01 } from "./dashboard-01"
 
 const meta = preview.meta({
@@ -28,6 +29,7 @@ export const Dashboard01Page = meta.story({
     if (window.matchMedia("(max-width: 767px)").matches) {
       return
     }
+    await expectWorkspaceInternalScroll()
     const sidebar = document.querySelector(
       '[data-slot="sidebar"][data-state]',
     )

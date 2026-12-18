@@ -1,6 +1,10 @@
 import { expect, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import {
+  expectWorkspaceViewportLocked,
+  findWorkspaceScrollViewport,
+} from "../../../.storybook/workspace-layout"
 import { dragWithMouse } from "../../../.storybook/pointer-drag"
 import { Project01 } from "./project-01"
 
@@ -308,6 +312,17 @@ export const BoardView = meta.story({
       expect(
         document.querySelector('[data-slot="project-board"]'),
       ).not.toBeNull(),
+    )
+    expectWorkspaceViewportLocked()
+    const board = document.querySelector<HTMLElement>(
+      '[data-slot="project-board"]',
+    )
+    expect(board).not.toBeNull()
+    if (board) {
+      expect(getComputedStyle(board).overflowX).toBe("auto")
+    }
+    expect(getComputedStyle(findWorkspaceScrollViewport()).overflowX).toBe(
+      "hidden",
     )
     expect(canvas.queryByRole("checkbox")).toBeNull()
     expect(

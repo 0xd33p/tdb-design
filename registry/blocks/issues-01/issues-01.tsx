@@ -1,7 +1,5 @@
 "use client"
 
-import type { CSSProperties } from "react"
-
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -10,11 +8,11 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { CreateIssueDialog } from "@/registry/blocks/create-issue-dialog/create-issue-dialog"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
 import type { IssueListItem } from "@/registry/components/issue-list/issue-list"
 import { SiteHeader } from "@/registry/components/site-header/site-header"
+import { WorkspaceLayout } from "@/registry/components/workspace-layout/workspace-layout"
 import rawData from "./data.json"
 import { nextIssueKey } from "./create-issue"
 import { resolveIcon, type IconName } from "./icons"
@@ -98,26 +96,22 @@ export function Issues01({
   const userMenu = data.userMenu.items.map((item) => withIcon(item))
 
   return (
-    <SidebarProvider
-      style={
-        {
-          "--header-height": "calc(var(--spacing) * 12)",
-        } as CSSProperties
+    <WorkspaceLayout
+      sidebar={
+        <AppSidebar
+          variant="inset"
+          brand={{
+            ...data.brand,
+            icon: resolveIcon(data.brand.icon, "size-5!"),
+          }}
+          navMain={navMain}
+          navSecondary={navSecondary}
+          user={data.user}
+          userMenu={userMenu}
+          rail
+        />
       }
-    >
-      <AppSidebar
-        variant="inset"
-        brand={{
-          ...data.brand,
-          icon: resolveIcon(data.brand.icon, "size-5!"),
-        }}
-        navMain={navMain}
-        navSecondary={navSecondary}
-        user={data.user}
-        userMenu={userMenu}
-        rail
-      />
-      <SidebarInset className="border border-border">
+      header={
         <SiteHeader
           title={showingDetail ? undefined : data.header.title}
           breadcrumb={
@@ -144,61 +138,64 @@ export function Issues01({
             ) : undefined
           }
         />
-        {showingDetail && selectedIssue && selectedDetail ? (
-          <div className="@container/main flex flex-1 flex-col p-4 md:p-8 lg:p-10">
-            <IssueDetailPage
-              issue={selectedIssue}
-              detail={selectedDetail}
-              issueList={issueList}
-              currentUser={currentUser}
-              teamName={data.brand.name}
-              onIssueChange={(patch) => updateIssue(selectedIssue.id, patch)}
-              onDetailChange={(patch) => updateDetail(selectedIssue.id, patch)}
-              onStatusChange={onStatusChange}
-            />
-          </div>
-        ) : (
-          <IssueListPage
-            issues={issues}
-            visibleIssues={visibleIssues}
-            visibleStatuses={visibleStatuses}
-            issueList={issueList}
-            statusFilter={statusFilter}
-            assigneeFilter={assigneeFilter}
-            searchQuery={searchQuery}
-            listLayout={listLayout}
-            onStatusFilterChange={handleStatusFilterChange}
-            onAssigneeFilterChange={handleAssigneeFilterChange}
-            onSearchQueryChange={handleSearchQueryChange}
-            onListLayoutChange={handleListLayoutChange}
-            onIssuesChange={handleIssuesChange}
-            onStatusChange={onStatusChange}
-            onIssueOpen={openIssue}
-            onAddIssue={setCreateStatus}
-            onSelectionChange={onSelectionChange}
-            onDeleteIssues={onDeleteIssues}
+      }
+      dialogs={
+        createStatus ? (
+          <CreateIssueDialog
+            open
+            onOpenChange={(open) => {
+              if (!open) {
+                setCreateStatus(null)
+              }
+            }}
+            statuses={issueList.statuses}
+            priorities={issueList.priorities}
+            projects={issueList.projects}
+            labelOptions={issueList.labelOptions}
+            people={issueList.people}
+            teamName={data.brand.name}
+            issueKey={nextIssueKey(issues)}
+            defaultStatus={createStatus}
+            onSubmit={handleCreateIssue}
           />
-        )}
-      </SidebarInset>
-      {createStatus ? (
-        <CreateIssueDialog
-          open
-          onOpenChange={(open) => {
-            if (!open) {
-              setCreateStatus(null)
-            }
-          }}
-          statuses={issueList.statuses}
-          priorities={issueList.priorities}
-          projects={issueList.projects}
-          labelOptions={issueList.labelOptions}
-          people={issueList.people}
-          teamName={data.brand.name}
-          issueKey={nextIssueKey(issues)}
-          defaultStatus={createStatus}
-          onSubmit={handleCreateIssue}
+        ) : null
+      }
+    >
+      {showingDetail && selectedIssue && selectedDetail ? (
+        <div className="@container/main flex flex-1 flex-col p-4 md:p-8 lg:p-10">
+          <IssueDetailPage
+            issue={selectedIssue}
+            detail={selectedDetail}
+            issueList={issueList}
+            currentUser={currentUser}
+            teamName={data.brand.name}
+            onIssueChange={(patch) => updateIssue(selectedIssue.id, patch)}
+            onDetailChange={(patch) => updateDetail(selectedIssue.id, patch)}
+            onStatusChange={onStatusChange}
+          />
+        </div>
+      ) : (
+        <IssueListPage
+          issues={issues}
+          visibleIssues={visibleIssues}
+          visibleStatuses={visibleStatuses}
+          issueList={issueList}
+          statusFilter={statusFilter}
+          assigneeFilter={assigneeFilter}
+          searchQuery={searchQuery}
+          listLayout={listLayout}
+          onStatusFilterChange={handleStatusFilterChange}
+          onAssigneeFilterChange={handleAssigneeFilterChange}
+          onSearchQueryChange={handleSearchQueryChange}
+          onListLayoutChange={handleListLayoutChange}
+          onIssuesChange={handleIssuesChange}
+          onStatusChange={onStatusChange}
+          onIssueOpen={openIssue}
+          onAddIssue={setCreateStatus}
+          onSelectionChange={onSelectionChange}
+          onDeleteIssues={onDeleteIssues}
         />
-      ) : null}
-    </SidebarProvider>
+      )}
+    </WorkspaceLayout>
   )
 }

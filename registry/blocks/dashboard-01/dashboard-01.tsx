@@ -1,13 +1,11 @@
 "use client"
 
-import * as React from "react"
-
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
 import { ChartAreaInteractive } from "@/registry/components/chart-area-interactive/chart-area-interactive"
-import { DataTable } from "../data-table/data-table"
 import { SectionCards } from "@/registry/components/section-cards/section-cards"
 import { SiteHeader } from "@/registry/components/site-header/site-header"
+import { WorkspaceLayout } from "@/registry/components/workspace-layout/workspace-layout"
+import { DataTable } from "../data-table/data-table"
 import rawData from "./data.json"
 import { resolveIcon, type IconName } from "./icons"
 import { dashboardDataSchema, type DashboardData } from "./schema"
@@ -35,39 +33,32 @@ export function Dashboard01({ data = defaultData }: Dashboard01Props) {
   const userMenu = data.userMenu.items.map((item) => withIcon(item))
 
   return (
-    <SidebarProvider
-      style={
-        {
-          "--header-height": "calc(var(--spacing) * 12)",
-        } as React.CSSProperties
+    <WorkspaceLayout
+      sidebar={
+        <AppSidebar
+          variant="inset"
+          brand={{
+            ...data.brand,
+            icon: resolveIcon(data.brand.icon, "size-5!"),
+          }}
+          navMain={navMain}
+          navSecondary={navSecondary}
+          user={data.user}
+          userMenu={userMenu}
+          rail
+        />
       }
+      header={<SiteHeader title={data.header.title} />}
     >
-      <AppSidebar
-        variant="inset"
-        brand={{
-          ...data.brand,
-          icon: resolveIcon(data.brand.icon, "size-5!"),
-        }}
-        navMain={navMain}
-        navSecondary={navSecondary}
-        user={data.user}
-        userMenu={userMenu}
-        rail
-      />
-      <SidebarInset className="border border-border">
-        <SiteHeader title={data.header.title} />
-        <div className="flex flex-1 flex-col">
-          <div className="@container/main flex flex-1 flex-col gap-2">
-            <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-              <SectionCards items={data.cards} />
-              <div className="px-4 lg:px-6">
-                <ChartAreaInteractive {...data.chart} />
-              </div>
-              <DataTable data={data.table} />
-            </div>
+      <div className="@container/main flex flex-1 flex-col gap-2">
+        <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
+          <SectionCards items={data.cards} />
+          <div className="px-4 lg:px-6">
+            <ChartAreaInteractive {...data.chart} />
           </div>
+          <DataTable data={data.table} />
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </div>
+    </WorkspaceLayout>
   )
 }

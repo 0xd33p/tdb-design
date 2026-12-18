@@ -1,6 +1,10 @@
 import { expect, screen, waitFor } from "storybook/test"
 
 import preview from "../../../../.storybook/preview"
+import {
+  expectWorkspaceViewportLocked,
+  findWorkspaceScrollViewport,
+} from "../../../../.storybook/workspace-layout"
 import { Project01 } from "../project-01"
 
 const meta = preview.meta({
@@ -34,6 +38,12 @@ export const TimelineView = meta.story({
       expect(
         document.querySelector('[data-slot="project-timeline"]'),
       ).not.toBeNull(),
+    )
+    if (!window.matchMedia("(max-width: 767px)").matches) {
+      expectWorkspaceViewportLocked()
+    }
+    expect(getComputedStyle(findWorkspaceScrollViewport()).overflowX).toBe(
+      "hidden",
     )
     expect(canvas.queryByRole("checkbox")).toBeNull()
     expect(document.querySelector('[data-slot="selection-bar"]')).toBeNull()
