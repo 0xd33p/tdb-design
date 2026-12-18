@@ -35,6 +35,8 @@ export type { Issues01View } from "./use-issues-state"
 export type Issues01Props = {
   data?: Issues01Data
   brandLogo?: ReactNode
+  sidebar?: ReactNode
+  headerActions?: ReactNode
   defaultView?: Issues01View
   defaultIssueId?: string
   onIssuesChange?: (issues: IssueListItem[]) => void
@@ -47,6 +49,8 @@ export type Issues01Props = {
 export function Issues01({
   data = defaultData,
   brandLogo,
+  sidebar,
+  headerActions,
   defaultView,
   defaultIssueId,
   onIssuesChange,
@@ -89,54 +93,63 @@ export function Issues01({
     onSelectionChange,
     onIssueOpen,
   })
-  const navMain = {
-    items: data.navMain.items.map((item) => withIcon(item)),
-  }
+  const navMain = data.navMain
+    ? { items: data.navMain.items.map((item) => withIcon(item)) }
+    : undefined
   const headerAction = data.header.action
     ? withIcon(data.header.action)
     : undefined
-  const navWork = {
-    ...data.navWork,
-    items: data.navWork.items.map((item) => withIcon(item)),
-  }
-  const navSecondary = {
-    items: data.navSecondary.items.map((item) => withIcon(item)),
-  }
-  const userMenu = data.userMenu.items.map((item) => withIcon(item))
+  const navWork = data.navWork
+    ? { ...data.navWork, items: data.navWork.items.map((item) => withIcon(item)) }
+    : undefined
+  const navSecondary = data.navSecondary
+    ? { items: data.navSecondary.items.map((item) => withIcon(item)) }
+    : undefined
+  const userMenu = data.userMenu
+    ? data.userMenu.items.map((item) => withIcon(item))
+    : []
+  const headerActionButton = headerAction ? (
+    <Button
+      type="button"
+      size="sm"
+      onClick={() =>
+        setCreateStatus(issueList.statuses[0]?.value ?? "backlog")
+      }
+    >
+      {headerAction.icon}
+      {headerAction.label}
+    </Button>
+  ) : undefined
 
   return (
     <WorkspaceLayout
       sidebar={
-        <AppSidebar
-          variant="inset"
-          brand={{
-            ...data.brand,
-            icon: resolveIcon(data.brand.icon, "size-5!"),
-            logo: brandLogo,
-          }}
-          navMain={navMain}
-          navWork={navWork}
-          navSecondary={navSecondary}
-          user={data.user}
-          userMenu={userMenu}
-          rail
-        />
+        sidebar ?? (
+          <AppSidebar
+            variant="inset"
+            brand={{
+              ...data.brand,
+              icon: resolveIcon(data.brand.icon, "size-5!"),
+              logo: brandLogo,
+            }}
+            navMain={navMain}
+            navWork={navWork}
+            navSecondary={navSecondary}
+            user={data.user}
+            userMenu={userMenu}
+            rail
+          />
+        )
       }
       header={
         <SiteHeader
           title={showingDetail ? undefined : data.header.title}
           actions={
-            headerAction ? (
-              <Button
-                type="button"
-                size="sm"
-                onClick={() =>
-                  setCreateStatus(issueList.statuses[0]?.value ?? "backlog")
-                }
-              >
-                {headerAction.icon}
-                {headerAction.label}
-              </Button>
+            headerActions || headerActionButton ? (
+              <>
+                {headerActions}
+                {headerActionButton}
+              </>
             ) : undefined
           }
           breadcrumb={

@@ -36,13 +36,15 @@ export type AppSidebarSearch = {
 export type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
   brand?: AppSidebarBrand
   header?: React.ReactNode
-  navMain: NavMainProps
+  nav?: React.ReactNode
+  footer?: React.ReactNode
+  navMain?: NavMainProps
   navWork?: NavFlatProps
   navDocuments?: NavDocumentsProps
   navProjects?: NavProjectsProps
   navSecondary?: NavSecondaryProps
-  user: NavUserProfile
-  userMenu: NavUserMenuItem[]
+  user?: NavUserProfile
+  userMenu?: NavUserMenuItem[]
   search?: AppSidebarSearch | false
   rail?: boolean
 }
@@ -50,13 +52,15 @@ export type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
 export function AppSidebar({
   brand,
   header,
+  nav,
+  footer,
   navMain,
   navWork,
   navDocuments,
   navProjects,
   navSecondary,
   user,
-  userMenu,
+  userMenu = [],
   search,
   rail = false,
   ...props
@@ -94,16 +98,20 @@ export function AppSidebar({
         )}
       </SidebarHeader>
       <SidebarContent>
-        <NavMain {...navMain} />
-        {navWork ? <NavFlat {...navWork} /> : null}
-        {navDocuments ? <NavDocuments {...navDocuments} /> : null}
-        {navProjects ? <NavProjects {...navProjects} /> : null}
-        {navSecondary ? (
-          <NavSecondary {...navSecondary} className="mt-auto" />
-        ) : null}
+        {nav ?? (
+          <>
+            {navMain ? <NavMain {...navMain} /> : null}
+            {navWork ? <NavFlat {...navWork} /> : null}
+            {navDocuments ? <NavDocuments {...navDocuments} /> : null}
+            {navProjects ? <NavProjects {...navProjects} /> : null}
+            {navSecondary ? (
+              <NavSecondary {...navSecondary} className="mt-auto" />
+            ) : null}
+          </>
+        )}
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={user} items={userMenu} />
+        {footer ?? (user ? <NavUser user={user} items={userMenu} /> : null)}
       </SidebarFooter>
       {rail ? <SidebarRail /> : null}
     </Sidebar>

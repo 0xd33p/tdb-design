@@ -10,6 +10,7 @@ export type WorkspaceLayoutProps = {
   header: ReactNode
   children: ReactNode
   dialogs?: ReactNode
+  scroll?: boolean
 }
 
 export function WorkspaceLayout({
@@ -17,6 +18,7 @@ export function WorkspaceLayout({
   header,
   children,
   dialogs,
+  scroll = true,
 }: WorkspaceLayoutProps) {
   return (
     <SidebarProvider
@@ -28,11 +30,23 @@ export function WorkspaceLayout({
       }
     >
       {sidebar}
-      <SidebarInset className="border border-border md:min-h-0 md:overflow-hidden">
+      <SidebarInset
+        className={
+          scroll
+            ? "border border-border md:min-h-0 md:overflow-hidden"
+            : "h-svh overflow-hidden border border-border"
+        }
+      >
         {header}
-        <ScrollArea className="min-w-0 [&>[data-slot=scroll-area-viewport]]:overflow-x-hidden! md:min-h-0 md:flex-1">
-          {children}
-        </ScrollArea>
+        {scroll ? (
+          <ScrollArea className="min-w-0 [&>[data-slot=scroll-area-viewport]]:overflow-x-hidden! md:min-h-0 md:flex-1">
+            {children}
+          </ScrollArea>
+        ) : (
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+            {children}
+          </div>
+        )}
       </SidebarInset>
       {dialogs}
     </SidebarProvider>

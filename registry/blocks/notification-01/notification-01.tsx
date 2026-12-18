@@ -25,6 +25,8 @@ function withIcon<T extends { icon?: IconName }>(item: T) {
 export type Notification01Props = {
   data?: Notification01Data
   brandLogo?: ReactNode
+  sidebar?: ReactNode
+  headerActions?: ReactNode
   onNotificationsChange?: (notifications: NotificationItem[]) => void
   onNotificationOpen?: (notification: NotificationItem) => void
 }
@@ -32,6 +34,8 @@ export type Notification01Props = {
 export function Notification01({
   data = defaultData,
   brandLogo,
+  sidebar,
+  headerActions,
   onNotificationsChange,
   onNotificationOpen,
 }: Notification01Props) {
@@ -126,63 +130,74 @@ export function Notification01({
     setSearchKey((current) => current + 1)
   }
 
-  const navMain = {
-    items: data.navMain.items.map((item) => {
-      const resolved = withIcon(item)
-      if (item.url !== "#notification") {
-        return resolved
+  const navMain = data.navMain
+    ? {
+        items: data.navMain.items.map((item) => {
+          const resolved = withIcon(item)
+          if (item.url !== "#notification") {
+            return resolved
+          }
+          return {
+            ...resolved,
+            badge: unreadCount > 0 ? unreadCount : undefined,
+          }
+        }),
       }
-      return {
-        ...resolved,
-        badge: unreadCount > 0 ? unreadCount : undefined,
-      }
-    }),
-  }
+    : undefined
   const headerAction = data.header.action
     ? withIcon(data.header.action)
     : undefined
-  const navWork = {
-    ...data.navWork,
-    items: data.navWork.items.map((item) => withIcon(item)),
-  }
-  const navSecondary = {
-    items: data.navSecondary.items.map((item) => withIcon(item)),
-  }
-  const userMenu = data.userMenu.items.map((item) => withIcon(item))
+  const navWork = data.navWork
+    ? { ...data.navWork, items: data.navWork.items.map((item) => withIcon(item)) }
+    : undefined
+  const navSecondary = data.navSecondary
+    ? { items: data.navSecondary.items.map((item) => withIcon(item)) }
+    : undefined
+  const userMenu = data.userMenu
+    ? data.userMenu.items.map((item) => withIcon(item))
+    : []
+  const headerActionButton = headerAction ? (
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      disabled={unreadCount === 0}
+      onClick={handleMarkAllRead}
+    >
+      {headerAction.icon}
+      {headerAction.label}
+    </Button>
+  ) : undefined
 
   return (
     <WorkspaceLayout
       sidebar={
-        <AppSidebar
-          variant="inset"
-          brand={{
-            ...data.brand,
-            icon: resolveIcon(data.brand.icon, "size-5!"),
-            logo: brandLogo,
-          }}
-          navMain={navMain}
-          navWork={navWork}
-          navSecondary={navSecondary}
-          user={data.user}
-          userMenu={userMenu}
-          rail
-        />
+        sidebar ?? (
+          <AppSidebar
+            variant="inset"
+            brand={{
+              ...data.brand,
+              icon: resolveIcon(data.brand.icon, "size-5!"),
+              logo: brandLogo,
+            }}
+            navMain={navMain}
+            navWork={navWork}
+            navSecondary={navSecondary}
+            user={data.user}
+            userMenu={userMenu}
+            rail
+          />
+        )
       }
       header={
         <SiteHeader
           title={data.header.title}
           actions={
-            headerAction ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={unreadCount === 0}
-                onClick={handleMarkAllRead}
-              >
-                {headerAction.icon}
-                {headerAction.label}
-              </Button>
+            headerActions || headerActionButton ? (
+              <>
+                {headerActions}
+                {headerActionButton}
+              </>
             ) : undefined
           }
         />

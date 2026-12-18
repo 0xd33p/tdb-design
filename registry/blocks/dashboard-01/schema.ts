@@ -77,19 +77,27 @@ export const dashboardDataSchema = z.object({
     email: z.string(),
     avatar: z.string(),
   }),
-  userMenu: z.object({
-    items: z.array(navUserMenuItemSchema),
-  }),
-  navMain: z.object({
-    items: z.array(navMainItemSchema),
-  }),
-  navWork: z.object({
-    label: z.string().optional(),
-    items: z.array(navMainItemSchema),
-  }),
-  navSecondary: z.object({
-    items: z.array(navSecondaryItemSchema),
-  }),
+  userMenu: z
+    .object({
+      items: z.array(navUserMenuItemSchema),
+    })
+    .optional(),
+  navMain: z
+    .object({
+      items: z.array(navMainItemSchema),
+    })
+    .optional(),
+  navWork: z
+    .object({
+      label: z.string().optional(),
+      items: z.array(navMainItemSchema),
+    })
+    .optional(),
+  navSecondary: z
+    .object({
+      items: z.array(navSecondaryItemSchema),
+    })
+    .optional(),
   header: z.object({
     title: z.string(),
     action: headerActionSchema.optional(),
