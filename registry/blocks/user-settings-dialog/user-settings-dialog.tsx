@@ -165,7 +165,7 @@ export function UserSettingsDialog({
         initialFocus={contentRef}
         tabIndex={-1}
         showCloseButton={false}
-        className="h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-none gap-0 p-0 sm:h-[min(760px,calc(100dvh-3rem))] sm:w-[min(1040px,calc(100vw-4rem))] sm:max-w-none"
+        className="h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-none gap-0 overflow-hidden p-0 sm:h-[min(760px,calc(100dvh-3rem))] sm:w-[min(1040px,calc(100vw-4rem))] sm:max-w-none"
       >
         <div className="flex h-full min-h-0 flex-col">
           <div className="shrink-0 border-b bg-sidebar px-6 py-4 text-sidebar-foreground">

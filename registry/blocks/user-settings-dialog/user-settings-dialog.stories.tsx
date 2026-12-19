@@ -1,6 +1,8 @@
 import { expect, fn, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
+import { AvatarCropDialog } from "./avatar-crop-dialog"
+import { defaultLabels } from "./defaults"
 import type { SettingsToken } from "./types"
 import { UserSettingsDialog } from "./user-settings-dialog"
 
@@ -63,6 +65,7 @@ export const Account = meta.story({
   play: async ({ args, userEvent }) => {
     const dialog = await screen.findByRole("dialog", { name: "Settings" })
     await waitFor(() => expect(dialog).toBeVisible())
+    expect(getComputedStyle(dialog).overflow).toBe("hidden")
     await waitFor(() =>
       expect(
         screen.getByRole("heading", { name: "Account", level: 2 }),
@@ -391,5 +394,52 @@ export const Mobile = meta.story({
         screen.queryByRole("dialog", { name: "Settings" }),
       ).toBeNull(),
     )
+  },
+})
+
+export const RevokeConfirmation = meta.story({
+  name: "Revoke confirmation",
+  args: {
+    defaultOpen: true,
+    defaultTab: "tokens",
+    tokens,
+    onRevokeToken: fn(async () => undefined),
+  },
+  play: async ({ userEvent }) => {
+    await screen.findByRole("dialog", { name: "Settings" })
+    await userEvent.click(
+      screen.getAllByRole("button", { name: "Revoke" })[0],
+    )
+    const alertDialog = await screen.findByRole("alertdialog")
+    await waitFor(() => expect(alertDialog).toBeVisible())
+    await waitFor(() =>
+      expect(
+        screen.getByText(
+          "Revoke CI runner? Apps using it stop working at once.",
+        ),
+      ).toBeVisible(),
+    )
+  },
+})
+
+export const AvatarCrop = meta.story({
+  name: "Avatar crop dialog",
+  render: () => (
+    <AvatarCropDialog
+      source="/avatars/person-5.webp"
+      labels={defaultLabels.account.avatar}
+      cancelLabel={defaultLabels.cancel}
+      onCancel={fn()}
+      onSave={fn(async () => undefined)}
+    />
+  ),
+  play: async () => {
+    const dialog = await screen.findByRole("dialog", { name: "Crop photo" })
+    await waitFor(() => expect(dialog).toBeVisible())
+    await waitFor(() =>
+      expect(screen.getByRole("group", { name: "Zoom" })).toBeVisible(),
+    )
+    expect(screen.getByRole("button", { name: "Cancel" })).toBeVisible()
+    expect(screen.getByTestId("avatar-save")).toBeVisible()
   },
 })
