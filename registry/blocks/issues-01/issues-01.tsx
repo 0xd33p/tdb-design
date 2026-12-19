@@ -140,6 +140,8 @@ export function Issues01({
             navMain={navMain}
             navWork={navWork}
             navSecondary={navSecondary}
+            user={data.user}
+            userMenu={userMenu}
             rail
           />
         )

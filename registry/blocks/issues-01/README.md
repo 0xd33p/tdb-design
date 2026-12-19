@@ -6,7 +6,7 @@ project.
 
 `data.json` contains:
 
-- `brand`, `user`, `userMenu`: sidebar identity and site header account menu
+- `brand`, `user`, `userMenu`: sidebar identity and the account menus in the sidebar footer and site header
 - `navMain`, `navWork`, `navSecondary`: sidebar navigation, flat Work links and
   actions
 - `header`: page header title and right-side action button
@@ -25,8 +25,9 @@ page without editing the block.
 dependencies through `WorkspaceLayout`. On tablet and desktop, the sidebar inset
 fills the viewport with the site header above the bordered content frame and a
 vertically scrolling content area, while boards keep their own horizontal
-scrolling; on mobile the page scrolls normally. The site header holds the
-breadcrumb and account menu; the page header inside the frame keeps the page
+scrolling; on mobile the page scrolls normally. The sidebar footer and site
+header both show the account menu from `user` and `userMenu`; the site header
+also holds the breadcrumb, and the page header inside the frame keeps the page
 title and `New issue` action. Its sidebar shares the workspace navigation of
 Dashboard 01 and Project 01 with Issues active. The block has two pages:
 `Issue List` and `Issue Detail`. On desktop, clicking the rail along the

@@ -6,7 +6,7 @@ host project.
 
 `data.json` contains:
 
-- `brand`, `user`, `userMenu`: sidebar identity and site header account menu
+- `brand`, `user`, `userMenu`: sidebar identity and the account menus in the sidebar footer and site header
 - `navMain`, `navWork`, `navSecondary`: sidebar navigation, flat Work links and
   actions
 - `header`: page header title and the right-side `Mark all read` action
@@ -30,7 +30,8 @@ the page without editing the block.
 `Button` and `Empty` components installed as registry dependencies. On tablet
 and desktop, the sidebar inset fills the viewport with the site header above the
 bordered content frame and a vertically scrolling content area; on mobile the
-page scrolls normally. The site header holds the breadcrumb and account menu;
+page scrolls normally. The sidebar footer and site header both show the account
+menu from `user` and `userMenu`; the site header also holds the breadcrumb, and
 the page header inside the frame keeps the page title and `Mark all read`
 action. Its sidebar shares the workspace navigation of Dashboard 01, Issues 01
 and Project 01 with Notification active, and the `Notification` link in the

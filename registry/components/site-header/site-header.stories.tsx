@@ -5,7 +5,7 @@ import {
   CreditCardIcon,
   LogOutIcon,
 } from "lucide-react"
-import { expect, fn, screen } from "storybook/test"
+import { expect, fn, screen, waitFor } from "storybook/test"
 
 import {
   Breadcrumb,
@@ -79,7 +79,9 @@ export const Default = meta.story({
     await userEvent.click(
       canvas.getByRole("button", { name: "Luyen Bui account menu" }),
     )
-    expect(await screen.findByText("luyen@example.com")).toBeVisible()
+    const menu = await screen.findByRole("menu")
+    await waitFor(() => expect(menu).toBeVisible())
+    expect(screen.getByText("luyen@example.com")).toBeVisible()
     await userEvent.click(
       await screen.findByRole("menuitem", { name: "Log out" }),
     )

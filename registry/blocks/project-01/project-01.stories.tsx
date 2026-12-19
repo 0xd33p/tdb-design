@@ -54,7 +54,9 @@ export const ProjectList = meta.story({
     expect(
       canvas.getAllByRole("button", { name: "New project" }),
     ).toHaveLength(1)
+    expect(canvas.getByRole("button", { name: "Luyen Bui account menu" })).toBeVisible()
     if (!window.matchMedia("(max-width: 767px)").matches) {
+      expect(canvas.getByRole("button", { name: /luyen@example\.com/i })).toBeVisible()
       expectWorkspaceViewportLocked()
       const sidebar = document.querySelector(
         '[data-slot="sidebar"][data-state]',

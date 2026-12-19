@@ -67,7 +67,9 @@ export const NotificationList = meta.story({
     expect(canvas.getAllByRole("button", { name: "Mark all read" })).toHaveLength(
       1,
     )
+    expect(canvas.getByRole("button", { name: "Luyen Bui account menu" })).toBeVisible()
     if (!window.matchMedia("(max-width: 767px)").matches) {
+      expect(canvas.getByRole("button", { name: /luyen@example\.com/i })).toBeVisible()
       const notificationLink = canvas
         .getAllByRole("link", { name: "Notification" })
         .find(

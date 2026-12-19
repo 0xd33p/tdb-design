@@ -11,7 +11,7 @@ src/components/ui/                 # shadcn UI primitives and preset wrappers
   presets/                         # official component styles per shadcn preset
 registry/
   components/                      # reusable composite components
-    account-menu/                  # avatar menu for the site header
+    account-menu/                  # avatar menu shared by sidebar user and site header
     app-sidebar/
     chart-area-interactive/
     display-options-menu/          # List, Board and Timeline display layout dropdown
@@ -163,14 +163,16 @@ Block > Application > User Settings Dialog > Account
 The application blocks share the same workspace sidebar style: brand, search,
 navigation links for Dashboard, Notification, My Issues and Views, plus a flat
 Work group with Issues and Projects links, with the current page active, and
-Settings, Get Help and Search in the secondary group. `AppSidebar` also accepts
-`nav` and `footer` nodes for an app's existing navigation and footer, and each
-block accepts `sidebar` and `headerActions` props to reuse that shell. Pass
+Settings, Get Help and Search in the secondary group, with the account menu from
+`user` and `userMenu` in the sidebar footer. `AppSidebar` also accepts `nav` and
+`footer` nodes for an app's existing navigation and footer, and each block
+accepts `sidebar` and `headerActions` props to reuse that shell. Pass
 `scroll={false}` to `WorkspaceLayout` when the consumer owns vertical scrolling.
 The site header sits above the bordered content frame on the right of the
-sidebar: it holds the sidebar trigger and breadcrumb on the left and the account
-menu from `user` and `userMenu` on the right. Inside the frame, `PageHeader`
-keeps the page title on the left and the action button on the right.
+sidebar: it holds the sidebar trigger and breadcrumb on the left and the same
+account menu from `user` and `userMenu` on the right. Inside the frame,
+`PageHeader` keeps the page title on the left and the action button on the
+right.
 The Notification link carries an optional unread count badge; Notification 01
 derives it from unread items and updates or hides it as notifications are read.
 In Storybook, the Dashboard, Notification, Issues, Projects and Calendar sidebar

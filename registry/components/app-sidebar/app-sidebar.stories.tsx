@@ -116,6 +116,9 @@ export const Default = meta.story({
   },
   play: async ({ canvas, userEvent }) => {
     expect(canvas.getByText("Work")).toBeVisible()
+    const brand = canvas.getByRole("link", { name: "Acme Inc." })
+    expect(brand).toBeVisible()
+    expect(brand.getBoundingClientRect().height).toBe(48)
     expect(canvas.getByRole("link", { name: "Issues" })).toBeVisible()
     expect(canvas.getByRole("link", { name: "Projects" })).toBeVisible()
     const search = canvas.getByRole("textbox", { name: "Search workspace" })
@@ -155,7 +158,9 @@ export const CustomLogo = meta.story({
     userMenu,
   },
   play: async ({ canvas }) => {
-    expect(canvas.getByRole("link", { name: "Acme Inc." })).toBeVisible()
+    const brand = canvas.getByRole("link", { name: "Acme Inc." })
+    expect(brand).toBeVisible()
+    expect(brand.getBoundingClientRect().height).toBe(48)
     expect(canvas.queryByText("Acme Inc.")).toBeNull()
   },
 })

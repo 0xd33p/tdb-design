@@ -84,6 +84,8 @@ function sidebar() {
           { title: "Settings", url: "#settings", icon: <Settings2Icon /> },
         ],
       }}
+      user={user}
+      userMenu={userMenu}
       rail
     />
   )
@@ -200,7 +202,28 @@ export const Default = meta.story({
     expect(pageHeader).not.toBeNull()
     expect(inset?.contains(siteHeader as Node)).toBe(false)
     expect(inset?.contains(pageHeader as Node)).toBe(true)
-    expect(canvas.getByRole("button", { name: "Luyen Bui account menu" })).toBeVisible()
+    const headerAccount = canvas.getByRole("button", {
+      name: "Luyen Bui account menu",
+    })
+    expect(headerAccount).toBeVisible()
+    const sidebarAccount = canvas.getByRole("button", {
+      name: /luyen@example\.com/i,
+    })
+    expect(sidebarAccount).toBeVisible()
+    expect(canvas.getAllByRole("button", { name: /Luyen Bui/i })).toHaveLength(2)
+    const brand = canvas.getByRole("link", { name: "Acme Inc." })
+    expect(brand.getBoundingClientRect().height).toBe(
+      siteHeader?.getBoundingClientRect().height,
+    )
+    expect(brand.getBoundingClientRect().top).toBe(
+      siteHeader?.getBoundingClientRect().top,
+    )
+    const headerAvatar = headerAccount.querySelector('[data-slot="avatar"]')
+    const sidebarAvatar = sidebarAccount.querySelector('[data-slot="avatar"]')
+    expect(headerAvatar?.getBoundingClientRect().height).toBe(32)
+    expect(headerAvatar?.getBoundingClientRect().height).toBe(
+      sidebarAvatar?.getBoundingClientRect().height,
+    )
     expect(canvas.getByText("Workspace content")).toBeVisible()
     expect(canvas.getByText("Row 32")).toBeInTheDocument()
   },
