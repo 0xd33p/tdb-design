@@ -19,6 +19,7 @@
 ## UI styling
 
 - Prefer component defaults: use `variant` and `size` props instead of `className` overrides for visual style.
+- Do not set `size` on `Button`, `Select`, `Combobox`, or `Input` in components or blocks unless the user explicitly requests a size; use the component default.
 - Use `className` only for layout, responsive behavior, or state; do not repeat classes the component already provides.
 - Avoid overriding default component styles with `className`: variant classes such as `dark:bg-*` or `data-[...]` can survive plain overrides and drift between themes. Choose the right variant/size or change the base component instead.
 - Use theme tokens and token utilities from `index.css` (for example `bg-danger`, `text-danger-foreground`) instead of hardcoded colors so theme changes update the UI.
