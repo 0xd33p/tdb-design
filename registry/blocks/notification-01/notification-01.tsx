@@ -69,9 +69,10 @@ export function Notification01({
       people.find((person) => person.id === item.actor)?.name ?? ""
     const searchable = [
       actorName,
-      item.issue.key,
-      item.issue.title,
+      "issue" in item ? (item.issue.key ?? "") : "",
+      "issue" in item ? item.issue.title : item.title,
       item.type === "mention" || item.type === "comment" ? item.comment : "",
+      item.type === "notice" ? (item.body ?? "") : "",
       item.type === "status" ? `${item.from} ${item.to}` : "",
     ]
       .join(" ")

@@ -15,6 +15,29 @@ const emptyData = {
     items: [],
   },
 }
+const noticeData = notification01DataSchema.parse({
+  ...rawData,
+  notifications: {
+    ...rawData.notifications,
+    filters: [
+      ...rawData.notifications.filters,
+      { value: "notice", label: "Updates" },
+    ],
+    items: [
+      {
+        id: "notification-notice-120",
+        type: "notice",
+        actor: "maya-johnson",
+        createdAt: "5m ago",
+        group: "today",
+        unread: true,
+        title: "You're invited: Design sync",
+        body: "Maya Johnson invited you to this calendar entry",
+      },
+      ...rawData.notifications.items,
+    ],
+  },
+})
 
 const meta = preview.meta({
   title: "Block/Application/Notification",
@@ -267,6 +290,42 @@ export const SearchAndClear = meta.story({
     expect(
       canvas.getByRole("combobox", { name: "Filter notifications" }),
     ).toHaveTextContent("All notifications")
+  },
+})
+
+export const NoticeNotification = meta.story({
+  name: "Notice notification",
+  render: () => <Notification01 data={noticeData} />,
+  play: async ({ canvas, userEvent }) => {
+    const today = canvas.getByRole("region", { name: "Today" })
+    expect(today).toHaveTextContent("You're invited: Design sync")
+    expect(today).toHaveTextContent(
+      "Maya Johnson invited you to this calendar entry",
+    )
+    await userEvent.click(
+      canvas.getByRole("combobox", { name: "Filter notifications" }),
+    )
+    await userEvent.click(await screen.findByRole("option", { name: "Updates" }))
+    await waitFor(() =>
+      expect(canvas.getByRole("region", { name: "Today" })).not.toHaveTextContent(
+        "DIN-101",
+      ),
+    )
+    expect(canvas.getByRole("region", { name: "Today" })).toHaveTextContent(
+      "You're invited: Design sync",
+    )
+    await userEvent.click(
+      canvas.getByRole("button", {
+        name: "Mark You're invited: Design sync as read",
+      }),
+    )
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("button", {
+          name: "Mark You're invited: Design sync as unread",
+        }),
+      ).toBeVisible(),
+    )
   },
 })
 
