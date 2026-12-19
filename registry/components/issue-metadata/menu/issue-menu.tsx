@@ -60,7 +60,7 @@ export function PickerSearch({
         autoComplete="off"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-10 rounded-none border-0 bg-transparent pr-10 pl-3 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
+        className="rounded-none border-0 bg-transparent pr-10 pl-3 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
       />
       <Kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 bg-muted-foreground/10">
         {shortcut}

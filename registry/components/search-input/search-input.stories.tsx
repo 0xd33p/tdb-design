@@ -8,7 +8,7 @@ const meta = preview.meta({
   parameters: { layout: "centered" },
   args: {
     "aria-label": "Search workspace",
-    className: "h-8 w-80",
+    className: "w-80",
     onValueChange: fn(),
   },
 })
@@ -38,7 +38,6 @@ export const Default = meta.story({
 
 export const Inline = meta.story({
   args: {
-    className: "h-8",
     variant: "inline",
   },
   decorators: [
@@ -71,7 +70,7 @@ export const Inline = meta.story({
 
 export const Mobile = meta.story({
   args: {
-    className: "h-8 w-80",
+    className: "w-80",
     variant: "inline",
   },
   globals: {
@@ -80,7 +79,7 @@ export const Mobile = meta.story({
   play: async ({ canvas, args }) => {
     const trigger = canvas.getByRole("button", { name: "Search workspace" })
     const group = trigger.closest<HTMLElement>('[data-slot="input-group"]')
-    await expect(group).toHaveClass("w-8")
+    await expect(group).toHaveClass("w-7")
     await expect(canvas.queryByRole("textbox")).toBeNull()
     const collapsedWidth = group!.getBoundingClientRect().width
     await userEvent.click(trigger)

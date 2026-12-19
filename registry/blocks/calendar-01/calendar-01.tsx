@@ -295,7 +295,7 @@ export function Calendar01({
     : []
   const headerActionButton =
     headerAction && canCreate ? (
-      <Button type="button" size="sm" onClick={() => openCreate()}>
+      <Button type="button" onClick={() => openCreate()}>
         {headerAction.icon}
         {headerAction.label}
       </Button>

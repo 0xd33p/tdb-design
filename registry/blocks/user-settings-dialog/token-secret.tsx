@@ -54,10 +54,9 @@ export function TokenSecret({ token, labels, onCopied }: TokenSecretProps) {
       <Alert>
         <AlertDescription>{labels.tokens.created}</AlertDescription>
       </Alert>
-      <InputGroup className="h-8">
+      <InputGroup>
         <InputGroupInput
           readOnly
-          className="h-8"
           value={token}
           data-testid="api-token-secret"
           aria-label={labels.tokens.token}

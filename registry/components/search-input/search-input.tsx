@@ -62,10 +62,10 @@ export function SearchInput({
   return (
     <InputGroup
       className={cn(
-        "h-8 transition-all duration-200",
+        "transition-all duration-200",
         variant === "inline" && "w-fit",
         className,
-        isCollapsed && "w-8",
+        isCollapsed && "w-7",
       )}
       onBlur={(event) => {
         if (

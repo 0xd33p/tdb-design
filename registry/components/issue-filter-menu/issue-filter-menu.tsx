@@ -149,7 +149,7 @@ export function IssueFilterMenu({
                 autoComplete="off"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                className="h-8 border-0 bg-transparent pr-8 pl-1.5 text-xs shadow-none focus-visible:ring-0 dark:bg-transparent"
+                className="border-0 bg-transparent pr-8 pl-1.5 text-xs shadow-none focus-visible:ring-0 dark:bg-transparent"
               />
               <span className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[0.625rem] text-muted-foreground">
                 F

@@ -140,7 +140,6 @@ export function ChartAreaInteractive({
           >
             <SelectTrigger
               className="flex w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden"
-              size="sm"
               aria-label={selectLabel}
             >
               <SelectValue placeholder={ranges[0]?.label} />
