@@ -34,7 +34,6 @@ export const IssueList = meta.story({
       name: "Display options",
     })
     expectToolbarControlHeights([
-      canvas.getByRole("combobox", { name: "Filter issues by status" }),
       searchControl.closest('[data-slot="input-group"]'),
       filterIssues,
       displayOptions,
@@ -45,6 +44,9 @@ export const IssueList = meta.story({
       expect(filterIssues.getBoundingClientRect().width).toBeGreaterThan(40)
       expect(displayOptions.getBoundingClientRect().width).toBeGreaterThan(40)
     }
+    expect(
+      canvas.queryByRole("combobox", { name: "Filter issues by status" }),
+    ).toBeNull()
     const createIssue = canvas.getByRole("button", { name: "New issue" })
     expect(createIssue.closest("header")).not.toBeNull()
     expect(canvas.getAllByRole("button", { name: "New issue" })).toHaveLength(1)
@@ -268,8 +270,8 @@ export const CreateIssue = meta.story({
     })
     expect(canvas.getByText("DIN-122")).toBeVisible()
     expect(
-      canvas.getByRole("combobox", { name: "Filter issues by status" }),
-    ).toHaveTextContent("All issues")
+      canvas.getByRole("button", { name: "Filter issues" }),
+    ).toHaveAttribute("data-active", "false")
   },
 })
 
@@ -360,7 +362,7 @@ export const DeleteSelected = meta.story({
       expect(canvas.queryByText("2 issues selected")).toBeNull()
     })
     expect(
-      canvas.getByRole("combobox", { name: "Filter issues by status" }),
+      canvas.getByRole("button", { name: "Filter issues" }),
     ).toBeVisible()
     expect(canvas.queryByText("Audit empty states across settings")).toBeNull()
     expect(canvas.queryByText("Improve keyboard shortcuts help")).toBeNull()
@@ -422,20 +424,24 @@ export const FilterByStatus = meta.story({
         canvas.getByRole("region", { name: "In Progress" }),
       ).toBeVisible()
     })
-    expect(
-      canvas.getByRole("combobox", { name: "Filter issues by status" }),
-    ).toHaveTextContent("In Progress")
     expect(canvas.queryByText("Plan Q3 roadmap review")).toBeNull()
+    expect(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    ).toHaveAttribute("data-active", "true")
     await userEvent.click(
-      canvas.getByRole("combobox", { name: "Filter issues by status" }),
+      canvas.getByRole("button", { name: "Filter issues" }),
     )
+    await userEvent.click(await screen.findByRole("button", { name: "Status" }))
     await userEvent.click(
-      await screen.findByRole("option", { name: "All issues" }),
+      await screen.findByRole("button", { name: /^In Progress/ }),
     )
     await waitFor(() => {
       expect(canvas.getByRole("region", { name: "Backlog" })).toBeVisible()
     })
     expect(canvas.getByRole("region", { name: "Todo" })).toBeVisible()
+    expect(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    ).toHaveAttribute("data-active", "false")
   },
 })
 
@@ -444,10 +450,11 @@ export const ClearFilters = meta.story({
   render: () => <Issues01 />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole("combobox", { name: "Filter issues by status" }),
+      canvas.getByRole("button", { name: "Filter issues" }),
     )
+    await userEvent.click(await screen.findByRole("button", { name: "Status" }))
     await userEvent.click(
-      await screen.findByRole("option", { name: "In Progress" }),
+      await screen.findByRole("button", { name: /^In Progress/ }),
     )
     await waitFor(() =>
       expect(canvas.queryByRole("region", { name: "Backlog" })).toBeNull(),
@@ -473,9 +480,6 @@ export const ClearFilters = meta.story({
     await waitFor(() =>
       expect(canvas.getByRole("region", { name: "Backlog" })).toBeVisible(),
     )
-    expect(
-      canvas.getByRole("combobox", { name: "Filter issues by status" }),
-    ).toHaveTextContent("All issues")
     expect(
       canvas.getByRole("textbox", { name: "Search issues" }),
     ).toHaveValue("")

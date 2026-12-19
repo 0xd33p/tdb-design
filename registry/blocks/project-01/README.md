@@ -39,12 +39,13 @@ The list mirrors `IssueList`: every visible lifecycle status renders a group
 with a collapse chevron, status icon, count and per-group add button; rows show
 the health icon, project icon, name, labels, progress, lead avatar and target
 date. Rows drag between statuses or reorder within a status, checkboxes select
-multiple projects with the floating selection bar to clear or delete them, the
-search field beside the status select filters by project name or summary, and
-the toolbar combines that select with the filter menu for status, lead and
-health; its Clear filters action clears the status, lead, health and search
-filters together. The display options menu beside the filter switches the same filtered
-projects between the status list, a Gantt timeline and a horizontal kanban
+multiple projects with the floating selection bar to clear or delete them, and
+the search field filters by project name or summary. On the toolbar right,
+outline filter and display view buttons show icon and label on tablet and
+desktop and icon only on mobile. The filter menu groups status, lead and health
+filters, and its Clear filters action clears the status, lead,
+health and search filters together. The display options menu switches the same
+filtered projects between the status list, a Gantt timeline and a horizontal kanban
 board. The timeline plots months across the top with a today marker when in
 range, draws project bars from start to target dates with progress fill and
 milestone markers, falls back to the earliest milestone or target date when

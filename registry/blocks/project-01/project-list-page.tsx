@@ -1,13 +1,5 @@
 "use client"
 
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { DisplayOptionsMenu } from "@/registry/components/display-options-menu/display-options-menu"
 import type {
   IssueOption,
@@ -76,14 +68,6 @@ export function ProjectListPage({
   onSelectionChange,
   onDeleteProjects,
 }: ProjectListPageProps) {
-  const filterItems = [
-    { value: "all", label: "All projects" },
-    ...projectStatuses.map((status) => ({
-      value: status.value,
-      label: status.label,
-    })),
-  ]
-
   return (
     <div
       data-slot="project-list-page"
@@ -91,31 +75,6 @@ export function ProjectListPage({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <Select
-            value={statusFilter ?? "all"}
-            onValueChange={(value) => {
-              if (value !== null) {
-                onStatusFilterChange(value === "all" ? null : value)
-              }
-            }}
-            items={filterItems}
-          >
-            <SelectTrigger
-              aria-label="Filter projects by status"
-              className="min-w-32"
-            >
-              <SelectValue placeholder="All projects" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {filterItems.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
           <SearchInput
             key={searchKey}
             aria-label="Search projects"
@@ -125,33 +84,31 @@ export function ProjectListPage({
             onValueChange={onSearchQueryChange}
           />
         </div>
-        <div className="flex items-center gap-1.5">
-          <div className="flex items-center gap-1">
-            <ProjectFilterMenu
-              statuses={projectStatuses}
-              healthOptions={healthOptions}
-              people={people}
-              projects={projects}
-              statusFilter={statusFilter}
-              leadFilter={leadFilter}
-              healthFilter={healthFilter}
-              hasActiveFilters={
-                statusFilter !== null ||
-                leadFilter !== null ||
-                healthFilter !== null ||
-                searchQuery.trim() !== ""
-              }
-              onStatusFilterChange={onStatusFilterChange}
-              onLeadFilterChange={onLeadFilterChange}
-              onHealthFilterChange={onHealthFilterChange}
-              onClearFilters={onClearFilters}
-            />
-            <DisplayOptionsMenu
-              value={listLayout}
-              onValueChange={onListLayoutChange}
-              layouts={["list", "board", "timeline"]}
-            />
-          </div>
+        <div className="flex items-center gap-1">
+          <ProjectFilterMenu
+            statuses={projectStatuses}
+            healthOptions={healthOptions}
+            people={people}
+            projects={projects}
+            statusFilter={statusFilter}
+            leadFilter={leadFilter}
+            healthFilter={healthFilter}
+            hasActiveFilters={
+              statusFilter !== null ||
+              leadFilter !== null ||
+              healthFilter !== null ||
+              searchQuery.trim() !== ""
+            }
+            onStatusFilterChange={onStatusFilterChange}
+            onLeadFilterChange={onLeadFilterChange}
+            onHealthFilterChange={onHealthFilterChange}
+            onClearFilters={onClearFilters}
+          />
+          <DisplayOptionsMenu
+            value={listLayout}
+            onValueChange={onListLayoutChange}
+            layouts={["list", "board", "timeline"]}
+          />
         </div>
       </div>
       {listLayout === "board" ? (

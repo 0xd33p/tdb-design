@@ -35,12 +35,13 @@ detail page; the `Issues` breadcrumb returns to the list.
 On the list page, each status group's add button opens the dialog with that
 status preselected, submitted issues are appended to the list, status groups
 collapse from the chevron on each header, row checkboxes select multiple issues
-with a floating selection bar to clear or delete them, the search field beside
-the status select filters by issue key or title, and the filter menu above the
-list filters by status or assignee, and its Clear filters action clears the
-status, assignee and search filters together. The display options menu beside the filter
-switches the same filtered issues between the status list and a horizontal
-kanban board. Board columns share the status order with counts and add buttons,
+with a floating selection bar to clear or delete them, and the search field
+filters by issue key or title. On the toolbar right, outline filter and display
+view buttons show icon and label on tablet and desktop and icon only on mobile.
+The filter menu groups status, assignee and agent
+filters, and its Clear filters action clears the status, assignee and search
+filters together. The display options menu switches the same filtered issues
+between the status list and a horizontal kanban board. Board columns share the status order with counts and add buttons,
 cards show priority, key, title, labels, assignee and due date, drag between
 columns or reorder within a column; board cards do not include selection checkboxes.
 

@@ -34,7 +34,6 @@ export const ProjectList = meta.story({
       name: "Display options",
     })
     expectToolbarControlHeights([
-      canvas.getByRole("combobox", { name: "Filter projects by status" }),
       searchControl.closest('[data-slot="input-group"]'),
       filterProjects,
       displayOptions,
@@ -45,6 +44,9 @@ export const ProjectList = meta.story({
       expect(filterProjects.getBoundingClientRect().width).toBeGreaterThan(40)
       expect(displayOptions.getBoundingClientRect().width).toBeGreaterThan(40)
     }
+    expect(
+      canvas.queryByRole("combobox", { name: "Filter projects by status" }),
+    ).toBeNull()
     const createProject = canvas.getByRole("button", {
       name: "New project",
     })
@@ -229,10 +231,11 @@ export const FilterProjects = meta.story({
   render: () => <Project01 />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole("combobox", { name: "Filter projects by status" }),
+      canvas.getByRole("button", { name: "Filter projects" }),
     )
+    await userEvent.click(await screen.findByRole("button", { name: "Status" }))
     await userEvent.click(
-      await screen.findByRole("option", { name: "Completed" }),
+      await screen.findByRole("button", { name: /^Completed/ }),
     )
     await waitFor(() => {
       expect(
@@ -243,10 +246,11 @@ export const FilterProjects = meta.story({
     expect(canvas.queryByText("Orbit analytics redesign")).toBeNull()
     expect(canvas.getByText("Design system tokens")).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("combobox", { name: "Filter projects by status" }),
+      canvas.getByRole("button", { name: "Filter projects" }),
     )
+    await userEvent.click(await screen.findByRole("button", { name: "Status" }))
     await userEvent.click(
-      await screen.findByRole("option", { name: "All projects" }),
+      await screen.findByRole("button", { name: /^Completed/ }),
     )
     await waitFor(() =>
       expect(canvas.getByRole("region", { name: "In Progress" })).toBeVisible(),
@@ -259,10 +263,11 @@ export const ClearFilters = meta.story({
   render: () => <Project01 />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole("combobox", { name: "Filter projects by status" }),
+      canvas.getByRole("button", { name: "Filter projects" }),
     )
+    await userEvent.click(await screen.findByRole("button", { name: "Status" }))
     await userEvent.click(
-      await screen.findByRole("option", { name: "In Progress" }),
+      await screen.findByRole("button", { name: /^In Progress/ }),
     )
     await waitFor(() =>
       expect(canvas.queryByRole("region", { name: "Completed" })).toBeNull(),
@@ -295,9 +300,6 @@ export const ClearFilters = meta.story({
     await waitFor(() =>
       expect(canvas.getByRole("region", { name: "Backlog" })).toBeVisible(),
     )
-    expect(
-      canvas.getByRole("combobox", { name: "Filter projects by status" }),
-    ).toHaveTextContent("All projects")
     expect(
       canvas.getByRole("textbox", { name: "Search projects" }),
     ).toHaveValue("")

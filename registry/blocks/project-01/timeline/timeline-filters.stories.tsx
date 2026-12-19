@@ -54,10 +54,11 @@ export const TimelineFilterAndSearch = meta.story({
 
     await userEvent.click(canvas.getByRole("button", { name: "Clear search" }))
     await userEvent.click(
-      canvas.getByRole("combobox", { name: "Filter projects by status" }),
+      canvas.getByRole("button", { name: "Filter projects" }),
     )
+    await userEvent.click(await screen.findByRole("button", { name: "Status" }))
     await userEvent.click(
-      await screen.findByRole("option", { name: "Completed" }),
+      await screen.findByRole("button", { name: /^Completed/ }),
     )
     await waitFor(() =>
       expect(
