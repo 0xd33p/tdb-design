@@ -480,9 +480,11 @@ export const BoardView = meta.story({
   name: "Board view",
   render: () => <Issues01 />,
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Display options" }),
-    )
+    const displayOptions = canvas.getByRole("button", {
+      name: "Display options",
+    })
+    expect(displayOptions).toHaveTextContent("List")
+    await userEvent.click(displayOptions)
     const listOption = await screen.findByRole("menuitemradio", {
       name: "List",
     })
@@ -498,6 +500,9 @@ export const BoardView = meta.story({
         screen.queryByRole("menuitemradio", { name: "Board" }),
       ).toBeNull(),
     )
+    expect(
+      canvas.getByRole("button", { name: "Display options" }),
+    ).toHaveTextContent("Board")
     await waitFor(() =>
       expect(
         document.querySelector('[data-slot="issue-board"]'),

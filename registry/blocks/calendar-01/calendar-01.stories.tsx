@@ -42,6 +42,9 @@ export const WeekView = meta.story({
       "14 Dec – 20 Dec 2026",
     )
     expect(canvas.getByTestId("calendar-week")).toBeVisible()
+    expect(canvas.getByRole("button", { name: "View" })).toHaveTextContent(
+      "Week",
+    )
     expect(
       canvas.getByRole("button", { name: /Design sync/ }),
     ).toBeVisible()
@@ -101,10 +104,10 @@ export const WeekView = meta.story({
     ).toBeVisible()
 
     await userEvent.click(
-      canvas.getByRole("combobox", { name: "View" }),
+      canvas.getByRole("button", { name: "View" }),
     )
     await userEvent.click(
-      await screen.findByRole("option", { name: "Month" }),
+      await screen.findByRole("menuitemradio", { name: "Month" }),
     )
     await waitFor(() =>
       expect(canvas.getByTestId("calendar-month")).toBeVisible(),
@@ -112,18 +115,24 @@ export const WeekView = meta.story({
     expect(canvas.getByTestId("calendar-period")).toHaveTextContent(
       "December 2026",
     )
+    expect(canvas.getByRole("button", { name: "View" })).toHaveTextContent(
+      "Month",
+    )
 
     await userEvent.click(
-      canvas.getByRole("combobox", { name: "View" }),
+      canvas.getByRole("button", { name: "View" }),
     )
     await userEvent.click(
-      await screen.findByRole("option", { name: "Rooms" }),
+      await screen.findByRole("menuitemradio", { name: "Rooms" }),
     )
     await waitFor(() =>
       expect(canvas.getByTestId("calendar-rooms")).toBeVisible(),
     )
     expect(canvas.getByTestId("calendar-period")).toHaveTextContent(
       "Thursday, 17 Dec 2026",
+    )
+    expect(canvas.getByRole("button", { name: "View" })).toHaveTextContent(
+      "Rooms",
     )
   },
 })
@@ -499,5 +508,23 @@ export const EmptyRooms = meta.story({
         "This branch has no active meeting rooms. Add one under Meeting rooms.",
       ),
     ).toBeVisible()
+  },
+})
+
+export const MobileToolbar = meta.story({
+  name: "Mobile toolbar",
+  render: () => <Calendar01 defaultDate={DATE} />,
+  globals: {
+    viewport: { value: "mobile" },
+  },
+  play: async ({ canvas }) => {
+    const viewMenu = canvas.getByRole("button", { name: "View" })
+    expect(viewMenu).toHaveTextContent("Week")
+    expect(getComputedStyle(canvas.getByText("Week")).position).toBe(
+      "absolute",
+    )
+    expect(viewMenu.getBoundingClientRect().width).toBeLessThanOrEqual(40)
+    const filter = canvas.getByRole("button", { name: "Filter" })
+    expect(filter.getBoundingClientRect().width).toBeLessThanOrEqual(40)
   },
 })
