@@ -1,6 +1,9 @@
 import type { IssueListItem } from "@/registry/components/issue-list/issue-list"
 import { formatDueDate } from "@/registry/components/issue-metadata/dates"
-import type { IssuePerson } from "@/registry/components/issue-metadata/types"
+import type {
+  IssueLabelCreator,
+  IssuePerson,
+} from "@/registry/components/issue-metadata/types"
 import { IssueDetail } from "@/registry/components/issue-detail/issue-detail"
 import type { Issues01Data } from "./schema"
 import type { IssueDetailState } from "./detail-state"
@@ -11,6 +14,7 @@ type IssueDetailPageProps = {
   issueList: Issues01Data["issueList"]
   currentUser: IssuePerson
   teamName: string
+  onCreateLabel?: IssueLabelCreator
   onIssueChange: (patch: Partial<IssueListItem>) => void
   onDetailChange: (patch: Partial<IssueDetailState>) => void
   onStatusChange?: (issue: IssueListItem, status: string) => void
@@ -22,6 +26,7 @@ export function IssueDetailPage({
   issueList,
   currentUser,
   teamName,
+  onCreateLabel,
   onIssueChange,
   onDetailChange,
   onStatusChange,
@@ -53,6 +58,7 @@ export function IssueDetailPage({
       milestones={issueList.milestones}
       people={issueList.people}
       teamName={teamName}
+      onCreateLabel={onCreateLabel}
       onTitleChange={(title) => onIssueChange({ title })}
       onDescriptionChange={(description) => onDetailChange({ description })}
       onStatusChange={(status) => {

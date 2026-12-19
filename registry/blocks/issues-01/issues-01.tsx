@@ -14,6 +14,7 @@ import {
 import { CreateIssueDialog } from "@/registry/blocks/create-issue-dialog/create-issue-dialog"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
 import type { IssueListItem } from "@/registry/components/issue-list/issue-list"
+import type { IssueLabelCreator } from "@/registry/components/issue-metadata/types"
 import { SiteHeader } from "@/registry/components/site-header/site-header"
 import { WorkspaceLayout } from "@/registry/components/workspace-layout/workspace-layout"
 import rawData from "./data.json"
@@ -39,6 +40,7 @@ export type Issues01Props = {
   headerActions?: ReactNode
   defaultView?: Issues01View
   defaultIssueId?: string
+  onCreateLabel?: IssueLabelCreator
   onIssuesChange?: (issues: IssueListItem[]) => void
   onStatusChange?: (issue: IssueListItem, status: string) => void
   onSelectionChange?: (selectedIds: string[]) => void
@@ -53,6 +55,7 @@ export function Issues01({
   headerActions,
   defaultView,
   defaultIssueId,
+  onCreateLabel,
   onIssuesChange,
   onStatusChange,
   onSelectionChange,
@@ -195,6 +198,7 @@ export function Issues01({
             people={issueList.people}
             teamName={data.brand.name}
             issueKey={nextIssueKey(issues)}
+            onCreateLabel={onCreateLabel}
             defaultStatus={createStatus}
             onSubmit={handleCreateIssue}
           />
@@ -209,6 +213,7 @@ export function Issues01({
             issueList={issueList}
             currentUser={currentUser}
             teamName={data.brand.name}
+            onCreateLabel={onCreateLabel}
             onIssueChange={(patch) => updateIssue(selectedIssue.id, patch)}
             onDetailChange={(patch) => updateDetail(selectedIssue.id, patch)}
             onStatusChange={onStatusChange}

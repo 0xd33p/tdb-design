@@ -17,6 +17,7 @@ import {
 } from "@/registry/components/markdown-editor/markdown-editor"
 import { StatusIcon } from "@/registry/components/issue-metadata/issue-icons"
 import type {
+  IssueLabelCreator,
   IssueOption,
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
@@ -30,6 +31,7 @@ type SubIssueEditorProps = {
   labelOptions: IssueOption[]
   people: IssuePerson[]
   teamName: string
+  onCreateLabel?: IssueLabelCreator
   createMore: boolean
   className?: string
   onChange: (value: SubIssueDraft) => void
@@ -46,6 +48,7 @@ export function SubIssueEditor({
   labelOptions,
   people,
   teamName,
+  onCreateLabel,
   createMore,
   className,
   onChange,
@@ -156,6 +159,7 @@ export function SubIssueEditor({
         labelOptions={labelOptions}
         people={people}
         teamName={teamName}
+        onCreateLabel={onCreateLabel}
         onStatusChange={(status) => onChange({ ...value, status })}
         onPriorityChange={(priority) => onChange({ ...value, priority })}
         onAssigneeChange={(assignee) => onChange({ ...value, assignee })}

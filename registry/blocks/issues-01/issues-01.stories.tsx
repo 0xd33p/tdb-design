@@ -261,6 +261,42 @@ export const CreateIssue = meta.story({
   },
 })
 
+export const CreateLabel = meta.story({
+  name: "Create label",
+  render: () => (
+    <Issues01
+      onCreateLabel={async (name: string) => ({
+        value: "design",
+        label: name,
+        group: "Workspace labels",
+        color: "muted",
+      })}
+    />
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "New issue" }))
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Labels" }),
+    )
+    await userEvent.type(
+      await screen.findByRole("textbox", { name: "Add labels" }),
+      "Design",
+    )
+    await userEvent.click(
+      await screen.findByRole("button", { name: 'Create "Design"' }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "1 label" }),
+      ).toBeVisible(),
+    )
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() =>
+      expect(screen.queryByRole("textbox", { name: "Add labels" })).toBeNull(),
+    )
+  },
+})
+
 export const CreateIssueFromHeader = meta.story({
   name: "Create issue from header",
   render: () => <Issues01 />,
