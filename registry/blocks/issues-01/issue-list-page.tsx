@@ -1,11 +1,3 @@
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { IssueFilterMenu } from "@/registry/components/issue-filter-menu/issue-filter-menu"
 import { DisplayOptionsMenu } from "@/registry/components/display-options-menu/display-options-menu"
 import { IssueBoard } from "@/registry/components/issue-list/issue-board"
@@ -62,43 +54,10 @@ export function IssueListPage({
   onSelectionChange,
   onDeleteIssues,
 }: IssueListPageProps) {
-  const filterItems = [
-    { value: "all", label: "All issues" },
-    ...issueList.statuses.map((status) => ({
-      value: status.value,
-      label: status.label,
-    })),
-  ]
-
   return (
     <div className="@container/main flex flex-1 flex-col gap-4 p-4 md:gap-6 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <Select
-            value={statusFilter ?? "all"}
-            onValueChange={(value) => {
-              if (value !== null) {
-                onStatusFilterChange(value === "all" ? null : value)
-              }
-            }}
-            items={filterItems}
-          >
-            <SelectTrigger
-              aria-label="Filter issues by status"
-              className="min-w-32"
-            >
-              <SelectValue placeholder="All issues" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {filterItems.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
           <SearchInput
             key={searchKey}
             aria-label="Search issues"

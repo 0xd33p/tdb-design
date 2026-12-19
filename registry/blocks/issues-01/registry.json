@@ -16,7 +16,6 @@
       ],
       "registryDependencies": [
         "breadcrumb",
-        "select",
         "0xd33p/tdb-design/app-sidebar",
         "0xd33p/tdb-design/create-issue-dialog",
         "0xd33p/tdb-design/display-options-menu",
