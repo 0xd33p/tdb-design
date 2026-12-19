@@ -1,0 +1,129 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "user-settings-dialog",
+      "type": "registry:block",
+      "title": "User Settings Dialog",
+      "description": "Personal settings dialog block with account profile and password, general appearance and language preferences, and personal access token management.",
+      "categories": [
+        "application",
+        "settings"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "react-easy-crop"
+      ],
+      "registryDependencies": [
+        "alert",
+        "alert-dialog",
+        "button",
+        "button-group",
+        "dialog",
+        "empty",
+        "field",
+        "input",
+        "input-group",
+        "scroll-area",
+        "select",
+        "separator",
+        "slider",
+        "spinner",
+        "table",
+        "0xd33p/tdb-design/person-avatar"
+      ],
+      "files": [
+        {
+          "path": "user-settings-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/user-settings-dialog.tsx"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/types.ts"
+        },
+        {
+          "path": "defaults.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/defaults.ts"
+        },
+        {
+          "path": "settings-row.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/settings-row.tsx"
+        },
+        {
+          "path": "settings-navigation.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/settings-navigation.tsx"
+        },
+        {
+          "path": "password-input.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/password-input.tsx"
+        },
+        {
+          "path": "crop-square.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/crop-square.ts"
+        },
+        {
+          "path": "avatar-crop-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/avatar-crop-dialog.tsx"
+        },
+        {
+          "path": "avatar-field.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/avatar-field.tsx"
+        },
+        {
+          "path": "profile-section.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/profile-section.tsx"
+        },
+        {
+          "path": "password-section.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/password-section.tsx"
+        },
+        {
+          "path": "account-panel.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/account-panel.tsx"
+        },
+        {
+          "path": "general-panel.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/general-panel.tsx"
+        },
+        {
+          "path": "token-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/token-form.tsx"
+        },
+        {
+          "path": "token-secret.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/token-secret.tsx"
+        },
+        {
+          "path": "token-list.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/token-list.tsx"
+        },
+        {
+          "path": "tokens-panel.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/user-settings-dialog/tokens-panel.tsx"
+        },
+        {
+          "path": "README.md",
+          "type": "registry:file",
+          "target": "@components/blocks/user-settings-dialog/README.md"
+        }
+      ]
+    }
+  ]
+}

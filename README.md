@@ -87,6 +87,14 @@ registry/
       schema.ts
       icons.tsx
       README.md
+    user-settings-dialog/         # personal settings dialog with account, general and token sections
+      user-settings-dialog.tsx
+      account-panel.tsx
+      general-panel.tsx
+      tokens-panel.tsx
+      types.ts
+      defaults.ts
+      README.md
   themes/
     taupe/                         # installable theme tokens
       registry.json
@@ -101,9 +109,10 @@ story. Stories are never installed into consuming projects.
 
 Page blocks keep their editable content in `data.json`, validated with zod in
 `schema.ts` and mapped through `icons.tsx`. Interactive blocks such as
-`create-issue-dialog` keep their typed defaults in `defaults.ts` and accept
-overrides through component props instead. The `data-table` block exposes its
-columns, rows, labels and change callbacks through props.
+`create-issue-dialog` and `user-settings-dialog` keep their typed defaults in
+`defaults.ts` and accept overrides through component props instead. The
+`data-table` block exposes its columns, rows, labels and change callbacks through
+props.
 
 ## API contract
 
@@ -131,6 +140,7 @@ Block > Application > Issues > Issue List
 Block > Application > Notification > Notification List
 Block > Application > Projects > Project List
 Block > Application > Projects > Project Detail
+Block > Application > User Settings Dialog > Account
 ```
 
 The Dashboard 01, Issues 01, Notification 01 and Project 01 blocks share the same
