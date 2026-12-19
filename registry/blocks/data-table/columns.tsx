@@ -106,7 +106,6 @@ export function createDataTableColumns({
               <Button
                 variant="ghost"
                 className="flex size-8 text-muted-foreground data-open:bg-muted"
-                size="icon"
               />
             }
           >

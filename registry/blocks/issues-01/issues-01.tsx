@@ -116,7 +116,6 @@ export function Issues01({
   const headerActionButton = headerAction ? (
     <Button
       type="button"
-      size="sm"
       onClick={() =>
         setCreateStatus(issueList.statuses[0]?.value ?? "backlog")
       }

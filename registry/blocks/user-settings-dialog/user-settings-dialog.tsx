@@ -241,7 +241,6 @@ export function UserSettingsDialog({
             <Button
               type="button"
               variant="ghost"
-              size="icon-sm"
               className="absolute top-4 right-4 bg-secondary"
               aria-label={labels.close}
             />

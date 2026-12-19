@@ -127,7 +127,6 @@ export function SubIssueEditor({
               <Button
                 type="button"
                 variant="ghost"
-                size="icon-xs"
                 className="size-4"
                 aria-label={`Remove ${file.name}`}
                 onClick={() =>
@@ -180,7 +179,6 @@ export function SubIssueEditor({
           <Button
             type="button"
             variant="ghost"
-            size="icon-sm"
             aria-label="Attach sub-issue files"
             onClick={() => fileInputRef.current?.click()}
           >

@@ -198,7 +198,6 @@ export function NotificationRow({
               <Button
                 type="button"
                 variant="ghost"
-                size="icon-sm"
                 aria-label={toggleLabel}
                 className="size-6 text-muted-foreground [&_svg]:size-3.5"
                 onClick={() => onToggleRead(notification.id)}

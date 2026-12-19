@@ -35,7 +35,6 @@ export function DragHandle({ id, label }: { id: string | number; label: string }
       {...attributes}
       {...listeners}
       variant="ghost"
-      size="icon"
       className="size-7 text-muted-foreground hover:bg-transparent"
     >
       <GripVerticalIcon className="size-3 text-muted-foreground" />

@@ -88,7 +88,6 @@ export function PickerItem({
     <Button
       type="button"
       variant="ghost"
-      size="sm"
       aria-label={label}
       className="h-8 w-full justify-start gap-2 rounded-xl px-2 font-normal"
       onClick={onSelect}

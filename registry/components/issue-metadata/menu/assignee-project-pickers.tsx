@@ -54,7 +54,7 @@ export function AssigneePicker({
   return (
     <IssuePicker
       trigger={
-        <Button type="button" size="sm" {...pickerTriggerProps(variant)}>
+        <Button type="button" {...pickerTriggerProps(variant)}>
           {person ? <PersonAvatar person={person} /> : <NoAssigneeIcon />}
           {variant === "row"
             ? (person?.name ?? "No assignee")
@@ -126,7 +126,7 @@ export function ProjectPicker({
     <IssuePicker
       width="w-60"
       trigger={
-        <Button type="button" size="sm" {...pickerTriggerProps(variant)}>
+        <Button type="button" {...pickerTriggerProps(variant)}>
           <ProjectIcon />
           {variant === "row"
             ? optionLabel(projects, project, "No project")
@@ -193,7 +193,6 @@ export function MilestonePicker({
         <Button
           type="button"
           variant="ghost"
-          size="sm"
           className={rowTriggerClassName}
         >
           <DiamondIcon className="text-warning" />

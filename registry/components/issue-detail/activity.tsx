@@ -99,7 +99,6 @@ export function IssueDetailActivity({
           <Button
             type="button"
             variant="ghost"
-            size="sm"
             className="h-7 px-2 text-muted-foreground"
             onClick={() => onSubscribedChange?.(!subscribed)}
           >
@@ -179,7 +178,6 @@ export function IssueDetailActivity({
                 <Button
                   type="button"
                   variant="ghost"
-                  size="icon-xs"
                   className="size-4"
                   aria-label={`Remove ${file.name}`}
                   onClick={() =>
@@ -227,7 +225,6 @@ export function IssueDetailActivity({
             <Button
               type="button"
               variant="ghost"
-              size="icon-sm"
               aria-label="Attach files to comment"
               className="text-muted-foreground"
               onClick={() => fileInputRef.current?.click()}
@@ -237,7 +234,6 @@ export function IssueDetailActivity({
             <Button
               type="submit"
               variant="secondary"
-              size="icon-sm"
               aria-label="Send comment"
               className="rounded-full"
               disabled={!comment.trim()}

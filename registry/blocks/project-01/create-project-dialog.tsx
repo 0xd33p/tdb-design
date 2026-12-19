@@ -183,7 +183,6 @@ export function CreateProjectDialog({
                   <Button
                     type="button"
                     variant="ghost"
-                    size="icon-sm"
                     aria-label="Close"
                     onClick={() => handleOpenChange(false)}
                   >
@@ -288,7 +287,6 @@ export function CreateProjectDialog({
                       <Button
                         type="button"
                         variant="ghost"
-                        size="sm"
                         onClick={() => setMilestoneEditorOpen(true)}
                       >
                         <PlusIcon />
@@ -316,7 +314,6 @@ export function CreateProjectDialog({
                             <Button
                               type="button"
                               variant="ghost"
-                              size="icon-xs"
                               aria-label={`Remove ${milestone.name}`}
                               onClick={() =>
                                 setMilestones((current) =>

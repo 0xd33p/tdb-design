@@ -64,7 +64,6 @@ export function IssueBoardColumn({
           <Button
             type="button"
             variant="ghost"
-            size="icon-sm"
             aria-label={`Add issue to ${status.label}`}
             className="ml-auto shrink-0 text-muted-foreground"
             onClick={() => onAddIssue(status.value)}

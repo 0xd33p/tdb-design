@@ -39,7 +39,6 @@ export function CodeBlockToolbar({
                 <Button
                   type="button"
                   variant="ghost"
-                  size="icon-xs"
                   aria-label={previewing ? "Show code" : "View diagram"}
                   aria-pressed={previewing}
                   onMouseDown={(event) => event.preventDefault()}
@@ -61,7 +60,6 @@ export function CodeBlockToolbar({
                 <Button
                   type="button"
                   variant="ghost"
-                  size="icon-xs"
                   aria-label="Delete code block"
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={onDelete}

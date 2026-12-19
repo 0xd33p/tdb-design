@@ -98,7 +98,6 @@ export function IssueDetailSubIssues({
       <Button
         type="button"
         variant="ghost"
-        size="sm"
         className="-ml-2 h-7 w-fit gap-1.5 px-2 text-muted-foreground"
         onClick={openDraft}
       >

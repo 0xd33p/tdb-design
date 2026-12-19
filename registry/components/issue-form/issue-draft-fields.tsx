@@ -41,7 +41,6 @@ export function IssueDraftFields({
           <Button
             type="button"
             variant="ghost"
-            size="icon-sm"
             aria-label={expanded ? "Collapse editor" : "Expand editor"}
             onClick={onToggleExpanded}
           >
@@ -51,7 +50,6 @@ export function IssueDraftFields({
             <Button
               type="button"
               variant="ghost"
-              size="icon-sm"
               aria-label="Close"
               onClick={onClose}
             >

@@ -107,7 +107,6 @@ export function TokenForm({ labels, onCreate }: TokenFormProps) {
       <div className="flex justify-end py-5">
         <Button
           type="submit"
-          size="sm"
           disabled={creating}
           data-testid="api-token-create"
         >

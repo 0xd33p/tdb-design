@@ -512,7 +512,6 @@ export function EntryForm({
                         key={person.id}
                         type="button"
                         variant="ghost"
-                        size="sm"
                         className="justify-start gap-2"
                         onClick={() => {
                           update("attendeeIds", [
@@ -540,7 +539,6 @@ export function EntryForm({
                     <Button
                       type="button"
                       variant="ghost"
-                      size="icon-xs"
                       aria-label={formatLabel(labels.form.removeAttendee, {
                         name: person.name,
                       })}

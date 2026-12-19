@@ -108,7 +108,6 @@ export function SlashMenu({
                 key={item.id}
                 type="button"
                 variant="ghost"
-                size="sm"
                 role="option"
                 aria-selected={selected}
                 data-selected={selected}

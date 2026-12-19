@@ -19,7 +19,6 @@ export function DueDatePicker({
         <Button
           type="button"
           variant="ghost"
-          size="sm"
           aria-label={
             dueDate ? `Due date ${formatRelativeDueDate(dueDate)}` : "Set due date"
           }
@@ -47,7 +46,6 @@ export function DueDatePicker({
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               className="m-1 justify-start"
               onClick={() => {
                 onChange(null)

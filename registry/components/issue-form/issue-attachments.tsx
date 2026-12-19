@@ -50,7 +50,6 @@ export function IssueAttachments({
               <Button
                 type="button"
                 variant="ghost"
-                size="icon-xs"
                 className="size-4"
                 aria-label={`Remove ${file.name}`}
                 onClick={() => onRemoveAttachment(index)}
@@ -75,7 +74,6 @@ export function IssueAttachments({
           <Button
             type="button"
             variant="ghost"
-            size="icon-sm"
             aria-label="Attach files"
             onClick={() => fileInputRef.current?.click()}
           >

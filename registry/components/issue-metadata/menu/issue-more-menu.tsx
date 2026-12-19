@@ -62,7 +62,6 @@ export function IssueMoreMenu({
             <Button
               type="button"
               variant="secondary"
-              size="icon-sm"
               className="rounded-full"
               aria-label={triggerLabel}
             />

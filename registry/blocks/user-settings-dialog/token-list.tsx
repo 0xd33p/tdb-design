@@ -45,7 +45,7 @@ function RevokeToken({
 }) {
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="outline" size="sm" />}>
+      <AlertDialogTrigger render={<Button variant="outline" />}>
         {labels.tokens.revoke}
       </AlertDialogTrigger>
       <AlertDialogContent>

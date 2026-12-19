@@ -123,7 +123,6 @@ export function SearchInput({
       {!isCollapsed && query ? (
         <InputGroupAddon align="inline-end">
           <InputGroupButton
-            size="icon-xs"
             aria-label="Clear search"
             onClick={() => {
               setQuery("")

@@ -135,7 +135,7 @@ export function PasswordSection({
         </SettingsRow>
       ))}
       <div className="flex justify-end pt-5">
-        <Button type="submit" size="sm" disabled={pending}>
+        <Button type="submit" disabled={pending}>
           {pending ? <Spinner /> : null}
           {labels.account.update}
         </Button>

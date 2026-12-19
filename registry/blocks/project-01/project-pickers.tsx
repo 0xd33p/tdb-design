@@ -50,7 +50,7 @@ export function HealthPicker({
   return (
     <IssuePicker
       trigger={
-        <Button type="button" size="sm" {...triggerProps(variant)}>
+        <Button type="button" {...triggerProps(variant)}>
           <HealthIcon value={health} />
           {optionLabel(healthOptions, health, "Health")}
         </Button>
@@ -113,7 +113,7 @@ export function LeadPicker({
   return (
     <IssuePicker
       trigger={
-        <Button type="button" size="sm" {...triggerProps(variant)}>
+        <Button type="button" {...triggerProps(variant)}>
           {person ? (
             <PersonAvatar person={person} />
           ) : (
@@ -202,7 +202,7 @@ export function MembersPicker({
   return (
     <IssuePicker
       trigger={
-        <Button type="button" size="sm" {...triggerProps(variant)}>
+        <Button type="button" {...triggerProps(variant)}>
           <UsersIcon className="text-muted-foreground" />
           {label}
         </Button>
@@ -257,7 +257,6 @@ function ProjectDatePicker({
       trigger={
         <Button
           type="button"
-          size="sm"
           aria-label={date ? `${label} ${formatted}` : `Set ${label.toLowerCase()}`}
           {...triggerProps(variant)}
         >
@@ -283,7 +282,6 @@ function ProjectDatePicker({
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               className="m-1 justify-start"
               onClick={() => {
                 onChange(null)

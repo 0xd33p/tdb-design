@@ -161,7 +161,6 @@ export function Notification01({
     <Button
       type="button"
       variant="outline"
-      size="sm"
       disabled={unreadCount === 0}
       onClick={handleMarkAllRead}
     >
