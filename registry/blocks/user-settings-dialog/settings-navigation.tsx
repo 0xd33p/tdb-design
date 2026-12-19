@@ -1,6 +1,7 @@
 import { type LucideIcon, SearchIcon } from "lucide-react"
 import { Fragment } from "react"
 
+import { Button } from "@/components/ui/button"
 import {
   InputGroup,
   InputGroupAddon,
@@ -114,28 +115,29 @@ export function SettingsNavigation({
               id="settings-search-results"
               role={matchingItems.length === 0 ? "status" : "listbox"}
               aria-label={labels.search}
-              className="absolute inset-x-0 top-full z-20 mt-1 rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
+              className="absolute inset-x-0 top-full z-20 mt-1 rounded-lg bg-popover p-2.5 text-xs text-popover-foreground shadow-md ring-1 ring-foreground/10"
             >
               {matchingItems.length === 0 ? (
-                <p className="px-2 py-2 text-sm text-muted-foreground">
+                <p className="py-2 text-center text-muted-foreground">
                   {labels.noResults}
                 </p>
               ) : (
-                <div className="flex flex-col gap-0.5">
+                <div className="flex flex-col">
                   {matchingItems.map((item) => {
                     const active = activeTab === item.value
                     return (
-                      <button
+                      <Button
                         key={item.value}
                         type="button"
+                        variant="ghost"
                         role="option"
                         aria-selected={active}
-                        className={cn(NAV_ITEM, "w-full", active && NAV_ACTIVE)}
+                        className="w-full justify-start"
                         onClick={() => onSelect(item)}
                       >
                         <item.Icon />
                         <span className="truncate">{item.title}</span>
-                      </button>
+                      </Button>
                     )
                   })}
                 </div>

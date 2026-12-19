@@ -52,7 +52,7 @@ export function BubbleToolbar({ editor }: { editor: Editor }) {
           role="toolbar"
           aria-label="Text formatting"
           data-slot="markdown-editor-toolbar"
-          className="flex items-center gap-0.5 rounded-full border bg-popover p-1 text-popover-foreground shadow-lg"
+          className="flex items-center gap-0.5 rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10"
         >
           <BlockStyleMenu editor={editor} />
           <ListMenu editor={editor} />
@@ -102,7 +102,6 @@ export function BubbleToolbar({ editor }: { editor: Editor }) {
                         type="button"
                         variant="ghost"
                         aria-label="More formatting"
-                        className="rounded-full text-muted-foreground"
                         onMouseDown={(event) => event.preventDefault()}
                       />
                     }
@@ -179,7 +178,7 @@ function ToolbarToggle({
             aria-label={label}
             aria-pressed={active}
             data-active={active}
-            className="rounded-full text-muted-foreground data-[active=true]:bg-muted data-[active=true]:text-foreground"
+            className="data-[active=true]:bg-muted data-[active=true]:text-foreground"
             onMouseDown={(event) => event.preventDefault()}
             onClick={onClick}
           />

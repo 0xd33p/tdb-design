@@ -144,13 +144,9 @@ export function ChartAreaInteractive({
             >
               <SelectValue placeholder={ranges[0]?.label} />
             </SelectTrigger>
-            <SelectContent className="rounded-xl">
+            <SelectContent>
               {ranges.map((range) => (
-                <SelectItem
-                  key={range.value}
-                  value={range.value}
-                  className="rounded-lg"
-                >
+                <SelectItem key={range.value} value={range.value}>
                   {range.label}
                 </SelectItem>
               ))}

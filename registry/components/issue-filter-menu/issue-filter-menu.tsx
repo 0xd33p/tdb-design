@@ -134,28 +134,23 @@ export function IssueFilterMenu({
         <ListFilterIcon />
         <span className="max-md:sr-only">Filter</span>
       </PopoverTrigger>
-      <PopoverContent
-        align="end"
-        sideOffset={6}
-        aria-label="Issue filters"
-        className="w-64 gap-0 overflow-hidden rounded-xl p-0"
-      >
+      <PopoverContent align="end" sideOffset={6} aria-label="Issue filters">
         {activeCategory === null ? (
           <>
-            <div className="relative border-b border-border p-1.5">
+            <div className="relative">
               <Input
                 aria-label="Add filter"
                 placeholder="Add filter..."
                 autoComplete="off"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                className="border-0 bg-transparent pr-8 pl-1.5 text-xs shadow-none focus-visible:ring-0 dark:bg-transparent"
+                className="pr-8"
               />
-              <span className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[0.625rem] text-muted-foreground">
+              <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground">
                 F
               </span>
             </div>
-            <div className="flex flex-col gap-0.5 p-1">
+            <div className="flex flex-col">
               {categories.map((category) => {
                 const Icon =
                   category.value === "status"
@@ -168,35 +163,34 @@ export function IssueFilterMenu({
                     key={category.value}
                     type="button"
                     variant="ghost"
-                    className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal"
+                    className="w-full justify-start"
                     onClick={() => handleCategoryChange(category.value)}
                   >
                     <Icon className="text-muted-foreground" />
                     <span>{category.label}</span>
-                    <ChevronRightIcon className="ml-auto size-3.5 text-muted-foreground" />
+                    <ChevronRightIcon className="ml-auto text-muted-foreground" />
                   </Button>
                 )
               })}
               {categories.length === 0 ? (
-                <div className="px-2 py-4 text-center text-xs text-muted-foreground">
+                <div className="py-2 text-center text-muted-foreground">
                   No filters found.
                 </div>
               ) : null}
             </div>
           </>
         ) : (
-          <div className="flex flex-col gap-0.5 p-1">
-            <div className="flex items-center gap-1 px-1 py-1">
+          <div className="flex flex-col">
+            <div className="flex items-center gap-1">
               <Button
                 type="button"
                 variant="ghost"
                 aria-label="Back to filters"
-                className="text-muted-foreground"
                 onClick={() => setActiveCategory(null)}
               >
                 <ChevronLeftIcon />
               </Button>
-              <span className="text-xs font-medium">
+              <span className="font-medium">
                 {categories.find(
                   (category) => category.value === activeCategory,
                 )?.label ??
@@ -216,16 +210,16 @@ export function IssueFilterMenu({
                       type="button"
                       variant="ghost"
                       aria-pressed={selected}
-                      className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal"
+                      className="w-full justify-start"
                       onClick={() => selectStatus(status.value)}
                     >
                       <StatusIcon value={status.value} />
                       <span>{status.label}</span>
-                      <span className="ml-auto text-xs text-muted-foreground tabular-nums">
+                      <span className="ml-auto text-muted-foreground tabular-nums">
                         {formatIssueCount(countByStatus(status.value))}
                       </span>
                       {selected ? (
-                        <CheckIcon className="size-3.5 shrink-0" />
+                        <CheckIcon className="shrink-0" />
                       ) : null}
                     </Button>
                   )
@@ -240,16 +234,16 @@ export function IssueFilterMenu({
                       type="button"
                       variant="ghost"
                       aria-pressed={selected}
-                      className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal"
+                      className="w-full justify-start"
                       onClick={() => selectAssignee(person.id)}
                     >
                       <UserRoundIcon className="text-muted-foreground" />
                       <span className="truncate">{person.name}</span>
-                      <span className="ml-auto text-xs text-muted-foreground tabular-nums">
+                      <span className="ml-auto text-muted-foreground tabular-nums">
                         {formatIssueCount(countByAssignee(person.id))}
                       </span>
                       {selected ? (
-                        <CheckIcon className="size-3.5 shrink-0" />
+                        <CheckIcon className="shrink-0" />
                       ) : null}
                     </Button>
                   )
@@ -265,22 +259,22 @@ export function IssueFilterMenu({
                       type="button"
                       variant="ghost"
                       aria-pressed={selected}
-                      className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal"
+                      className="w-full justify-start"
                       onClick={() => selectAssignee(agent.id)}
                     >
                       <BotIcon className="text-muted-foreground" />
                       <span className="truncate">{agent.name}</span>
-                      <span className="ml-auto text-xs text-muted-foreground tabular-nums">
+                      <span className="ml-auto text-muted-foreground tabular-nums">
                         {formatIssueCount(countByAssignee(agent.id))}
                       </span>
                       {selected ? (
-                        <CheckIcon className="size-3.5 shrink-0" />
+                        <CheckIcon className="shrink-0" />
                       ) : null}
                     </Button>
                   )
                 })
               ) : (
-                <div className="px-2 py-4 text-center text-xs text-muted-foreground">
+                <div className="py-2 text-center text-muted-foreground">
                   No agents
                 </div>
               )
@@ -288,17 +282,15 @@ export function IssueFilterMenu({
           </div>
         )}
         {hasActiveFilters ? (
-          <div className="border-t border-border p-1">
-            <Button
-              type="button"
-              variant="ghost"
-              className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal text-muted-foreground"
-              onClick={handleClearFilters}
-            >
-              <XIcon />
-              Clear filters
-            </Button>
-          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            className="w-full justify-start text-muted-foreground"
+            onClick={handleClearFilters}
+          >
+            <XIcon />
+            Clear filters
+          </Button>
         ) : null}
       </PopoverContent>
     </Popover>

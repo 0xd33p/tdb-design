@@ -62,7 +62,6 @@ export function IssueMoreMenu({
             <Button
               type="button"
               variant="secondary"
-              className="rounded-full"
               aria-label={triggerLabel}
             />
           }
@@ -147,7 +146,7 @@ export function IssueMoreMenu({
               onDueDateChange(date ?? null)
               setCustomOpen(false)
             }}
-            className="mx-auto rounded-xl border"
+            className="mx-auto"
           />
         </DialogContent>
       </Dialog>

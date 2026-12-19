@@ -494,16 +494,16 @@ export function EntryForm({
                 <PlusIcon />
                 {labels.form.addAttendee}
               </PopoverTrigger>
-              <PopoverContent align="start" className="gap-2 p-2">
+              <PopoverContent align="start">
                 <Input
                   aria-label={labels.form.searchPeople}
                   placeholder={labels.form.searchPeople}
                   value={attendeeQuery}
                   onChange={(event) => setAttendeeQuery(event.target.value)}
                 />
-                <div className="flex max-h-56 flex-col gap-0.5 overflow-y-auto">
+                <div className="flex max-h-56 flex-col overflow-y-auto">
                   {attendeeOptions.length === 0 ? (
-                    <p className="px-2 py-3 text-center text-xs text-muted-foreground">
+                    <p className="py-2 text-center text-muted-foreground">
                       {labels.form.noPeople}
                     </p>
                   ) : (

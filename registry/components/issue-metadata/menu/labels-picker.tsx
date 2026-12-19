@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { PlusIcon, TagIcon } from "lucide-react"
 
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Separator } from "@/components/ui/separator"
@@ -104,28 +105,21 @@ export function LabelsPicker({
                 ? `Edit labels: ${selectedOptions.map((option) => option.label).join(", ")}`
                 : "Edit labels"
             }
-            className="h-auto min-h-7 w-fit max-w-full flex-wrap justify-start gap-1.5 rounded-full border-0 px-1 py-0.5 font-normal text-foreground"
+            className="h-auto w-fit max-w-full flex-wrap justify-start"
           >
             {selectedOptions.map((option) => (
-              <span
-                key={option.value}
-                className="flex h-6 shrink-0 items-center gap-1.5 rounded-full border border-border bg-muted/30 px-2 text-xs"
-              >
+              <Badge key={option.value} variant="secondary" className="gap-1.5">
                 <span
                   className={`size-2 shrink-0 rounded-full ${labelDotClassName(option.color)}`}
                   aria-hidden="true"
                 />
                 {option.label}
-              </span>
+              </Badge>
             ))}
             <PlusIcon className="size-3.5 text-muted-foreground" />
           </Button>
         ) : (
-          <Button
-            type="button"
-            variant="outline"
-            className="rounded-full"
-          >
+          <Button type="button" variant="outline">
             {selectedOptions.length > 0 ? (
               <>
                 <span className="flex -space-x-1" aria-hidden="true">
@@ -178,7 +172,7 @@ export function LabelsPicker({
                   {group.options.map((option) => (
                     <label
                       key={option.value}
-                      className="flex min-h-8 cursor-default items-center gap-2 rounded-xl px-2 py-1.5 text-sm select-none hover:bg-accent has-[:focus-visible]:bg-accent"
+                      className="flex cursor-default items-center gap-2 select-none hover:bg-accent has-[:focus-visible]:bg-accent"
                     >
                       <Checkbox
                         aria-label={option.label}

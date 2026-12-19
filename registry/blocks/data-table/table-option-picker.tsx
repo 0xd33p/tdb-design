@@ -60,27 +60,23 @@ export function TableOptionPicker({
       >
         {trigger}
       </PopoverTrigger>
-      <PopoverContent
-        align="start"
-        sideOffset={6}
-        className="w-64 gap-0 overflow-hidden rounded-2xl p-0"
-      >
-        <div className="relative border-b border-border">
+      <PopoverContent align="start" sideOffset={6}>
+        <div className="relative">
           <Input
             aria-label={searchLabel}
             placeholder={`${searchLabel}...`}
             autoComplete="off"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="rounded-none border-0 bg-transparent pr-10 pl-3 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
+            className="pr-10"
           />
-          <Kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 bg-muted-foreground/10">
+          <Kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2">
             {label.charAt(0).toUpperCase()}
           </Kbd>
         </div>
-        <div className="flex flex-col gap-0.5 p-1">
+        <div className="flex flex-col">
           {filtered.length === 0 ? (
-            <div className="px-2 py-6 text-center text-sm text-muted-foreground">
+            <div className="py-2 text-center text-muted-foreground">
               No options found.
             </div>
           ) : (
@@ -93,19 +89,19 @@ export function TableOptionPicker({
                   type="button"
                   variant="ghost"
                   aria-label={`Set ${label.toLowerCase()} to ${option}`}
-                  className="h-8 w-full justify-start gap-2 rounded-xl px-2 font-normal"
+                  className="w-full justify-start"
                   onClick={() => select(option)}
                 >
                   {optionIcon ? (
-                    <span className="flex size-4 shrink-0 items-center justify-center">
+                    <span className="flex shrink-0 items-center justify-center">
                       {optionIcon}
                     </span>
                   ) : null}
                   <span className="min-w-0 flex-1 truncate text-left">
                     {option}
                   </span>
-                  {selected ? <CheckIcon className="size-4 shrink-0" /> : null}
-                  <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                  {selected ? <CheckIcon className="shrink-0" /> : null}
+                  <span className="shrink-0 text-muted-foreground tabular-nums">
                     {options.indexOf(option) + 1}
                   </span>
                 </Button>
