@@ -1,16 +1,19 @@
 import { addDays, format } from "date-fns"
 import { enGB } from "date-fns/locale"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import {
+  CalendarDaysIcon,
+  CalendarRangeIcon,
+  ChevronLeft,
+  ChevronRight,
+  DoorOpenIcon,
+} from "lucide-react"
 import type { ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+  type DisplayOption,
+  DisplayOptionsMenu,
+} from "@/registry/components/display-options-menu/display-options-menu"
 import { type CalendarMode, calendarRange } from "./calendar-grid"
 import type { CalendarLabels } from "./schema"
 import { ScrollToolbar } from "./scroll-toolbar"
@@ -42,33 +45,23 @@ export function CalendarToolbar({
       : mode === "month"
         ? format(anchor, "MMMM yyyy", { locale: enGB })
         : format(anchor, "EEEE, d MMM yyyy", { locale: enGB })
+  const modeOptions: readonly DisplayOption<CalendarMode>[] = [
+    { value: "week", label: labels.week, icon: <CalendarRangeIcon /> },
+    { value: "month", label: labels.month, icon: <CalendarDaysIcon /> },
+    { value: "rooms", label: labels.rooms, icon: <DoorOpenIcon /> },
+  ]
 
   return (
     <ScrollToolbar
       trailing={
         <div className="flex items-center gap-2">
           {filters}
-          <Select
+          <DisplayOptionsMenu
             value={mode}
-            onValueChange={(value) => onModeChange(value as CalendarMode)}
-            items={[
-              { value: "week", label: labels.week },
-              { value: "month", label: labels.month },
-              { value: "rooms", label: labels.rooms },
-            ]}
-          >
-            <SelectTrigger
-              aria-label={labels.viewMode}
-              className="w-28 md:w-32"
-            >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="week">{labels.week}</SelectItem>
-              <SelectItem value="month">{labels.month}</SelectItem>
-              <SelectItem value="rooms">{labels.rooms}</SelectItem>
-            </SelectContent>
-          </Select>
+            onValueChange={onModeChange}
+            options={modeOptions}
+            triggerLabel={labels.viewMode}
+          />
         </div>
       }
     >

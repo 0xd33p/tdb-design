@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import {
   ChartGanttIcon,
   LayoutGridIcon,
@@ -18,9 +19,16 @@ import {
 
 export type ListDisplay = "list" | "board" | "timeline"
 
-export type DisplayOptionsMenuProps<T extends ListDisplay = ListDisplay> = {
+export type DisplayOption<T extends string = ListDisplay> = {
+  value: T
+  label: string
+  icon: ReactNode
+}
+
+export type DisplayOptionsMenuProps<T extends string = ListDisplay> = {
   value: T
   onValueChange: (value: T) => void
+  options?: readonly DisplayOption<T>[]
   layouts?: readonly T[]
   triggerLabel?: string
   listLabel?: string
@@ -31,17 +39,17 @@ export type DisplayOptionsMenuProps<T extends ListDisplay = ListDisplay> = {
 const optionClassName =
   "h-8 gap-2 rounded-full px-3 text-sm font-medium text-muted-foreground data-checked:bg-muted data-checked:text-foreground focus:data-checked:bg-muted focus:data-checked:text-foreground [&_[data-slot=dropdown-menu-radio-item-indicator]]:hidden"
 
-export function DisplayOptionsMenu<T extends ListDisplay = ListDisplay>({
+export function DisplayOptionsMenu<T extends string = ListDisplay>({
   value,
   onValueChange,
+  options,
   layouts,
   triggerLabel = "Display options",
   listLabel = "List",
   boardLabel = "Board",
   timelineLabel = "Timeline",
 }: DisplayOptionsMenuProps<T>) {
-  const visibleLayouts: readonly ListDisplay[] = layouts ?? ["list", "board"]
-  const options = [
+  const defaultOptions = [
     { value: "list" as const, label: listLabel, icon: <ListIcon /> },
     { value: "board" as const, label: boardLabel, icon: <LayoutGridIcon /> },
     {
@@ -49,7 +57,15 @@ export function DisplayOptionsMenu<T extends ListDisplay = ListDisplay>({
       label: timelineLabel,
       icon: <ChartGanttIcon />,
     },
-  ].filter((option) => visibleLayouts.includes(option.value))
+  ]
+  const visibleLayouts: readonly string[] = layouts ?? ["list", "board"]
+  const visibleOptions = (
+    options ??
+    defaultOptions.filter((option) =>
+      visibleLayouts.includes(option.value),
+    )
+  ) as readonly DisplayOption<T>[]
+  const selected = visibleOptions.find((option) => option.value === value)
 
   return (
     <DropdownMenu>
@@ -59,11 +75,14 @@ export function DisplayOptionsMenu<T extends ListDisplay = ListDisplay>({
             type="button"
             variant="ghost"
             aria-label={triggerLabel}
-            className="text-muted-foreground data-[popup-open]:bg-muted data-[popup-open]:text-foreground"
+            className="text-muted-foreground max-md:size-9 max-md:px-0 data-[popup-open]:bg-muted data-[popup-open]:text-foreground"
           />
         }
       >
-        <SlidersHorizontalIcon />
+        {selected?.icon ?? <SlidersHorizontalIcon />}
+        {selected ? (
+          <span className="max-md:sr-only">{selected.label}</span>
+        ) : null}
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
@@ -73,14 +92,16 @@ export function DisplayOptionsMenu<T extends ListDisplay = ListDisplay>({
         <DropdownMenuRadioGroup
           value={value}
           onValueChange={(next) => {
-            const option = options.find((candidate) => candidate.value === next)
+            const option = visibleOptions.find(
+              (candidate) => candidate.value === next,
+            )
             if (option) {
-              onValueChange(option.value as T)
+              onValueChange(option.value)
             }
           }}
           className="flex items-center gap-1"
         >
-          {options.map((option) => (
+          {visibleOptions.map((option) => (
             <DropdownMenuRadioItem
               key={option.value}
               value={option.value}

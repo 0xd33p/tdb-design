@@ -36,9 +36,11 @@ create dialog; VCC supplies its notification and user menus through the
 `headerActions` slot.
 
 The toolbar moves to the previous or next period, returns to today and switches
-between week, month and room board views. Its filter menu filters by kind,
-branch and room; the Clear filters action resets all three. On narrow screens
-the filter menu and view select stack under the period navigation. The week
+between week, month and room board views through the shared display options
+menu. Its filter menu filters by kind, branch and room; the Clear filters
+action resets all three. On narrow screens the filter menu and view menu stack
+under the period navigation and show only their icons, while tablet and desktop
+show the labels. The week
 view lists all-day entries above an hourly grid, merges timed entries into lanes
 when they overlap and keeps the header visible while scrolling. The month view
 shows up to three entries per day with a popover for the rest. The room board
