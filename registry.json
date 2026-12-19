@@ -27,6 +27,7 @@
     "registry/components/sub-issues-card/registry.json",
     "registry/components/team-switcher/registry.json",
     "registry/components/workspace-layout/registry.json",
+    "registry/blocks/calendar-01/registry.json",
     "registry/blocks/create-issue-dialog/registry.json",
     "registry/blocks/dashboard-01/registry.json",
     "registry/blocks/data-table/registry.json",

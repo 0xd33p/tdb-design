@@ -14,6 +14,7 @@ const workspaceStoryByHref: Record<string, string> = {
   '#notification': 'block-application-notification--notification-list',
   '#issues': 'block-application-issues--issue-list',
   '#projects': 'block-application-projects--project-list',
+  '#calendar': 'block-application-calendar--week-view',
 }
 
 function navigateWorkspace(event: MouseEvent<HTMLDivElement>) {

@@ -1,4 +1,5 @@
 import {
+  CalendarDaysIcon,
   BellIcon,
   CircleAlertIcon,
   CircleCheckIcon,
@@ -25,6 +26,7 @@ import {
 
 export const icons = {
   bell: BellIcon,
+  "calendar-days": CalendarDaysIcon,
   "circle-alert": CircleAlertIcon,
   "circle-check": CircleCheckIcon,
   "circle-dot": CircleDotIcon,
