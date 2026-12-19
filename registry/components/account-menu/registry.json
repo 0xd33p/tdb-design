@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "account-menu",
+      "type": "registry:component",
+      "title": "Account Menu",
+      "description": "Avatar account menu with a profile summary and configurable menu items for a site header.",
+      "categories": [
+        "application"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "account-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/account-menu/account-menu.tsx"
+        },
+        {
+          "path": "initials.ts",
+          "type": "registry:component",
+          "target": "@components/account-menu/initials.ts"
+        }
+      ]
+    }
+  ]
+}

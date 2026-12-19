@@ -12,6 +12,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
+import { PageHeader } from "@/registry/components/page-header/page-header"
 import { SiteHeader } from "@/registry/components/site-header/site-header"
 import { WorkspaceLayout } from "@/registry/components/workspace-layout/workspace-layout"
 import { CreateProjectDialog } from "./create-project-dialog"
@@ -106,28 +107,21 @@ export function Project01({
             navMain={navMain}
             navWork={navWork}
             navSecondary={navSecondary}
-            user={data.user}
-            userMenu={userMenu}
             rail
           />
         )
       }
-      header={
+      siteHeader={
         <SiteHeader
-          title={detailProject ? undefined : data.header.title}
-          actions={
-            headerActions || headerActionButton ? (
-              <>
-                {headerActions}
-                {headerActionButton}
-              </>
-            ) : undefined
-          }
           breadcrumb={
-            detailProject ? (
-              <Breadcrumb>
-                <BreadcrumbList>
-                  <BreadcrumbItem>
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  {detailProject ? (
                     <BreadcrumbLink
                       href="#projects"
                       onClick={(event) => {
@@ -135,15 +129,36 @@ export function Project01({
                         state.setView("list")
                       }}
                     >
-                      Projects
+                      {data.header.title}
                     </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>{detailProject.name}</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
+                  ) : (
+                    <BreadcrumbPage>{data.header.title}</BreadcrumbPage>
+                  )}
+                </BreadcrumbItem>
+                {detailProject ? (
+                  <>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      <BreadcrumbPage>{detailProject.name}</BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </>
+                ) : null}
+              </BreadcrumbList>
+            </Breadcrumb>
+          }
+          user={data.user}
+          userMenu={userMenu}
+        />
+      }
+      header={
+        <PageHeader
+          title={data.header.title}
+          actions={
+            headerActions || headerActionButton ? (
+              <>
+                {headerActions}
+                {headerActionButton}
+              </>
             ) : undefined
           }
         />

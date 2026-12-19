@@ -109,6 +109,10 @@ export const IssueDetail = meta.story({
       canvas.getByRole("textbox", { name: "Issue title" }),
     ).toHaveValue("Refine issue list drag interactions")
     expect(canvas.getByText("Add description...")).toBeVisible()
+    expect(
+      canvas.getByRole("button", { name: "Luyen Bui account menu" }),
+    ).toBeVisible()
+    expect(canvas.getByText("DIN-101")).toBeVisible()
     const backLink = canvas
       .getAllByRole("link", { name: "Issues" })
       .find((link) => link.getAttribute("data-slot") === "breadcrumb-link")

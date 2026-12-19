@@ -15,7 +15,8 @@
       "registryDependencies": [
         "avatar",
         "dropdown-menu",
-        "sidebar"
+        "sidebar",
+        "0xd33p/tdb-design/account-menu"
       ],
       "files": [
         {

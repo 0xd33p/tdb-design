@@ -1,14 +1,26 @@
 import type { ReactNode } from "react"
 import {
+  BellIcon,
   CircleDotIcon,
   CirclePlusIcon,
+  CircleUserRoundIcon,
+  CreditCardIcon,
   FolderIcon,
   LayoutDashboardIcon,
   ListIcon,
+  LogOutIcon,
   Settings2Icon,
 } from "lucide-react"
 import { expect } from "storybook/test"
 
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import preview from "../../../.storybook/preview"
 import {
@@ -17,6 +29,7 @@ import {
   expectWorkspaceViewportLocked,
 } from "../../../.storybook/workspace-layout"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
+import { PageHeader } from "@/registry/components/page-header/page-header"
 import { SiteHeader } from "@/registry/components/site-header/site-header"
 import { WorkspaceLayout } from "./workspace-layout"
 
@@ -27,6 +40,22 @@ const meta = preview.meta({
     layout: "fullscreen",
   },
 })
+
+const user = {
+  name: "Luyen Bui",
+  email: "luyen@example.com",
+  avatar: "/avatars/person-1.webp",
+}
+const userMenu = [
+  { label: "Account", icon: <CircleUserRoundIcon /> },
+  { label: "Billing", icon: <CreditCardIcon /> },
+  { label: "Notifications", icon: <BellIcon /> },
+  {
+    label: "Log out",
+    icon: <LogOutIcon />,
+    separatorBefore: true,
+  },
+]
 
 function sidebar() {
   return (
@@ -55,13 +84,43 @@ function sidebar() {
           { title: "Settings", url: "#settings", icon: <Settings2Icon /> },
         ],
       }}
-      user={{
-        name: "Luyen Bui",
-        email: "luyen@example.com",
-        avatar: "/avatars/person-1.webp",
-      }}
-      userMenu={[{ label: "Account", icon: <Settings2Icon /> }]}
       rail
+    />
+  )
+}
+
+function siteHeader() {
+  return (
+    <SiteHeader
+      breadcrumb={
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Dashboard</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      }
+      user={user}
+      userMenu={userMenu}
+    />
+  )
+}
+
+function pageHeader() {
+  return (
+    <PageHeader
+      title="Workspace"
+      actions={
+        <Button type="button">
+          <CirclePlusIcon />
+          New issue
+        </Button>
+      }
     />
   )
 }
@@ -113,17 +172,8 @@ function workspace(content: ReactNode = longContent()) {
   return (
     <WorkspaceLayout
       sidebar={sidebar()}
-      header={
-        <SiteHeader
-          title="Workspace"
-          actions={
-            <Button type="button" size="sm">
-              <CirclePlusIcon />
-              New issue
-            </Button>
-          }
-        />
-      }
+      siteHeader={siteHeader()}
+      header={pageHeader()}
     >
       {content}
     </WorkspaceLayout>
@@ -136,6 +186,21 @@ export const Default = meta.story({
     expect(
       canvas.getByRole("heading", { name: "Workspace", level: 1 }),
     ).toBeVisible()
+    expect(
+      canvas.getByRole("navigation", { name: "breadcrumb" }),
+    ).toBeVisible()
+    const siteHeader = canvas
+      .getByRole("navigation", { name: "breadcrumb" })
+      .closest("header")
+    const pageHeader = canvas
+      .getByRole("heading", { name: "Workspace", level: 1 })
+      .closest("header")
+    const inset = document.querySelector('[data-slot="sidebar-inset"]')
+    expect(siteHeader).not.toBeNull()
+    expect(pageHeader).not.toBeNull()
+    expect(inset?.contains(siteHeader as Node)).toBe(false)
+    expect(inset?.contains(pageHeader as Node)).toBe(true)
+    expect(canvas.getByRole("button", { name: "Luyen Bui account menu" })).toBeVisible()
     expect(canvas.getByText("Workspace content")).toBeVisible()
     expect(canvas.getByText("Row 32")).toBeInTheDocument()
   },

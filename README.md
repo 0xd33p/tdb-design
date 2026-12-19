@@ -11,6 +11,7 @@ src/components/ui/                 # shadcn UI primitives and preset wrappers
   presets/                         # official component styles per shadcn preset
 registry/
   components/                      # reusable composite components
+    account-menu/                  # avatar menu for the site header
     app-sidebar/
     chart-area-interactive/
     display-options-menu/          # List, Board and Timeline display layout dropdown
@@ -26,15 +27,16 @@ registry/
     nav-projects/
     nav-secondary/
     nav-user/
+    page-header/                   # page title and right-side actions inside the content frame
     person-avatar/
     search-input/
     section-cards/
     selection-bar/                 # floating multi-select action bar
-    site-header/
+    site-header/                   # breadcrumb, sidebar trigger and account menu above the content frame
     sub-issue-editor/
     sub-issues-card/
     team-switcher/
-    workspace-layout/              # viewport-locked sidebar inset layout with fixed header and vertical content scroll
+    workspace-layout/              # viewport-locked sidebar inset layout with site header, framed page header and vertical content scroll
   blocks/                          # reusable blocks and assembled pages
     create-issue-dialog/           # dialog assembled from issue components
       create-issue-dialog.tsx
@@ -158,23 +160,26 @@ Block > Application > Projects > Project Detail
 Block > Application > User Settings Dialog > Account
 ```
 
-The Dashboard 01, Issues 01, Notification 01 and Project 01 blocks share the same
-workspace sidebar style: brand, user account, search, navigation links for
-Dashboard, Notification, My Issues and Views, plus a flat Work group with Issues
-and Projects links, with the current page active, a page action button on the
-right of the header, and Settings, Get Help and Search in the secondary group.
-`AppSidebar` also accepts `nav` and `footer` nodes for an app's existing
-navigation and footer, and each block accepts `sidebar` and `headerActions`
-props to reuse that shell. Pass `scroll={false}` to `WorkspaceLayout` when the
-consumer owns vertical scrolling.
+The application blocks share the same workspace sidebar style: brand, search,
+navigation links for Dashboard, Notification, My Issues and Views, plus a flat
+Work group with Issues and Projects links, with the current page active, and
+Settings, Get Help and Search in the secondary group. `AppSidebar` also accepts
+`nav` and `footer` nodes for an app's existing navigation and footer, and each
+block accepts `sidebar` and `headerActions` props to reuse that shell. Pass
+`scroll={false}` to `WorkspaceLayout` when the consumer owns vertical scrolling.
+The site header sits above the bordered content frame on the right of the
+sidebar: it holds the sidebar trigger and breadcrumb on the left and the account
+menu from `user` and `userMenu` on the right. Inside the frame, `PageHeader`
+keeps the page title on the left and the action button on the right.
 The Notification link carries an optional unread count badge; Notification 01
 derives it from unread items and updates or hides it as notifications are read.
-In Storybook, the Dashboard, Notification, Issues and Projects sidebar links
-open the matching existing block stories so the four pages can be clicked back
-and forth with the same sidebar menu. The four blocks share `WorkspaceLayout`, which locks the sidebar inset to
-the viewport height on tablet and desktop with a fixed site header and a
-vertically scrolling content area; horizontal scrolling stays inside boards,
-timelines and tables. On mobile the page scrolls normally.
+In Storybook, the Dashboard, Notification, Issues, Projects and Calendar sidebar
+links open the matching existing block stories so the pages can be clicked back
+and forth with the same sidebar menu. The blocks share `WorkspaceLayout`, which
+locks the sidebar inset to the viewport height on tablet and desktop with a
+fixed site header, a fixed page header inside the frame and a vertically
+scrolling content area; horizontal scrolling stays inside boards, timelines and
+tables. On mobile the page scrolls normally.
 
 The Storybook toolbar also provides Mobile (390×844), Tablet (768×1024) and
 Desktop (1440×900) viewport options alongside the light/dark mode and preset

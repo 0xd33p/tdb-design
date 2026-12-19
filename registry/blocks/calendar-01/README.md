@@ -6,7 +6,7 @@ project.
 
 `data.json` contains:
 
-- `brand`, `user`, `userMenu`: sidebar identity and account menu
+- `brand`, `user`, `userMenu`: sidebar identity and site header account menu
 - `navMain`, `navWork`, `navSecondary`: sidebar navigation, flat Work links and
   actions
 - `header`: page header title and right-side `Add calendar entry` action
@@ -24,16 +24,18 @@ project.
 uses semantic theme tokens only, so changing the host project's preset updates
 the page without editing the block.
 
-`calendar-01.tsx` composes the reusable `AppSidebar`, `NavUser`, `SiteHeader`,
-`WorkspaceLayout`, `PersonAvatar`, `Button`, `Select`, `ScrollArea`, `Dialog`,
-`AlertDialog`, `Alert`, `Badge`, `Card`, `Carousel`, `Checkbox`, `Field`,
-`Input`, `Popover` and `Textarea` components installed as registry
+`calendar-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`,
+`PageHeader`, `WorkspaceLayout`, `PersonAvatar`, `Button`, `Select`, `ScrollArea`,
+`Dialog`, `AlertDialog`, `Alert`, `Badge`, `Card`, `Carousel`, `Checkbox`,
+`Field`, `Input`, `Popover` and `Textarea` components installed as registry
 dependencies. On tablet and desktop, the sidebar inset fills the viewport with
-a fixed site header and the calendar keeps its own scrolling; on mobile the page
-layout stays full-height. Its sidebar shares the workspace navigation of the
-other application blocks with Calendar active. The header action opens the
-create dialog; VCC supplies its notification and user menus through the
-`headerActions` slot.
+the site header above the bordered content frame and the calendar keeps its own
+scrolling; on mobile the page layout stays full-height. The site header holds
+the breadcrumb and account menu; the page header inside the frame keeps the
+page title and action. Its sidebar shares the workspace navigation of the other
+application blocks with Calendar active. The header action opens the create
+dialog; `headerActions` adds extra page header actions. The default sidebar
+footer renders an upcoming card for entries in the next three days.
 
 The toolbar moves to the previous or next period, returns to today and switches
 between week, month and room board views through the shared display options
@@ -53,8 +55,7 @@ department, guest, project, note, attendees and creator. Editable entries show
 Edit and Delete actions; editing reuses the entry form in place and deleting
 asks for confirmation. The create and edit forms validate required title,
 dates, time order and guest name, check room double-booking locally and show the
-conflicting entry in an alert. The default sidebar renders an upcoming card for
-entries in the next three days above the user menu.
+conflicting entry in an alert.
 
 The block accepts `defaultMode`, `defaultDate`, `defaultEntryId`, `canCreate`,
 `canUpdate`, `canDelete`, `onEntriesChange`, `onEntryOpen` and `onEntryClose`.

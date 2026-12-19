@@ -7,6 +7,7 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 
 export type WorkspaceLayoutProps = {
   sidebar: ReactNode
+  siteHeader: ReactNode
   header: ReactNode
   children: ReactNode
   dialogs?: ReactNode
@@ -15,6 +16,7 @@ export type WorkspaceLayoutProps = {
 
 export function WorkspaceLayout({
   sidebar,
+  siteHeader,
   header,
   children,
   dialogs,
@@ -30,24 +32,33 @@ export function WorkspaceLayout({
       }
     >
       {sidebar}
-      <SidebarInset
+      <div
         className={
           scroll
-            ? "border border-border md:min-h-0 md:overflow-hidden"
-            : "h-svh overflow-hidden border border-border"
+            ? "flex min-h-svh min-w-0 flex-1 flex-col gap-2 md:min-h-0 md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2"
+            : "flex h-svh min-h-0 min-w-0 flex-1 flex-col gap-2 md:h-auto md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2"
         }
       >
-        {header}
-        {scroll ? (
-          <ScrollArea className="min-w-0 [&>[data-slot=scroll-area-viewport]]:overflow-x-hidden! md:min-h-0 md:flex-1">
-            {children}
-          </ScrollArea>
-        ) : (
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-            {children}
-          </div>
-        )}
-      </SidebarInset>
+        {siteHeader}
+        <SidebarInset
+          className={
+            scroll
+              ? "flex min-h-0 min-w-0 flex-1 flex-col border border-border md:overflow-hidden md:rounded-xl md:shadow-sm"
+              : "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden border border-border md:rounded-xl md:shadow-sm"
+          }
+        >
+          {header}
+          {scroll ? (
+            <ScrollArea className="min-w-0 [&>[data-slot=scroll-area-viewport]]:overflow-x-hidden! md:min-h-0 md:flex-1">
+              {children}
+            </ScrollArea>
+          ) : (
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+              {children}
+            </div>
+          )}
+        </SidebarInset>
+      </div>
       {dialogs}
     </SidebarProvider>
   )

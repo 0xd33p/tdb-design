@@ -5,7 +5,7 @@
       "name": "workspace-layout",
       "type": "registry:component",
       "title": "Workspace Layout",
-      "description": "Sidebar inset workspace layout with a fixed site header and a vertically scrollable content area on tablet and desktop.",
+      "description": "Sidebar inset workspace layout with a site header above the bordered content frame, a page header and a vertically scrollable content area on tablet and desktop.",
       "categories": [
         "application"
       ],

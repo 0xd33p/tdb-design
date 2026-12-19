@@ -2,9 +2,18 @@
 
 import type { ReactNode } from "react"
 
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
 import { ChartAreaInteractive } from "@/registry/components/chart-area-interactive/chart-area-interactive"
+import { PageHeader } from "@/registry/components/page-header/page-header"
 import { SectionCards } from "@/registry/components/section-cards/section-cards"
 import { SiteHeader } from "@/registry/components/site-header/site-header"
 import { WorkspaceLayout } from "@/registry/components/workspace-layout/workspace-layout"
@@ -68,14 +77,31 @@ export function Dashboard01({
             navMain={navMain}
             navWork={navWork}
             navSecondary={navSecondary}
-            user={data.user}
-            userMenu={userMenu}
             rail
           />
         )
       }
-      header={
+      siteHeader={
         <SiteHeader
+          breadcrumb={
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{data.header.title}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          }
+          user={data.user}
+          userMenu={userMenu}
+        />
+      }
+      header={
+        <PageHeader
           title={data.header.title}
           actions={
             headerActions || headerActionButton ? (
