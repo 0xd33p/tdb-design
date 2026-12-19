@@ -107,6 +107,8 @@ export function Project01({
             navMain={navMain}
             navWork={navWork}
             navSecondary={navSecondary}
+            user={data.user}
+            userMenu={userMenu}
             rail
           />
         )

@@ -35,10 +35,11 @@ export const Dashboard01Page = meta.story({
     expect(canvas.getAllByRole("button", { name: "New issue" })).toHaveLength(1)
     expect(canvas.queryByText("Documents")).toBeNull()
     expect(canvas.queryByText("Lifecycle")).toBeNull()
-    expect(canvas.getByRole("button", { name: /Luyen Bui/i })).toBeVisible()
+    expect(canvas.getByRole("button", { name: "Luyen Bui account menu" })).toBeVisible()
     if (window.matchMedia("(max-width: 767px)").matches) {
       return
     }
+    expect(canvas.getByRole("button", { name: /luyen@example\.com/i })).toBeVisible()
     await expectWorkspaceInternalScroll()
     const sidebar = document.querySelector(
       '[data-slot="sidebar"][data-state]',

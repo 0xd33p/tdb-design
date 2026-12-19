@@ -50,7 +50,9 @@ export const IssueList = meta.story({
     const createIssue = canvas.getByRole("button", { name: "New issue" })
     expect(createIssue.closest("header")).not.toBeNull()
     expect(canvas.getAllByRole("button", { name: "New issue" })).toHaveLength(1)
+    expect(canvas.getByRole("button", { name: "Luyen Bui account menu" })).toBeVisible()
     if (!window.matchMedia("(max-width: 767px)").matches) {
+      expect(canvas.getByRole("button", { name: /luyen@example\.com/i })).toBeVisible()
       expectWorkspaceViewportLocked()
       const sidebar = document.querySelector(
         '[data-slot="sidebar"][data-state]',

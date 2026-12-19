@@ -84,6 +84,8 @@ function sidebar() {
           { title: "Settings", url: "#settings", icon: <Settings2Icon /> },
         ],
       }}
+      user={user}
+      userMenu={userMenu}
       rail
     />
   )
@@ -201,6 +203,8 @@ export const Default = meta.story({
     expect(inset?.contains(siteHeader as Node)).toBe(false)
     expect(inset?.contains(pageHeader as Node)).toBe(true)
     expect(canvas.getByRole("button", { name: "Luyen Bui account menu" })).toBeVisible()
+    expect(canvas.getByRole("button", { name: /luyen@example\.com/i })).toBeVisible()
+    expect(canvas.getAllByRole("button", { name: /Luyen Bui/i })).toHaveLength(2)
     expect(canvas.getByText("Workspace content")).toBeVisible()
     expect(canvas.getByText("Row 32")).toBeInTheDocument()
   },

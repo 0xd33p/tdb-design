@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
+import { NavUser } from "@/registry/components/nav-user/nav-user"
 import { PageHeader } from "@/registry/components/page-header/page-header"
 import { SiteHeader } from "@/registry/components/site-header/site-header"
 import { WorkspaceLayout } from "@/registry/components/workspace-layout/workspace-layout"
@@ -325,12 +326,15 @@ export function Calendar01({
             navWork={navWork}
             navSecondary={navSecondary}
             footer={
-              <CalendarSidebarCard
-                entries={entries}
-                referenceDate={referenceDate}
-                labels={labels}
-                onOpen={openEntry}
-              />
+              <>
+                <CalendarSidebarCard
+                  entries={entries}
+                  referenceDate={referenceDate}
+                  labels={labels}
+                  onOpen={openEntry}
+                />
+                <NavUser user={data.user} items={userMenu} />
+              </>
             }
             rail
           />

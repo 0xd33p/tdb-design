@@ -65,6 +65,7 @@ export const WeekView = meta.story({
       expect(card).toBeVisible()
       expect(card).toHaveTextContent("Today's calendar")
       expect(card).toHaveTextContent("Company offsite")
+      expect(canvas.getByRole("button", { name: /luyen@example\.com/i })).toBeVisible()
       expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(
         window.innerHeight + 1,
       )
