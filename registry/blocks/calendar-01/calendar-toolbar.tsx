@@ -74,18 +74,16 @@ export function CalendarToolbar({
     >
       <Button
         variant="outline"
-        size="icon-sm"
         aria-label={labels.previous}
         onClick={() => onShift(-1)}
       >
         <ChevronLeft />
       </Button>
-      <Button variant="outline" size="sm" onClick={onToday}>
+      <Button variant="outline" onClick={onToday}>
         {labels.today}
       </Button>
       <Button
         variant="outline"
-        size="icon-sm"
         aria-label={labels.next}
         onClick={() => onShift(1)}
       >

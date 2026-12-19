@@ -46,7 +46,6 @@ export function ListMenu({ editor }: { editor: Editor }) {
                 <Button
                   type="button"
                   variant="ghost"
-                  size="sm"
                   aria-label="List style"
                   data-active={active !== null}
                   className="h-8 gap-0.5 rounded-full px-1.5 text-muted-foreground data-[active=true]:bg-muted data-[active=true]:text-foreground"

@@ -50,7 +50,7 @@ export function StatusPicker({
   return (
     <IssuePicker
       trigger={
-        <Button type="button" size="sm" {...pickerTriggerProps(variant)}>
+        <Button type="button" {...pickerTriggerProps(variant)}>
           <StatusIcon value={status} />
           {optionLabel(statuses, status, "Status")}
         </Button>
@@ -113,7 +113,7 @@ export function PriorityPicker({
   return (
     <IssuePicker
       trigger={
-        <Button type="button" size="sm" {...pickerTriggerProps(variant)}>
+        <Button type="button" {...pickerTriggerProps(variant)}>
           {variant === "row" ? (
             <>
               <PriorityIcon value={current} />

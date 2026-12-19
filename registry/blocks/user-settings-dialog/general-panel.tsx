@@ -77,7 +77,6 @@ export function GeneralPanel({
                   key={value}
                   type="button"
                   variant={activeTheme === value ? "default" : "outline"}
-                  size="sm"
                   aria-label={labels.general.themes[value]}
                   aria-pressed={activeTheme === value}
                   title={labels.general.themes[value]}

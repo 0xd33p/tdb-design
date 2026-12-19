@@ -92,7 +92,6 @@ export function TableOptionPicker({
                   key={option}
                   type="button"
                   variant="ghost"
-                  size="sm"
                   aria-label={`Set ${label.toLowerCase()} to ${option}`}
                   className="h-8 w-full justify-start gap-2 rounded-xl px-2 font-normal"
                   onClick={() => select(option)}

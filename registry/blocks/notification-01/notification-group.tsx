@@ -50,7 +50,6 @@ export function NotificationGroup({
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
           aria-expanded={!collapsed}
           aria-controls={listId}
           aria-label={toggleLabel}

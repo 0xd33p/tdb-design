@@ -125,7 +125,6 @@ export function IssueFilterMenu({
           <Button
             type="button"
             variant="ghost"
-            size="icon"
             aria-label="Filter issues"
             data-active={hasActiveFilters}
             className="text-muted-foreground data-[active=true]:bg-muted data-[active=true]:text-foreground"
@@ -168,7 +167,6 @@ export function IssueFilterMenu({
                     key={category.value}
                     type="button"
                     variant="ghost"
-                    size="sm"
                     className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal"
                     onClick={() => handleCategoryChange(category.value)}
                   >
@@ -191,7 +189,6 @@ export function IssueFilterMenu({
               <Button
                 type="button"
                 variant="ghost"
-                size="icon-xs"
                 aria-label="Back to filters"
                 className="text-muted-foreground"
                 onClick={() => setActiveCategory(null)}
@@ -217,7 +214,6 @@ export function IssueFilterMenu({
                       key={status.value}
                       type="button"
                       variant="ghost"
-                      size="sm"
                       aria-pressed={selected}
                       className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal"
                       onClick={() => selectStatus(status.value)}
@@ -242,7 +238,6 @@ export function IssueFilterMenu({
                       key={person.id}
                       type="button"
                       variant="ghost"
-                      size="sm"
                       aria-pressed={selected}
                       className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal"
                       onClick={() => selectAssignee(person.id)}
@@ -268,7 +263,6 @@ export function IssueFilterMenu({
                       key={agent.id}
                       type="button"
                       variant="ghost"
-                      size="sm"
                       aria-pressed={selected}
                       className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal"
                       onClick={() => selectAssignee(agent.id)}
@@ -297,7 +291,6 @@ export function IssueFilterMenu({
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal text-muted-foreground"
               onClick={handleClearFilters}
             >

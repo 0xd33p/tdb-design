@@ -84,7 +84,6 @@ export function Project01({
   const headerActionButton = headerAction ? (
     <Button
       type="button"
-      size="sm"
       onClick={() => state.openCreateProject()}
     >
       {headerAction.icon}

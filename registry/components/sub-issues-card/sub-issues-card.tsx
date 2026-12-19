@@ -86,7 +86,6 @@ function SortableSubIssueRow({
           {...listeners}
           type="button"
           variant="ghost"
-          size="icon-sm"
           aria-label={`Reorder ${subIssue.title}`}
           className="size-6 cursor-grab touch-none text-muted-foreground hover:bg-transparent active:cursor-grabbing"
         >
@@ -107,7 +106,6 @@ function SortableSubIssueRow({
               <Button
                 type="button"
                 variant="ghost"
-                size="icon-sm"
                 aria-label={`More options for ${subIssue.title}`}
               />
             }
@@ -165,7 +163,6 @@ export function SubIssuesCard({
         <Button
           type="button"
           variant="ghost"
-          size="sm"
           className="-ml-2"
           aria-expanded={expanded}
           onClick={() => setExpanded((current) => !current)}
@@ -181,7 +178,6 @@ export function SubIssuesCard({
         <Button
           type="button"
           variant="ghost"
-          size="sm"
           className="-mr-2 text-muted-foreground"
           onClick={onAdd}
         >

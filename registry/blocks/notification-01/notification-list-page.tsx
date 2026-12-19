@@ -115,7 +115,6 @@ export function NotificationListPage({
         <Button
           type="button"
           variant="ghost"
-          size="default"
           aria-pressed={unreadOnly}
           data-active={unreadOnly}
           className="text-muted-foreground data-[active=true]:bg-muted data-[active=true]:text-foreground"
@@ -149,7 +148,6 @@ export function NotificationListPage({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
                 onClick={onClearFilters}
               >
                 {labels.clearFilters}

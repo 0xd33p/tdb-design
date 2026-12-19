@@ -31,7 +31,6 @@ export function IssueLinks({ links, onRemove }: IssueLinksProps) {
             <Button
               type="button"
               variant="ghost"
-              size="icon-xs"
               className="size-4"
               aria-label={`Remove ${label}`}
               onClick={() => onRemove(index)}

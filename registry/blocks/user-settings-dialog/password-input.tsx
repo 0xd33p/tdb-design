@@ -28,7 +28,6 @@ export function PasswordInput({
       <Button
         type="button"
         variant="ghost"
-        size="icon-sm"
         className="absolute top-0 right-0 h-full px-2 hover:bg-transparent"
         onClick={() => setVisible((current) => !current)}
         aria-label={visible ? hideLabel : showLabel}

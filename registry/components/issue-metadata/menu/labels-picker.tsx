@@ -99,7 +99,6 @@ export function LabelsPicker({
           <Button
             type="button"
             variant="ghost"
-            size="sm"
             aria-label={
               selectedOptions.length > 0
                 ? `Edit labels: ${selectedOptions.map((option) => option.label).join(", ")}`
@@ -125,7 +124,6 @@ export function LabelsPicker({
           <Button
             type="button"
             variant="outline"
-            size="sm"
             className="rounded-full"
           >
             {selectedOptions.length > 0 ? (

@@ -139,7 +139,6 @@ export function ProjectFilterMenu({
           <Button
             type="button"
             variant="ghost"
-            size="icon"
             aria-label="Filter projects"
             data-active={hasActiveFilters}
             className="text-muted-foreground data-[active=true]:bg-muted data-[active=true]:text-foreground"
@@ -182,7 +181,6 @@ export function ProjectFilterMenu({
                     key={category.value}
                     type="button"
                     variant="ghost"
-                    size="sm"
                     className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal"
                     onClick={() => handleCategoryChange(category.value)}
                   >
@@ -205,7 +203,6 @@ export function ProjectFilterMenu({
               <Button
                 type="button"
                 variant="ghost"
-                size="icon-xs"
                 aria-label="Back to filters"
                 className="text-muted-foreground"
                 onClick={() => setActiveCategory(null)}
@@ -231,7 +228,6 @@ export function ProjectFilterMenu({
                       key={status.value}
                       type="button"
                       variant="ghost"
-                      size="sm"
                       aria-pressed={selected}
                       className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal"
                       onClick={() => selectStatus(status.value)}
@@ -256,7 +252,6 @@ export function ProjectFilterMenu({
                       key={person.id}
                       type="button"
                       variant="ghost"
-                      size="sm"
                       aria-pressed={selected}
                       className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal"
                       onClick={() => selectLead(person.id)}
@@ -281,7 +276,6 @@ export function ProjectFilterMenu({
                       key={option.value}
                       type="button"
                       variant="ghost"
-                      size="sm"
                       aria-pressed={selected}
                       className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal"
                       onClick={() => selectHealth(option.value)}
@@ -305,7 +299,6 @@ export function ProjectFilterMenu({
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal text-muted-foreground"
               onClick={handleClearFilters}
             >

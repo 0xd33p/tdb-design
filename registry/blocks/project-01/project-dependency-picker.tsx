@@ -63,7 +63,7 @@ export function DependencyPicker({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button type="button" size="sm" {...triggerProps(variant)} />}
+        render={<Button type="button" {...triggerProps(variant)} />}
       >
         <GitBranchIcon />
         {label}

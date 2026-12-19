@@ -101,7 +101,6 @@ export function BubbleToolbar({ editor }: { editor: Editor }) {
                       <Button
                         type="button"
                         variant="ghost"
-                        size="icon"
                         aria-label="More formatting"
                         className="rounded-full text-muted-foreground"
                         onMouseDown={(event) => event.preventDefault()}
@@ -177,7 +176,6 @@ function ToolbarToggle({
           <Button
             type="button"
             variant="ghost"
-            size="icon"
             aria-label={label}
             aria-pressed={active}
             data-active={active}

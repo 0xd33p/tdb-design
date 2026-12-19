@@ -69,7 +69,7 @@ export function MonthGrid<T>({
                 {hidden > 0 && (
                   <Popover>
                     <PopoverTrigger
-                      render={<Button variant="ghost" size="sm" />}
+                      render={<Button variant="ghost" />}
                     >
                       {moreLabel(hidden)}
                     </PopoverTrigger>

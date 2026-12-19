@@ -113,7 +113,6 @@ export function IssueDetail({
                     <Button
                       type="button"
                       variant="ghost"
-                      size="icon-xs"
                       className="size-4"
                       aria-label={`Remove ${file.name}`}
                       onClick={() =>
@@ -146,7 +145,6 @@ export function IssueDetail({
               <Button
                 type="button"
                 variant="ghost"
-                size="icon-sm"
                 aria-label="Add reaction"
                 className="size-6 text-muted-foreground"
                 onClick={() => setReactionActive((current) => !current)}
@@ -164,7 +162,6 @@ export function IssueDetail({
               <Button
                 type="button"
                 variant="ghost"
-                size="icon-sm"
                 aria-label="Attach files"
                 className="size-6 text-muted-foreground"
                 onClick={() => fileInputRef.current?.click()}

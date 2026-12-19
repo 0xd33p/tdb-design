@@ -54,7 +54,6 @@ export function SelectionBar({
       <span>{label}</span>
       <Button
         variant="ghost"
-        size="icon"
         aria-label={resolvedLabels.clearSelection}
         onClick={onClearSelection}
       >
@@ -62,7 +61,6 @@ export function SelectionBar({
       </Button>
       <Button
         variant="default"
-        size="sm"
         className="h-7 gap-1.5 bg-danger px-2 text-danger-foreground hover:bg-danger/90 hover:text-danger-foreground"
         onClick={onDelete}
       >

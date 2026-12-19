@@ -100,7 +100,6 @@ export function IssueMetadata({
         <Button
           type="button"
           variant="outline"
-          size="sm"
           className="rounded-full"
           aria-label={`Clear due date ${formatDueDate(dueDate)}`}
           onClick={() => onDueDateChange(null)}

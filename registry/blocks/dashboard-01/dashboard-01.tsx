@@ -48,7 +48,7 @@ export function Dashboard01({
     ? data.userMenu.items.map((item) => withIcon(item))
     : []
   const headerActionButton = headerAction ? (
-    <Button type="button" size="sm">
+    <Button type="button">
       {headerAction.icon}
       {headerAction.label}
     </Button>
