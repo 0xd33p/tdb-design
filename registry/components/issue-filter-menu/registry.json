@@ -5,7 +5,7 @@
       "name": "issue-filter-menu",
       "type": "registry:component",
       "title": "Issue Filter Menu",
-      "description": "Filter icon with a popup search field and status, assignee and agent lists showing issue counts.",
+      "description": "Filter icon with a popup search field, status, assignee and agent lists showing issue counts, and a Clear filters action when filters are active.",
       "categories": [
         "application",
         "issue"

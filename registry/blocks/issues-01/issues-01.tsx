@@ -72,12 +72,14 @@ export function Issues01({
     statusFilter,
     assigneeFilter,
     searchQuery,
+    searchKey,
     listLayout,
     visibleIssues,
     visibleStatuses,
     handleStatusFilterChange,
     handleAssigneeFilterChange,
     handleSearchQueryChange,
+    handleClearFilters,
     handleListLayoutChange,
     handleIssuesChange,
     handleCreateIssue,
@@ -221,10 +223,12 @@ export function Issues01({
           statusFilter={statusFilter}
           assigneeFilter={assigneeFilter}
           searchQuery={searchQuery}
+          searchKey={searchKey}
           listLayout={listLayout}
           onStatusFilterChange={handleStatusFilterChange}
           onAssigneeFilterChange={handleAssigneeFilterChange}
           onSearchQueryChange={handleSearchQueryChange}
+          onClearFilters={handleClearFilters}
           onListLayoutChange={handleListLayoutChange}
           onIssuesChange={handleIssuesChange}
           onStatusChange={onStatusChange}

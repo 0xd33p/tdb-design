@@ -56,6 +56,7 @@ export function useIssuesState({
   const [statusFilter, setStatusFilter] = useState<string | null>(null)
   const [assigneeFilter, setAssigneeFilter] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
+  const [searchKey, setSearchKey] = useState(0)
   const [listLayout, setListLayout] = useState<IssueListLayout>("list")
 
   const selectedIssue =
@@ -91,6 +92,14 @@ export function useIssuesState({
 
   function handleSearchQueryChange(value: string) {
     setSearchQuery(value)
+    onSelectionChange?.([])
+  }
+
+  function handleClearFilters() {
+    setStatusFilter(null)
+    setAssigneeFilter(null)
+    setSearchQuery("")
+    setSearchKey((current) => current + 1)
     onSelectionChange?.([])
   }
 
@@ -168,12 +177,14 @@ export function useIssuesState({
     statusFilter,
     assigneeFilter,
     searchQuery,
+    searchKey,
     listLayout,
     visibleIssues,
     visibleStatuses,
     handleStatusFilterChange,
     handleAssigneeFilterChange,
     handleSearchQueryChange,
+    handleClearFilters,
     handleListLayoutChange,
     handleIssuesChange,
     handleCreateIssue,

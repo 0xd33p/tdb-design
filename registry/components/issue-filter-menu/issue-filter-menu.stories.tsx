@@ -93,3 +93,24 @@ export const SearchFilters = meta.story({
     expect(screen.queryByRole("button", { name: "Status" })).toBeNull()
   },
 })
+
+export const ClearFilters = meta.story({
+  name: "Clear filters",
+  args: {
+    statusFilter: "todo",
+    assigneeFilter: "luyen-bui",
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "Filter issues" })
+    expect(trigger).toHaveAttribute("data-active", "true")
+    await userEvent.click(trigger)
+    const clear = await screen.findByRole("button", { name: "Clear filters" })
+    await waitFor(() => expect(clear).toBeVisible())
+    await userEvent.click(clear)
+    await expect(args.onStatusFilterChange).toHaveBeenCalledWith(null)
+    await expect(args.onAssigneeFilterChange).toHaveBeenCalledWith(null)
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: "Clear filters" })).toBeNull(),
+    )
+  },
+})

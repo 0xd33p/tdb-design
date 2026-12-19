@@ -241,3 +241,58 @@ export const FilterProjects = meta.story({
     )
   },
 })
+
+export const ClearFilters = meta.story({
+  name: "Clear all filters",
+  render: () => <Project01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("combobox", { name: "Filter projects by status" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("option", { name: "In Progress" }),
+    )
+    await waitFor(() =>
+      expect(canvas.queryByRole("region", { name: "Completed" })).toBeNull(),
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter projects" }),
+    )
+    await userEvent.click(await screen.findByRole("button", { name: "Lead" }))
+    await userEvent.click(
+      await screen.findByRole("button", { name: /^Maya Johnson/ }),
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter projects" }),
+    )
+    await userEvent.click(await screen.findByRole("button", { name: "Health" }))
+    await userEvent.click(
+      await screen.findByRole("button", { name: /^On track/ }),
+    )
+    const search = canvas.getByRole("textbox", { name: "Search projects" })
+    await userEvent.type(search, "saved")
+    await waitFor(() =>
+      expect(canvas.queryByText("Billing usage alerts")).toBeNull(),
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter projects" }),
+    )
+    const clear = await screen.findByRole("button", { name: "Clear filters" })
+    await waitFor(() => expect(clear).toBeVisible())
+    await userEvent.click(clear)
+    await waitFor(() =>
+      expect(canvas.getByRole("region", { name: "Backlog" })).toBeVisible(),
+    )
+    expect(
+      canvas.getByRole("combobox", { name: "Filter projects by status" }),
+    ).toHaveTextContent("All projects")
+    expect(
+      canvas.getByRole("textbox", { name: "Search projects" }),
+    ).toHaveValue("")
+    expect(
+      canvas.getByRole("button", { name: "Filter projects" }),
+    ).toHaveAttribute("data-active", "false")
+    expect(canvas.getByText("Orbit analytics redesign")).toBeVisible()
+    expect(canvas.getByText("Billing usage alerts")).toBeVisible()
+  },
+})

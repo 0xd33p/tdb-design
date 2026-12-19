@@ -391,6 +391,55 @@ export const FilterByStatus = meta.story({
   },
 })
 
+export const ClearFilters = meta.story({
+  name: "Clear all filters",
+  render: () => <Issues01 />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("combobox", { name: "Filter issues by status" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("option", { name: "In Progress" }),
+    )
+    await waitFor(() =>
+      expect(canvas.queryByRole("region", { name: "Backlog" })).toBeNull(),
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    )
+    await userEvent.click(await screen.findByRole("button", { name: "Assignee" }))
+    await userEvent.click(
+      await screen.findByRole("button", { name: /^Jamik Tashpulatov/ }),
+    )
+    const search = canvas.getByRole("textbox", { name: "Search issues" })
+    await userEvent.type(search, "Refine")
+    await waitFor(() =>
+      expect(canvas.queryByText("Polish sub-issue editor spacing")).toBeNull(),
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    )
+    const clear = await screen.findByRole("button", { name: "Clear filters" })
+    await waitFor(() => expect(clear).toBeVisible())
+    await userEvent.click(clear)
+    await waitFor(() =>
+      expect(canvas.getByRole("region", { name: "Backlog" })).toBeVisible(),
+    )
+    expect(
+      canvas.getByRole("combobox", { name: "Filter issues by status" }),
+    ).toHaveTextContent("All issues")
+    expect(
+      canvas.getByRole("textbox", { name: "Search issues" }),
+    ).toHaveValue("")
+    expect(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    ).toHaveAttribute("data-active", "false")
+    expect(canvas.getByText("Plan Q3 roadmap review")).toBeVisible()
+    expect(canvas.getByText("Refine issue list drag interactions")).toBeVisible()
+    expect(canvas.getByText("Polish sub-issue editor spacing")).toBeVisible()
+  },
+})
+
 export const BoardView = meta.story({
   name: "Board view",
   render: () => <Issues01 />,

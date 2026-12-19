@@ -33,11 +33,13 @@ type ProjectListPageProps = {
   leadFilter: string | null
   healthFilter: string | null
   searchQuery: string
+  searchKey: number
   listLayout: ProjectListLayout
   onStatusFilterChange: (value: string | null) => void
   onLeadFilterChange: (value: string | null) => void
   onHealthFilterChange: (value: string | null) => void
   onSearchQueryChange: (value: string) => void
+  onClearFilters: () => void
   onListLayoutChange: (value: ProjectListLayout) => void
   onProjectsChange: (projects: Project[]) => void
   onStatusChange?: (project: Project, status: string) => void
@@ -59,11 +61,13 @@ export function ProjectListPage({
   leadFilter,
   healthFilter,
   searchQuery,
+  searchKey,
   listLayout,
   onStatusFilterChange,
   onLeadFilterChange,
   onHealthFilterChange,
   onSearchQueryChange,
+  onClearFilters,
   onListLayoutChange,
   onProjectsChange,
   onStatusChange,
@@ -113,6 +117,7 @@ export function ProjectListPage({
             </SelectContent>
           </Select>
           <SearchInput
+            key={searchKey}
             aria-label="Search projects"
             placeholder="Search projects..."
             variant="inline"
@@ -130,9 +135,16 @@ export function ProjectListPage({
               statusFilter={statusFilter}
               leadFilter={leadFilter}
               healthFilter={healthFilter}
+              hasActiveFilters={
+                statusFilter !== null ||
+                leadFilter !== null ||
+                healthFilter !== null ||
+                searchQuery.trim() !== ""
+              }
               onStatusFilterChange={onStatusFilterChange}
               onLeadFilterChange={onLeadFilterChange}
               onHealthFilterChange={onHealthFilterChange}
+              onClearFilters={onClearFilters}
             />
             <DisplayOptionsMenu
               value={listLayout}
