@@ -17,18 +17,14 @@ import type { IssueOption, IssuePerson } from "../types"
 
 type PickerVariant = "pill" | "row"
 
-const rowTriggerClassName =
-  "h-7 w-fit max-w-full justify-start gap-2 rounded-full border-0 px-1 font-normal text-foreground"
-
 function pickerTriggerProps(variant: PickerVariant) {
   return variant === "row"
     ? {
         variant: "ghost" as const,
-        className: rowTriggerClassName,
+        className: "w-fit max-w-full justify-start",
       }
     : {
         variant: "outline" as const,
-        className: "rounded-full",
       }
 }
 
@@ -193,7 +189,7 @@ export function MilestonePicker({
         <Button
           type="button"
           variant="ghost"
-          className={rowTriggerClassName}
+          className="w-fit max-w-full justify-start"
         >
           <DiamondIcon className="text-warning" />
           {milestone

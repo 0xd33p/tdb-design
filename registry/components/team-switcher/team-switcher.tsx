@@ -70,13 +70,13 @@ export function TeamSwitcher({
             <ChevronsUpDownIcon className="ml-auto" />
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="min-w-56 rounded-lg"
+            className="min-w-56"
             align="start"
             side={isMobile ? "bottom" : "right"}
             sideOffset={4}
           >
             <DropdownMenuGroup>
-              <DropdownMenuLabel className="text-xs text-muted-foreground">
+              <DropdownMenuLabel>
                 {label}
               </DropdownMenuLabel>
               {teams.map((team, index) => (
@@ -86,7 +86,6 @@ export function TeamSwitcher({
                     setActiveTeam(team)
                     onSelect?.(team)
                   }}
-                  className="gap-2 p-2"
                 >
                   <div className="flex size-6 items-center justify-center rounded-md border [&_svg]:size-3.5">
                     {team.logo}
@@ -97,7 +96,7 @@ export function TeamSwitcher({
               ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="gap-2 p-2" onClick={onAdd}>
+            <DropdownMenuItem onClick={onAdd}>
               <div className="flex size-6 items-center justify-center rounded-md border bg-transparent">
                 <PlusIcon className="size-4" />
               </div>

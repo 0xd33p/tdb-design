@@ -5,7 +5,7 @@
       "name": "display-options-menu",
       "type": "registry:component",
       "title": "Display Options Menu",
-      "description": "Compact display options dropdown with List, Board and optional Timeline layout choices in a horizontal segmented popover.",
+      "description": "Display options dropdown with List, Board and optional Timeline layout choices.",
       "categories": [
         "application"
       ],

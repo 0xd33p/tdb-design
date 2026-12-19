@@ -48,13 +48,13 @@ export function ListMenu({ editor }: { editor: Editor }) {
                   variant="ghost"
                   aria-label="List style"
                   data-active={active !== null}
-                  className="h-8 gap-0.5 rounded-full px-1.5 text-muted-foreground data-[active=true]:bg-muted data-[active=true]:text-foreground"
+                  className="data-[active=true]:bg-muted data-[active=true]:text-foreground"
                   onMouseDown={(event) => event.preventDefault()}
                 />
               }
             >
-              <ListIcon className="size-4" />
-              <ChevronDownIcon className="size-3" />
+              <ListIcon />
+              <ChevronDownIcon />
             </DropdownMenuTrigger>
           }
         />

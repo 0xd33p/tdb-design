@@ -276,13 +276,13 @@ function ProjectDatePicker({
               onChange(nextDate ? toDateValue(nextDate) : null)
               close()
             }}
-            className="p-1"
+
           />
           {date ? (
             <Button
               type="button"
               variant="ghost"
-              className="m-1 justify-start"
+              className="justify-start"
               onClick={() => {
                 onChange(null)
                 close()

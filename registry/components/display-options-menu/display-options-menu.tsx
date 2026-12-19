@@ -36,9 +36,6 @@ export type DisplayOptionsMenuProps<T extends string = ListDisplay> = {
   timelineLabel?: string
 }
 
-const optionClassName =
-  "h-8 gap-2 rounded-full px-3 text-sm font-medium text-muted-foreground data-checked:bg-muted data-checked:text-foreground focus:data-checked:bg-muted focus:data-checked:text-foreground [&_[data-slot=dropdown-menu-radio-item-indicator]]:hidden"
-
 export function DisplayOptionsMenu<T extends string = ListDisplay>({
   value,
   onValueChange,
@@ -75,7 +72,7 @@ export function DisplayOptionsMenu<T extends string = ListDisplay>({
             type="button"
             variant="outline"
             aria-label={triggerLabel}
-            className="max-md:size-9 max-md:px-0 data-[popup-open]:bg-muted data-[popup-open]:text-foreground"
+            className="max-md:size-9 max-md:px-0"
           />
         }
       >
@@ -84,11 +81,7 @@ export function DisplayOptionsMenu<T extends string = ListDisplay>({
           <span className="max-md:sr-only">{selected.label}</span>
         ) : null}
       </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        sideOffset={6}
-        className="w-auto min-w-0 rounded-full p-1.5"
-      >
+      <DropdownMenuContent align="end" sideOffset={6}>
         <DropdownMenuRadioGroup
           value={value}
           onValueChange={(next) => {
@@ -99,15 +92,9 @@ export function DisplayOptionsMenu<T extends string = ListDisplay>({
               onValueChange(option.value)
             }
           }}
-          className="flex items-center gap-1"
         >
           {visibleOptions.map((option) => (
-            <DropdownMenuRadioItem
-              key={option.value}
-              value={option.value}
-              closeOnClick
-              className={optionClassName}
-            >
+            <DropdownMenuRadioItem key={option.value} value={option.value} closeOnClick>
               {option.icon}
               {option.label}
             </DropdownMenuRadioItem>

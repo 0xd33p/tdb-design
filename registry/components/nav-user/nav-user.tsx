@@ -81,8 +81,8 @@ export function NavUser({ user, items }: NavUserProps) {
             sideOffset={4}
           >
             <DropdownMenuGroup>
-              <DropdownMenuLabel className="p-0 font-normal">
-                <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+              <DropdownMenuLabel>
+                <div className="flex items-center gap-2 text-left">
                   <Avatar className="size-8">
                     <AvatarImage src={user.avatar} alt={user.name} />
                     <AvatarFallback className="rounded-lg">{initials}</AvatarFallback>

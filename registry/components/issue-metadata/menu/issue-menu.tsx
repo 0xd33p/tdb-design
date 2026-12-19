@@ -19,18 +19,14 @@ type IssuePickerProps = {
 export function IssuePicker({
   trigger,
   children,
-  width = "w-64",
+  width,
 }: IssuePickerProps) {
   const [open, setOpen] = useState(false)
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger render={trigger} />
-      <PopoverContent
-        align="start"
-        sideOffset={6}
-        className={`gap-0 overflow-hidden rounded-2xl p-0 ${width}`}
-      >
+      <PopoverContent align="start" sideOffset={6} className={width}>
         {children(() => setOpen(false))}
       </PopoverContent>
     </Popover>
@@ -53,16 +49,16 @@ export function PickerSearch({
   onChange,
 }: PickerSearchProps) {
   return (
-    <div className="relative border-b border-border">
+    <div className="relative">
       <Input
         aria-label={label}
         placeholder={placeholder}
         autoComplete="off"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="rounded-none border-0 bg-transparent pr-10 pl-3 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
+        className="pr-10"
       />
-      <Kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 bg-muted-foreground/10">
+      <Kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2">
         {shortcut}
       </Kbd>
     </div>
@@ -89,7 +85,7 @@ export function PickerItem({
       type="button"
       variant="ghost"
       aria-label={label}
-      className="h-8 w-full justify-start gap-2 rounded-xl px-2 font-normal"
+      className="w-full justify-start"
       onClick={onSelect}
     >
       {icon ? (
@@ -98,9 +94,9 @@ export function PickerItem({
         </span>
       ) : null}
       <span className="min-w-0 flex-1 truncate text-left">{label}</span>
-      {selected ? <CheckIcon className="size-4 shrink-0" /> : null}
+      {selected ? <CheckIcon className="shrink-0" /> : null}
       {shortcut ? (
-        <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+        <span className="shrink-0 text-muted-foreground tabular-nums">
           {shortcut}
         </span>
       ) : null}
@@ -109,21 +105,13 @@ export function PickerItem({
 }
 
 export function PickerList({ children }: { children: ReactNode }) {
-  return <div className="flex flex-col gap-0.5 p-1">{children}</div>
+  return <div className="flex flex-col">{children}</div>
 }
 
 export function PickerGroupLabel({ children }: { children: ReactNode }) {
-  return (
-    <div className="px-2 pt-2 pb-1 text-xs text-muted-foreground">
-      {children}
-    </div>
-  )
+  return <div className="text-muted-foreground">{children}</div>
 }
 
 export function PickerEmpty({ children }: { children: ReactNode }) {
-  return (
-    <div className="px-2 py-6 text-center text-sm text-muted-foreground">
-      {children}
-    </div>
-  )
+  return <div className="py-2 text-center text-muted-foreground">{children}</div>
 }

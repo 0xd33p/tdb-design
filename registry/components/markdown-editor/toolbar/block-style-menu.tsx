@@ -55,13 +55,12 @@ export function BlockStyleMenu({ editor }: { editor: Editor }) {
                   type="button"
                   variant="ghost"
                   aria-label="Text style"
-                  className="h-8 gap-1 rounded-full px-2 font-medium text-muted-foreground"
                   onMouseDown={(event) => event.preventDefault()}
                 />
               }
             >
-              <span className="text-xs">{activeItem?.short ?? "Aa"}</span>
-              <ChevronDownIcon className="size-3" />
+              <span>{activeItem?.short ?? "Aa"}</span>
+              <ChevronDownIcon />
             </DropdownMenuTrigger>
           }
         />

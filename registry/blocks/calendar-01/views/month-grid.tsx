@@ -2,7 +2,12 @@ import { format } from "date-fns"
 import { Fragment, type ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import type { CalendarDay } from "../calendar-grid"
 
@@ -73,13 +78,8 @@ export function MonthGrid<T>({
                     >
                       {moreLabel(hidden)}
                     </PopoverTrigger>
-                    <PopoverContent
-                      className="flex flex-col gap-1"
-                      aria-label={dayLabel(day)}
-                    >
-                      <span className="text-sm font-medium">
-                        {dayTitle(day)}
-                      </span>
+                    <PopoverContent aria-label={dayLabel(day)}>
+                      <PopoverTitle>{dayTitle(day)}</PopoverTitle>
                       {renderAll(items)}
                     </PopoverContent>
                   </Popover>

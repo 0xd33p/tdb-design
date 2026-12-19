@@ -76,6 +76,90 @@ const colorPatterns = [
 const storyTitlePattern =
   /title:\s*["'](?:Component|Block)\/Application\/[A-Za-z0-9][^"']*["']/
 
+const menuSurfaceComponents = [
+  'DropdownMenuContent',
+  'DropdownMenuRadioGroup',
+  'DropdownMenuRadioItem',
+  'DropdownMenuItem',
+  'DropdownMenuCheckboxItem',
+  'DropdownMenuLabel',
+  'DropdownMenuSubTrigger',
+  'DropdownMenuSubContent',
+  'PopoverContent',
+  'SelectContent',
+  'SelectItem',
+  'SelectTrigger',
+  'ContextMenuContent',
+  'ContextMenuItem',
+  'ComboboxContent',
+  'ComboboxItem',
+]
+const menuSurfaceTagPattern = new RegExp(
+  `<(${menuSurfaceComponents.join('|')})\\b`,
+  'g',
+)
+const menuSurfaceStylePattern =
+  /^(?:rounded(?:-|$)|shadow(?:-|$)|border(?:-|$)|ring(?:-|$)|(?:min-|max-)?h(?:-|$)|size(?:-|$)|p[xytrbl]?(?:-|$)|text-(?:xs|sm|base|lg|xl|[2-9]xl)(?:-|$)|bg(?:-|$)|font(?:-|$))/
+const stateVariantPattern = /^(?:data-|aria-|focus|hover|active|disabled|checked|open|selected)/
+
+function tagEnd(source: string, start: number) {
+  let index = start
+  let depth = 0
+  let quote: string | null = null
+  let escaped = false
+  while (index < source.length) {
+    const character = source[index]
+    if (quote) {
+      if (escaped) {
+        escaped = false
+      } else if (character === '\\') {
+        escaped = true
+      } else if (character === quote) {
+        quote = null
+      }
+    } else if (character === '"' || character === "'") {
+      quote = character
+    } else if (character === '{') {
+      depth += 1
+    } else if (character === '}') {
+      depth -= 1
+    } else if (character === '>' && depth === 0) {
+      return index + 1
+    }
+    index += 1
+  }
+  return source.length
+}
+
+function menuSurfaceStyleFailures(path: string, source: string) {
+  const results: string[] = []
+  for (const match of source.matchAll(menuSurfaceTagPattern)) {
+    const start = match.index ?? 0
+    const tag = source.slice(start, tagEnd(source, start + match[0].length))
+    const className = tag.match(
+      /\bclassName\s*=\s*(?:"([^"]*)"|'([^']*)'|\{`([^`]*)`\})/,
+    )
+    const classes = className?.[1] ?? className?.[2] ?? className?.[3]
+    if (!classes || classes.includes('${')) {
+      continue
+    }
+    for (const token of classes.split(/\s+/)) {
+      const prefix = token.slice(0, token.lastIndexOf(':'))
+      if (prefix && stateVariantPattern.test(prefix)) {
+        continue
+      }
+      const utility = token.slice(token.lastIndexOf(':') + 1)
+      if (menuSurfaceStylePattern.test(utility)) {
+        const line = source.slice(0, start).split('\n').length
+        results.push(
+          `${path}:${line}: ${match[1]} must use shadcn default style, remove "${token}"`,
+        )
+      }
+    }
+  }
+  return results
+}
+
 for (const file of walk(registryRoot)) {
   const extension = file.slice(file.lastIndexOf('.'))
   const path = relative(root, file)
@@ -165,6 +249,10 @@ for (const file of walk(registryRoot)) {
 
   if (/\b(?:useEffect|useLayoutEffect)\b/.test(content)) {
     failures.push(`${path}: do not use useEffect or useLayoutEffect`)
+  }
+
+  if (!file.endsWith('.stories.tsx')) {
+    failures.push(...menuSurfaceStyleFailures(path, content))
   }
 
   for (const pattern of colorPatterns) {

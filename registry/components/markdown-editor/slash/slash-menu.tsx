@@ -69,7 +69,7 @@ export function SlashMenu({
       <div
         role="listbox"
         aria-label="Editor commands"
-        className="w-64 rounded-xl border bg-popover p-3 text-xs text-muted-foreground shadow-lg"
+        className="w-64 rounded-lg bg-popover p-2.5 text-xs text-muted-foreground shadow-md ring-1 ring-foreground/10"
       >
         No commands found.
       </div>
@@ -88,7 +88,7 @@ export function SlashMenu({
       role="listbox"
       aria-label="Editor commands"
       data-slot="slash-command-menu"
-      className="w-64 overflow-hidden rounded-xl border bg-popover p-1 text-popover-foreground shadow-lg"
+      className="w-64 rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10"
     >
       {groups.map((group, groupIndex) => (
         <Fragment key={group.group}>
@@ -111,17 +111,17 @@ export function SlashMenu({
                 role="option"
                 aria-selected={selected}
                 data-selected={selected}
-                className="h-8 w-full justify-start gap-2.5 rounded-lg px-2 font-normal text-muted-foreground data-[selected=true]:bg-muted data-[selected=true]:text-foreground"
+                className="w-full justify-start gap-2 text-muted-foreground data-[selected=true]:bg-muted data-[selected=true]:text-foreground"
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() =>
                   setSelection({ query, index: itemIndex })
                 }
                 onClick={() => selectItem(item)}
               >
-                <Icon className="size-4 shrink-0" />
+                <Icon className="shrink-0" />
                 <span className="truncate">{item.title}</span>
                 {item.shortcut ? (
-                  <span className="ml-auto font-mono text-[0.625rem] text-muted-foreground">
+                  <span className="ml-auto font-mono text-muted-foreground">
                     {item.shortcut}
                   </span>
                 ) : null}
