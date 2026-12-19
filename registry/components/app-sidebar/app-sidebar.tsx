@@ -67,12 +67,13 @@ export function AppSidebar({
 }: AppSidebarProps) {
   return (
     <Sidebar collapsible="offcanvas" {...props}>
-      <SidebarHeader>
+      <SidebarHeader className="p-2 pt-0">
         {header ??
           (brand ? (
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton
+                  size="lg"
                   className="data-[slot=sidebar-menu-button]:p-1.5!"
                   render={<a href={brand.url} />}
                   aria-label={brand.logo ? brand.name : undefined}

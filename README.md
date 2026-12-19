@@ -11,7 +11,7 @@ src/components/ui/                 # shadcn UI primitives and preset wrappers
   presets/                         # official component styles per shadcn preset
 registry/
   components/                      # reusable composite components
-    account-menu/                  # avatar menu for the site header
+    account-menu/                  # avatar menu shared by sidebar user and site header
     app-sidebar/
     chart-area-interactive/
     display-options-menu/          # List, Board and Timeline display layout dropdown

@@ -88,7 +88,7 @@ export function AccountMenu({
           />
         }
       >
-        <Avatar size="sm">
+        <Avatar>
           <AvatarImage src={user.avatar} alt={user.name} />
           <AvatarFallback>{initials}</AvatarFallback>
         </Avatar>

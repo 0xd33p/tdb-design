@@ -33,9 +33,12 @@ export const Default = meta.story({
     ],
   },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "shadcn account menu" }),
-    )
+    const trigger = canvas.getByRole("button", {
+      name: "shadcn account menu",
+    })
+    const avatar = trigger.querySelector('[data-slot="avatar"]')
+    expect(avatar?.getBoundingClientRect().height).toBe(32)
+    await userEvent.click(trigger)
     const menu = await screen.findByRole("menu")
     await waitFor(() => expect(menu).toBeVisible())
     expect(screen.getByText("m@example.com")).toBeVisible()
