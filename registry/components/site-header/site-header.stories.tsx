@@ -1,8 +1,12 @@
 import type { CSSProperties } from "react"
-import { CirclePlusIcon } from "lucide-react"
-import { expect } from "storybook/test"
+import {
+  BellIcon,
+  CircleUserRoundIcon,
+  CreditCardIcon,
+  LogOutIcon,
+} from "lucide-react"
+import { expect, fn, screen } from "storybook/test"
 
-import { Button } from "@/components/ui/button"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -16,6 +20,23 @@ import preview from "../../../.storybook/preview"
 import { SiteHeader } from "./site-header"
 
 const headerStyle = { "--header-height": "3rem" } as CSSProperties
+const logoutClick = fn()
+const user = {
+  name: "Luyen Bui",
+  email: "luyen@example.com",
+  avatar: "/avatars/person-1.webp",
+}
+const userMenu = [
+  { label: "Account", icon: <CircleUserRoundIcon /> },
+  { label: "Billing", icon: <CreditCardIcon /> },
+  { label: "Notifications", icon: <BellIcon /> },
+  {
+    label: "Log out",
+    icon: <LogOutIcon />,
+    separatorBefore: true,
+    onClick: logoutClick,
+  },
+]
 
 const meta = preview.meta({
   title: "Component/Application/Site Header",
@@ -33,57 +54,103 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   args: {
-    title: "Documents",
-  },
-  play: async ({ canvas, userEvent }) => {
-    expect(canvas.queryByRole("separator")).toBeNull()
-    await userEvent.click(canvas.getByRole("button", { name: "Toggle Sidebar" }))
-    expect(document.cookie).toContain("sidebar_state=false")
-  },
-})
-
-export const HeaderAction = meta.story({
-  name: "With action",
-  args: {
-    title: "Issues",
-    actions: (
-      <Button type="button" size="sm">
-        <CirclePlusIcon />
-        New issue
-      </Button>
-    ),
-  },
-  play: async ({ canvas }) => {
-    const action = canvas.getByRole("button", { name: "New issue" })
-    expect(action).toBeVisible()
-    expect(action.closest("header")).not.toBeNull()
-  },
-})
-
-export const BreadcrumbHeader = meta.story({
-  name: "Breadcrumb",
-  args: {
     breadcrumb: (
       <Breadcrumb>
         <BreadcrumbList>
-          <BreadcrumbItem className="hidden md:block">
-            <BreadcrumbLink href="#application">
-              Build Your Application
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator className="hidden md:block" />
           <BreadcrumbItem>
-            <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+            <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Dashboard</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
     ),
+    user,
+    userMenu,
+  },
+  play: async ({ canvas, userEvent }) => {
+    expect(canvas.getByRole("navigation", { name: "breadcrumb" })).toBeVisible()
+    expect(canvas.getByRole("link", { name: "Workspace" })).toBeVisible()
+    expect(canvas.getByText("Dashboard")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Toggle Sidebar" }))
+    expect(document.cookie).toContain("sidebar_state=false")
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Luyen Bui account menu" }),
+    )
+    expect(await screen.findByText("luyen@example.com")).toBeVisible()
+    await userEvent.click(
+      await screen.findByRole("menuitem", { name: "Log out" }),
+    )
+    expect(logoutClick).toHaveBeenCalledOnce()
+  },
+})
+
+export const NestedBreadcrumb = meta.story({
+  name: "Nested breadcrumb",
+  args: {
+    breadcrumb: (
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#issues">Issues</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>DIN-101</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    ),
+    user,
+    userMenu,
   },
   play: async ({ canvas }) => {
-    expect(
-      canvas.getByRole("navigation", { name: "breadcrumb" }),
-    ).toBeVisible()
-    expect(canvas.getByText("Build Your Application")).toBeInTheDocument()
-    expect(canvas.getByText("Data Fetching")).toBeVisible()
+    expect(canvas.getByText("DIN-101")).toBeVisible()
+    expect(canvas.getByRole("button", { name: "Luyen Bui account menu" })).toBeVisible()
+  },
+})
+
+export const MobileViewport = meta.story({
+  name: "Mobile viewport",
+  globals: {
+    viewport: { value: "mobile" },
+  },
+  args: {
+    breadcrumb: (
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#projects">Projects</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Orbit analytics redesign for enterprise workspace</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    ),
+    user,
+    userMenu,
+  },
+  play: async ({ canvas }) => {
+    const account = canvas.getByRole("button", { name: "Luyen Bui account menu" })
+    expect(account).toBeVisible()
+    expect(account.getBoundingClientRect().right).toBeLessThanOrEqual(
+      window.innerWidth,
+    )
+    expect(canvas.getByRole("button", { name: "Toggle Sidebar" })).toBeVisible()
+    const breadcrumb = canvas.getByRole("navigation", { name: "breadcrumb" })
+    expect(breadcrumb.getBoundingClientRect().height).toBeLessThanOrEqual(48)
+    expect(breadcrumb.scrollWidth).toBeLessThanOrEqual(breadcrumb.clientWidth)
   },
 })

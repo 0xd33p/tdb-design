@@ -5,12 +5,13 @@
       "name": "site-header",
       "type": "registry:component",
       "title": "Site Header",
-      "description": "Application header with sidebar trigger, title and optional actions.",
+      "description": "Application header outside the content frame with sidebar trigger, breadcrumb and account menu.",
       "categories": [
         "application"
       ],
       "registryDependencies": [
-        "sidebar"
+        "sidebar",
+        "0xd33p/tdb-design/account-menu"
       ],
       "files": [
         {

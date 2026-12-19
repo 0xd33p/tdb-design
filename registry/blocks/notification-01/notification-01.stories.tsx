@@ -68,13 +68,15 @@ export const NotificationList = meta.story({
       1,
     )
     if (!window.matchMedia("(max-width: 767px)").matches) {
-      const notificationLink = canvas.getByRole("link", {
-        name: "Notification",
-      })
+      const notificationLink = canvas
+        .getAllByRole("link", { name: "Notification" })
+        .find(
+          (item) => item.getAttribute("data-slot") === "sidebar-menu-button",
+        )
       expect(notificationLink).toHaveAttribute("data-active")
       expect(
         notificationLink
-          .closest("li")
+          ?.closest("li")
           ?.querySelector('[data-slot="sidebar-menu-badge"]'),
       ).toHaveTextContent("4")
       expectWorkspaceViewportLocked()
@@ -155,8 +157,11 @@ export const MarkNotificationAsRead = meta.story({
     if (!window.matchMedia("(max-width: 767px)").matches) {
       expect(
         canvas
-          .getByRole("link", { name: "Notification" })
-          .closest("li")
+          .getAllByRole("link", { name: "Notification" })
+          .find(
+            (item) => item.getAttribute("data-slot") === "sidebar-menu-button",
+          )
+          ?.closest("li")
           ?.querySelector('[data-slot="sidebar-menu-badge"]'),
       ).toHaveTextContent("3")
     }
@@ -185,8 +190,11 @@ export const MarkAllRead = meta.story({
     if (!window.matchMedia("(max-width: 767px)").matches) {
       expect(
         canvas
-          .getByRole("link", { name: "Notification" })
-          .closest("li")
+          .getAllByRole("link", { name: "Notification" })
+          .find(
+            (item) => item.getAttribute("data-slot") === "sidebar-menu-button",
+          )
+          ?.closest("li")
           ?.querySelector('[data-slot="sidebar-menu-badge"]'),
       ).toBeNull()
     }
@@ -346,8 +354,11 @@ export const EmptyInbox = meta.story({
     if (!window.matchMedia("(max-width: 767px)").matches) {
       expect(
         canvas
-          .getByRole("link", { name: "Notification" })
-          .closest("li")
+          .getAllByRole("link", { name: "Notification" })
+          .find(
+            (item) => item.getAttribute("data-slot") === "sidebar-menu-button",
+          )
+          ?.closest("li")
           ?.querySelector('[data-slot="sidebar-menu-badge"]'),
       ).toBeNull()
     }

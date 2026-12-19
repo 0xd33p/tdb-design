@@ -15,10 +15,12 @@
         "zod"
       ],
       "registryDependencies": [
+        "breadcrumb",
         "button",
         "empty",
         "select",
         "0xd33p/tdb-design/app-sidebar",
+        "0xd33p/tdb-design/page-header",
         "0xd33p/tdb-design/person-avatar",
         "0xd33p/tdb-design/search-input",
         "0xd33p/tdb-design/site-header",

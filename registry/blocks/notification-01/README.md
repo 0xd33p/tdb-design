@@ -6,7 +6,7 @@ host project.
 
 `data.json` contains:
 
-- `brand`, `user`, `userMenu`: sidebar identity and account menu
+- `brand`, `user`, `userMenu`: sidebar identity and site header account menu
 - `navMain`, `navWork`, `navSecondary`: sidebar navigation, flat Work links and
   actions
 - `header`: page header title and the right-side `Mark all read` action
@@ -26,15 +26,17 @@ uses semantic theme tokens only, so changing the host project's preset updates
 the page without editing the block.
 
 `notification-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`,
-`WorkspaceLayout`, `PersonAvatar`, `SearchInput`, `Select`, `Button` and `Empty`
-components installed as registry dependencies. On tablet and desktop, the
-sidebar inset fills the viewport with a fixed site header and a vertically
-scrolling content area; on mobile the page scrolls normally. Its sidebar shares
-the workspace navigation of Dashboard 01, Issues 01 and Project 01 with
-Notification active, and the `Notification` link in the other blocks opens this
-page. The Notification sidebar link shows a numeric badge for the unread count
-while unread items remain, updating as notifications are read and disappearing
-when the count reaches zero.
+`PageHeader`, `WorkspaceLayout`, `PersonAvatar`, `SearchInput`, `Select`,
+`Button` and `Empty` components installed as registry dependencies. On tablet
+and desktop, the sidebar inset fills the viewport with the site header above the
+bordered content frame and a vertically scrolling content area; on mobile the
+page scrolls normally. The site header holds the breadcrumb and account menu;
+the page header inside the frame keeps the page title and `Mark all read`
+action. Its sidebar shares the workspace navigation of Dashboard 01, Issues 01
+and Project 01 with Notification active, and the `Notification` link in the
+other blocks opens this page. The Notification sidebar link shows a numeric
+badge for the unread count while unread items remain, updating as notifications
+are read and disappearing when the count reaches zero.
 
 The toolbar pairs the notification type select with a search field that matches
 actor names, issue keys, issue titles, comment text and status names. The

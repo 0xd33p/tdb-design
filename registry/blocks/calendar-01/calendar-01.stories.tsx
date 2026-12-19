@@ -38,6 +38,12 @@ export const WeekView = meta.story({
     expect(
       canvas.getAllByRole("button", { name: "Add calendar entry" }),
     ).toHaveLength(1)
+    expect(
+      canvas.getByRole("button", { name: "Luyen Bui account menu" }),
+    ).toBeVisible()
+    expect(canvas.getByRole("navigation", { name: "breadcrumb" })).toHaveTextContent(
+      "Calendar",
+    )
     expect(canvas.getByTestId("calendar-period")).toHaveTextContent(
       "14 Dec – 20 Dec 2026",
     )

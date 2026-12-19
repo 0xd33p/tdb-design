@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "page-header",
+      "type": "registry:component",
+      "title": "Page Header",
+      "description": "Page title with optional right-side actions inside a workspace content frame.",
+      "categories": [
+        "application"
+      ],
+      "files": [
+        {
+          "path": "page-header.tsx",
+          "type": "registry:component",
+          "target": "@components/page-header/page-header.tsx"
+        }
+      ]
+    }
+  ]
+}

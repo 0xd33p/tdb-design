@@ -19,6 +19,7 @@
         "alert",
         "alert-dialog",
         "badge",
+        "breadcrumb",
         "button",
         "card",
         "carousel",
@@ -34,11 +35,11 @@
         "sidebar",
         "textarea",
         "0xd33p/tdb-design/app-sidebar",
-        "0xd33p/tdb-design/nav-user",
+        "0xd33p/tdb-design/display-options-menu",
+        "0xd33p/tdb-design/page-header",
         "0xd33p/tdb-design/person-avatar",
         "0xd33p/tdb-design/site-header",
-        "0xd33p/tdb-design/workspace-layout",
-        "0xd33p/tdb-design/display-options-menu"
+        "0xd33p/tdb-design/workspace-layout"
       ],
       "files": [
         {

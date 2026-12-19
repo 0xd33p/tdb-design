@@ -111,6 +111,12 @@ export const OpenProjectFromList = meta.story({
     expect(canvas.getByRole("button", { name: "On track" })).toBeVisible()
     expect(canvas.getByRole("button", { name: "Maya Johnson" })).toBeVisible()
     expect(canvas.getByText("2 of 5 issues")).toBeVisible()
+    expect(
+      canvas.getByRole("button", { name: "Luyen Bui account menu" }),
+    ).toBeVisible()
+    expect(canvas.getByRole("navigation", { name: "breadcrumb" })).toHaveTextContent(
+      "Orbit analytics redesign",
+    )
     expect(canvas.getByRole("region", { name: "Activity" })).toHaveTextContent(
       "Maya Johnson created",
     )
@@ -130,6 +136,12 @@ export const ProjectDetail = meta.story({
     expect(
       canvas.getByRole("textbox", { name: "Project description" }),
     ).toBeVisible()
+    expect(
+      canvas.getByRole("button", { name: "Luyen Bui account menu" }),
+    ).toBeVisible()
+    expect(canvas.getByRole("navigation", { name: "breadcrumb" })).toHaveTextContent(
+      "Orbit analytics redesign",
+    )
     expect(canvas.getByRole("button", { name: "In Progress" })).toBeVisible()
     expect(canvas.getByRole("button", { name: "High" })).toBeVisible()
     expect(canvas.getByRole("button", { name: "On track" })).toBeVisible()

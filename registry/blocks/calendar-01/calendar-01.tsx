@@ -3,9 +3,17 @@
 import { format } from "date-fns"
 import { useState, type ReactNode } from "react"
 
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
-import { NavUser } from "@/registry/components/nav-user/nav-user"
+import { PageHeader } from "@/registry/components/page-header/page-header"
 import { SiteHeader } from "@/registry/components/site-header/site-header"
 import { WorkspaceLayout } from "@/registry/components/workspace-layout/workspace-layout"
 import {
@@ -316,25 +324,39 @@ export function Calendar01({
             navMain={navMain}
             navWork={navWork}
             navSecondary={navSecondary}
-            user={data.user}
-            userMenu={userMenu}
             footer={
-              <>
-                <CalendarSidebarCard
-                  entries={entries}
-                  referenceDate={referenceDate}
-                  labels={labels}
-                  onOpen={openEntry}
-                />
-                <NavUser user={data.user} items={userMenu} />
-              </>
+              <CalendarSidebarCard
+                entries={entries}
+                referenceDate={referenceDate}
+                labels={labels}
+                onOpen={openEntry}
+              />
             }
             rail
           />
         )
       }
-      header={
+      siteHeader={
         <SiteHeader
+          breadcrumb={
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{data.header.title}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          }
+          user={data.user}
+          userMenu={userMenu}
+        />
+      }
+      header={
+        <PageHeader
           title={data.header.title}
           actions={
             headerActions || headerActionButton ? (

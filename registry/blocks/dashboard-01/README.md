@@ -5,7 +5,7 @@ icons are fixed so the page keeps the design system tokens of the host project.
 
 `data.json` contains:
 
-- `brand`, `user`, `userMenu`: sidebar identity and account menu
+- `brand`, `user`, `userMenu`: sidebar identity and site header account menu
 - `navMain`, `navWork`, `navSecondary`: sidebar navigation, flat Work links and
   actions
 - `header`: page header title and right-side action button
@@ -19,9 +19,11 @@ page without editing the block.
 
 `dashboard-01.tsx` composes the reusable components and blocks installed as
 registry dependencies. It uses `WorkspaceLayout` so the sidebar inset fills the
-viewport on tablet and desktop, the site header stays fixed, and the content
-scrolls vertically inside a `ScrollArea`; horizontal scrolling stays inside the
-table. On mobile the page scrolls normally. Its sidebar uses the shared
-workspace navigation from the Issues 01 and Project 01 blocks with Dashboard
-active. On desktop, clicking the rail along the sidebar's right edge toggles it
-open or collapsed. Do not edit those files when customizing a page.
+viewport on tablet and desktop, the site header with the breadcrumb and account
+menu stays above the bordered content frame, the page header keeps the page
+title and action inside the frame, and the content scrolls vertically inside a
+`ScrollArea`; horizontal scrolling stays inside the table. On mobile the page
+scrolls normally. Its sidebar uses the shared workspace navigation from the
+Issues 01 and Project 01 blocks with Dashboard active. On desktop, clicking the
+rail along the sidebar's right edge toggles it open or collapsed. Do not edit
+those files when customizing a page.

@@ -6,7 +6,7 @@ project.
 
 `data.json` contains:
 
-- `brand`, `user`, `userMenu`: sidebar identity and account menu
+- `brand`, `user`, `userMenu`: sidebar identity and site header account menu
 - `navMain`, `navWork`, `navSecondary`: sidebar navigation, flat Work links and
   actions
 - `header`: page header title and right-side action button
@@ -24,14 +24,16 @@ page without editing the block. Project icons use the shared `ProjectIcon` cube
 from issue metadata across the list, detail page, create dialog and dependency
 menu.
 
-`project-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `ScrollArea`,
-`IssueList`, `DisplayOptionsMenu`, `CreateIssueDialog`, `IssueDetailActivity`
-and `MarkdownEditor` components installed as registry dependencies through
-`WorkspaceLayout`. On tablet and desktop, the sidebar inset fills the viewport
-with a fixed site header and a vertically scrolling content area, while boards
-and the timeline keep their own horizontal scrolling; on mobile the page scrolls
-normally. Its sidebar shares the workspace navigation of Dashboard 01 and
-Issues 01 with Projects active. The block has two pages: `Project List` and
+`project-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `PageHeader`,
+`ScrollArea`, `IssueList`, `DisplayOptionsMenu`, `CreateIssueDialog`,
+`IssueDetailActivity` and `MarkdownEditor` components installed as registry
+dependencies through `WorkspaceLayout`. On tablet and desktop, the sidebar inset
+fills the viewport with the site header above the bordered content frame and a
+vertically scrolling content area, while boards and the timeline keep their own
+horizontal scrolling; on mobile the page scrolls normally. The site header holds
+the breadcrumb and account menu; the page header inside the frame keeps the page
+title and action. Its sidebar shares the workspace navigation of Dashboard 01
+and Issues 01 with Projects active. The block has two pages: `Project List` and
 `Project Detail`. On desktop, clicking the rail along the sidebar's right edge
 toggles it open or collapsed.
 

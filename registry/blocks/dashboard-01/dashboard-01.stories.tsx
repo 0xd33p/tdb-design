@@ -20,8 +20,14 @@ export const Dashboard01Page = meta.story({
       canvas.getByRole("heading", { name: "Dashboard", level: 1 }),
     ).toBeVisible()
     expect(canvas.getByText("Total Visitors")).toBeVisible()
+    expect(canvas.getByRole("navigation", { name: "breadcrumb" })).toBeVisible()
+    expect(canvas.getByText("Workspace")).toBeVisible()
     for (const link of ["Dashboard", "Notification", "My Issues", "Issues", "Projects", "Views"]) {
-      expect(canvas.getByRole("link", { name: link })).toBeVisible()
+      expect(
+        canvas
+          .getAllByRole("link", { name: link })
+          .some((item) => item.getAttribute("data-slot") === "sidebar-menu-button"),
+      ).toBe(true)
     }
     expect(canvas.getByText("Work")).toBeVisible()
     const createIssue = canvas.getByRole("button", { name: "New issue" })

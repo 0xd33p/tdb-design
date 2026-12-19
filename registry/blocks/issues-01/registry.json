@@ -16,12 +16,14 @@
       ],
       "registryDependencies": [
         "breadcrumb",
+        "button",
         "0xd33p/tdb-design/app-sidebar",
         "0xd33p/tdb-design/create-issue-dialog",
         "0xd33p/tdb-design/display-options-menu",
         "0xd33p/tdb-design/issue-detail",
         "0xd33p/tdb-design/issue-filter-menu",
         "0xd33p/tdb-design/issue-list",
+        "0xd33p/tdb-design/page-header",
         "0xd33p/tdb-design/search-input",
         "0xd33p/tdb-design/site-header",
         "0xd33p/tdb-design/workspace-layout"

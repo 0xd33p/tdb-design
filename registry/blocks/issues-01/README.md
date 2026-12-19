@@ -6,7 +6,7 @@ project.
 
 `data.json` contains:
 
-- `brand`, `user`, `userMenu`: sidebar identity and account menu
+- `brand`, `user`, `userMenu`: sidebar identity and site header account menu
 - `navMain`, `navWork`, `navSecondary`: sidebar navigation, flat Work links and
   actions
 - `header`: page header title and right-side action button
@@ -19,18 +19,20 @@ project.
 uses semantic theme tokens only, so changing the host project's preset updates the
 page without editing the block.
 
-`issues-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `ScrollArea`,
-`IssueFilterMenu`, `DisplayOptionsMenu`, `IssueList`, `IssueBoard`,
+`issues-01.tsx` composes the reusable `AppSidebar`, `SiteHeader`, `PageHeader`,
+`ScrollArea`, `IssueFilterMenu`, `DisplayOptionsMenu`, `IssueList`, `IssueBoard`,
 `IssueDetail` and `CreateIssueDialog` components installed as registry
 dependencies through `WorkspaceLayout`. On tablet and desktop, the sidebar inset
-fills the viewport with a fixed site header and a vertically scrolling content
-area, while boards keep their own horizontal scrolling; on mobile the page
-scrolls normally. Its sidebar shares the workspace navigation of Dashboard 01
-and Project 01 with Issues active. The block has two pages: `Issue List` and
-`Issue Detail`. On desktop, clicking the rail along the sidebar's right edge
-toggles it open or collapsed. The `New issue` action in the header opens the
-create issue dialog with the default status. Clicking an issue title opens the
-detail page; the `Issues` breadcrumb returns to the list.
+fills the viewport with the site header above the bordered content frame and a
+vertically scrolling content area, while boards keep their own horizontal
+scrolling; on mobile the page scrolls normally. The site header holds the
+breadcrumb and account menu; the page header inside the frame keeps the page
+title and `New issue` action. Its sidebar shares the workspace navigation of
+Dashboard 01 and Project 01 with Issues active. The block has two pages:
+`Issue List` and `Issue Detail`. On desktop, clicking the rail along the
+sidebar's right edge toggles it open or collapsed. The `New issue` action opens
+the create issue dialog with the default status. Clicking an issue title opens
+the detail page; the `Issues` breadcrumb returns to the list.
 
 On the list page, each status group's add button opens the dialog with that
 status preselected, submitted issues are appended to the list, status groups

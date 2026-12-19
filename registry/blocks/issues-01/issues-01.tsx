@@ -15,6 +15,7 @@ import { CreateIssueDialog } from "@/registry/blocks/create-issue-dialog/create-
 import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
 import type { IssueListItem } from "@/registry/components/issue-list/issue-list"
 import type { IssueLabelCreator } from "@/registry/components/issue-metadata/types"
+import { PageHeader } from "@/registry/components/page-header/page-header"
 import { SiteHeader } from "@/registry/components/site-header/site-header"
 import { WorkspaceLayout } from "@/registry/components/workspace-layout/workspace-layout"
 import rawData from "./data.json"
@@ -139,28 +140,21 @@ export function Issues01({
             navMain={navMain}
             navWork={navWork}
             navSecondary={navSecondary}
-            user={data.user}
-            userMenu={userMenu}
             rail
           />
         )
       }
-      header={
+      siteHeader={
         <SiteHeader
-          title={showingDetail ? undefined : data.header.title}
-          actions={
-            headerActions || headerActionButton ? (
-              <>
-                {headerActions}
-                {headerActionButton}
-              </>
-            ) : undefined
-          }
           breadcrumb={
-            showingDetail && selectedIssue ? (
-              <Breadcrumb>
-                <BreadcrumbList>
-                  <BreadcrumbItem>
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  {showingDetail && selectedIssue ? (
                     <BreadcrumbLink
                       href="#issues"
                       onClick={(event) => {
@@ -168,15 +162,36 @@ export function Issues01({
                         setView("list")
                       }}
                     >
-                      Issues
+                      {data.header.title}
                     </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>{selectedIssue.key}</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
+                  ) : (
+                    <BreadcrumbPage>{data.header.title}</BreadcrumbPage>
+                  )}
+                </BreadcrumbItem>
+                {showingDetail && selectedIssue ? (
+                  <>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      <BreadcrumbPage>{selectedIssue.key}</BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </>
+                ) : null}
+              </BreadcrumbList>
+            </Breadcrumb>
+          }
+          user={data.user}
+          userMenu={userMenu}
+        />
+      }
+      header={
+        <PageHeader
+          title={data.header.title}
+          actions={
+            headerActions || headerActionButton ? (
+              <>
+                {headerActions}
+                {headerActionButton}
+              </>
             ) : undefined
           }
         />
