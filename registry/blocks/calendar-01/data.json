@@ -1,0 +1,516 @@
+{
+  "brand": {
+    "name": "Acme Inc.",
+    "url": "#",
+    "icon": "command"
+  },
+  "user": {
+    "name": "Luyen Bui",
+    "email": "luyen@example.com",
+    "avatar": "/avatars/person-1.webp"
+  },
+  "userMenu": {
+    "items": [
+      {
+        "label": "Account",
+        "icon": "circle-user-round"
+      },
+      {
+        "label": "Billing",
+        "icon": "credit-card"
+      },
+      {
+        "label": "Notifications",
+        "icon": "bell"
+      },
+      {
+        "label": "Log out",
+        "icon": "log-out",
+        "separatorBefore": true
+      }
+    ]
+  },
+  "navMain": {
+    "items": [
+      {
+        "title": "Dashboard",
+        "url": "#dashboard",
+        "icon": "layout-dashboard"
+      },
+      {
+        "title": "Notification",
+        "url": "#notification",
+        "icon": "bell"
+      },
+      {
+        "title": "My Issues",
+        "url": "#my-issues",
+        "icon": "circle-user-round"
+      },
+      {
+        "title": "Views",
+        "url": "#views",
+        "icon": "list"
+      }
+    ]
+  },
+  "navWork": {
+    "label": "Work",
+    "items": [
+      {
+        "title": "Issues",
+        "url": "#issues",
+        "icon": "circle-dot"
+      },
+      {
+        "title": "Projects",
+        "url": "#projects",
+        "icon": "folder"
+      },
+      {
+        "title": "Calendar",
+        "url": "#calendar",
+        "icon": "calendar-days",
+        "isActive": true
+      }
+    ]
+  },
+  "navSecondary": {
+    "items": [
+      {
+        "title": "Settings",
+        "url": "#settings",
+        "icon": "settings-2"
+      },
+      {
+        "title": "Get Help",
+        "url": "#help",
+        "icon": "circle-help"
+      },
+      {
+        "title": "Search",
+        "url": "#search",
+        "icon": "search"
+      }
+    ]
+  },
+  "header": {
+    "title": "Calendar",
+    "action": {
+      "label": "Add calendar entry",
+      "icon": "circle-plus"
+    }
+  },
+  "calendar": {
+    "labels": {
+      "add": "Add calendar entry",
+      "addDescription": "A meeting can book a room, a visit records the guest, and an event can link to a project.",
+      "edit": "Edit calendar entry",
+      "editDescription": "Changes apply to this entry and notify the people still attending.",
+      "delete": "Delete calendar entry",
+      "deleteIntro": "The calendar entry",
+      "deleteOutro": "will be deleted and its attendees notified.",
+      "previous": "Previous period",
+      "next": "Next period",
+      "today": "Today",
+      "week": "Week",
+      "month": "Month",
+      "rooms": "Rooms",
+      "viewMode": "View",
+      "weekView": "Week calendar",
+      "monthView": "Month calendar",
+      "roomView": "Room board",
+      "allDay": "All day",
+      "more": "+{{count}} more",
+      "onDay": "Entries on {{date}}",
+      "weekdays": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun"
+      },
+      "kind": {
+        "meeting": "Meeting",
+        "visit": "Guest visit",
+        "event": "Event"
+      },
+      "filters": {
+        "filter": "Filter",
+        "clearFilters": "Clear filters",
+        "back": "Back",
+        "kind": "Filter by type",
+        "allKinds": "All types",
+        "branch": "Filter by branch",
+        "allBranches": "All branches",
+        "room": "Filter by room",
+        "allRooms": "All rooms"
+      },
+      "detail": {
+        "time": "Time",
+        "duration": "Duration",
+        "minutes": "{{count}} minutes",
+        "place": "Place",
+        "guest": "Guest",
+        "attendees": "Attendees",
+        "createdBy": "Created by",
+        "project": "Project",
+        "department": "Department",
+        "note": "Note"
+      },
+      "common": {
+        "cancel": "Cancel",
+        "save": "Save",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "form": {
+        "kind": "Type",
+        "title": "Title",
+        "titleRequired": "A title is required",
+        "allDay": "All day",
+        "start": "Start date",
+        "end": "End date",
+        "startTime": "Start time",
+        "endTime": "End time",
+        "room": "Room",
+        "noRoom": "No room",
+        "location": "Location",
+        "locationPlaceholder": "e.g. lobby or an outside address",
+        "department": "Department",
+        "noDepartment": "No department",
+        "guestName": "Guest name",
+        "guestOrg": "Guest organisation",
+        "guestRequired": "A guest visit needs the guest's name",
+        "project": "Project",
+        "noProject": "No project",
+        "attendees": "Attendees",
+        "addAttendee": "Add an attendee",
+        "removeAttendee": "Remove {{name}}",
+        "searchPeople": "Search people",
+        "noPeople": "No people found",
+        "note": "Note",
+        "startDateRequired": "Pick a start date",
+        "endDateRequired": "Pick an end date",
+        "dateOrder": "The end date cannot be before the start date",
+        "startRequired": "Pick a start date and time",
+        "endRequired": "Pick an end date and time",
+        "timeOrder": "The end must be after the start",
+        "conflictTitle": "The room is already booked",
+        "conflictBody": "\"{{title}}\" holds this room from {{time}}. Pick another room or time."
+      },
+      "sidebar": {
+        "title": "Next 3 days",
+        "titles": {
+          "today": "Today's calendar",
+          "tomorrow": "Tomorrow's calendar",
+          "dayAfter": "Calendar in two days"
+        }
+      },
+      "roomBoard": {
+        "room": "Room",
+        "book": "Book {{room}} at {{hour}}",
+        "noRoomsTitle": "No meeting rooms",
+        "noRoomsDescription": "This branch has no active meeting rooms. Add one under Meeting rooms."
+      }
+    },
+    "branches": [
+      {
+        "id": "hanoi",
+        "name": "Hanoi"
+      },
+      {
+        "id": "da-nang",
+        "name": "Da Nang"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "phoenix",
+        "name": "Phoenix",
+        "branchId": "hanoi",
+        "branchName": "Hanoi"
+      },
+      {
+        "id": "orchid",
+        "name": "Orchid",
+        "branchId": "hanoi",
+        "branchName": "Hanoi"
+      },
+      {
+        "id": "sunrise",
+        "name": "Sunrise",
+        "branchId": "da-nang",
+        "branchName": "Da Nang"
+      }
+    ],
+    "departments": [
+      {
+        "id": "product",
+        "name": "Product"
+      },
+      {
+        "id": "design",
+        "name": "Design"
+      }
+    ],
+    "projects": [
+      {
+        "id": "orbit-analytics",
+        "name": "Orbit analytics redesign",
+        "key": "ORBIT"
+      }
+    ],
+    "people": [
+      {
+        "id": "luyen-bui",
+        "name": "Luyen Bui",
+        "avatarUrl": "/avatars/person-1.webp"
+      },
+      {
+        "id": "maya-johnson",
+        "name": "Maya Johnson",
+        "avatarUrl": "/avatars/person-5.webp"
+      },
+      {
+        "id": "eddie-lake",
+        "name": "Eddie Lake",
+        "avatarUrl": "/avatars/person-2.webp"
+      },
+      {
+        "id": "emily-whalen",
+        "name": "Emily Whalen",
+        "avatarUrl": "/avatars/person-4.webp"
+      },
+      {
+        "id": "sarah-chen",
+        "name": "Sarah Chen",
+        "avatarUrl": "/avatars/person-7.webp"
+      },
+      {
+        "id": "carlos-rodriguez",
+        "name": "Carlos Rodriguez",
+        "avatarUrl": "/avatars/person-6.webp"
+      }
+    ],
+    "entries": [
+      {
+        "id": "entry-design-sync",
+        "kind": "meeting",
+        "title": "Design sync",
+        "allDay": false,
+        "startsAt": "2026-12-17T09:00:00",
+        "endsAt": "2026-12-17T10:00:00",
+        "roomId": "phoenix",
+        "roomName": "Phoenix",
+        "branchId": "hanoi",
+        "branchName": "Hanoi",
+        "location": "Room 3",
+        "departmentId": "design",
+        "departmentName": "Design",
+        "note": "Review dashboard copy before the client call.",
+        "createdByName": "Maya Johnson",
+        "attendees": [
+          {
+            "id": "luyen-bui",
+            "name": "Luyen Bui",
+            "avatarUrl": "/avatars/person-1.webp"
+          },
+          {
+            "id": "maya-johnson",
+            "name": "Maya Johnson",
+            "avatarUrl": "/avatars/person-5.webp"
+          }
+        ]
+      },
+      {
+        "id": "entry-company-offsite",
+        "kind": "event",
+        "title": "Company offsite",
+        "allDay": true,
+        "startsAt": "2026-12-17T00:00:00",
+        "endsAt": "2026-12-18T00:00:00",
+        "location": "Da Nang office",
+        "note": "Full day planning session for the whole company.",
+        "createdByName": "Luyen Bui"
+      },
+      {
+        "id": "entry-client-visit",
+        "kind": "visit",
+        "title": "Client visit: Acme",
+        "allDay": false,
+        "startsAt": "2026-12-15T10:30:00",
+        "endsAt": "2026-12-15T11:30:00",
+        "roomId": "orchid",
+        "roomName": "Orchid",
+        "branchId": "hanoi",
+        "branchName": "Hanoi",
+        "location": "Lobby",
+        "departmentId": "product",
+        "departmentName": "Product",
+        "guestName": "Elena Park",
+        "guestOrg": "Acme Corp",
+        "note": "Bring the printed roadmap.",
+        "createdByName": "Eddie Lake",
+        "attendees": [
+          {
+            "id": "eddie-lake",
+            "name": "Eddie Lake",
+            "avatarUrl": "/avatars/person-2.webp"
+          }
+        ]
+      },
+      {
+        "id": "entry-roadmap-review",
+        "kind": "meeting",
+        "title": "Roadmap review",
+        "allDay": false,
+        "startsAt": "2026-12-17T14:00:00",
+        "endsAt": "2026-12-17T15:00:00",
+        "roomId": "phoenix",
+        "roomName": "Phoenix",
+        "branchId": "hanoi",
+        "branchName": "Hanoi",
+        "departmentId": "product",
+        "departmentName": "Product",
+        "createdByName": "Maya Johnson",
+        "attendees": [
+          {
+            "id": "maya-johnson",
+            "name": "Maya Johnson",
+            "avatarUrl": "/avatars/person-5.webp"
+          },
+          {
+            "id": "sarah-chen",
+            "name": "Sarah Chen",
+            "avatarUrl": "/avatars/person-7.webp"
+          }
+        ]
+      },
+      {
+        "id": "entry-weekly-planning",
+        "kind": "meeting",
+        "title": "Weekly planning",
+        "allDay": false,
+        "startsAt": "2026-12-18T09:00:00",
+        "endsAt": "2026-12-18T10:00:00",
+        "roomId": "orchid",
+        "roomName": "Orchid",
+        "branchId": "hanoi",
+        "branchName": "Hanoi",
+        "departmentId": "product",
+        "departmentName": "Product",
+        "createdByName": "Luyen Bui"
+      },
+      {
+        "id": "entry-product-showcase",
+        "kind": "event",
+        "title": "Product showcase",
+        "allDay": false,
+        "startsAt": "2026-12-19T15:00:00",
+        "endsAt": "2026-12-19T16:30:00",
+        "roomId": "orchid",
+        "roomName": "Orchid",
+        "branchId": "hanoi",
+        "branchName": "Hanoi",
+        "location": "Hanoi office",
+        "projectId": "orbit-analytics",
+        "projectKey": "ORBIT",
+        "projectName": "Orbit analytics redesign",
+        "note": "Demo the saved views to stakeholders.",
+        "createdByName": "Sarah Chen"
+      },
+      {
+        "id": "entry-backlog-triage",
+        "kind": "meeting",
+        "title": "Backlog triage",
+        "allDay": false,
+        "startsAt": "2026-12-16T11:00:00",
+        "endsAt": "2026-12-16T12:00:00",
+        "roomId": "phoenix",
+        "roomName": "Phoenix",
+        "branchId": "hanoi",
+        "branchName": "Hanoi",
+        "departmentId": "product",
+        "departmentName": "Product",
+        "createdByName": "Maya Johnson"
+      },
+      {
+        "id": "entry-overnight-release",
+        "kind": "meeting",
+        "title": "Overnight release",
+        "allDay": false,
+        "startsAt": "2026-12-16T23:00:00",
+        "endsAt": "2026-12-17T10:00:00",
+        "roomId": "orchid",
+        "roomName": "Orchid",
+        "branchId": "hanoi",
+        "branchName": "Hanoi",
+        "createdByName": "Carlos Rodriguez"
+      },
+      {
+        "id": "entry-client-follow-up",
+        "kind": "meeting",
+        "title": "Client follow-up",
+        "allDay": false,
+        "startsAt": "2026-12-17T16:00:00",
+        "endsAt": "2026-12-17T17:00:00",
+        "roomId": "orchid",
+        "roomName": "Orchid",
+        "branchId": "hanoi",
+        "branchName": "Hanoi",
+        "createdByName": "Eddie Lake"
+      },
+      {
+        "id": "entry-monday-kickoff",
+        "kind": "meeting",
+        "title": "Monday kickoff",
+        "allDay": false,
+        "startsAt": "2026-12-14T08:30:00",
+        "endsAt": "2026-12-14T09:30:00",
+        "roomId": "phoenix",
+        "roomName": "Phoenix",
+        "branchId": "hanoi",
+        "branchName": "Hanoi",
+        "createdByName": "Luyen Bui"
+      },
+      {
+        "id": "entry-launch-day",
+        "kind": "event",
+        "title": "Launch day",
+        "allDay": true,
+        "startsAt": "2026-12-18T00:00:00",
+        "endsAt": "2026-12-19T00:00:00",
+        "projectId": "orbit-analytics",
+        "projectKey": "ORBIT",
+        "projectName": "Orbit analytics redesign",
+        "createdByName": "Maya Johnson"
+      },
+      {
+        "id": "entry-year-end-lunch",
+        "kind": "event",
+        "title": "Year-end lunch",
+        "allDay": false,
+        "startsAt": "2026-12-20T10:00:00",
+        "endsAt": "2026-12-20T11:00:00",
+        "location": "Rooftop garden",
+        "createdByName": "Emily Whalen"
+      },
+      {
+        "id": "entry-summit-day",
+        "kind": "event",
+        "title": "Summit day",
+        "allDay": true,
+        "startsAt": "2026-12-17T00:00:00",
+        "endsAt": "2026-12-18T00:00:00",
+        "roomId": "sunrise",
+        "roomName": "Sunrise",
+        "branchId": "da-nang",
+        "branchName": "Da Nang",
+        "createdByName": "Carlos Rodriguez"
+      }
+    ]
+  }
+}

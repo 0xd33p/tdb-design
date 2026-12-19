@@ -68,6 +68,11 @@
         "url": "#projects",
         "icon": "folder",
         "isActive": true
+      },
+      {
+        "title": "Calendar",
+        "url": "#calendar",
+        "icon": "calendar-days"
       }
     ]
   },

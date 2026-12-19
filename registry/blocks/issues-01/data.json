@@ -68,6 +68,11 @@
         "title": "Projects",
         "url": "#projects",
         "icon": "folder"
+      },
+      {
+        "title": "Calendar",
+        "url": "#calendar",
+        "icon": "calendar-days"
       }
     ]
   },

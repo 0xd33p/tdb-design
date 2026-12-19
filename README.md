@@ -42,6 +42,21 @@ registry/
       types.ts
       defaults.ts
       use-sub-issues.ts
+    calendar-01/                   # company calendar with week, month, room board and entry dialogs
+      calendar-01.tsx
+      calendar-page.tsx
+      calendar-toolbar.tsx
+      calendar-filters.tsx
+      calendar-filter-menu.tsx
+      calendar-sidebar-card.tsx
+      entry-form.tsx
+      entry-dialog.tsx
+      entry-detail-dialog.tsx
+      views/
+      data.json
+      schema.ts
+      icons.tsx
+      README.md
     dashboard-01/                  # page assembled from components
       dashboard-01.tsx
       data.json

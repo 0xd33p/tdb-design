@@ -1,0 +1,197 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "calendar-01",
+      "type": "registry:block",
+      "title": "Calendar 01",
+      "description": "Application company calendar block with week, month and room board views, filters, period navigation, entry detail with edit and delete, create entry dialog with conflict check and an upcoming entries sidebar card.",
+      "categories": [
+        "application",
+        "calendar"
+      ],
+      "dependencies": [
+        "date-fns",
+        "lucide-react",
+        "zod"
+      ],
+      "registryDependencies": [
+        "alert",
+        "alert-dialog",
+        "badge",
+        "button",
+        "card",
+        "carousel",
+        "checkbox",
+        "dialog",
+        "dropdown-menu",
+        "empty",
+        "field",
+        "input",
+        "popover",
+        "scroll-area",
+        "select",
+        "sidebar",
+        "textarea",
+        "0xd33p/tdb-design/app-sidebar",
+        "0xd33p/tdb-design/nav-user",
+        "0xd33p/tdb-design/person-avatar",
+        "0xd33p/tdb-design/site-header",
+        "0xd33p/tdb-design/workspace-layout"
+      ],
+      "files": [
+        {
+          "path": "calendar-01.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/calendar-01.tsx"
+        },
+        {
+          "path": "calendar-page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/calendar-page.tsx"
+        },
+        {
+          "path": "calendar-toolbar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/calendar-toolbar.tsx"
+        },
+        {
+          "path": "scroll-toolbar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/scroll-toolbar.tsx"
+        },
+        {
+          "path": "calendar-filters.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/calendar-filters.tsx"
+        },
+        {
+          "path": "calendar-filter-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/calendar-filter-menu.tsx"
+        },
+        {
+          "path": "calendar-sidebar-card.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/calendar-sidebar-card.tsx"
+        },
+        {
+          "path": "calendar-grid.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/calendar-grid.ts"
+        },
+        {
+          "path": "calendar-kind.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/calendar-kind.ts"
+        },
+        {
+          "path": "calendar-layout.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/calendar-layout.ts"
+        },
+        {
+          "path": "calendar-week-layout.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/calendar-week-layout.ts"
+        },
+        {
+          "path": "room-board-utils.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/room-board-utils.ts"
+        },
+        {
+          "path": "upcoming.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/upcoming.ts"
+        },
+        {
+          "path": "format-label.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/format-label.ts"
+        },
+        {
+          "path": "entry-draft.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/entry-draft.ts"
+        },
+        {
+          "path": "entry-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/entry-form.tsx"
+        },
+        {
+          "path": "entry-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/entry-dialog.tsx"
+        },
+        {
+          "path": "entry-detail-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/entry-detail-dialog.tsx"
+        },
+        {
+          "path": "scroll-dialog-content.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/scroll-dialog-content.tsx"
+        },
+        {
+          "path": "views/week-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/views/week-grid.tsx"
+        },
+        {
+          "path": "views/week-view.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/views/week-view.tsx"
+        },
+        {
+          "path": "views/month-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/views/month-grid.tsx"
+        },
+        {
+          "path": "views/month-view.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/views/month-view.tsx"
+        },
+        {
+          "path": "views/room-board.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/views/room-board.tsx"
+        },
+        {
+          "path": "views/entry-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/views/entry-bar.tsx"
+        },
+        {
+          "path": "views/entry-stripe.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/views/entry-stripe.tsx"
+        },
+        {
+          "path": "schema.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/schema.ts"
+        },
+        {
+          "path": "icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/icons.tsx"
+        },
+        {
+          "path": "data.json",
+          "type": "registry:file",
+          "target": "@components/blocks/calendar-01/data.json"
+        },
+        {
+          "path": "README.md",
+          "type": "registry:file",
+          "target": "@components/blocks/calendar-01/README.md"
+        }
+      ],
+      "docs": "Edit only data.json to change the calendar page content. Keep components, schema and icons unchanged."
+    }
+  ]
+}
