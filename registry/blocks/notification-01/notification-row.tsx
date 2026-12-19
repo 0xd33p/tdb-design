@@ -1,6 +1,7 @@
 import {
   ArrowRightIcon,
   AtSignIcon,
+  BellIcon,
   CircleCheckIcon,
   CircleDotIcon,
   CircleIcon,
@@ -11,20 +12,18 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
-import type { NotificationItem, NotificationPerson } from "./schema"
-
-const actionLabels: Record<NotificationItem["type"], string> = {
-  mention: "mentioned you in",
-  comment: "commented on",
-  assigned: "assigned you to",
-  status: "moved",
-}
+import type {
+  Notification01Data,
+  NotificationItem,
+  NotificationPerson,
+} from "./schema"
 
 const typeIcons = {
   mention: AtSignIcon,
   comment: MessageSquareIcon,
   assigned: UserPlusIcon,
   status: CircleDotIcon,
+  notice: BellIcon,
 } as const
 
 const typeIconClassNames: Record<NotificationItem["type"], string> = {
@@ -32,6 +31,7 @@ const typeIconClassNames: Record<NotificationItem["type"], string> = {
   comment: "text-muted-foreground",
   assigned: "text-warning",
   status: "text-success",
+  notice: "text-muted-foreground",
 }
 
 function escapeRegExp(value: string) {
@@ -70,6 +70,7 @@ export type NotificationRowProps = {
   notification: NotificationItem
   actor?: NotificationPerson
   currentUserName: string
+  labels: Notification01Data["notifications"]["labels"]
   onToggleRead: (notificationId: string) => void
   onOpen: (notification: NotificationItem) => void
 }
@@ -78,15 +79,24 @@ export function NotificationRow({
   notification,
   actor,
   currentUserName,
+  labels,
   onToggleRead,
   onOpen,
 }: NotificationRowProps) {
   const unread = notification.unread === true
   const TypeIcon = typeIcons[notification.type]
+  const isNotice = notification.type === "notice"
+  const reference = isNotice
+    ? notification.title
+    : notification.issue.key || notification.issue.title
+  const toggleLabel = (
+    unread ? labels.markRead : labels.markUnread
+  ).replace("{{name}}", reference)
   const comment =
     notification.type === "mention" || notification.type === "comment"
       ? notification.comment
       : null
+  const body = isNotice ? notification.body : comment
   const transition =
     notification.type === "status"
       ? { from: notification.from, to: notification.to }
@@ -125,36 +135,61 @@ export function NotificationRow({
         <div className="min-w-0 flex-1">
           <div className="flex items-start gap-2">
             <p className="min-w-0 flex-1 text-[13px] leading-5 text-muted-foreground">
-              <span className="font-medium text-foreground">
-                {actor?.name ?? "Someone"}
-              </span>{" "}
-              {actionLabels[notification.type]}{" "}
-              <button
-                type="button"
-                className="rounded-sm text-left font-medium text-foreground underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/30"
-                onClick={() => onOpen(notification)}
-              >
-                {notification.issue.key}
-                <span className="font-normal text-muted-foreground">
-                  {" "}
-                  · {notification.issue.title}
-                </span>
-              </button>
-              {transition ? (
+              {notification.type === "notice" ? (
+                <button
+                  type="button"
+                  className="rounded-sm text-left font-medium text-foreground underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/30"
+                  onClick={() => onOpen(notification)}
+                >
+                  {notification.title}
+                </button>
+              ) : (
                 <>
-                  {" from "}
                   <span className="font-medium text-foreground">
-                    {transition.from}
+                    {actor?.name ?? labels.someone}
                   </span>{" "}
-                  <ArrowRightIcon
-                    aria-hidden="true"
-                    className="inline size-3 align-[-1.5px]"
-                  />{" "}
-                  <span className="font-medium text-foreground">
-                    {transition.to}
-                  </span>
+                  {labels.actions[notification.type]}{" "}
+                  <button
+                    type="button"
+                    className="rounded-sm text-left font-medium text-foreground underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/30"
+                    onClick={() => onOpen(notification)}
+                  >
+                    {notification.issue.key ? (
+                      <>
+                        {notification.issue.key}
+                        <span className="font-normal text-muted-foreground">
+                          {" "}
+                          ·{" "}
+                        </span>
+                      </>
+                    ) : null}
+                    <span
+                      className={
+                        notification.issue.key
+                          ? "font-normal text-muted-foreground"
+                          : undefined
+                      }
+                    >
+                      {notification.issue.title}
+                    </span>
+                  </button>
+                  {transition ? (
+                    <>
+                      {" from "}
+                      <span className="font-medium text-foreground">
+                        {transition.from}
+                      </span>{" "}
+                      <ArrowRightIcon
+                        aria-hidden="true"
+                        className="inline size-3 align-[-1.5px]"
+                      />{" "}
+                      <span className="font-medium text-foreground">
+                        {transition.to}
+                      </span>
+                    </>
+                  ) : null}
                 </>
-              ) : null}
+              )}
             </p>
             <div className="flex shrink-0 items-center gap-0.5">
               <span className="hidden pt-0.5 text-xs text-muted-foreground tabular-nums md:block">
@@ -164,7 +199,7 @@ export function NotificationRow({
                 type="button"
                 variant="ghost"
                 size="icon-sm"
-                aria-label={`Mark ${notification.issue.key} as ${unread ? "read" : "unread"}`}
+                aria-label={toggleLabel}
                 className="size-6 text-muted-foreground [&_svg]:size-3.5"
                 onClick={() => onToggleRead(notification.id)}
               >
@@ -175,12 +210,13 @@ export function NotificationRow({
           <span className="mt-0.5 block text-xs text-muted-foreground tabular-nums md:hidden">
             {notification.createdAt}
           </span>
-          {comment ? (
+          {body ? (
             <p className="mt-1.5 rounded-lg bg-muted/40 px-2.5 py-2 text-[13px] leading-5 text-muted-foreground">
-              <MentionText
-                text={comment}
-                currentUserName={currentUserName}
-              />
+              {comment ? (
+                <MentionText text={comment} currentUserName={currentUserName} />
+              ) : (
+                body
+              )}
             </p>
           ) : null}
         </div>

@@ -312,7 +312,22 @@
       "emptyDescription": "New mentions, comments and assignment updates will show up here.",
       "emptyFilterTitle": "No notifications match your filters",
       "emptyFilterDescription": "Try a different filter or clear your search to see everything.",
-      "clearFilters": "Clear filters"
+      "clearFilters": "Clear filters",
+      "someone": "Someone",
+      "markRead": "Mark {{name}} as read",
+      "markUnread": "Mark {{name}} as unread",
+      "expand": "Expand {{label}}",
+      "collapse": "Collapse {{label}}",
+      "searchPlaceholder": "Search notifications...",
+      "searchLabel": "Search notifications",
+      "filterLabel": "Filter notifications",
+      "allNotifications": "All notifications",
+      "actions": {
+        "mention": "mentioned you in",
+        "comment": "commented on",
+        "assigned": "assigned you to",
+        "status": "moved"
+      }
     }
   }
 }

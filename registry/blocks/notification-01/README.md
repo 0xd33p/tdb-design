@@ -12,11 +12,14 @@ host project.
 - `header`: page header title and the right-side `Mark all read` action
 - `notifications.people`: people shown as notification actors
 - `notifications.filters`: filter select options for all notifications,
-  mentions, comments, assignments and status changes
+  mentions, comments, assignments, status changes and general notices
 - `notifications.groups`: date groups with labels and icons
 - `notifications.items`: notifications with a type, actor, date group, unread
-  state, issue reference and optional comment or status transition
-- `notifications.labels`: unread filter, empty inbox and empty filter copy
+  state, optional issue reference (`key` may be omitted) and either a comment,
+  a status transition or, for `notice` items, a `title` and optional `body`
+- `notifications.labels`: unread filter, empty inbox and empty filter copy,
+  row action labels, someone label, read/unread and expand/collapse templates
+  using `{{name}}` or `{{label}}`, and search/filter labels and placeholders
 
 `icons.tsx` maps the icon names in `data.json` to fixed lucide icons. The block
 uses semantic theme tokens only, so changing the host project's preset updates

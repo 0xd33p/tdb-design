@@ -90,11 +90,8 @@ export function NotificationListPage({
             }}
             items={filters}
           >
-            <SelectTrigger
-              aria-label="Filter notifications"
-              className="min-w-36"
-            >
-              <SelectValue placeholder="All notifications" />
+            <SelectTrigger aria-label={labels.filterLabel} className="min-w-36">
+              <SelectValue placeholder={labels.allNotifications} />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -108,8 +105,8 @@ export function NotificationListPage({
           </Select>
           <SearchInput
             key={searchKey}
-            aria-label="Search notifications"
-            placeholder="Search notifications..."
+            aria-label={labels.searchLabel}
+            placeholder={labels.searchPlaceholder}
             variant="inline"
             className="h-7 w-40 sm:w-56"
             onValueChange={onQueryChange}
@@ -170,6 +167,7 @@ export function NotificationListPage({
               notifications={group.notifications}
               people={people}
               currentUserName={currentUserName}
+              labels={labels}
               onToggleRead={onToggleRead}
               onOpen={onOpen}
             />

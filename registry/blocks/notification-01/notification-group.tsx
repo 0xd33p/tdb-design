@@ -5,7 +5,11 @@ import { ChevronRightIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { NotificationRow } from "./notification-row"
-import type { NotificationItem, NotificationPerson } from "./schema"
+import type {
+  Notification01Data,
+  NotificationItem,
+  NotificationPerson,
+} from "./schema"
 
 export type NotificationGroupProps = {
   label: string
@@ -13,6 +17,7 @@ export type NotificationGroupProps = {
   notifications: NotificationItem[]
   people: NotificationPerson[]
   currentUserName: string
+  labels: Notification01Data["notifications"]["labels"]
   onToggleRead: (notificationId: string) => void
   onOpen: (notification: NotificationItem) => void
 }
@@ -23,12 +28,17 @@ export function NotificationGroup({
   notifications,
   people,
   currentUserName,
+  labels,
   onToggleRead,
   onOpen,
 }: NotificationGroupProps) {
   const headingId = useId()
   const listId = useId()
   const [collapsed, setCollapsed] = useState(false)
+  const toggleLabel = (collapsed ? labels.expand : labels.collapse).replace(
+    "{{label}}",
+    label,
+  )
 
   return (
     <section
@@ -43,7 +53,7 @@ export function NotificationGroup({
           size="icon-sm"
           aria-expanded={!collapsed}
           aria-controls={listId}
-          aria-label={`${collapsed ? "Expand" : "Collapse"} ${label}`}
+          aria-label={toggleLabel}
           className="size-5 shrink-0 text-muted-foreground"
           onClick={() => setCollapsed((current) => !current)}
         >
@@ -77,6 +87,7 @@ export function NotificationGroup({
                 (person) => person.id === notification.actor,
               )}
               currentUserName={currentUserName}
+              labels={labels}
               onToggleRead={onToggleRead}
               onOpen={onOpen}
             />

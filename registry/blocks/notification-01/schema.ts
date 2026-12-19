@@ -36,16 +36,22 @@ const notificationPersonSchema = z.object({
   kind: z.enum(["person", "bot"]).optional(),
 })
 
-const notificationBaseSchema = z.object({
+const notificationBaseFields = {
   id: z.string(),
   actor: z.string(),
   createdAt: z.string(),
   group: z.string(),
   unread: z.boolean().optional(),
-  issue: z.object({
-    key: z.string(),
-    title: z.string(),
-  }),
+}
+
+const notificationIssueSchema = z.object({
+  key: z.string().optional(),
+  title: z.string(),
+})
+
+const notificationBaseSchema = z.object({
+  ...notificationBaseFields,
+  issue: notificationIssueSchema,
 })
 
 const notificationItemSchema = z.discriminatedUnion("type", [
@@ -65,6 +71,12 @@ const notificationItemSchema = z.discriminatedUnion("type", [
     from: z.string(),
     to: z.string(),
   }),
+  z.object({
+    ...notificationBaseFields,
+    type: z.literal("notice"),
+    title: z.string(),
+    body: z.string().optional(),
+  }),
 ])
 
 const notificationFilterSchema = z.enum([
@@ -73,6 +85,7 @@ const notificationFilterSchema = z.enum([
   "comment",
   "assigned",
   "status",
+  "notice",
 ])
 
 export const notification01DataSchema = z.object({
@@ -134,6 +147,21 @@ export const notification01DataSchema = z.object({
       emptyFilterTitle: z.string(),
       emptyFilterDescription: z.string(),
       clearFilters: z.string(),
+      someone: z.string(),
+      markRead: z.string(),
+      markUnread: z.string(),
+      expand: z.string(),
+      collapse: z.string(),
+      searchPlaceholder: z.string(),
+      searchLabel: z.string(),
+      filterLabel: z.string(),
+      allNotifications: z.string(),
+      actions: z.object({
+        mention: z.string(),
+        comment: z.string(),
+        assigned: z.string(),
+        status: z.string(),
+      }),
     }),
   }),
 })
