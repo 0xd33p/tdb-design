@@ -35,9 +35,11 @@ const meta = preview.meta({
 
 export const FilterByStatus = meta.story({
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Filter issues" }),
-    )
+    const trigger = canvas.getByRole("button", { name: "Filter issues" })
+    expect(trigger).toHaveTextContent("Filter")
+    expect(trigger.getBoundingClientRect().width).toBeGreaterThan(40)
+    expect(trigger.className).toContain("border-border")
+    await userEvent.click(trigger)
     await waitFor(() =>
       expect(
         screen.getByRole("textbox", { name: "Add filter" }),
@@ -112,5 +114,20 @@ export const ClearFilters = meta.story({
     await waitFor(() =>
       expect(screen.queryByRole("button", { name: "Clear filters" })).toBeNull(),
     )
+  },
+})
+
+export const MobileIconOnly = meta.story({
+  name: "Mobile icon only",
+  globals: {
+    viewport: { value: "mobile" },
+  },
+  play: async ({ canvas }) => {
+    const trigger = canvas.getByRole("button", { name: "Filter issues" })
+    expect(trigger).toHaveTextContent("Filter")
+    expect(getComputedStyle(canvas.getByText("Filter")).position).toBe(
+      "absolute",
+    )
+    expect(trigger.getBoundingClientRect().width).toBeLessThanOrEqual(40)
   },
 })

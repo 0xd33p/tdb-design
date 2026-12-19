@@ -124,14 +124,15 @@ export function IssueFilterMenu({
         render={
           <Button
             type="button"
-            variant="ghost"
+            variant="outline"
             aria-label="Filter issues"
             data-active={hasActiveFilters}
-            className="text-muted-foreground data-[active=true]:bg-muted data-[active=true]:text-foreground"
+            className="max-md:size-9 max-md:px-0 data-[active=true]:bg-muted data-[active=true]:text-foreground"
           />
         }
       >
         <ListFilterIcon />
+        <span className="max-md:sr-only">Filter</span>
       </PopoverTrigger>
       <PopoverContent
         align="end"

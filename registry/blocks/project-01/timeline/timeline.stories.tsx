@@ -138,9 +138,23 @@ export const TimelineMobile = meta.story({
   },
   render: () => <Project01 />,
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Display options" }),
+    const filterProjects = canvas.getByRole("button", {
+      name: "Filter projects",
+    })
+    const displayOptions = canvas.getByRole("button", {
+      name: "Display options",
+    })
+    expect(displayOptions).toHaveTextContent("List")
+    expect(getComputedStyle(canvas.getByText("List")).position).toBe(
+      "absolute",
     )
+    expect(displayOptions.getBoundingClientRect().width).toBeLessThanOrEqual(40)
+    expect(filterProjects).toHaveTextContent("Filter")
+    expect(getComputedStyle(canvas.getByText("Filter")).position).toBe(
+      "absolute",
+    )
+    expect(filterProjects.getBoundingClientRect().width).toBeLessThanOrEqual(40)
+    await userEvent.click(displayOptions)
     await userEvent.click(
       await screen.findByRole("menuitemradio", { name: "Timeline" }),
     )

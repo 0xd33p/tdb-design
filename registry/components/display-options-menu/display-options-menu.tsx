@@ -73,9 +73,9 @@ export function DisplayOptionsMenu<T extends string = ListDisplay>({
         render={
           <Button
             type="button"
-            variant="ghost"
+            variant="outline"
             aria-label={triggerLabel}
-            className="text-muted-foreground max-md:size-9 max-md:px-0 data-[popup-open]:bg-muted data-[popup-open]:text-foreground"
+            className="max-md:size-9 max-md:px-0 data-[popup-open]:bg-muted data-[popup-open]:text-foreground"
           />
         }
       >

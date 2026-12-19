@@ -27,12 +27,24 @@ export const IssueList = meta.story({
     const searchControl = window.matchMedia("(max-width: 767px)").matches
       ? canvas.getByRole("button", { name: "Search issues" })
       : canvas.getByRole("textbox", { name: "Search issues" })
+    const filterIssues = canvas.getByRole("button", {
+      name: "Filter issues",
+    })
+    const displayOptions = canvas.getByRole("button", {
+      name: "Display options",
+    })
     expectToolbarControlHeights([
       canvas.getByRole("combobox", { name: "Filter issues by status" }),
       searchControl.closest('[data-slot="input-group"]'),
-      canvas.getByRole("button", { name: "Filter issues" }),
-      canvas.getByRole("button", { name: "Display options" }),
+      filterIssues,
+      displayOptions,
     ])
+    if (!window.matchMedia("(max-width: 767px)").matches) {
+      expect(filterIssues).toHaveTextContent("Filter")
+      expect(displayOptions).toHaveTextContent("List")
+      expect(filterIssues.getBoundingClientRect().width).toBeGreaterThan(40)
+      expect(displayOptions.getBoundingClientRect().width).toBeGreaterThan(40)
+    }
     const createIssue = canvas.getByRole("button", { name: "New issue" })
     expect(createIssue.closest("header")).not.toBeNull()
     expect(canvas.getAllByRole("button", { name: "New issue" })).toHaveLength(1)

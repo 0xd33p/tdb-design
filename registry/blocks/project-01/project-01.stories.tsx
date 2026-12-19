@@ -27,12 +27,24 @@ export const ProjectList = meta.story({
     const searchControl = window.matchMedia("(max-width: 767px)").matches
       ? canvas.getByRole("button", { name: "Search projects" })
       : canvas.getByRole("textbox", { name: "Search projects" })
+    const filterProjects = canvas.getByRole("button", {
+      name: "Filter projects",
+    })
+    const displayOptions = canvas.getByRole("button", {
+      name: "Display options",
+    })
     expectToolbarControlHeights([
       canvas.getByRole("combobox", { name: "Filter projects by status" }),
       searchControl.closest('[data-slot="input-group"]'),
-      canvas.getByRole("button", { name: "Filter projects" }),
-      canvas.getByRole("button", { name: "Display options" }),
+      filterProjects,
+      displayOptions,
     ])
+    if (!window.matchMedia("(max-width: 767px)").matches) {
+      expect(filterProjects).toHaveTextContent("Filter")
+      expect(displayOptions).toHaveTextContent("List")
+      expect(filterProjects.getBoundingClientRect().width).toBeGreaterThan(40)
+      expect(displayOptions.getBoundingClientRect().width).toBeGreaterThan(40)
+    }
     const createProject = canvas.getByRole("button", {
       name: "New project",
     })
