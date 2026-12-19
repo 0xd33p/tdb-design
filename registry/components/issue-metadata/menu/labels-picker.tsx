@@ -8,11 +8,12 @@ import {
   IssuePicker,
   PickerEmpty,
   PickerGroupLabel,
+  PickerItem,
   PickerList,
   PickerSearch,
 } from "./issue-menu"
 import { labelDotClassName } from "../label-colors"
-import type { IssueOption } from "../types"
+import type { IssueLabelCreator, IssueOption } from "../types"
 
 type LabelGroup = {
   name: string
@@ -23,19 +24,31 @@ export function LabelsPicker({
   labels,
   labelOptions,
   variant = "pill",
+  onCreateLabel,
   onChange,
 }: {
   labels: string[]
   labelOptions: IssueOption[]
   variant?: "pill" | "property"
+  onCreateLabel?: IssueLabelCreator
   onChange: (labels: string[]) => void
 }) {
   const [query, setQuery] = useState("")
+  const [createdOptions, setCreatedOptions] = useState<IssueOption[]>([])
+  const [creating, setCreating] = useState(false)
+  const options = [
+    ...labelOptions,
+    ...createdOptions.filter(
+      (created) =>
+        !labelOptions.some((option) => option.value === created.value),
+    ),
+  ]
   const selectedOptions = labels
-    .map((value) => labelOptions.find((option) => option.value === value))
+    .map((value) => options.find((option) => option.value === value))
     .filter((option): option is IssueOption => Boolean(option))
-  const normalized = query.trim().toLowerCase()
-  const filtered = labelOptions.filter((option) =>
+  const trimmed = query.trim()
+  const normalized = trimmed.toLowerCase()
+  const filtered = options.filter((option) =>
     option.label.toLowerCase().includes(normalized),
   )
   const groups = filtered.reduce<LabelGroup[]>((result, option) => {
@@ -55,6 +68,28 @@ export function LabelsPicker({
         ? [...labels, value]
         : labels.filter((label) => label !== value),
     )
+  }
+
+  async function createLabel() {
+    if (!trimmed || !onCreateLabel || creating) {
+      return
+    }
+    setCreating(true)
+    try {
+      const created = await onCreateLabel(trimmed)
+      if (!created) {
+        return
+      }
+      setCreatedOptions((current) =>
+        current.some((option) => option.value === created.value)
+          ? current
+          : [...current, created],
+      )
+      onChange(labels.includes(created.value) ? labels : [...labels, created.value])
+      setQuery("")
+    } finally {
+      setCreating(false)
+    }
   }
 
   return (
@@ -125,7 +160,17 @@ export function LabelsPicker({
             onChange={setQuery}
           />
           {groups.length === 0 ? (
-            <PickerEmpty>No labels found.</PickerEmpty>
+            trimmed.length > 0 && onCreateLabel ? (
+              <PickerList>
+                <PickerItem
+                  icon={<PlusIcon className="size-3.5" />}
+                  label={`Create "${trimmed}"`}
+                  onSelect={() => void createLabel()}
+                />
+              </PickerList>
+            ) : (
+              <PickerEmpty>No labels found.</PickerEmpty>
+            )
           ) : (
             <PickerList>
               {groups.map((group, index) => (

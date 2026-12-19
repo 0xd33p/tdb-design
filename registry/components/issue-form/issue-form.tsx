@@ -4,6 +4,7 @@ import { useId, type FormEvent, type ReactNode } from "react"
 
 import { IssueMetadata } from "@/registry/components/issue-metadata/issue-metadata"
 import type {
+  IssueLabelCreator,
   IssueOption,
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
@@ -29,6 +30,7 @@ export type IssueFormProps = {
   labelOptions: IssueOption[]
   people: IssuePerson[]
   teamName: string
+  onCreateLabel?: IssueLabelCreator
   links: IssueLink[]
   attachments: File[]
   createMore: boolean
@@ -71,6 +73,7 @@ export function IssueForm({
   labelOptions,
   people,
   teamName,
+  onCreateLabel,
   links,
   attachments,
   createMore,
@@ -130,6 +133,7 @@ export function IssueForm({
           labelOptions={labelOptions}
           people={people}
           teamName={teamName}
+          onCreateLabel={onCreateLabel}
           onStatusChange={onStatusChange}
           onPriorityChange={onPriorityChange}
           onAssigneeChange={onAssigneeChange}

@@ -5,6 +5,10 @@ export type IssueOption = {
   color?: "accent" | "danger" | "muted"
 }
 
+export type IssueLabelCreator = (
+  name: string,
+) => IssueOption | null | Promise<IssueOption | null>
+
 export type IssuePerson = {
   id: string
   name: string

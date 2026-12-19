@@ -8,7 +8,11 @@ import { IssueMoreMenu } from "./menu/issue-more-menu"
 import { LabelsPicker } from "./menu/labels-picker"
 import { AssigneePicker, ProjectPicker } from "./menu/assignee-project-pickers"
 import { PriorityPicker, StatusPicker } from "./menu/status-priority-pickers"
-import type { IssueOption, IssuePerson } from "./types"
+import type {
+  IssueLabelCreator,
+  IssueOption,
+  IssuePerson,
+} from "./types"
 
 type IssueMetadataProps = {
   status: string
@@ -25,6 +29,7 @@ type IssueMetadataProps = {
   labelOptions: IssueOption[]
   people: IssuePerson[]
   teamName: string
+  onCreateLabel?: IssueLabelCreator
   onStatusChange: (value: string) => void
   onPriorityChange: (value: string) => void
   onAssigneeChange: (value: string | null) => void
@@ -51,6 +56,7 @@ export function IssueMetadata({
   labelOptions,
   people,
   teamName,
+  onCreateLabel,
   onStatusChange,
   onPriorityChange,
   onAssigneeChange,
@@ -87,6 +93,7 @@ export function IssueMetadata({
       <LabelsPicker
         labels={labels}
         labelOptions={labelOptions}
+        onCreateLabel={onCreateLabel}
         onChange={onLabelsChange}
       />
       {dueDate ? (

@@ -88,6 +88,43 @@ const meta = preview.meta({
   },
 })
 
+export const CreateLabel = meta.story({
+  args: {
+    onCreateLabel: fn(async (name: string) => ({
+      value: "design",
+      label: name,
+      group: "Workspace labels",
+      color: "muted" as const,
+    })),
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: /Edit labels/ }),
+    )
+    await userEvent.type(
+      await screen.findByRole("textbox", { name: "Add labels" }),
+      "Design",
+    )
+    await userEvent.click(
+      await screen.findByRole("button", { name: 'Create "Design"' }),
+    )
+    await waitFor(() =>
+      expect(args.onCreateLabel).toHaveBeenCalledWith("Design"),
+    )
+    await expect(args.onLabelsChange).toHaveBeenCalledWith([
+      "feature",
+      "design",
+    ])
+    await expect(
+      await screen.findByRole("checkbox", { name: "Design" }),
+    ).toBeVisible()
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() =>
+      expect(screen.queryByRole("textbox", { name: "Add labels" })).toBeNull(),
+    )
+  },
+})
+
 export const Default = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     await expect(

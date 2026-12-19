@@ -41,6 +41,7 @@ export function CreateIssueDialog({
   people = defaultPeople,
   teamName = defaultTeamName,
   issueKey = "DIN-3",
+  onCreateLabel,
   defaultStatus = "backlog",
   defaultPriority = "none",
   defaultAssignee = null,
@@ -176,6 +177,7 @@ export function CreateIssueDialog({
             labelOptions={labelOptions}
             people={people}
             teamName={teamName}
+            onCreateLabel={onCreateLabel}
             links={links}
             attachments={attachments}
             createMore={createMore}
@@ -225,6 +227,7 @@ export function CreateIssueDialog({
                 labelOptions={labelOptions}
                 people={people}
                 teamName={teamName}
+                onCreateLabel={onCreateLabel}
                 createMore={subIssueCreateMore}
                 onChange={setSubIssueDraft}
                 onCancel={cancelSubIssue}

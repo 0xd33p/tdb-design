@@ -88,6 +88,39 @@ export const Default = meta.story({
   },
 })
 
+export const CreateLabel = meta.story({
+  args: {
+    onCreateLabel: fn(async (name: string) => ({
+      value: "design",
+      label: name,
+      group: "Workspace labels",
+      color: "muted" as const,
+    })),
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Labels" }))
+    await userEvent.type(
+      await screen.findByRole("textbox", { name: "Add labels" }),
+      "Design",
+    )
+    await expect(screen.queryByText("No labels found.")).toBeNull()
+    await userEvent.click(
+      await screen.findByRole("button", { name: 'Create "Design"' }),
+    )
+    await waitFor(() =>
+      expect(args.onCreateLabel).toHaveBeenCalledWith("Design"),
+    )
+    await expect(args.onLabelsChange).toHaveBeenCalledWith(["design"])
+    await expect(
+      await screen.findByRole("checkbox", { name: "Design" }),
+    ).toBeVisible()
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() =>
+      expect(screen.queryByRole("textbox", { name: "Add labels" })).toBeNull(),
+    )
+  },
+})
+
 export const WithDueDate = meta.story({
   args: { dueDate: new Date("2026-02-10T12:00:00Z") },
   play: async ({ args, canvas, userEvent }) => {

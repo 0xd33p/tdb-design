@@ -1,4 +1,5 @@
 import type {
+  IssueLabelCreator,
   IssueOption,
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
@@ -60,6 +61,7 @@ export type IssueDetailProps = {
   milestones?: IssueOption[]
   people: IssuePerson[]
   teamName: string
+  onCreateLabel?: IssueLabelCreator
   onTitleChange?: (value: string) => void
   onDescriptionChange?: (value: string) => void
   onStatusChange?: (value: string) => void

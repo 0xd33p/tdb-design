@@ -44,6 +44,7 @@ export function IssueDetail({
   milestones = [],
   people,
   teamName,
+  onCreateLabel,
   onTitleChange,
   onDescriptionChange,
   onStatusChange,
@@ -219,6 +220,7 @@ export function IssueDetail({
         milestones={milestones}
         people={people}
         teamName={teamName}
+        onCreateLabel={onCreateLabel}
         onStatusChange={(value) => onStatusChange?.(value)}
         onPriorityChange={(value) => onPriorityChange?.(value)}
         onAssigneeChange={(value) => onAssigneeChange?.(value)}

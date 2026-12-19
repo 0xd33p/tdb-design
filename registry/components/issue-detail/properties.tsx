@@ -12,6 +12,7 @@ import {
 import { DueDatePicker } from "@/registry/components/issue-metadata/menu/due-date-picker"
 import { LabelsPicker } from "@/registry/components/issue-metadata/menu/labels-picker"
 import type {
+  IssueLabelCreator,
   IssueOption,
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
@@ -31,6 +32,7 @@ type IssueDetailPropertiesProps = {
   milestones: IssueOption[]
   people: IssuePerson[]
   teamName: string
+  onCreateLabel?: IssueLabelCreator
   onStatusChange: (value: string) => void
   onPriorityChange: (value: string) => void
   onAssigneeChange: (value: string | null) => void
@@ -55,6 +57,7 @@ export function IssueDetailProperties({
   milestones,
   people,
   teamName,
+  onCreateLabel,
   onStatusChange,
   onPriorityChange,
   onAssigneeChange,
@@ -125,6 +128,7 @@ export function IssueDetailProperties({
           labels={labels}
           labelOptions={labelOptions}
           variant="property"
+          onCreateLabel={onCreateLabel}
           onChange={onLabelsChange}
         />
       </section>

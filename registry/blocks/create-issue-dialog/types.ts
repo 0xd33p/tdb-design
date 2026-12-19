@@ -2,6 +2,7 @@ import type { ReactElement } from "react"
 
 import type { IssueLink } from "@/registry/components/issue-form/types"
 import type {
+  IssueLabelCreator,
   IssueOption,
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
@@ -36,6 +37,7 @@ export type CreateIssueDialogProps = {
   people?: IssuePerson[]
   teamName?: string
   issueKey?: string
+  onCreateLabel?: IssueLabelCreator
   defaultStatus?: string
   defaultPriority?: string
   defaultAssignee?: string | null
