@@ -7,6 +7,7 @@ import {
   CircleDashedIcon,
   ListFilterIcon,
   UserRoundIcon,
+  XIcon,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -33,8 +34,10 @@ export type IssueFilterMenuProps = {
   issues: IssueFilterMenuItem[]
   statusFilter: string | null
   assigneeFilter: string | null
+  hasActiveFilters?: boolean
   onStatusFilterChange: (status: string | null) => void
   onAssigneeFilterChange: (assignee: string | null) => void
+  onClearFilters?: () => void
 }
 
 type FilterCategory = "status" | "assignee" | "agent"
@@ -49,8 +52,10 @@ export function IssueFilterMenu({
   issues,
   statusFilter,
   assigneeFilter,
+  hasActiveFilters: hasActiveFiltersProp,
   onStatusFilterChange,
   onAssigneeFilterChange,
+  onClearFilters,
 }: IssueFilterMenuProps) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
@@ -60,7 +65,9 @@ export function IssueFilterMenu({
   const normalizedQuery = query.trim().toLowerCase()
   const assignees = people.filter((person) => person.kind !== "bot")
   const agents = people.filter((person) => person.kind === "bot")
-  const hasActiveFilters = statusFilter !== null || assigneeFilter !== null
+  const hasActiveFilters =
+    hasActiveFiltersProp ??
+    (statusFilter !== null || assigneeFilter !== null)
   const categoryOptions: { value: FilterCategory; label: string }[] = [
     { value: "status", label: "Status" },
     { value: "assignee", label: "Assignee" },
@@ -98,6 +105,16 @@ export function IssueFilterMenu({
 
   function selectAssignee(value: string) {
     onAssigneeFilterChange(assigneeFilter === value ? null : value)
+    handleOpenChange(false)
+  }
+
+  function handleClearFilters() {
+    if (onClearFilters) {
+      onClearFilters()
+    } else {
+      onStatusFilterChange(null)
+      onAssigneeFilterChange(null)
+    }
     handleOpenChange(false)
   }
 
@@ -275,6 +292,20 @@ export function IssueFilterMenu({
             ) : null}
           </div>
         )}
+        {hasActiveFilters ? (
+          <div className="border-t border-border p-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="h-8 w-full justify-start gap-2 rounded-lg px-2 font-normal text-muted-foreground"
+              onClick={handleClearFilters}
+            >
+              <XIcon />
+              Clear filters
+            </Button>
+          </div>
+        ) : null}
       </PopoverContent>
     </Popover>
   )

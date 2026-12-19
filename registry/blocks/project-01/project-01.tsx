@@ -201,11 +201,13 @@ export function Project01({
           leadFilter={state.leadFilter}
           healthFilter={state.healthFilter}
           searchQuery={state.searchQuery}
+          searchKey={state.searchKey}
           listLayout={state.listLayout}
           onStatusFilterChange={state.handleStatusFilterChange}
           onLeadFilterChange={state.handleLeadFilterChange}
           onHealthFilterChange={state.handleHealthFilterChange}
           onSearchQueryChange={state.handleSearchQueryChange}
+          onClearFilters={state.handleClearFilters}
           onListLayoutChange={state.handleListLayoutChange}
           onProjectsChange={state.handleProjectsChange}
           onStatusChange={onStatusChange}

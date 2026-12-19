@@ -37,7 +37,8 @@ status preselected, submitted issues are appended to the list, status groups
 collapse from the chevron on each header, row checkboxes select multiple issues
 with a floating selection bar to clear or delete them, the search field beside
 the status select filters by issue key or title, and the filter menu above the
-list filters by status or assignee. The display options menu beside the filter
+list filters by status or assignee, and its Clear filters action clears the
+status, assignee and search filters together. The display options menu beside the filter
 switches the same filtered issues between the status list and a horizontal
 kanban board. Board columns share the status order with counts and add buttons,
 cards show priority, key, title, labels, assignee and due date, drag between

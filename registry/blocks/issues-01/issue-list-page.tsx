@@ -25,10 +25,12 @@ type IssueListPageProps = {
   statusFilter: string | null
   assigneeFilter: string | null
   searchQuery: string
+  searchKey: number
   listLayout: IssueListLayout
   onStatusFilterChange: (value: string | null) => void
   onAssigneeFilterChange: (value: string | null) => void
   onSearchQueryChange: (value: string) => void
+  onClearFilters: () => void
   onListLayoutChange: (value: IssueListLayout) => void
   onIssuesChange: (issues: IssueListItem[]) => void
   onStatusChange?: (issue: IssueListItem, status: string) => void
@@ -46,10 +48,12 @@ export function IssueListPage({
   statusFilter,
   assigneeFilter,
   searchQuery,
+  searchKey,
   listLayout,
   onStatusFilterChange,
   onAssigneeFilterChange,
   onSearchQueryChange,
+  onClearFilters,
   onListLayoutChange,
   onIssuesChange,
   onStatusChange,
@@ -96,6 +100,7 @@ export function IssueListPage({
             </SelectContent>
           </Select>
           <SearchInput
+            key={searchKey}
             aria-label="Search issues"
             placeholder="Search issues..."
             variant="inline"
@@ -110,8 +115,14 @@ export function IssueListPage({
             issues={issues}
             statusFilter={statusFilter}
             assigneeFilter={assigneeFilter}
+            hasActiveFilters={
+              statusFilter !== null ||
+              assigneeFilter !== null ||
+              searchQuery.trim() !== ""
+            }
             onStatusFilterChange={onStatusFilterChange}
             onAssigneeFilterChange={onAssigneeFilterChange}
+            onClearFilters={onClearFilters}
           />
           <DisplayOptionsMenu
             value={listLayout}

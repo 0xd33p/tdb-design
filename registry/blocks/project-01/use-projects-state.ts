@@ -45,6 +45,7 @@ export function useProjectsState({
   const [leadFilter, setLeadFilter] = useState<string | null>(null)
   const [healthFilter, setHealthFilter] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
+  const [searchKey, setSearchKey] = useState(0)
   const [listLayout, setListLayout] = useState<ProjectListLayout>("list")
   const [createProjectOpen, setCreateProjectOpenState] = useState(false)
   const [createProjectStatus, setCreateProjectStatus] = useState<string | null>(
@@ -88,6 +89,15 @@ export function useProjectsState({
 
   function handleSearchQueryChange(value: string) {
     setSearchQuery(value)
+    onSelectionChange?.([])
+  }
+
+  function handleClearFilters() {
+    setStatusFilter(null)
+    setLeadFilter(null)
+    setHealthFilter(null)
+    setSearchQuery("")
+    setSearchKey((current) => current + 1)
     onSelectionChange?.([])
   }
 
@@ -199,6 +209,7 @@ export function useProjectsState({
     leadFilter,
     healthFilter,
     searchQuery,
+    searchKey,
     listLayout,
     visibleProjects,
     visibleStatuses,
@@ -210,6 +221,7 @@ export function useProjectsState({
     handleLeadFilterChange,
     handleHealthFilterChange,
     handleSearchQueryChange,
+    handleClearFilters,
     handleListLayoutChange,
     handleProjectsChange,
     openProject,
