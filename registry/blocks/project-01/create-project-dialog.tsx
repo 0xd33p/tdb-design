@@ -208,7 +208,7 @@ export function CreateProjectDialog({
                   autoComplete="off"
                   value={summary}
                   onChange={(event) => setSummary(event.target.value)}
-                  className="h-7 border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
+                  className="border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
                 />
               </div>
               <div className="flex flex-wrap items-center gap-1.5">

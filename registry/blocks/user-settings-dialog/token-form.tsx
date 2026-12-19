@@ -63,7 +63,6 @@ export function TokenForm({ labels, onCreate }: TokenFormProps) {
         <div className="flex flex-col gap-2">
           <Input
             id="api-token-name"
-            className="h-8"
             data-testid="api-token-name"
             aria-invalid={nameError !== null}
             value={name}
@@ -90,7 +89,6 @@ export function TokenForm({ labels, onCreate }: TokenFormProps) {
         >
           <SelectTrigger
             id="api-token-expiry"
-            size="sm"
             className="ml-auto"
             data-testid="api-token-expiry"
             aria-label={labels.tokens.expiry}

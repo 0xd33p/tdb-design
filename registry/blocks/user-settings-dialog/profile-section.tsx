@@ -74,7 +74,6 @@ export function ProfileSection({
           <div className="flex flex-col gap-2">
             <Input
               id="full_name"
-              className="h-8"
               value={fullName}
               aria-invalid={error !== null}
               onChange={(event) => {

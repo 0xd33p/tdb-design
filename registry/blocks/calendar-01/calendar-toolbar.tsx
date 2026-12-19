@@ -58,7 +58,6 @@ export function CalendarToolbar({
             ]}
           >
             <SelectTrigger
-              size="sm"
               aria-label={labels.viewMode}
               className="w-28 md:w-32"
             >

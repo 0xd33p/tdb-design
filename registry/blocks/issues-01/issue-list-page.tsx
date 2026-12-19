@@ -104,7 +104,7 @@ export function IssueListPage({
             aria-label="Search issues"
             placeholder="Search issues..."
             variant="inline"
-            className="h-7 w-40 sm:w-56"
+            className="w-40 sm:w-56"
             onValueChange={onSearchQueryChange}
           />
         </div>

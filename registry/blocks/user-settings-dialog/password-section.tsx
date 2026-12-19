@@ -121,7 +121,6 @@ export function PasswordSection({
             <PasswordInput
               id={id}
               data-testid={testId}
-              className="h-8"
               placeholder="••••••••"
               aria-invalid={Boolean(errors[field])}
               value={values[field]}

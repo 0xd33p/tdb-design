@@ -67,7 +67,7 @@ export function CreateMilestoneEditor({
             }
             descriptionRef.current?.focus()
           }}
-          className="h-8 border-0 bg-transparent px-0 font-medium shadow-none focus-visible:ring-0 dark:bg-transparent"
+          className="border-0 bg-transparent px-0 font-medium shadow-none focus-visible:ring-0 dark:bg-transparent"
         />
       </div>
       <MarkdownEditor

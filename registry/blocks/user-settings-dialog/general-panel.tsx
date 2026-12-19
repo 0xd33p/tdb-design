@@ -106,7 +106,6 @@ export function GeneralPanel({
             >
               <SelectTrigger
                 id="settings-language"
-                size="sm"
                 className="ml-auto"
                 data-testid="settings-language"
                 aria-label={labels.general.language}

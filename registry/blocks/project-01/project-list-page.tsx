@@ -121,7 +121,7 @@ export function ProjectListPage({
             aria-label="Search projects"
             placeholder="Search projects..."
             variant="inline"
-            className="h-7 w-40 sm:w-56"
+            className="w-40 sm:w-56"
             onValueChange={onSearchQueryChange}
           />
         </div>

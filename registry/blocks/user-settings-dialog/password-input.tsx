@@ -22,7 +22,7 @@ export function PasswordInput({
     <div className="relative">
       <Input
         type={visible ? "text" : "password"}
-        className={cn("h-8 pr-9", className)}
+        className={cn("pr-9", className)}
         {...props}
       />
       <Button
