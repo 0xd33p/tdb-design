@@ -1,4 +1,4 @@
-import type { IssueDraft } from "@/registry/blocks/create-issue-dialog/types"
+import type { IssueDraft } from "../create-issue-dialog/types"
 import { formatDueDate } from "@/registry/components/issue-metadata/dates"
 import type { ProjectIssue } from "./schema"
 
