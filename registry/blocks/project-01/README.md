@@ -6,7 +6,8 @@ project.
 
 `data.json` contains:
 
-- `brand`, `user`, `userMenu`: sidebar identity and site header account menu
+- `brand`: sidebar identity
+- `user`, `userMenu`: site header account menu
 - `navMain`, `navWork`, `navSecondary`: sidebar navigation, flat Work links and
   actions
 - `header`: page header title and right-side action button

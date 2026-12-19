@@ -18,7 +18,6 @@ import { NavFlat, type NavFlatProps } from "@/registry/components/nav-flat/nav-f
 import { NavMain, type NavMainProps } from "@/registry/components/nav-main/nav-main"
 import { NavProjects, type NavProjectsProps } from "@/registry/components/nav-projects/nav-projects"
 import { NavSecondary, type NavSecondaryProps } from "@/registry/components/nav-secondary/nav-secondary"
-import { NavUser, type NavUserMenuItem, type NavUserProfile } from "@/registry/components/nav-user/nav-user"
 
 export type AppSidebarBrand = {
   name: string
@@ -43,8 +42,6 @@ export type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
   navDocuments?: NavDocumentsProps
   navProjects?: NavProjectsProps
   navSecondary?: NavSecondaryProps
-  user?: NavUserProfile
-  userMenu?: NavUserMenuItem[]
   search?: AppSidebarSearch | false
   rail?: boolean
 }
@@ -59,8 +56,6 @@ export function AppSidebar({
   navDocuments,
   navProjects,
   navSecondary,
-  user,
-  userMenu = [],
   search,
   rail = false,
   ...props
@@ -111,7 +106,7 @@ export function AppSidebar({
         )}
       </SidebarContent>
       <SidebarFooter>
-        {footer ?? (user ? <NavUser user={user} items={userMenu} /> : null)}
+        {footer}
       </SidebarFooter>
       {rail ? <SidebarRail /> : null}
     </Sidebar>

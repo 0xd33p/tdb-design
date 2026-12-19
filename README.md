@@ -26,7 +26,6 @@ registry/
     nav-main/
     nav-projects/
     nav-secondary/
-    nav-user/
     page-header/                   # page title and right-side actions inside the content frame
     person-avatar/
     search-input/

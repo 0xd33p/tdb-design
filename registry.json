@@ -18,7 +18,6 @@
     "registry/components/nav-main/registry.json",
     "registry/components/nav-projects/registry.json",
     "registry/components/nav-secondary/registry.json",
-    "registry/components/nav-user/registry.json",
     "registry/components/page-header/registry.json",
     "registry/components/person-avatar/registry.json",
     "registry/components/search-input/registry.json",

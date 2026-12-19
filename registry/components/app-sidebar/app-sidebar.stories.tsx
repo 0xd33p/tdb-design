@@ -1,11 +1,8 @@
 import {
   AudioWaveformIcon,
-  BellIcon,
   ChartBarIcon,
   CircleHelpIcon,
-  CircleUserRoundIcon,
   CommandIcon,
-  CreditCardIcon,
   DatabaseIcon,
   FileChartColumnIcon,
   FileIcon,
@@ -13,7 +10,6 @@ import {
   GalleryVerticalEndIcon,
   LayoutDashboardIcon,
   ListIcon,
-  LogOutIcon,
   SearchIcon,
   Settings2Icon,
   ShareIcon,
@@ -84,14 +80,6 @@ const navSecondary = {
   ],
 }
 
-const user = { name: "shadcn", email: "m@example.com", avatar }
-const userMenu = [
-  { label: "Account", icon: <CircleUserRoundIcon /> },
-  { label: "Billing", icon: <CreditCardIcon /> },
-  { label: "Notifications", icon: <BellIcon /> },
-  { label: "Log out", icon: <LogOutIcon />, separatorBefore: true },
-]
-
 const meta = preview.meta({
   title: "Component/Application/App Sidebar",
   component: AppSidebar,
@@ -111,8 +99,6 @@ export const Default = meta.story({
     navWork,
     navDocuments,
     navSecondary,
-    user,
-    userMenu,
   },
   play: async ({ canvas, userEvent }) => {
     expect(canvas.getByText("Work")).toBeVisible()
@@ -133,10 +119,8 @@ export const Default = meta.story({
       canvas.queryByRole("button", { name: "Clear search" }),
     ).toBeNull()
 
-    await userEvent.click(canvas.getByRole("button", { name: /shadcn/i }))
-    const menu = await screen.findByRole("menu")
-    await waitFor(() => expect(menu).toBeVisible())
-    expect(screen.getByText("Account")).toBeVisible()
+    const footer = document.querySelector('[data-slot="sidebar-footer"]')
+    expect(footer?.childElementCount).toBe(0)
   },
 })
 
@@ -151,8 +135,6 @@ export const CustomLogo = meta.story({
     navMain,
     navWork,
     navSecondary,
-    user,
-    userMenu,
   },
   play: async ({ canvas }) => {
     expect(canvas.getByRole("link", { name: "Acme Inc." })).toBeVisible()
@@ -188,8 +170,6 @@ export const Workspace = meta.story({
     header: <TeamSwitcher teams={teams} />,
     navMain,
     navProjects: { ...navDocuments, label: "Projects" },
-    user,
-    userMenu,
     search: false,
     rail: true,
   },
