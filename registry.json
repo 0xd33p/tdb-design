@@ -33,6 +33,7 @@
     "registry/blocks/issues-01/registry.json",
     "registry/blocks/notification-01/registry.json",
     "registry/blocks/project-01/registry.json",
+    "registry/blocks/user-settings-dialog/registry.json",
     "registry/themes/taupe/registry.json"
   ]
 }
