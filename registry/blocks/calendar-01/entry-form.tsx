@@ -4,7 +4,7 @@ import { useId, useState, type FormEvent } from "react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { DialogClose, DialogFooter } from "@/components/ui/dialog"
+import { DialogClose } from "@/components/ui/dialog"
 import {
   Field,
   FieldError,
@@ -42,6 +42,11 @@ import {
   type CalendarLabels,
 } from "./schema"
 import { calendarKindLabel } from "./calendar-kind"
+import {
+  EntryFormFooter,
+  type EntryFormLayout,
+} from "./entry-form-footer"
+import { EntryTitleField } from "./entry-title-field"
 
 const NO_ROOM = "__no_room__"
 const NO_DEPARTMENT = "__no_department__"
@@ -53,6 +58,7 @@ interface EntryFormProps {
   referenceDate: Date
   calendar: Calendar01Data["calendar"]
   labels: CalendarLabels
+  layout?: EntryFormLayout
   onSubmit: (draft: CalendarEntryDraft) => EntryConflict | null
   onSaved?: () => void
   onCancel?: () => void
@@ -64,10 +70,12 @@ export function EntryForm({
   referenceDate,
   calendar,
   labels,
+  layout = "embedded",
   onSubmit,
   onSaved,
   onCancel,
 }: EntryFormProps) {
+  const dialogLayout = layout === "dialog"
   const id = useId()
   const fieldId = (name: string) => `${id}-${name}`
   const [draft, setDraft] = useState<CalendarEntryDraft>(() =>
@@ -157,77 +165,114 @@ export function EntryForm({
     onSaved?.()
   }
 
-  return (
-    <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
-      {conflict && (
-        <Alert variant="destructive" role="alert">
-          <AlertTitle>{labels.form.conflictTitle}</AlertTitle>
-          <AlertDescription>
-            {formatLabel(labels.form.conflictBody, {
-              title: conflict.title,
-              time: conflictTime(conflict),
-            })}
-          </AlertDescription>
-        </Alert>
-      )}
-      <FieldGroup>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <Field>
-            <FieldLabel htmlFor={fieldId("kind")}>
-              {labels.form.kind}
-            </FieldLabel>
-            <Select
-              value={draft.kind}
-              onValueChange={(value) => {
-                if (value !== null) update("kind", value as CalendarKind)
-              }}
-              items={CALENDAR_KINDS.map((value) => ({
-                value,
-                label: calendarKindLabel(value, labels),
-              }))}
-            >
-              <SelectTrigger id={fieldId("kind")} className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {CALENDAR_KINDS.map((value) => (
-                  <SelectItem key={value} value={value}>
-                    {calendarKindLabel(value, labels)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
-          <Field data-invalid={Boolean(errors.title)}>
-            <FieldLabel htmlFor={fieldId("title")}>
-              {labels.form.title}{" "}
-              <span className="text-destructive">*</span>
-            </FieldLabel>
-            <Input
-              id={fieldId("title")}
-              value={draft.title}
-              aria-invalid={Boolean(errors.title)}
-              onChange={(event) => update("title", event.target.value)}
-            />
-            {errors.title && (
-              <FieldError errors={[{ message: errors.title }]} />
-            )}
-          </Field>
-        </div>
+  const conflictAlert = conflict ? (
+    <Alert variant="destructive" role="alert">
+      <AlertTitle>{labels.form.conflictTitle}</AlertTitle>
+      <AlertDescription>
+        {formatLabel(labels.form.conflictBody, {
+          title: conflict.title,
+          time: conflictTime(conflict),
+        })}
+      </AlertDescription>
+    </Alert>
+  ) : null
 
-        <Field orientation="horizontal">
-          <Checkbox
-            id={fieldId("allDay")}
-            checked={draft.allDay}
-            onCheckedChange={(checked) => update("allDay", checked === true)}
-          />
-          <FieldLabel htmlFor={fieldId("allDay")}>
-            {labels.form.allDay}
-          </FieldLabel>
-        </Field>
+  const kindField = (
+    <Field>
+      <FieldLabel htmlFor={fieldId("kind")}>{labels.form.kind}</FieldLabel>
+      <Select
+        value={draft.kind}
+        onValueChange={(value) => {
+          if (value !== null) update("kind", value as CalendarKind)
+        }}
+        items={CALENDAR_KINDS.map((value) => ({
+          value,
+          label: calendarKindLabel(value, labels),
+        }))}
+      >
+        <SelectTrigger id={fieldId("kind")} className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {CALENDAR_KINDS.map((value) => (
+            <SelectItem key={value} value={value}>
+              {calendarKindLabel(value, labels)}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </Field>
+  )
+
+  const allDayField = (className?: string) => (
+    <Field orientation="horizontal" className={className}>
+      <Checkbox
+        id={fieldId("allDay")}
+        checked={draft.allDay}
+        onCheckedChange={(checked) => update("allDay", checked === true)}
+      />
+      <FieldLabel htmlFor={fieldId("allDay")}>{labels.form.allDay}</FieldLabel>
+    </Field>
+  )
+
+  const titleField = (variant: "labeled" | "draft") => (
+    <EntryTitleField
+      id={fieldId("title")}
+      labels={labels.form}
+      value={draft.title}
+      error={errors.title}
+      variant={variant}
+      onChange={(value) => update("title", value)}
+    />
+  )
+
+  const gridClassName = dialogLayout
+    ? "grid grid-cols-1 gap-4 sm:grid-cols-2"
+    : "grid grid-cols-1 gap-6 sm:grid-cols-2"
+
+  return (
+    <form
+      className={dialogLayout ? "flex flex-col" : "flex flex-col gap-6"}
+      onSubmit={handleSubmit}
+    >
+      {dialogLayout && (
+        <div className="flex flex-col gap-1 px-5 pt-5 pb-3">
+          <div className="flex items-start gap-2">
+            {titleField("draft")}
+            <DialogClose
+              render={
+                <Button type="button" variant="ghost" aria-label="Close" />
+              }
+            >
+              <XIcon />
+            </DialogClose>
+          </div>
+        </div>
+      )}
+      <div
+        className={
+          dialogLayout ? "flex flex-col gap-4 px-5 pb-4" : "contents"
+        }
+      >
+        {conflictAlert}
+        <FieldGroup className={dialogLayout ? "gap-4" : undefined}>
+          {dialogLayout ? (
+            <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+              <div className="w-full sm:w-60">{kindField}</div>
+              {allDayField("w-auto pb-1.5")}
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                {kindField}
+                {titleField("labeled")}
+              </div>
+              {allDayField()}
+            </>
+          )}
 
         {draft.allDay ? (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className={gridClassName}>
             <Field data-invalid={Boolean(errors.startDate)}>
               <FieldLabel htmlFor={fieldId("startDate")}>
                 {labels.form.start}
@@ -260,7 +305,7 @@ export function EntryForm({
             </Field>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className={gridClassName}>
             <Field>
               <FieldLabel htmlFor={fieldId("startDate")}>
                 {labels.form.start}
@@ -316,7 +361,7 @@ export function EntryForm({
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className={gridClassName}>
           <Field>
             <FieldLabel htmlFor={fieldId("room")}>
               {labels.form.room}
@@ -401,7 +446,7 @@ export function EntryForm({
         </Field>
 
         {draft.kind === "visit" && (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className={gridClassName}>
             <Field data-invalid={Boolean(errors.guestName)}>
               <FieldLabel htmlFor={fieldId("guestName")}>
                 {labels.form.guestName}{" "}
@@ -571,21 +616,13 @@ export function EntryForm({
             onChange={(event) => update("note", event.target.value)}
           />
         </Field>
-      </FieldGroup>
-      <DialogFooter>
-        {onCancel ? (
-          <Button type="button" variant="outline" onClick={onCancel}>
-            {labels.common.cancel}
-          </Button>
-        ) : (
-          <DialogClose
-            render={<Button type="button" variant="outline" />}
-          >
-            {labels.common.cancel}
-          </DialogClose>
-        )}
-        <Button type="submit">{labels.common.save}</Button>
-      </DialogFooter>
+        </FieldGroup>
+      </div>
+      <EntryFormFooter
+        layout={layout}
+        labels={labels.common}
+        onCancel={onCancel}
+      />
     </form>
   )
 }

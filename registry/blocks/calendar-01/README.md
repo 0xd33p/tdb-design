@@ -35,9 +35,12 @@ site header both show the account menu from `user` and `userMenu`; the site
 header also holds the breadcrumb, and the page header inside the frame keeps the
 page title and action. Its sidebar shares the workspace navigation of the other
 application blocks with Calendar active. The header action opens the create
-dialog; `headerActions` adds extra page header actions. The default sidebar
-footer renders an upcoming card for entries in the next three days above the
-account menu.
+dialog in the same full-bleed shell as the Create Issue dialog, with an
+accessible hidden heading, borderless title row and ghost close control,
+compact field spacing, kind and all-day on one row and Cancel and Save split
+across the footer; `headerActions` adds extra page header actions. The default
+sidebar footer renders an upcoming card for entries in the next three days
+above the account menu.
 
 The toolbar moves to the previous or next period, returns to today and switches
 between week, month and room board views through the shared display options

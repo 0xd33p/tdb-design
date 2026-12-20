@@ -52,6 +52,8 @@ registry/
       calendar-filter-menu.tsx
       calendar-sidebar-card.tsx
       entry-form.tsx
+      entry-form-footer.tsx
+      entry-title-field.tsx
       entry-dialog.tsx
       entry-detail-dialog.tsx
       views/
