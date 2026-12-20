@@ -13,7 +13,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, relative, resolve, sep } from 'node:path'
+import { dirname, join, posix, relative, resolve, sep } from 'node:path'
 
 type RegistryFile = {
   path?: string
@@ -34,6 +34,42 @@ const builtRoot = join(root, 'public', 'r')
 const presetRoot = join(root, 'src', 'components', 'ui', 'presets', 'mira')
 const failures: string[] = []
 const packagePrefix = '0xd33p/tdb-design/'
+
+function itemDirectoryFromPath(path: string) {
+  const parts = path.split('/')
+  if (parts[0] === 'ui' || parts[0] === 'lib' || parts[0] === 'hooks') {
+    return null
+  }
+  if (parts[0] === 'blocks') {
+    return parts.length > 2 ? `blocks/${parts[1]}` : null
+  }
+  return parts.length > 1 ? parts[0] : null
+}
+
+function itemDirectoryFromTarget(target: string | undefined) {
+  if (!target?.startsWith('@components/')) {
+    return null
+  }
+  return itemDirectoryFromPath(target.slice('@components/'.length))
+}
+
+function collectDependencyClosure(name: string, items: Map<string, RegistryItem>) {
+  const closure = new Set<string>()
+  const pending = [name]
+  while (pending.length > 0) {
+    const current = pending.pop()
+    if (!current || closure.has(current)) {
+      continue
+    }
+    closure.add(current)
+    for (const dependency of items.get(current)?.registryDependencies ?? []) {
+      if (dependency.startsWith(packagePrefix)) {
+        pending.push(dependency.slice(packagePrefix.length))
+      }
+    }
+  }
+  return closure
+}
 
 function walk(directory: string, files: string[] = []) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -138,12 +174,75 @@ for (const file of walk(builtRoot)) {
     failures.push(`${path}: invalid registry item`)
     continue
   }
+  if (items.has(item.name)) {
+    failures.push(`${path}: duplicate registry item name "${item.name}"`)
+    continue
+  }
   items.set(item.name, item)
 }
 
 if (items.size === 0) {
   failures.push('public/r: no non-theme registry items found')
 }
+
+const directoryOwners = new Map<string, string>()
+for (const [name, item] of items) {
+  for (const file of item.files ?? []) {
+    const directory = itemDirectoryFromTarget(file.target)
+    if (directory && !directoryOwners.has(directory)) {
+      directoryOwners.set(directory, name)
+    }
+  }
+}
+
+const importPattern = /(?:from\s+|import\s*\(\s*|import\s*)['"]([^'"]+)['"]/g
+const sourceFilePattern = /\.(?:[cm]?[jt]sx?)$/
+const reportedImportFailures = new Set<string>()
+
+for (const [name, item] of items) {
+  const closure = collectDependencyClosure(name, items)
+  for (const file of item.files ?? []) {
+    if (!file.target || !sourceFilePattern.test(file.target) || typeof file.content !== 'string') {
+      continue
+    }
+    const ownDirectory = itemDirectoryFromTarget(file.target)
+    for (const match of file.content.matchAll(importPattern)) {
+      const specifier = match[1]
+      let importedDirectory: string | null = null
+      if (specifier.startsWith('@/components/')) {
+        importedDirectory = itemDirectoryFromPath(specifier.slice('@/components/'.length))
+      } else if (specifier.startsWith('@/lib/') || specifier.startsWith('@/hooks/')) {
+        continue
+      } else if (specifier.startsWith('.') && file.target.startsWith('@components/')) {
+        const targetPath = file.target.slice('@components/'.length)
+        const resolved = posix.normalize(posix.join(posix.dirname(targetPath), specifier))
+        if (!resolved.startsWith('..')) {
+          importedDirectory = itemDirectoryFromPath(resolved)
+        }
+      }
+      if (!importedDirectory || importedDirectory === ownDirectory) {
+        continue
+      }
+      const dependencyName =
+        directoryOwners.get(importedDirectory) ??
+        (importedDirectory.startsWith('blocks/')
+          ? importedDirectory.slice('blocks/'.length)
+          : importedDirectory)
+      if (closure.has(dependencyName)) {
+        continue
+      }
+      const key = `${name}:${importedDirectory}`
+      if (reportedImportFailures.has(key)) {
+        continue
+      }
+      reportedImportFailures.add(key)
+      failures.push(
+        `${name}: imports ${importedDirectory} without declaring it in registryDependencies`,
+      )
+    }
+  }
+}
+
 if (failures.length > 0) {
   console.error(failures.join('\n'))
   process.exit(1)
@@ -151,6 +250,7 @@ if (failures.length > 0) {
 
 const fixture = mkdtempSync(join(tmpdir(), 'tdb-consumer-install-'))
 let materializedFiles = 0
+const materializedTargets = new Map<string, string>()
 
 try {
   const queuedItems = new Set<string>()
@@ -204,6 +304,13 @@ try {
         failures.push(`${name}: ${file.target} has no file content`)
         continue
       }
+      if (materializedTargets.has(destination)) {
+        failures.push(
+          `${name}: duplicate target "${file.target}" already written by ${materializedTargets.get(destination)}`,
+        )
+        continue
+      }
+      materializedTargets.set(destination, name)
       mkdirSync(dirname(destination), { recursive: true })
       writeFileSync(destination, file.content)
       materializedFiles += 1
