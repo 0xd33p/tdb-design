@@ -382,13 +382,17 @@ bun run check:registry
 bun run check:presets
 bun run build
 bun run registry:build
+bun run check:consumer-install
 bun run test-storybook
 npx storybook tools test run
 ```
 
 `bun run registry:build` writes static JSON files to `public/r/` for hosting the
-registry as a static endpoint. The GitHub Actions workflow deploys those files
-to GitHub Pages under `https://0xd33p.github.io/tdb-design/r/`.
+registry as a static endpoint. It rewrites internal `@/registry/` imports to the
+canonical consumer aliases and fails if any remain. `bun run
+check:consumer-install` builds the registry and typechecks an offline consumer
+fixture installed from those files. The GitHub Actions workflow deploys those
+files to GitHub Pages under `https://0xd33p.github.io/tdb-design/r/`.
 
 ## License
 
