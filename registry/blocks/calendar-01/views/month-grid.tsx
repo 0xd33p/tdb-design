@@ -42,7 +42,7 @@ export function MonthGrid<T>({
     ))
 
   return (
-    <ScrollArea className="h-full [&>[data-slot=scroll-area-viewport]>div]:h-full">
+    <ScrollArea className="h-full">
       <div className="flex h-full min-h-152 min-w-[57.6rem] flex-col">
         <ul className="grid shrink-0 grid-cols-7 border-b bg-muted/40 text-xs text-muted-foreground">
           {weekdayLabels.map((label) => (

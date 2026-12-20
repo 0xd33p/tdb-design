@@ -52,7 +52,7 @@ export function RoomBoard({
       data-slot="calendar-rooms"
       className="h-full"
     >
-      <ScrollArea className="h-full [&>[data-slot=scroll-area-viewport]>div]:h-full">
+      <ScrollArea className="h-full">
         <div className="grid h-full min-w-[56rem] grid-cols-[10rem_repeat(12,minmax(4rem,1fr))] grid-rows-[auto] auto-rows-[minmax(4rem,1fr)]">
           <div className="sticky left-0 z-20 border-b bg-muted/40 px-2 py-1 text-xs font-medium text-foreground/80">
             {labels.roomBoard.room}
