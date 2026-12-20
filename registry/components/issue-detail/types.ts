@@ -1,3 +1,5 @@
+import type { ReactNode } from "react"
+
 import type {
   IssueLabelCreator,
   IssueOption,
@@ -54,6 +56,7 @@ export type IssueDetailProps = {
   createdAt?: string
   subscribed?: boolean
   currentUser?: IssuePerson
+  activity?: ReactNode
   statuses: IssueOption[]
   priorities: IssueOption[]
   projects: IssueOption[]

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react"
+
 import type { IssueListItem } from "@/registry/components/issue-list/issue-list"
 import { formatDueDate } from "@/registry/components/issue-metadata/dates"
 import type {
@@ -14,6 +16,7 @@ type IssueDetailPageProps = {
   issueList: Issues01Data["issueList"]
   currentUser: IssuePerson
   teamName: string
+  renderActivity?: (issue: IssueListItem) => ReactNode
   onCreateLabel?: IssueLabelCreator
   onIssueChange: (patch: Partial<IssueListItem>) => void
   onDetailChange: (patch: Partial<IssueDetailState>) => void
@@ -26,6 +29,7 @@ export function IssueDetailPage({
   issueList,
   currentUser,
   teamName,
+  renderActivity,
   onCreateLabel,
   onIssueChange,
   onDetailChange,
@@ -51,6 +55,7 @@ export function IssueDetailPage({
       createdAt={detail.createdAt}
       subscribed={detail.subscribed}
       currentUser={currentUser}
+      activity={renderActivity?.(issue)}
       statuses={issueList.statuses}
       priorities={issueList.priorities}
       projects={issueList.projects}
