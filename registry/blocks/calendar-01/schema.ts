@@ -95,6 +95,7 @@ const calendarLabelsSchema = z.object({
     save: z.string(),
     edit: z.string(),
     delete: z.string(),
+    close: z.string(),
   }),
   form: z.object({
     kind: z.string(),
@@ -122,6 +123,7 @@ const calendarLabelsSchema = z.object({
     searchPeople: z.string(),
     noPeople: z.string(),
     note: z.string(),
+    notePlaceholder: z.string(),
     startDateRequired: z.string(),
     endDateRequired: z.string(),
     dateOrder: z.string(),

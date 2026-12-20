@@ -22,6 +22,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { MarkdownEditor } from "@/registry/components/markdown-editor/markdown-editor"
 import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
 import { DATE_KEY } from "./calendar-grid"
 import {
@@ -152,7 +153,13 @@ export function EntryDetailDialog({
                 )}
                 {entry.note && (
                   <Row label={labels.detail.note}>
-                    <span className="whitespace-pre-line">{entry.note}</span>
+                    <MarkdownEditor
+                      value={entry.note}
+                      ariaLabel={labels.detail.note}
+                      minHeightClassName="min-h-0"
+                      editable={false}
+                      dragHandle={false}
+                    />
                   </Row>
                 )}
                 {entry.attendees && entry.attendees.length > 0 && (

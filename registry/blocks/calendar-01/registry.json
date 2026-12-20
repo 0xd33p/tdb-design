@@ -33,14 +33,14 @@
         "scroll-area",
         "select",
         "sidebar",
-        "textarea",
         "0xd33p/tdb-design/app-sidebar",
         "0xd33p/tdb-design/nav-user",
         "0xd33p/tdb-design/display-options-menu",
         "0xd33p/tdb-design/page-header",
         "0xd33p/tdb-design/person-avatar",
         "0xd33p/tdb-design/site-header",
-        "0xd33p/tdb-design/workspace-layout"
+        "0xd33p/tdb-design/workspace-layout",
+        "0xd33p/tdb-design/markdown-editor"
       ],
       "files": [
         {
@@ -202,6 +202,21 @@
           "path": "README.md",
           "type": "registry:file",
           "target": "@components/blocks/calendar-01/README.md"
+        },
+        {
+          "path": "entry-when-fields.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/entry-when-fields.tsx"
+        },
+        {
+          "path": "entry-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/entry-picker.tsx"
+        },
+        {
+          "path": "entry-option-fields.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/entry-option-fields.tsx"
         }
       ],
       "docs": "Edit only data.json to change the calendar page content. Keep components, schema and icons unchanged."

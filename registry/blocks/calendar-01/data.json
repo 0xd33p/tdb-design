@@ -164,7 +164,8 @@
         "cancel": "Cancel",
         "save": "Save",
         "edit": "Edit",
-        "delete": "Delete"
+        "delete": "Delete",
+        "close": "Close"
       },
       "form": {
         "kind": "Type",
@@ -192,6 +193,7 @@
         "searchPeople": "Search people",
         "noPeople": "No people found",
         "note": "Note",
+        "notePlaceholder": "Add a note...",
         "startDateRequired": "Pick a start date",
         "endDateRequired": "Pick an end date",
         "dateOrder": "The end date cannot be before the start date",

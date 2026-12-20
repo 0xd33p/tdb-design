@@ -27,10 +27,11 @@ export function EntryTitleField({
           aria-label={labels.title}
           placeholder={labels.title}
           autoComplete="off"
+          autoFocus
           value={value}
           aria-invalid={Boolean(error)}
           onChange={(event) => onChange(event.target.value)}
-          className="border-0 bg-transparent px-0 font-medium shadow-none focus-visible:ring-0 dark:bg-transparent"
+          className="h-auto border-0 bg-transparent px-0 text-2xl font-semibold tracking-tight shadow-none focus-visible:ring-0 md:text-2xl dark:bg-transparent"
         />
         {error && <FieldError errors={[{ message: error }]} />}
       </div>
