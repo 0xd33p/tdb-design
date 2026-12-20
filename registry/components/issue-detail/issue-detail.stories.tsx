@@ -416,3 +416,14 @@ export const WithActivity = meta.story({
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
   },
 })
+
+export const CustomActivity = meta.story({
+  name: "Custom activity",
+  args: {
+    activity: <div data-testid="custom-activity">Custom activity</div>,
+  },
+  play: async ({ canvas }) => {
+    expect(canvas.getByTestId("custom-activity")).toBeVisible()
+    expect(canvas.queryByRole("region", { name: "Activity" })).toBeNull()
+  },
+})

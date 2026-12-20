@@ -689,6 +689,29 @@ export const BoardCreateIssue = meta.story({
   },
 })
 
+export const CustomDetailSlots = meta.story({
+  name: "Custom detail slots",
+  render: () => (
+    <Issues01
+      defaultView="detail"
+      defaultIssueId="DIN-101"
+      renderActivity={() => (
+        <div data-testid="host-activity">Host activity</div>
+      )}
+      renderDetailActions={(issue) => (
+        <button type="button">Host action {issue.key}</button>
+      )}
+    />
+  ),
+  play: async ({ canvas }) => {
+    expect(canvas.getByTestId("host-activity")).toBeVisible()
+    expect(
+      canvas.getByRole("button", { name: "Host action DIN-101" }),
+    ).toBeVisible()
+    expect(canvas.queryByRole("region", { name: "Activity" })).toBeNull()
+  },
+})
+
 export const CustomPageFrame = meta.story({
   name: "Custom page frame",
   render: () => (

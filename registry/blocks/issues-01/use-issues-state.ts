@@ -42,10 +42,15 @@ export function useIssuesState({
     name: data.user.name,
     avatarUrl: data.user.avatar,
   }
+  const [syncedData, setSyncedData] = useState(data)
   const [issues, setIssues] = useState<IssueListItem[]>(issueList.issues)
   const [details, setDetails] = useState<Record<string, IssueDetailState>>(() =>
     initialIssueDetails(data, currentUser.id),
   )
+  if (syncedData !== data) {
+    setSyncedData(data)
+    setIssues(data.issueList.issues)
+  }
   const [view, setView] = useState<Issues01View>(
     defaultView ?? (defaultIssueId ? "detail" : "list"),
   )

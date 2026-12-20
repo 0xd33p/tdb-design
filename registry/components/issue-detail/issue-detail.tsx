@@ -37,6 +37,7 @@ export function IssueDetail({
   createdAt = "just now",
   subscribed = true,
   currentUser,
+  activity,
   statuses,
   priorities,
   projects,
@@ -187,19 +188,21 @@ export function IssueDetail({
 
         <Separator />
 
-        <IssueDetailActivity
-          createdBy={createdBy}
-          createdAt={createdAt}
-          events={events}
-          comments={comments}
-          people={people}
-          currentUser={currentUser}
-          subscribed={subscribed}
-          statuses={statuses}
-          priorities={priorities}
-          onCommentsChange={onCommentsChange}
-          onSubscribedChange={onSubscribedChange}
-        />
+        {activity ?? (
+          <IssueDetailActivity
+            createdBy={createdBy}
+            createdAt={createdAt}
+            events={events}
+            comments={comments}
+            people={people}
+            currentUser={currentUser}
+            subscribed={subscribed}
+            statuses={statuses}
+            priorities={priorities}
+            onCommentsChange={onCommentsChange}
+            onSubscribedChange={onSubscribedChange}
+          />
+        )}
       </div>
 
       <IssueDetailProperties

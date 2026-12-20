@@ -40,6 +40,8 @@ export type Issues01Props = {
   sidebar?: ReactNode
   headerActions?: ReactNode
   renderPage?: (page: { header: ReactNode; content: ReactNode }) => ReactNode
+  renderActivity?: (issue: IssueListItem) => ReactNode
+  renderDetailActions?: (issue: IssueListItem) => ReactNode
   defaultView?: Issues01View
   defaultIssueId?: string
   onCreateLabel?: IssueLabelCreator
@@ -56,6 +58,8 @@ export function Issues01({
   sidebar,
   headerActions,
   renderPage,
+  renderActivity,
+  renderDetailActions,
   defaultView,
   defaultIssueId,
   onCreateLabel,
@@ -127,12 +131,17 @@ export function Issues01({
       {headerAction.label}
     </Button>
   ) : undefined
+  const detailActions =
+    showingDetail && selectedIssue
+      ? renderDetailActions?.(selectedIssue)
+      : undefined
   const pageHeader = (
     <PageHeader
       title={data.header.title}
       actions={
-        headerActions || headerActionButton ? (
+        detailActions || headerActions || headerActionButton ? (
           <>
+            {detailActions}
             {headerActions}
             {headerActionButton}
           </>
@@ -149,6 +158,7 @@ export function Issues01({
           issueList={issueList}
           currentUser={currentUser}
           teamName={data.brand.name}
+          renderActivity={renderActivity}
           onCreateLabel={onCreateLabel}
           onIssueChange={(patch) => updateIssue(selectedIssue.id, patch)}
           onDetailChange={(patch) => updateDetail(selectedIssue.id, patch)}
