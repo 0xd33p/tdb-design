@@ -46,6 +46,7 @@ export type Wiki01Props = {
   headerActions?: ReactNode
   notice?: ReactNode
   renderSiteHeader?: (breadcrumb: ReactNode) => ReactNode
+  renderPage?: (page: { header: ReactNode; content: ReactNode }) => ReactNode
   renderBody?: (body: string) => ReactNode
   homeLabel?: string
   homeHref?: string
@@ -69,6 +70,7 @@ export function Wiki01({
   headerActions,
   notice,
   renderSiteHeader,
+  renderPage,
   renderBody,
   homeLabel,
   homeHref,
@@ -140,6 +142,59 @@ export function Wiki01({
     },
   }
 
+  const pageHeader = (
+    <PageHeader
+      title={data.header.title}
+      actions={
+        headerActions || headerActionButton ? (
+          <>
+            {headerActions}
+            {headerActionButton}
+          </>
+        ) : undefined
+      }
+    />
+  )
+  const pageContent = (
+    <div className="@container/main flex flex-1 flex-col p-4 md:p-8 lg:p-10">
+      {notice}
+      {view === "compare" ? (
+        <WikiCompare
+          page={page}
+          revisions={revisions}
+          people={wiki.people}
+          currentUser={currentUser}
+          initialBaseId={compareTarget?.baseId}
+          initialHeadId={compareTarget?.headId}
+          onBack={showPage}
+          onReviewPending={onReviewPending}
+        />
+      ) : (
+        <WikiPage
+          page={page}
+          revisions={revisions}
+          draft={draft}
+          reason={reason}
+          conflict={conflict}
+          people={wiki.people}
+          currentUser={currentUser}
+          canUpdate={canUpdate}
+          defaultEditing={defaultEditing}
+          onDraftChange={updateDraft}
+          onReasonChange={setReason}
+          onConflictChange={setConflict}
+          onResetForm={resetForm}
+          onSave={saveRevision}
+          onReviewPending={() => onReviewPending?.(page.pendingRevisionId)}
+          onCompare={openCompare}
+          onRestoreRevision={onRestoreRevision}
+          renderBody={renderBody}
+          onOpenPage={onOpenPage}
+          onOpenSource={onOpenSource}
+        />
+      )}
+    </div>
+  )
   const breadcrumb = (
     <Breadcrumb>
       <BreadcrumbList>
@@ -196,6 +251,7 @@ export function Wiki01({
   return (
     <WikiLabelsContext.Provider value={resolvedLabels}>
       <WorkspaceLayout
+        scroll={!renderPage}
         sidebar={
           sidebar ?? (
             <AppSidebar
@@ -225,58 +281,11 @@ export function Wiki01({
             />
           )
         }
-        header={
-          <PageHeader
-            title={data.header.title}
-            actions={
-              headerActions || headerActionButton ? (
-                <>
-                  {headerActions}
-                  {headerActionButton}
-                </>
-              ) : undefined
-            }
-          />
-        }
+        header={renderPage ? undefined : pageHeader}
       >
-        <div className="@container/main flex flex-1 flex-col p-4 md:p-8 lg:p-10">
-          {notice}
-          {view === "compare" ? (
-            <WikiCompare
-              page={page}
-              revisions={revisions}
-              people={wiki.people}
-              currentUser={currentUser}
-              initialBaseId={compareTarget?.baseId}
-              initialHeadId={compareTarget?.headId}
-              onBack={showPage}
-              onReviewPending={onReviewPending}
-            />
-          ) : (
-            <WikiPage
-              page={page}
-              revisions={revisions}
-              draft={draft}
-              reason={reason}
-              conflict={conflict}
-              people={wiki.people}
-              currentUser={currentUser}
-              canUpdate={canUpdate}
-              defaultEditing={defaultEditing}
-              onDraftChange={updateDraft}
-              onReasonChange={setReason}
-              onConflictChange={setConflict}
-              onResetForm={resetForm}
-              onSave={saveRevision}
-              onReviewPending={() => onReviewPending?.(page.pendingRevisionId)}
-              onCompare={openCompare}
-              onRestoreRevision={onRestoreRevision}
-              renderBody={renderBody}
-              onOpenPage={onOpenPage}
-              onOpenSource={onOpenSource}
-            />
-          )}
-        </div>
+        {renderPage
+          ? renderPage({ header: pageHeader, content: pageContent })
+          : pageContent}
       </WorkspaceLayout>
     </WikiLabelsContext.Provider>
   )

@@ -62,3 +62,37 @@ export const Dashboard01Page = meta.story({
     )
   },
 })
+
+export const CustomPageFrame = meta.story({
+  name: "Custom page frame",
+  render: () => (
+    <Dashboard01
+      renderPage={({ header, content }) => (
+        <div
+          data-testid="custom-page-frame"
+          className="flex min-h-0 min-w-0 flex-1 flex-col"
+        >
+          {header}
+          <div
+            data-testid="custom-page-content"
+            className="flex min-h-0 min-w-0 flex-1 flex-col"
+          >
+            {content}
+          </div>
+        </div>
+      )}
+    />
+  ),
+  play: async ({ canvas }) => {
+    const frame = canvas.getByTestId("custom-page-frame")
+    const heading = canvas.getByRole("heading", {
+      name: "Dashboard",
+      level: 1,
+    })
+    const content = canvas.getByTestId("custom-page-content")
+    expect(frame.contains(heading)).toBe(true)
+    expect(frame.contains(content)).toBe(true)
+    expect(content.contains(heading)).toBe(false)
+    expect(content.textContent).not.toBe("")
+  },
+})

@@ -29,8 +29,10 @@ scrolling; on mobile the page scrolls normally. The sidebar footer and site
 header both show the account menu from `user` and `userMenu`; the site header
 also holds the breadcrumb, and the page header inside the frame keeps the page
 title and `New issue` action. Its sidebar shares the workspace navigation of
-Dashboard 01 and Project 01 with Issues active. The block has two pages:
-`Issue List` and `Issue Detail`. On desktop, clicking the rail along the
+Dashboard 01 and Project 01 with Issues active. `renderPage` receives
+`{ header, content }` so a host can wrap both in its own page frame instead of
+the block's header and scroll area. The block has two pages: `Issue List` and
+`Issue Detail`. On desktop, clicking the rail along the
 sidebar's right edge toggles it open or collapsed. The `New issue` action opens
 the create issue dialog with the default status. Clicking an issue title opens
 the detail page; the `Issues` breadcrumb returns to the list.

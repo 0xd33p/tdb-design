@@ -26,5 +26,7 @@ and action inside the frame, and the content scrolls vertically inside a
 `ScrollArea`; horizontal scrolling stays inside the table. On mobile the page
 scrolls normally. Its sidebar uses the shared workspace navigation from the
 Issues 01 and Project 01 blocks with Dashboard active. On desktop, clicking the
-rail along the sidebar's right edge toggles it open or collapsed. Do not edit
-those files when customizing a page.
+rail along the sidebar's right edge toggles it open or collapsed. `renderPage`
+receives `{ header, content }` so a host can wrap both in its own page frame
+instead of the block's header and scroll area. Do not edit those files when
+customizing a page.
