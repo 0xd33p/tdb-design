@@ -232,6 +232,10 @@ for (const file of walk(registryRoot)) {
 
   const content = readFileSync(file, 'utf8')
 
+  if (/[ \t]+$/m.test(content) || content.endsWith('\n\n')) {
+    failures.push(`${path}: trailing whitespace or blank line at end of file`)
+  }
+
   if (file.endsWith('.stories.tsx') && !storyTitlePattern.test(content)) {
     failures.push(
       `${path}: Storybook title must use Component/Application/<Name> or Block/Application/<Name>`,
