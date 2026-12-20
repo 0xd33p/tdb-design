@@ -1,13 +1,12 @@
 /// <reference types="vitest/config" />
 import { resolve } from 'node:path'
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
+import { sharedPlugins } from './foundation/vite.shared.ts'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: sharedPlugins(),
   resolve: {
     alias: [
       {
