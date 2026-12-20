@@ -70,6 +70,7 @@ export type Calendar01Props = {
   sidebar?: ReactNode
   headerActions?: ReactNode
   notice?: ReactNode
+  renderPage?: (page: { header: ReactNode; content: ReactNode }) => ReactNode
   defaultMode?: CalendarMode
   defaultDate?: string
   defaultEntryId?: string
@@ -87,6 +88,7 @@ export function Calendar01({
   sidebar,
   headerActions,
   notice,
+  renderPage,
   defaultMode,
   defaultDate,
   defaultEntryId,
@@ -309,6 +311,47 @@ export function Calendar01({
         {headerAction.label}
       </Button>
     ) : undefined
+  const pageHeader = (
+    <PageHeader
+      title={data.header.title}
+      actions={
+        headerActions || headerActionButton ? (
+          <>
+            {headerActions}
+            {headerActionButton}
+          </>
+        ) : undefined
+      }
+    />
+  )
+  const pageContent = (
+    <CalendarPage
+      mode={mode}
+      anchor={anchor}
+      days={range.days}
+      todayKey={todayKey}
+      entries={visibleEntries}
+      rooms={visibleRooms}
+      branches={calendar.branches}
+      labels={labels}
+      kind={kind}
+      branchId={branchId}
+      roomId={roomId}
+      canCreate={canCreate}
+      notice={notice}
+      onKindChange={setKind}
+      onBranchChange={handleBranchChange}
+      onRoomChange={setRoomId}
+      onClearFilters={handleClearFilters}
+      onModeChange={handleModeChange}
+      onShift={(direction) =>
+        setAnchorKey(shiftDate(anchor, mode, direction))
+      }
+      onToday={() => setAnchorKey(todayKey)}
+      onOpenEntry={openEntry}
+      onBookSlot={openCreate}
+    />
+  )
 
   return (
     <WorkspaceLayout
@@ -359,19 +402,7 @@ export function Calendar01({
           userMenu={userMenu}
         />
       }
-      header={
-        <PageHeader
-          title={data.header.title}
-          actions={
-            headerActions || headerActionButton ? (
-              <>
-                {headerActions}
-                {headerActionButton}
-              </>
-            ) : undefined
-          }
-        />
-      }
+      header={renderPage ? undefined : pageHeader}
       dialogs={
         <>
           {detailEntry && (
@@ -401,32 +432,9 @@ export function Calendar01({
         </>
       }
     >
-      <CalendarPage
-        mode={mode}
-        anchor={anchor}
-        days={range.days}
-        todayKey={todayKey}
-        entries={visibleEntries}
-        rooms={visibleRooms}
-        branches={calendar.branches}
-        labels={labels}
-        kind={kind}
-        branchId={branchId}
-        roomId={roomId}
-        canCreate={canCreate}
-        notice={notice}
-        onKindChange={setKind}
-        onBranchChange={handleBranchChange}
-        onRoomChange={setRoomId}
-        onClearFilters={handleClearFilters}
-        onModeChange={handleModeChange}
-        onShift={(direction) =>
-          setAnchorKey(shiftDate(anchor, mode, direction))
-        }
-        onToday={() => setAnchorKey(todayKey)}
-        onOpenEntry={openEntry}
-        onBookSlot={openCreate}
-      />
+      {renderPage
+        ? renderPage({ header: pageHeader, content: pageContent })
+        : pageContent}
     </WorkspaceLayout>
   )
 }

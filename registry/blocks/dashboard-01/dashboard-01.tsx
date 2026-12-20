@@ -33,6 +33,7 @@ export type Dashboard01Props = {
   brandLogo?: ReactNode
   sidebar?: ReactNode
   headerActions?: ReactNode
+  renderPage?: (page: { header: ReactNode; content: ReactNode }) => ReactNode
 }
 
 export function Dashboard01({
@@ -40,6 +41,7 @@ export function Dashboard01({
   brandLogo,
   sidebar,
   headerActions,
+  renderPage,
 }: Dashboard01Props) {
   const navMain = data.navMain
     ? { items: data.navMain.items.map((item) => withIcon(item)) }
@@ -62,9 +64,34 @@ export function Dashboard01({
       {headerAction.label}
     </Button>
   ) : undefined
+  const pageHeader = (
+    <PageHeader
+      title={data.header.title}
+      actions={
+        headerActions || headerActionButton ? (
+          <>
+            {headerActions}
+            {headerActionButton}
+          </>
+        ) : undefined
+      }
+    />
+  )
+  const pageContent = (
+    <div className="@container/main flex flex-1 flex-col gap-2">
+      <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
+        <SectionCards items={data.cards} />
+        <div className="px-4 lg:px-6">
+          <ChartAreaInteractive {...data.chart} />
+        </div>
+        <DataTable data={data.table} />
+      </div>
+    </div>
+  )
 
   return (
     <WorkspaceLayout
+      scroll={!renderPage}
       sidebar={
         sidebar ?? (
           <AppSidebar
@@ -102,29 +129,11 @@ export function Dashboard01({
           userMenu={userMenu}
         />
       }
-      header={
-        <PageHeader
-          title={data.header.title}
-          actions={
-            headerActions || headerActionButton ? (
-              <>
-                {headerActions}
-                {headerActionButton}
-              </>
-            ) : undefined
-          }
-        />
-      }
+      header={renderPage ? undefined : pageHeader}
     >
-      <div className="@container/main flex flex-1 flex-col gap-2">
-        <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-          <SectionCards items={data.cards} />
-          <div className="px-4 lg:px-6">
-            <ChartAreaInteractive {...data.chart} />
-          </div>
-          <DataTable data={data.table} />
-        </div>
-      </div>
+      {renderPage
+        ? renderPage({ header: pageHeader, content: pageContent })
+        : pageContent}
     </WorkspaceLayout>
   )
 }

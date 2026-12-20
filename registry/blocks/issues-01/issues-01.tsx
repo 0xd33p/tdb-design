@@ -39,6 +39,7 @@ export type Issues01Props = {
   brandLogo?: ReactNode
   sidebar?: ReactNode
   headerActions?: ReactNode
+  renderPage?: (page: { header: ReactNode; content: ReactNode }) => ReactNode
   defaultView?: Issues01View
   defaultIssueId?: string
   onCreateLabel?: IssueLabelCreator
@@ -54,6 +55,7 @@ export function Issues01({
   brandLogo,
   sidebar,
   headerActions,
+  renderPage,
   defaultView,
   defaultIssueId,
   onCreateLabel,
@@ -125,9 +127,62 @@ export function Issues01({
       {headerAction.label}
     </Button>
   ) : undefined
+  const pageHeader = (
+    <PageHeader
+      title={data.header.title}
+      actions={
+        headerActions || headerActionButton ? (
+          <>
+            {headerActions}
+            {headerActionButton}
+          </>
+        ) : undefined
+      }
+    />
+  )
+  const pageContent =
+    showingDetail && selectedIssue && selectedDetail ? (
+      <div className="@container/main flex flex-1 flex-col p-4 md:p-8 lg:p-10">
+        <IssueDetailPage
+          issue={selectedIssue}
+          detail={selectedDetail}
+          issueList={issueList}
+          currentUser={currentUser}
+          teamName={data.brand.name}
+          onCreateLabel={onCreateLabel}
+          onIssueChange={(patch) => updateIssue(selectedIssue.id, patch)}
+          onDetailChange={(patch) => updateDetail(selectedIssue.id, patch)}
+          onStatusChange={onStatusChange}
+        />
+      </div>
+    ) : (
+      <IssueListPage
+        issues={issues}
+        visibleIssues={visibleIssues}
+        visibleStatuses={visibleStatuses}
+        issueList={issueList}
+        statusFilter={statusFilter}
+        assigneeFilter={assigneeFilter}
+        searchQuery={searchQuery}
+        searchKey={searchKey}
+        listLayout={listLayout}
+        onStatusFilterChange={handleStatusFilterChange}
+        onAssigneeFilterChange={handleAssigneeFilterChange}
+        onSearchQueryChange={handleSearchQueryChange}
+        onClearFilters={handleClearFilters}
+        onListLayoutChange={handleListLayoutChange}
+        onIssuesChange={handleIssuesChange}
+        onStatusChange={onStatusChange}
+        onIssueOpen={openIssue}
+        onAddIssue={setCreateStatus}
+        onSelectionChange={onSelectionChange}
+        onDeleteIssues={onDeleteIssues}
+      />
+    )
 
   return (
     <WorkspaceLayout
+      scroll={!renderPage}
       sidebar={
         sidebar ?? (
           <AppSidebar
@@ -185,19 +240,7 @@ export function Issues01({
           userMenu={userMenu}
         />
       }
-      header={
-        <PageHeader
-          title={data.header.title}
-          actions={
-            headerActions || headerActionButton ? (
-              <>
-                {headerActions}
-                {headerActionButton}
-              </>
-            ) : undefined
-          }
-        />
-      }
+      header={renderPage ? undefined : pageHeader}
       dialogs={
         createStatus ? (
           <CreateIssueDialog
@@ -221,44 +264,9 @@ export function Issues01({
         ) : null
       }
     >
-      {showingDetail && selectedIssue && selectedDetail ? (
-        <div className="@container/main flex flex-1 flex-col p-4 md:p-8 lg:p-10">
-          <IssueDetailPage
-            issue={selectedIssue}
-            detail={selectedDetail}
-            issueList={issueList}
-            currentUser={currentUser}
-            teamName={data.brand.name}
-            onCreateLabel={onCreateLabel}
-            onIssueChange={(patch) => updateIssue(selectedIssue.id, patch)}
-            onDetailChange={(patch) => updateDetail(selectedIssue.id, patch)}
-            onStatusChange={onStatusChange}
-          />
-        </div>
-      ) : (
-        <IssueListPage
-          issues={issues}
-          visibleIssues={visibleIssues}
-          visibleStatuses={visibleStatuses}
-          issueList={issueList}
-          statusFilter={statusFilter}
-          assigneeFilter={assigneeFilter}
-          searchQuery={searchQuery}
-          searchKey={searchKey}
-          listLayout={listLayout}
-          onStatusFilterChange={handleStatusFilterChange}
-          onAssigneeFilterChange={handleAssigneeFilterChange}
-          onSearchQueryChange={handleSearchQueryChange}
-          onClearFilters={handleClearFilters}
-          onListLayoutChange={handleListLayoutChange}
-          onIssuesChange={handleIssuesChange}
-          onStatusChange={onStatusChange}
-          onIssueOpen={openIssue}
-          onAddIssue={setCreateStatus}
-          onSelectionChange={onSelectionChange}
-          onDeleteIssues={onDeleteIssues}
-        />
-      )}
+      {renderPage
+        ? renderPage({ header: pageHeader, content: pageContent })
+        : pageContent}
     </WorkspaceLayout>
   )
 }

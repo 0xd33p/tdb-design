@@ -65,7 +65,9 @@ The block accepts `labels` (`WikiLabels` from `wiki-labels.ts`) to translate all
 badges, buttons, placeholders, properties, history and compare copy; the default
 is English. `renderSiteHeader` lets a host wrap the breadcrumb with its own site
 header, and `homeLabel`, `homeHref`, `wikiHref` and `onOpenWiki` drive the
-breadcrumb links `Workspace` and `Wiki`.
+breadcrumb links `Workspace` and `Wiki`. `renderPage` receives `{ header, content }`
+so a host can wrap both in its own page frame instead of the block's header and
+scroll area.
 
 The compare view lives under `compare/`. It compares the content snapshots of
 the base and selected revision, keeping metadata, slug, derived sources and
@@ -87,7 +89,7 @@ the screen itself stays read-only. Revisions with identical content show a
 `No content changes` state. When `defaultView` is `"compare"` the block opens the
 compare view directly. The block accepts `data`, `defaultView`, `defaultEditing`,
 `labels`, `brandLogo`, `sidebar`, `headerActions`, `notice`, `renderSiteHeader`,
-`renderBody`, `homeLabel`, `homeHref`, `wikiHref`, `onCreatePage`,
+`renderPage`, `renderBody`, `homeLabel`, `homeHref`, `wikiHref`, `onCreatePage`,
 `onSaveRevision`, `onRestoreRevision`, `onReviewPending`, `onOpenPage`,
 `onOpenSource` and `onOpenWiki`. Do not edit the component files when
 customizing a page.

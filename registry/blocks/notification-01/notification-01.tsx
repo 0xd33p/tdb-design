@@ -36,6 +36,7 @@ export type Notification01Props = {
   brandLogo?: ReactNode
   sidebar?: ReactNode
   headerActions?: ReactNode
+  renderPage?: (page: { header: ReactNode; content: ReactNode }) => ReactNode
   onNotificationsChange?: (notifications: NotificationItem[]) => void
   onNotificationOpen?: (notification: NotificationItem) => void
 }
@@ -45,6 +46,7 @@ export function Notification01({
   brandLogo,
   sidebar,
   headerActions,
+  renderPage,
   onNotificationsChange,
   onNotificationOpen,
 }: Notification01Props) {
@@ -177,9 +179,43 @@ export function Notification01({
       {headerAction.label}
     </Button>
   ) : undefined
+  const pageHeader = (
+    <PageHeader
+      title={data.header.title}
+      actions={
+        headerActions || headerActionButton ? (
+          <>
+            {headerActions}
+            {headerActionButton}
+          </>
+        ) : undefined
+      }
+    />
+  )
+  const pageContent = (
+    <NotificationListPage
+      people={people}
+      filters={filters}
+      labels={labels}
+      groups={visibleGroups}
+      currentUserName={data.user.name}
+      filter={filter}
+      unreadOnly={unreadOnly}
+      unreadCount={unreadCount}
+      hasActiveFilters={hasActiveFilters}
+      searchKey={searchKey}
+      onFilterChange={setFilter}
+      onUnreadOnlyChange={setUnreadOnly}
+      onQueryChange={setQuery}
+      onClearFilters={handleClearFilters}
+      onToggleRead={handleToggleRead}
+      onOpen={handleOpen}
+    />
+  )
 
   return (
     <WorkspaceLayout
+      scroll={!renderPage}
       sidebar={
         sidebar ?? (
           <AppSidebar
@@ -217,38 +253,11 @@ export function Notification01({
           userMenu={userMenu}
         />
       }
-      header={
-        <PageHeader
-          title={data.header.title}
-          actions={
-            headerActions || headerActionButton ? (
-              <>
-                {headerActions}
-                {headerActionButton}
-              </>
-            ) : undefined
-          }
-        />
-      }
+      header={renderPage ? undefined : pageHeader}
     >
-      <NotificationListPage
-        people={people}
-        filters={filters}
-        labels={labels}
-        groups={visibleGroups}
-        currentUserName={data.user.name}
-        filter={filter}
-        unreadOnly={unreadOnly}
-        unreadCount={unreadCount}
-        hasActiveFilters={hasActiveFilters}
-        searchKey={searchKey}
-        onFilterChange={setFilter}
-        onUnreadOnlyChange={setUnreadOnly}
-        onQueryChange={setQuery}
-        onClearFilters={handleClearFilters}
-        onToggleRead={handleToggleRead}
-        onOpen={handleOpen}
-      />
+      {renderPage
+        ? renderPage({ header: pageHeader, content: pageContent })
+        : pageContent}
     </WorkspaceLayout>
   )
 }

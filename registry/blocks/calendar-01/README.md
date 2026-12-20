@@ -64,5 +64,7 @@ dates, time order and guest name, check room double-booking locally and show the
 conflicting entry in an alert.
 
 The block accepts `defaultMode`, `defaultDate`, `defaultEntryId`, `canCreate`,
-`canUpdate`, `canDelete`, `onEntriesChange`, `onEntryOpen` and `onEntryClose`.
+`canUpdate`, `canDelete`, `renderPage`, `onEntriesChange`, `onEntryOpen` and
+`onEntryClose`. `renderPage` receives `{ header, content }` so a host can wrap
+both in its own page frame.
 Do not edit the component files when customizing a page.

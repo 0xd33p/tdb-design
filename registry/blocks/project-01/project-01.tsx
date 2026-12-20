@@ -36,6 +36,7 @@ export type Project01Props = {
   brandLogo?: ReactNode
   sidebar?: ReactNode
   headerActions?: ReactNode
+  renderPage?: (page: { header: ReactNode; content: ReactNode }) => ReactNode
   defaultView?: Project01View
   defaultProjectId?: string
   onProjectsChange?: (projects: Project[]) => void
@@ -50,6 +51,7 @@ export function Project01({
   brandLogo,
   sidebar,
   headerActions,
+  renderPage,
   defaultView,
   defaultProjectId,
   onProjectsChange,
@@ -92,9 +94,64 @@ export function Project01({
     </Button>
   ) : undefined
   const detailProject = state.showingDetail ? state.selectedProject : null
+  const pageHeader = (
+    <PageHeader
+      title={data.header.title}
+      actions={
+        headerActions || headerActionButton ? (
+          <>
+            {headerActions}
+            {headerActionButton}
+          </>
+        ) : undefined
+      }
+    />
+  )
+  const pageContent = detailProject ? (
+    <div className="@container/main flex flex-1 flex-col p-4 md:p-8 lg:p-10">
+      <ProjectDetailPage
+        key={detailProject.id}
+        project={detailProject}
+        projects={state.projects}
+        projectList={projectList}
+        currentUser={state.currentUser}
+        teamName={data.brand.name}
+        onProjectChange={(patch) => state.updateProject(detailProject.id, patch)}
+      />
+    </div>
+  ) : (
+    <ProjectListPage
+      projects={state.projects}
+      visibleProjects={state.visibleProjects}
+      projectStatuses={projectList.projectStatuses}
+      visibleStatuses={state.visibleStatuses}
+      healthOptions={projectList.healthOptions}
+      labelOptions={projectList.labelOptions}
+      people={projectList.people}
+      statusFilter={state.statusFilter}
+      leadFilter={state.leadFilter}
+      healthFilter={state.healthFilter}
+      searchQuery={state.searchQuery}
+      searchKey={state.searchKey}
+      listLayout={state.listLayout}
+      onStatusFilterChange={state.handleStatusFilterChange}
+      onLeadFilterChange={state.handleLeadFilterChange}
+      onHealthFilterChange={state.handleHealthFilterChange}
+      onSearchQueryChange={state.handleSearchQueryChange}
+      onClearFilters={state.handleClearFilters}
+      onListLayoutChange={state.handleListLayoutChange}
+      onProjectsChange={state.handleProjectsChange}
+      onStatusChange={onStatusChange}
+      onProjectOpen={state.openProject}
+      onAddProject={state.openCreateProject}
+      onSelectionChange={onSelectionChange}
+      onDeleteProjects={onDeleteProjects}
+    />
+  )
 
   return (
     <WorkspaceLayout
+      scroll={!renderPage}
       sidebar={
         sidebar ?? (
           <AppSidebar
@@ -152,19 +209,7 @@ export function Project01({
           userMenu={userMenu}
         />
       }
-      header={
-        <PageHeader
-          title={data.header.title}
-          actions={
-            headerActions || headerActionButton ? (
-              <>
-                {headerActions}
-                {headerActionButton}
-              </>
-            ) : undefined
-          }
-        />
-      }
+      header={renderPage ? undefined : pageHeader}
       dialogs={
         state.createProjectOpen ? (
           <CreateProjectDialog
@@ -190,49 +235,9 @@ export function Project01({
         ) : null
       }
     >
-      {detailProject ? (
-        <div className="@container/main flex flex-1 flex-col p-4 md:p-8 lg:p-10">
-          <ProjectDetailPage
-            key={detailProject.id}
-            project={detailProject}
-            projects={state.projects}
-            projectList={projectList}
-            currentUser={state.currentUser}
-            teamName={data.brand.name}
-            onProjectChange={(patch) =>
-              state.updateProject(detailProject.id, patch)
-            }
-          />
-        </div>
-      ) : (
-        <ProjectListPage
-          projects={state.projects}
-          visibleProjects={state.visibleProjects}
-          projectStatuses={projectList.projectStatuses}
-          visibleStatuses={state.visibleStatuses}
-          healthOptions={projectList.healthOptions}
-          labelOptions={projectList.labelOptions}
-          people={projectList.people}
-          statusFilter={state.statusFilter}
-          leadFilter={state.leadFilter}
-          healthFilter={state.healthFilter}
-          searchQuery={state.searchQuery}
-          searchKey={state.searchKey}
-          listLayout={state.listLayout}
-          onStatusFilterChange={state.handleStatusFilterChange}
-          onLeadFilterChange={state.handleLeadFilterChange}
-          onHealthFilterChange={state.handleHealthFilterChange}
-          onSearchQueryChange={state.handleSearchQueryChange}
-          onClearFilters={state.handleClearFilters}
-          onListLayoutChange={state.handleListLayoutChange}
-          onProjectsChange={state.handleProjectsChange}
-          onStatusChange={onStatusChange}
-          onProjectOpen={state.openProject}
-          onAddProject={state.openCreateProject}
-          onSelectionChange={onSelectionChange}
-          onDeleteProjects={onDeleteProjects}
-        />
-      )}
+      {renderPage
+        ? renderPage({ header: pageHeader, content: pageContent })
+        : pageContent}
     </WorkspaceLayout>
   )
 }
