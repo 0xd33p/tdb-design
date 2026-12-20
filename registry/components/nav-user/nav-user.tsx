@@ -43,7 +43,7 @@ export function NavUser({ user, items }: NavUserProps) {
               <SidebarMenuButton size="lg" className="aria-expanded:bg-muted" />
             }
           >
-            <Avatar className="size-8 rounded-lg grayscale">
+            <Avatar className="size-8 rounded-lg">
               <AvatarImage src={user.avatar} alt="" />
               <AvatarFallback className="rounded-lg">{initials}</AvatarFallback>
             </Avatar>

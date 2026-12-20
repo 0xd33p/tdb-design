@@ -33,7 +33,11 @@ export const Default = meta.story({
     ],
   },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: /shadcn/i }))
+    const trigger = canvas.getByRole("button", { name: /shadcn/i })
+    const avatar = trigger.querySelector<HTMLElement>('[data-slot="avatar"]')
+    if (!avatar) throw new Error("Avatar not found")
+    expect(getComputedStyle(avatar).filter).not.toContain("grayscale")
+    await userEvent.click(trigger)
     await userEvent.click(await screen.findByRole("menuitem", { name: "Log out" }))
     expect(logoutClick).toHaveBeenCalledOnce()
   },
