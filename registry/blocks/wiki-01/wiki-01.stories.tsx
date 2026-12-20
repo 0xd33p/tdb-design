@@ -4,6 +4,7 @@ import preview from "../../../.storybook/preview"
 import { expectWorkspaceViewportLocked } from "../../../.storybook/workspace-layout"
 import { Wiki01 } from "./wiki-01"
 import {
+  defaultData,
   glossaryData,
   pendingData,
   readOnlyData,
@@ -18,6 +19,7 @@ const meta = preview.meta({
   args: {
     onCreatePage: fn(),
     onReviewPending: fn(),
+    onSaveRevision: fn(() => true),
   },
 })
 
@@ -121,7 +123,7 @@ export const WikiPage = meta.story({
 
 export const SaveRevision = meta.story({
   name: "Save revision",
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ args, canvas, userEvent }) => {
     const title = canvas.getByRole("textbox", { name: "Wiki page title" })
     const history = canvas.getByRole("region", { name: "History" })
     const save = canvas.getByRole("button", { name: "Save page" })
@@ -135,6 +137,13 @@ export const SaveRevision = meta.story({
     await waitFor(() =>
       expect(history).toHaveTextContent("Update title for clarity"),
     )
+    expect(args.onSaveRevision).toHaveBeenCalledWith({
+      title: "Customer refund policy updated",
+      summary: defaultData.wiki.page.summary,
+      body: defaultData.wiki.page.body,
+      reason: "Update title for clarity",
+      conflict: false,
+    })
     expect(history).toHaveTextContent("3 revisions")
     expect(history).toHaveTextContent("Luyen Bui edited")
     expect(reason).toHaveValue("")
@@ -221,6 +230,13 @@ export const ConflictReview = meta.story({
         "A change to this page is waiting for review",
       ),
     )
+    expect(args.onSaveRevision).toHaveBeenCalledWith({
+      title: "Draft refund policy",
+      summary: defaultData.wiki.page.summary,
+      body: defaultData.wiki.page.body,
+      reason: "Rewrite eligibility section",
+      conflict: true,
+    })
     expect(title).toHaveValue("Customer refund policy")
     const history = canvas.getByRole("region", { name: "History" })
     expect(history).toHaveTextContent("Rewrite eligibility section")
@@ -252,5 +268,67 @@ export const ReadOnly = meta.story({
     expect(
       canvas.getByRole("region", { name: "History" }),
     ).toHaveTextContent("Clarify refund window and eligibility")
+  },
+})
+
+export const ViewMode = meta.story({
+  name: "View mode",
+  args: {
+    data: defaultData,
+    defaultEditing: false,
+    renderBody: (body: string) => (
+      <div data-testid="wiki-body-view">{body}</div>
+    ),
+    onOpenPage: fn(),
+    onOpenSource: fn(),
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    expect(
+      canvas.getByRole("heading", { name: "Customer refund policy" }),
+    ).toBeVisible()
+    expect(
+      canvas.queryByRole("textbox", { name: "Wiki page title" }),
+    ).toBeNull()
+    expect(canvas.getByTestId("wiki-body-view")).toHaveTextContent(
+      "Eligibility",
+    )
+    await userEvent.click(canvas.getByRole("button", { name: "Edit page" }))
+    expect(
+      canvas.getByRole("textbox", { name: "Wiki page title" }),
+    ).toHaveValue("Customer refund policy")
+    expect(canvas.getByRole("button", { name: "Cancel" })).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Cancel" }))
+    expect(
+      canvas.queryByRole("textbox", { name: "Wiki page title" }),
+    ).toBeNull()
+    expect(
+      canvas.getByRole("heading", { name: "Customer refund policy" }),
+    ).toBeVisible()
+    await userEvent.click(
+      canvas.getByRole("link", { name: "Finance handbook 2026" }),
+    )
+    expect(args.onOpenSource).toHaveBeenCalledWith("source-finance-handbook")
+    await userEvent.click(
+      canvas.getByRole("link", { name: "Support escalation matrix" }),
+    )
+    expect(args.onOpenPage).toHaveBeenCalledWith("support-escalation")
+  },
+})
+
+export const RestoreRevision = meta.story({
+  name: "Restore revision",
+  args: {
+    data: defaultData,
+    onRestoreRevision: fn(),
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const restoreButtons = canvas.getAllByRole("button", {
+      name: /Restore this revision from/,
+    })
+    expect(restoreButtons).toHaveLength(2)
+    await userEvent.click(restoreButtons[0])
+    await waitFor(() =>
+      expect(args.onRestoreRevision).toHaveBeenCalledWith("rev-refund-2"),
+    )
   },
 })

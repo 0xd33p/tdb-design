@@ -1,7 +1,7 @@
 "use client"
 
-import { ClockIcon } from "lucide-react"
-import { useId, type FormEvent } from "react"
+import { ClockIcon, PencilIcon } from "lucide-react"
+import { useId, useState, type FormEvent, type ReactNode } from "react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -15,6 +15,7 @@ import type { CompareTarget } from "./compare/compare-model"
 import type { WikiPageRecord, WikiPerson, WikiRevisionRecord } from "./schema"
 import type { WikiDraft } from "./use-wiki-page"
 import { WikiHistory } from "./wiki-history"
+import { useWikiLabels } from "./wiki-labels"
 
 type WikiEditorProps = {
   page: WikiPageRecord
@@ -25,12 +26,17 @@ type WikiEditorProps = {
   people: WikiPerson[]
   currentUser: WikiPerson
   canUpdate: boolean
+  editing: boolean
   onDraftChange: (patch: Partial<WikiDraft>) => void
   onReasonChange: (value: string) => void
   onConflictChange: (value: boolean) => void
-  onSave: () => boolean
+  onSave: () => Promise<boolean>
+  onStartEditing: () => void
+  onCancelEditing?: () => void
   onReviewPending?: () => void
   onCompare?: (target?: CompareTarget) => void
+  onRestoreRevision?: (revisionId: string) => void | Promise<void>
+  renderBody?: (body: string) => ReactNode
 }
 
 export function WikiEditor({
@@ -42,26 +48,42 @@ export function WikiEditor({
   people,
   currentUser,
   canUpdate,
+  editing,
   onDraftChange,
   onReasonChange,
   onConflictChange,
   onSave,
+  onStartEditing,
+  onCancelEditing,
   onReviewPending,
   onCompare,
+  onRestoreRevision,
+  renderBody,
 }: WikiEditorProps) {
+  const labels = useWikiLabels()
   const conflictId = useId()
   const avoidSectionId = useId()
+  const [saving, setSaving] = useState(false)
   const avoidTerms = page.avoidTerms ?? []
   const canSave =
     canUpdate &&
+    !saving &&
     draft.title.trim().length > 0 &&
     draft.summary.trim().length > 0 &&
     draft.body.trim().length > 0 &&
     reason.trim().length > 0
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    onSave()
+    if (!canSave) {
+      return
+    }
+    setSaving(true)
+    try {
+      await onSave()
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -70,17 +92,17 @@ export function WikiEditor({
         {page.hasPending ? (
           <Alert>
             <ClockIcon />
-            <AlertTitle>A change to this page is waiting for review</AlertTitle>
+            <AlertTitle>{labels.page.pendingTitle}</AlertTitle>
             <AlertDescription>
               <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:justify-between">
-                <span>The content below is the approved version.</span>
+                <span>{labels.page.pendingDescription}</span>
                 {onReviewPending ? (
                   <Button
                     type="button"
                     variant="outline"
                     onClick={onReviewPending}
                   >
-                    Review
+                    {labels.page.pendingReview}
                   </Button>
                 ) : null}
               </div>
@@ -88,43 +110,78 @@ export function WikiEditor({
           </Alert>
         ) : null}
 
-        <Input
-          name="title"
-          aria-label="Wiki page title"
-          placeholder="Page title"
-          autoComplete="off"
-          value={draft.title}
-          readOnly={!canUpdate}
-          onChange={(event) => onDraftChange({ title: event.target.value })}
-          className="h-auto border-0 bg-transparent px-0 text-2xl font-semibold tracking-tight shadow-none focus-visible:ring-0 md:text-2xl dark:bg-transparent"
-        />
-        <Textarea
-          name="summary"
-          aria-label="Page summary"
-          placeholder="One line that describes the page"
-          autoComplete="off"
-          rows={1}
-          value={draft.summary}
-          readOnly={!canUpdate}
-          onChange={(event) => onDraftChange({ summary: event.target.value })}
-          className="min-h-0 border-0 bg-transparent px-0 py-0 text-base text-muted-foreground shadow-none focus-visible:ring-0 md:text-base dark:bg-transparent"
-        />
+        {editing ? (
+          <>
+            <Input
+              name="title"
+              aria-label={labels.page.titleAria}
+              placeholder={labels.page.titlePlaceholder}
+              autoComplete="off"
+              value={draft.title}
+              readOnly={!canUpdate}
+              onChange={(event) => onDraftChange({ title: event.target.value })}
+              className="h-auto border-0 bg-transparent px-0 text-2xl font-semibold tracking-tight shadow-none focus-visible:ring-0 md:text-2xl dark:bg-transparent"
+            />
+            <Textarea
+              name="summary"
+              aria-label={labels.page.summaryAria}
+              placeholder={labels.page.summaryPlaceholder}
+              autoComplete="off"
+              rows={1}
+              value={draft.summary}
+              readOnly={!canUpdate}
+              onChange={(event) =>
+                onDraftChange({ summary: event.target.value })
+              }
+              className="min-h-0 border-0 bg-transparent px-0 py-0 text-base text-muted-foreground shadow-none focus-visible:ring-0 md:text-base dark:bg-transparent"
+            />
 
-        <div className="flex flex-col gap-1">
-          <MarkdownEditor
-            value={draft.body}
-            ariaLabel="Wiki page body"
-            placeholder="Write the page, or type / for commands..."
-            minHeightClassName="min-h-40"
-            editable={canUpdate}
-            onChange={(value) => onDraftChange({ body: value })}
-          />
-          <p className="text-xs text-muted-foreground">
-            {
-              "Link another page with [[slug]] and cite a source with [^src:<id>]."
-            }
-          </p>
-        </div>
+            <div className="flex flex-col gap-1">
+              <MarkdownEditor
+                value={draft.body}
+                ariaLabel={labels.page.bodyAria}
+                placeholder={labels.page.bodyPlaceholder}
+                minHeightClassName="min-h-40"
+                editable={canUpdate}
+                onChange={(value) => onDraftChange({ body: value })}
+              />
+              <p className="text-xs text-muted-foreground">
+                {labels.page.bodyHint}
+              </p>
+            </div>
+          </>
+        ) : (
+          <div className="flex flex-col gap-3">
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="min-w-0 text-2xl font-semibold tracking-tight">
+                {page.title}
+              </h2>
+              {canUpdate ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={onStartEditing}
+                >
+                  <PencilIcon />
+                  {labels.page.editPage}
+                </Button>
+              ) : null}
+            </div>
+            <p className="text-base text-muted-foreground">{page.summary}</p>
+            <div className="min-h-40">
+              {renderBody ? (
+                renderBody(page.body)
+              ) : (
+                <MarkdownEditor
+                  value={page.body}
+                  ariaLabel={labels.page.bodyAria}
+                  minHeightClassName="min-h-40"
+                  editable={false}
+                />
+              )}
+            </div>
+          </div>
+        )}
 
         {page.type === "glossary" && avoidTerms.length > 0 ? (
           <section
@@ -132,7 +189,7 @@ export function WikiEditor({
             className="flex flex-col gap-2"
           >
             <h2 id={avoidSectionId} className="text-sm font-semibold">
-              Terms to avoid
+              {labels.page.termsToAvoid}
             </h2>
             <div className="flex flex-wrap gap-1.5">
               {avoidTerms.map((term) => (
@@ -144,21 +201,31 @@ export function WikiEditor({
           </section>
         ) : null}
 
-        {canUpdate ? (
+        {editing && canUpdate ? (
           <form
             onSubmit={handleSubmit}
             className="flex flex-col gap-2 rounded-xl border border-border bg-muted/40 p-3"
           >
             <div className="flex flex-wrap items-center gap-2">
               <Input
-                aria-label="Revision reason"
-                placeholder="Why does this page change?"
+                aria-label={labels.page.reasonAria}
+                placeholder={labels.page.reasonPlaceholder}
                 value={reason}
                 onChange={(event) => onReasonChange(event.target.value)}
                 className="min-w-40 flex-1"
               />
+              {onCancelEditing ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={saving}
+                  onClick={onCancelEditing}
+                >
+                  {labels.page.cancelEdit}
+                </Button>
+              ) : null}
               <Button type="submit" disabled={!canSave}>
-                Save page
+                {labels.page.savePage}
               </Button>
             </div>
             <label
@@ -172,11 +239,10 @@ export function WikiEditor({
                   onConflictChange(checked === true)
                 }
               />
-              Mark as a conflict
+              {labels.page.conflictLabel}
             </label>
             <p className="text-xs text-muted-foreground">
-              Every save adds a revision. A conflict waits for a reviewer
-              instead of changing the page.
+              {labels.page.conflictHint}
             </p>
           </form>
         ) : null}
@@ -188,7 +254,9 @@ export function WikiEditor({
         revisions={revisions}
         people={people}
         currentUser={currentUser}
+        canUpdate={canUpdate}
         onCompare={onCompare}
+        onRestoreRevision={onRestoreRevision}
       />
     </div>
   )

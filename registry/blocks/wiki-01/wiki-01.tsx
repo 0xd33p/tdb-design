@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useState, type MouseEvent, type ReactNode } from "react"
 
 import {
   Breadcrumb,
@@ -20,8 +20,13 @@ import { WikiCompare } from "./compare/wiki-compare"
 import rawData from "./data.json"
 import { resolveIcon, type IconName } from "./icons"
 import { wiki01DataSchema, type Wiki01Data } from "./schema"
-import { useWikiPage } from "./use-wiki-page"
+import { useWikiPage, type WikiSaveInput } from "./use-wiki-page"
 import { WikiPage } from "./wiki-page"
+import {
+  defaultWikiLabels,
+  WikiLabelsContext,
+  type WikiLabels,
+} from "./wiki-labels"
 
 const defaultData = wiki01DataSchema.parse(rawData)
 
@@ -34,24 +39,49 @@ export type Wiki01View = "page" | "compare"
 export type Wiki01Props = {
   data?: Wiki01Data
   defaultView?: Wiki01View
+  defaultEditing?: boolean
+  labels?: WikiLabels
   brandLogo?: ReactNode
   sidebar?: ReactNode
   headerActions?: ReactNode
   notice?: ReactNode
+  renderSiteHeader?: (breadcrumb: ReactNode) => ReactNode
+  renderBody?: (body: string) => ReactNode
+  homeLabel?: string
+  homeHref?: string
+  wikiHref?: string
   onCreatePage?: () => void
+  onSaveRevision?: (input: WikiSaveInput) => boolean | Promise<boolean>
+  onRestoreRevision?: (revisionId: string) => void | Promise<void>
   onReviewPending?: (revisionId?: string) => void
+  onOpenPage?: (slug: string) => void
+  onOpenSource?: (sourceId: string) => void
+  onOpenWiki?: () => void
 }
 
 export function Wiki01({
   data = defaultData,
   defaultView = "page",
+  defaultEditing = true,
+  labels,
   brandLogo,
   sidebar,
   headerActions,
   notice,
+  renderSiteHeader,
+  renderBody,
+  homeLabel,
+  homeHref,
+  wikiHref,
   onCreatePage,
+  onSaveRevision,
+  onRestoreRevision,
   onReviewPending,
+  onOpenPage,
+  onOpenSource,
+  onOpenWiki,
 }: Wiki01Props) {
+  const resolvedLabels = labels ?? defaultWikiLabels
   const { wiki } = data
   const [view, setView] = useState<Wiki01View>(defaultView)
   const [compareTarget, setCompareTarget] = useState<CompareTarget>()
@@ -67,7 +97,8 @@ export function Wiki01({
     setReason,
     setConflict,
     saveRevision,
-  } = useWikiPage(data)
+    resetForm,
+  } = useWikiPage(data, { labels: resolvedLabels, onSaveRevision })
   const navMain = data.navMain
     ? { items: data.navMain.items.map((item) => withIcon(item)) }
     : undefined
@@ -99,120 +130,146 @@ export function Wiki01({
     setView("page")
   }
 
-  return (
-    <WorkspaceLayout
-      sidebar={
-        sidebar ?? (
-          <AppSidebar
-            variant="inset"
-            brand={{
-              ...data.brand,
-              icon: resolveIcon(data.brand.icon, "size-5!"),
-              logo: brandLogo,
-            }}
-            navMain={navMain}
-            navWork={navWork}
-            navSecondary={navSecondary}
-            user={data.user}
-            userMenu={userMenu}
-            rail
-          />
-        )
+  const wikiLinkProps = {
+    href: wikiHref ?? "#wiki",
+    onClick: (event: MouseEvent<HTMLAnchorElement>) => {
+      if (onOpenWiki) {
+        event.preventDefault()
+        onOpenWiki()
       }
-      siteHeader={
-        <SiteHeader
-          breadcrumb={
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbLink href="#wiki">
-                    {data.header.title}
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                {view === "compare" ? (
-                  <>
-                    <BreadcrumbSeparator className="hidden md:block" />
-                    <BreadcrumbItem className="hidden md:inline-flex">
-                      <BreadcrumbLink
-                        href="#wiki"
-                        onClick={(event) => {
-                          event.preventDefault()
-                          showPage()
-                        }}
-                      >
-                        {page.title}
-                      </BreadcrumbLink>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                      <BreadcrumbPage>Compare revisions</BreadcrumbPage>
-                    </BreadcrumbItem>
-                  </>
-                ) : (
-                  <>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                      <BreadcrumbPage>{page.title}</BreadcrumbPage>
-                    </BreadcrumbItem>
-                  </>
-                )}
-              </BreadcrumbList>
-            </Breadcrumb>
-          }
-          user={data.user}
-          userMenu={userMenu}
-        />
-      }
-      header={
-        <PageHeader
-          title={data.header.title}
-          actions={
-            headerActions || headerActionButton ? (
-              <>
-                {headerActions}
-                {headerActionButton}
-              </>
-            ) : undefined
-          }
-        />
-      }
-    >
-      <div className="@container/main flex flex-1 flex-col p-4 md:p-8 lg:p-10">
-        {notice}
+    },
+  }
+
+  const breadcrumb = (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href={homeHref ?? "#workspace"}>
+            {homeLabel ?? "Workspace"}
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink {...wikiLinkProps}>
+            {data.header.title}
+          </BreadcrumbLink>
+        </BreadcrumbItem>
         {view === "compare" ? (
-          <WikiCompare
-            page={page}
-            revisions={revisions}
-            people={wiki.people}
-            currentUser={currentUser}
-            initialBaseId={compareTarget?.baseId}
-            initialHeadId={compareTarget?.headId}
-            onBack={showPage}
-            onReviewPending={onReviewPending}
-          />
+          <>
+            <BreadcrumbSeparator className="hidden md:block" />
+            <BreadcrumbItem className="hidden md:inline-flex">
+              <BreadcrumbLink
+                href={wikiHref ?? "#wiki"}
+                onClick={(event) => {
+                  event.preventDefault()
+                  showPage()
+                }}
+              >
+                {page.title}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{resolvedLabels.compare.heading}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </>
         ) : (
-          <WikiPage
-            page={page}
-            revisions={revisions}
-            draft={draft}
-            reason={reason}
-            conflict={conflict}
-            people={wiki.people}
-            currentUser={currentUser}
-            canUpdate={canUpdate}
-            onDraftChange={updateDraft}
-            onReasonChange={setReason}
-            onConflictChange={setConflict}
-            onSave={saveRevision}
-            onReviewPending={() => onReviewPending?.(page.pendingRevisionId)}
-            onCompare={openCompare}
-          />
+          <>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{page.title}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </>
         )}
-      </div>
-    </WorkspaceLayout>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+
+  return (
+    <WikiLabelsContext.Provider value={resolvedLabels}>
+      <WorkspaceLayout
+        sidebar={
+          sidebar ?? (
+            <AppSidebar
+              variant="inset"
+              brand={{
+                ...data.brand,
+                icon: resolveIcon(data.brand.icon, "size-5!"),
+                logo: brandLogo,
+              }}
+              navMain={navMain}
+              navWork={navWork}
+              navSecondary={navSecondary}
+              user={data.user}
+              userMenu={userMenu}
+              rail
+            />
+          )
+        }
+        siteHeader={
+          renderSiteHeader ? (
+            renderSiteHeader(breadcrumb)
+          ) : (
+            <SiteHeader
+              breadcrumb={breadcrumb}
+              user={data.user}
+              userMenu={userMenu}
+            />
+          )
+        }
+        header={
+          <PageHeader
+            title={data.header.title}
+            actions={
+              headerActions || headerActionButton ? (
+                <>
+                  {headerActions}
+                  {headerActionButton}
+                </>
+              ) : undefined
+            }
+          />
+        }
+      >
+        <div className="@container/main flex flex-1 flex-col p-4 md:p-8 lg:p-10">
+          {notice}
+          {view === "compare" ? (
+            <WikiCompare
+              page={page}
+              revisions={revisions}
+              people={wiki.people}
+              currentUser={currentUser}
+              initialBaseId={compareTarget?.baseId}
+              initialHeadId={compareTarget?.headId}
+              onBack={showPage}
+              onReviewPending={onReviewPending}
+            />
+          ) : (
+            <WikiPage
+              page={page}
+              revisions={revisions}
+              draft={draft}
+              reason={reason}
+              conflict={conflict}
+              people={wiki.people}
+              currentUser={currentUser}
+              canUpdate={canUpdate}
+              defaultEditing={defaultEditing}
+              onDraftChange={updateDraft}
+              onReasonChange={setReason}
+              onConflictChange={setConflict}
+              onResetForm={resetForm}
+              onSave={saveRevision}
+              onReviewPending={() => onReviewPending?.(page.pendingRevisionId)}
+              onCompare={openCompare}
+              onRestoreRevision={onRestoreRevision}
+              renderBody={renderBody}
+              onOpenPage={onOpenPage}
+              onOpenSource={onOpenSource}
+            />
+          )}
+        </div>
+      </WorkspaceLayout>
+    </WikiLabelsContext.Provider>
   )
 }
