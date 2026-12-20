@@ -36,8 +36,15 @@ export const Default = meta.story({
     const trigger = canvas.getByRole("button", {
       name: "shadcn account menu",
     })
-    const avatar = trigger.querySelector('[data-slot="avatar"]')
-    expect(avatar?.getBoundingClientRect().height).toBe(32)
+    const avatar = trigger.querySelector<HTMLElement>('[data-slot="avatar"]')
+    if (!avatar) throw new Error("Avatar not found")
+    const triggerBox = trigger.getBoundingClientRect()
+    const avatarBox = avatar.getBoundingClientRect()
+    expect(triggerBox.width).toBe(avatarBox.width)
+    expect(triggerBox.height).toBe(avatarBox.height)
+    expect(triggerBox.left).toBe(avatarBox.left)
+    expect(triggerBox.top).toBe(avatarBox.top)
+    expect(avatarBox.height).toBe(32)
     const probe = document.createElement("span")
     probe.style.backgroundColor = "transparent"
     document.body.append(probe)
