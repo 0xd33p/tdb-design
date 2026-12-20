@@ -147,6 +147,7 @@ registry/
     taupe/                         # installable theme tokens
       registry.json
 registry.json                      # registry catalog
+foundation/                        # shared tokens, versions, aliases, Vite and TypeScript base
 contracts/                         # pinned VCC Inside OpenAPI snapshot and refresh notes
 scripts/check-contract.ts          # Task and Project contract checks
 scripts/check-registry.ts          # layering and token checks
@@ -377,6 +378,7 @@ Verify changes:
 ```bash
 bun run lint
 bunx tsc --noEmit -p tsconfig.app.json
+bun run check:foundation
 bun run check:contract
 bun run check:registry
 bun run check:presets

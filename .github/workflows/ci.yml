@@ -23,6 +23,7 @@ jobs:
           bun-version: latest
       - run: bun install --frozen-lockfile
       - run: bunx playwright install --with-deps chromium
+      - run: bun run check:foundation
       - run: bun run lint
       - run: bun run check:contract
       - run: bun run check:registry

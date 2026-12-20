@@ -23,8 +23,10 @@ jobs:
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
+      - run: bun run check:foundation
       - run: bun run check:registry
-      - run: bun run registry:build
+      - run: bun run check:presets
+      - run: bun run check:consumer-install
       - run: |
           mkdir -p site/r
           cp public/r/*.json site/r/
