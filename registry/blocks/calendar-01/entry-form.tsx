@@ -244,7 +244,11 @@ export function EntryForm({
               {titleField("draft")}
               <DialogClose
                 render={
-                  <Button type="button" variant="ghost" aria-label="Close" />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    aria-label={labels.common.close}
+                  />
                 }
               >
                 <XIcon />

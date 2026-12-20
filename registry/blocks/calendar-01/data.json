@@ -164,7 +164,8 @@
         "cancel": "Cancel",
         "save": "Save",
         "edit": "Edit",
-        "delete": "Delete"
+        "delete": "Delete",
+        "close": "Close"
       },
       "form": {
         "kind": "Type",

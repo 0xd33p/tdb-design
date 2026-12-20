@@ -1,25 +1,20 @@
 import {
   Building2Icon,
-  CheckIcon,
   DoorOpenIcon,
   FolderIcon,
   PlusIcon,
   UsersIcon,
   XIcon,
 } from "lucide-react"
-import { useState, type ReactElement, type ReactNode } from "react"
+import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
 import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
 import { calendarKindLabel, CALENDAR_KIND_STRIPE } from "./calendar-kind"
 import type { CalendarEntryDraft } from "./entry-draft"
+import { Picker, PickerOption } from "./entry-picker"
 import { formatLabel } from "./format-label"
 import {
   CALENDAR_KINDS,
@@ -40,57 +35,6 @@ interface EntryOptionFieldsProps {
   draft: CalendarEntryDraft
   errors: Record<string, string>
   update: UpdateDraft
-}
-
-function Picker({
-  trigger,
-  children,
-  width = "w-60",
-}: {
-  trigger: ReactElement
-  children: (close: () => void) => ReactNode
-  width?: string
-}) {
-  const [open, setOpen] = useState(false)
-
-  return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger render={trigger} />
-      <PopoverContent align="start" sideOffset={6} className={width}>
-        {children(() => setOpen(false))}
-      </PopoverContent>
-    </Popover>
-  )
-}
-
-function PickerOption({
-  icon,
-  label,
-  selected,
-  onSelect,
-}: {
-  icon?: ReactNode
-  label: string
-  selected: boolean
-  onSelect: () => void
-}) {
-  return (
-    <Button
-      type="button"
-      variant="ghost"
-      aria-label={label}
-      className="w-full justify-start"
-      onClick={onSelect}
-    >
-      {icon ? (
-        <span className="flex size-4 shrink-0 items-center justify-center">
-          {icon}
-        </span>
-      ) : null}
-      <span className="min-w-0 flex-1 truncate text-left">{label}</span>
-      {selected ? <CheckIcon className="shrink-0" /> : null}
-    </Button>
-  )
 }
 
 function kindDot(kind: CalendarKind) {
@@ -137,7 +81,7 @@ export function EntryOptionFields({
             <Button
               type="button"
               variant="outline"
-              aria-label={labels.form.kind}
+              aria-label={`${labels.form.kind}: ${calendarKindLabel(draft.kind, labels)}`}
             >
               {kindDot(draft.kind)}
               {calendarKindLabel(draft.kind, labels)}
@@ -168,7 +112,7 @@ export function EntryOptionFields({
             <Button
               type="button"
               variant="outline"
-              aria-label={labels.form.room}
+              aria-label={`${labels.form.room}: ${room?.name ?? labels.form.noRoom}`}
             >
               <DoorOpenIcon className="text-muted-foreground" />
               {room?.name ?? labels.form.noRoom}
@@ -206,7 +150,7 @@ export function EntryOptionFields({
             <Button
               type="button"
               variant="outline"
-              aria-label={labels.form.department}
+              aria-label={`${labels.form.department}: ${department?.name ?? labels.form.noDepartment}`}
             >
               <Building2Icon className="text-muted-foreground" />
               {department?.name ?? labels.form.noDepartment}
@@ -245,7 +189,7 @@ export function EntryOptionFields({
               <Button
                 type="button"
                 variant="outline"
-                aria-label={labels.form.project}
+                aria-label={`${labels.form.project}: ${project ? projectLabel(project) : labels.form.noProject}`}
               >
                 <FolderIcon className="text-muted-foreground" />
                 {project ? projectLabel(project) : labels.form.noProject}
@@ -289,11 +233,20 @@ export function EntryOptionFields({
 
         <Picker
           width="w-64"
+          onOpenChange={(open) => {
+            if (!open) {
+              setAttendeeQuery("")
+            }
+          }}
           trigger={
             <Button
               type="button"
               variant="outline"
-              aria-label={labels.form.attendees}
+              aria-label={
+                selectedAttendees.length === 0
+                  ? labels.form.attendees
+                  : `${labels.form.attendees} (${selectedAttendees.length})`
+              }
             >
               {selectedAttendees.length === 0 ? (
                 <>

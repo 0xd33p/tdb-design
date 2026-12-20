@@ -95,6 +95,7 @@ const calendarLabelsSchema = z.object({
     save: z.string(),
     edit: z.string(),
     delete: z.string(),
+    close: z.string(),
   }),
   form: z.object({
     kind: z.string(),

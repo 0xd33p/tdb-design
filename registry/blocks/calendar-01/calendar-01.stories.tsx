@@ -213,9 +213,9 @@ export const RoomBoardView = meta.story({
       name: "Add calendar entry",
     })
     await waitFor(() => expect(form).toBeVisible())
-    expect(screen.getByRole("button", { name: "Room" })).toHaveTextContent(
-      "Phoenix",
-    )
+    expect(
+      screen.getByRole("button", { name: "Room: Phoenix" }),
+    ).toHaveTextContent("Phoenix")
     expect(screen.getByLabelText("Start time")).toHaveValue("11:00")
     expect(screen.getByLabelText("End time")).toHaveValue("12:00")
     await userEvent.type(
@@ -358,19 +358,31 @@ export const CreateEntry = meta.story({
     const titleField = screen.getByRole("textbox", { name: "Title" })
     expect(titleField).toHaveAttribute("placeholder", "Title")
     expect(getComputedStyle(titleField).borderTopWidth).toBe("0px")
+    expect(titleField).toHaveFocus()
     expect(screen.getByRole("textbox", { name: "Note" })).toBeVisible()
-    expect(screen.getByRole("button", { name: "Type" })).toBeVisible()
-    expect(screen.getByRole("button", { name: "Room" })).toBeVisible()
-    expect(screen.getByRole("button", { name: "Department" })).toBeVisible()
+    expect(screen.getByRole("button", { name: "Type: Meeting" })).toBeVisible()
+    expect(screen.getByRole("button", { name: "Room: No room" })).toBeVisible()
+    expect(
+      screen.getByRole("button", { name: "Department: No department" }),
+    ).toBeVisible()
     expect(screen.getByRole("button", { name: "Attendees" })).toBeVisible()
     expect(screen.getByLabelText("Location")).toBeVisible()
-    expect(
-      screen.queryByRole("button", { name: "Project" }),
-    ).toBeNull()
+    expect(screen.queryByRole("button", { name: /^Project:/ })).toBeNull()
     const cancel = screen.getByRole("button", { name: "Cancel" })
     expect(cancel.parentElement).toHaveClass("justify-between", "border-t")
+    await userEvent.click(cancel)
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Add calendar entry" }),
+    )
+    const reopenedDialog = await screen.findByRole("dialog", {
+      name: "Add calendar entry",
+    })
+    await waitFor(() => expect(reopenedDialog).toBeVisible())
     await userEvent.click(screen.getByRole("button", { name: "Close" }))
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+
     await userEvent.click(
       canvas.getByRole("button", { name: "Add calendar entry" }),
     )
@@ -386,10 +398,63 @@ export const CreateEntry = meta.story({
       screen.getByRole("textbox", { name: /Title/ }),
       "Team lunch",
     )
-    await userEvent.click(screen.getByRole("button", { name: "Type" }))
+    const allDay = screen.getByRole("checkbox", { name: "All day" })
+    await userEvent.click(allDay)
+    await waitFor(() =>
+      expect(screen.queryByLabelText("Start time")).toBeNull(),
+    )
+    expect(screen.getByLabelText("Start date")).toBeVisible()
+    await userEvent.click(allDay)
+    await waitFor(() =>
+      expect(screen.getByLabelText("Start time")).toBeVisible(),
+    )
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Type: Meeting" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Event" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Project: No project" }),
+      ).toBeVisible(),
+    )
+    await userEvent.click(
+      screen.getByRole("button", { name: "Type: Event" }),
+    )
     await userEvent.click(
       await screen.findByRole("button", { name: "Guest visit" }),
     )
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: /^Project:/ })).toBeNull(),
+    )
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Attendees" }),
+    )
+    const attendeeSearch = await screen.findByRole("textbox", {
+      name: "Search people",
+    })
+    await userEvent.type(attendeeSearch, "Maya")
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Maya Johnson" }),
+    )
+    expect(
+      screen.getByRole("button", { name: "Attendees (1)" }),
+    ).toBeVisible()
+    const removeAttendee = screen.getByRole("button", {
+      name: "Remove Maya Johnson",
+    })
+    expect(removeAttendee).toBeVisible()
+    await userEvent.click(removeAttendee)
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("button", { name: "Remove Maya Johnson" }),
+      ).toBeNull(),
+    )
+    expect(screen.getByRole("button", { name: "Attendees" })).toBeVisible()
+
     await userEvent.click(screen.getByRole("textbox", { name: "Note" }))
     await userEvent.keyboard("Bring **printed** notes")
     await userEvent.click(screen.getByRole("button", { name: "Save" }))
@@ -440,7 +505,7 @@ export const RoomConflict = meta.story({
       screen.getByRole("textbox", { name: /Title/ }),
       "Room clash",
     )
-    await userEvent.click(screen.getByRole("button", { name: "Room" }))
+    await userEvent.click(screen.getByRole("button", { name: "Room: No room" }))
     await userEvent.click(
       await screen.findByRole("button", { name: "Phoenix · Hanoi" }),
     )

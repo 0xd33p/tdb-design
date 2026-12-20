@@ -33,7 +33,6 @@
         "scroll-area",
         "select",
         "sidebar",
-        "textarea",
         "0xd33p/tdb-design/app-sidebar",
         "0xd33p/tdb-design/nav-user",
         "0xd33p/tdb-design/display-options-menu",
@@ -208,6 +207,11 @@
           "path": "entry-when-fields.tsx",
           "type": "registry:component",
           "target": "@components/blocks/calendar-01/entry-when-fields.tsx"
+        },
+        {
+          "path": "entry-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/entry-picker.tsx"
         },
         {
           "path": "entry-option-fields.tsx",

@@ -25,10 +25,10 @@ uses semantic theme tokens only, so changing the host project's preset updates
 the page without editing the block.
 
 `calendar-01.tsx` composes the reusable `AppSidebar`, `NavUser`, `SiteHeader`,
-`PageHeader`, `WorkspaceLayout`, `PersonAvatar`, `Button`, `Select`, `ScrollArea`,
-`Dialog`, `AlertDialog`, `Alert`, `Badge`, `Card`, `Carousel`, `Checkbox`,
-`Field`, `Input`, `Popover` and `Textarea` components installed as registry
-dependencies. On tablet and desktop, the sidebar inset fills the viewport with
+`PageHeader`, `WorkspaceLayout`, `PersonAvatar`, `MarkdownEditor`, `Button`,
+`Select`, `ScrollArea`, `Dialog`, `AlertDialog`, `Alert`, `Badge`, `Card`,
+`Carousel`, `Checkbox`, `Field`, `Input` and `Popover` components installed as
+registry dependencies. On tablet and desktop, the sidebar inset fills the viewport with
 the site header above the bordered content frame and the calendar keeps its own
 scrolling; on mobile the page layout stays full-height. The sidebar footer and
 site header both show the account menu from `user` and `userMenu`; the site
