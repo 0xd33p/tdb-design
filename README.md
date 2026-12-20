@@ -117,7 +117,7 @@ registry/
       types.ts
       defaults.ts
       README.md
-    wiki-01/                       # wiki page with inline markdown editor, revision form and properties sidebar
+    wiki-01/                       # wiki page with inline editor, properties sidebar, history and revision compare
       wiki-01.tsx
       wiki-page.tsx
       wiki-editor.tsx
@@ -126,6 +126,18 @@ registry/
       wiki-badges.tsx
       wiki-people.ts
       use-wiki-page.ts
+      compare/
+        wiki-compare.tsx
+        compare-toolbar.tsx
+        compare-section.tsx
+        compare-model.ts
+        compare-types.ts
+        block-diff.tsx
+        text-diff.tsx
+        diff-parts.tsx
+        diff.ts
+        markdown-body.ts
+        sequence.ts
       data.json
       schema.ts
       icons.tsx
@@ -181,6 +193,11 @@ Block > Application > Wiki > Pending review
 Block > Application > Wiki > Glossary
 Block > Application > Wiki > Conflict review
 Block > Application > Wiki > Read only
+Block > Application > Wiki > Compare applied revisions
+Block > Application > Wiki > Compare pending change
+Block > Application > Wiki > Compare glossary and properties
+Block > Application > Wiki > Compare with no changes
+Block > Application > Wiki > Open compare from history
 ```
 
 The application blocks share the same workspace sidebar style: brand, search,

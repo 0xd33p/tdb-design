@@ -63,6 +63,14 @@ export function useWikiPage(data: Wiki01Data) {
       createdAt: "now",
       reason: nextReason,
       conflict,
+      snapshot: {
+        title,
+        type: page.type,
+        summary,
+        scope: page.scope,
+        body,
+        avoidTerms: page.avoidTerms,
+      },
     }
     setRevisions((current) => [nextRevision, ...current])
     if (conflict) {

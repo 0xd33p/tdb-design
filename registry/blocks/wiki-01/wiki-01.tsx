@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 
 import {
   Breadcrumb,
@@ -15,6 +15,8 @@ import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
 import { PageHeader } from "@/registry/components/page-header/page-header"
 import { SiteHeader } from "@/registry/components/site-header/site-header"
 import { WorkspaceLayout } from "@/registry/components/workspace-layout/workspace-layout"
+import type { CompareTarget } from "./compare/compare-model"
+import { WikiCompare } from "./compare/wiki-compare"
 import rawData from "./data.json"
 import { resolveIcon, type IconName } from "./icons"
 import { wiki01DataSchema, type Wiki01Data } from "./schema"
@@ -27,8 +29,11 @@ function withIcon<T extends { icon?: IconName }>(item: T) {
   return { ...item, icon: resolveIcon(item.icon) }
 }
 
+export type Wiki01View = "page" | "compare"
+
 export type Wiki01Props = {
   data?: Wiki01Data
+  defaultView?: Wiki01View
   brandLogo?: ReactNode
   sidebar?: ReactNode
   headerActions?: ReactNode
@@ -39,6 +44,7 @@ export type Wiki01Props = {
 
 export function Wiki01({
   data = defaultData,
+  defaultView = "page",
   brandLogo,
   sidebar,
   headerActions,
@@ -47,6 +53,8 @@ export function Wiki01({
   onReviewPending,
 }: Wiki01Props) {
   const { wiki } = data
+  const [view, setView] = useState<Wiki01View>(defaultView)
+  const [compareTarget, setCompareTarget] = useState<CompareTarget>()
   const {
     page,
     revisions,
@@ -82,6 +90,15 @@ export function Wiki01({
     </Button>
   ) : undefined
 
+  function openCompare(target?: CompareTarget) {
+    setCompareTarget(target)
+    setView("compare")
+  }
+
+  function showPage() {
+    setView("page")
+  }
+
   return (
     <WorkspaceLayout
       sidebar={
@@ -116,10 +133,33 @@ export function Wiki01({
                     {data.header.title}
                   </BreadcrumbLink>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>{page.title}</BreadcrumbPage>
-                </BreadcrumbItem>
+                {view === "compare" ? (
+                  <>
+                    <BreadcrumbSeparator className="hidden md:block" />
+                    <BreadcrumbItem className="hidden md:inline-flex">
+                      <BreadcrumbLink
+                        href="#wiki"
+                        onClick={(event) => {
+                          event.preventDefault()
+                          showPage()
+                        }}
+                      >
+                        {page.title}
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      <BreadcrumbPage>Compare revisions</BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </>
+                ) : (
+                  <>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      <BreadcrumbPage>{page.title}</BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </>
+                )}
               </BreadcrumbList>
             </Breadcrumb>
           }
@@ -143,21 +183,35 @@ export function Wiki01({
     >
       <div className="@container/main flex flex-1 flex-col p-4 md:p-8 lg:p-10">
         {notice}
-        <WikiPage
-          page={page}
-          revisions={revisions}
-          draft={draft}
-          reason={reason}
-          conflict={conflict}
-          people={wiki.people}
-          currentUser={currentUser}
-          canUpdate={canUpdate}
-          onDraftChange={updateDraft}
-          onReasonChange={setReason}
-          onConflictChange={setConflict}
-          onSave={saveRevision}
-          onReviewPending={() => onReviewPending?.(page.pendingRevisionId)}
-        />
+        {view === "compare" ? (
+          <WikiCompare
+            page={page}
+            revisions={revisions}
+            people={wiki.people}
+            currentUser={currentUser}
+            initialBaseId={compareTarget?.baseId}
+            initialHeadId={compareTarget?.headId}
+            onBack={showPage}
+            onReviewPending={onReviewPending}
+          />
+        ) : (
+          <WikiPage
+            page={page}
+            revisions={revisions}
+            draft={draft}
+            reason={reason}
+            conflict={conflict}
+            people={wiki.people}
+            currentUser={currentUser}
+            canUpdate={canUpdate}
+            onDraftChange={updateDraft}
+            onReasonChange={setReason}
+            onConflictChange={setConflict}
+            onSave={saveRevision}
+            onReviewPending={() => onReviewPending?.(page.pendingRevisionId)}
+            onCompare={openCompare}
+          />
+        )}
       </div>
     </WorkspaceLayout>
   )

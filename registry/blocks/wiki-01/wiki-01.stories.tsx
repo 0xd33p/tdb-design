@@ -2,75 +2,12 @@ import { expect, fn, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
 import { expectWorkspaceViewportLocked } from "../../../.storybook/workspace-layout"
-import rawData from "./data.json"
-import { wiki01DataSchema } from "./schema"
 import { Wiki01 } from "./wiki-01"
-
-const pendingData = wiki01DataSchema.parse({
-  ...rawData,
-  wiki: {
-    ...rawData.wiki,
-    page: {
-      ...rawData.wiki.page,
-      hasPending: true,
-      pendingRevisionId: "rev-pending",
-      revisions: [
-        {
-          id: "rev-pending",
-          status: "pending",
-          author: "maya-johnson",
-          createdAt: "3h ago",
-          reason: "Update the eligibility section",
-          conflict: false,
-        },
-        ...rawData.wiki.page.revisions,
-      ],
-    },
-  },
-})
-
-const glossaryData = wiki01DataSchema.parse({
-  ...rawData,
-  wiki: {
-    ...rawData.wiki,
-    page: {
-      ...rawData.wiki.page,
-      id: "page-refund",
-      slug: "refund",
-      title: "Refund",
-      type: "glossary",
-      summary:
-        "Glossary term for money returned to a customer after a cancelled plan.",
-      body: "Money returned to a customer after a plan is cancelled. Use **refund** in customer-facing writing.",
-      avoidTerms: ["money back", "reimbursement"],
-      updatedAt: "10 Dec 2026",
-      createdBy: "luyen-bui",
-      sources: [],
-      backlinks: [],
-      revisions: [
-        {
-          id: "rev-glossary-1",
-          status: "applied",
-          author: "luyen-bui",
-          createdAt: "5d ago",
-          reason: "Add preferred term and avoided alternatives",
-          conflict: false,
-        },
-      ],
-    },
-  },
-})
-
-const readOnlyData = wiki01DataSchema.parse({
-  ...rawData,
-  wiki: {
-    ...rawData.wiki,
-    page: {
-      ...rawData.wiki.page,
-      canUpdate: false,
-    },
-  },
-})
+import {
+  glossaryData,
+  pendingData,
+  readOnlyData,
+} from "./wiki-fixtures"
 
 const meta = preview.meta({
   title: "Block/Application/Wiki",

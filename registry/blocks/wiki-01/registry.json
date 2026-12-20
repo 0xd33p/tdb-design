@@ -5,7 +5,7 @@
       "name": "wiki-01",
       "type": "registry:block",
       "title": "Wiki 01",
-      "description": "Application wiki page block with an inline issue-style title, summary and markdown body editor, revision form with conflict review, properties sidebar with sources and backlinks, and revision history timeline.",
+      "description": "Application wiki page block with an inline issue-style editor, properties sidebar, revision history and a revision compare screen with base/compare selectors, split/unified diffs and pending review context.",
       "categories": [
         "application",
         "wiki"
@@ -20,9 +20,12 @@
         "breadcrumb",
         "button",
         "checkbox",
+        "collapsible",
         "input",
+        "select",
         "separator",
         "textarea",
+        "toggle-group",
         "0xd33p/tdb-design/app-sidebar",
         "0xd33p/tdb-design/markdown-editor",
         "0xd33p/tdb-design/page-header",
@@ -90,6 +93,61 @@
           "path": "README.md",
           "type": "registry:file",
           "target": "@components/blocks/wiki-01/README.md"
+        },
+        {
+          "path": "compare/block-diff.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/compare/block-diff.tsx"
+        },
+        {
+          "path": "compare/compare-model.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/compare/compare-model.ts"
+        },
+        {
+          "path": "compare/compare-section.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/compare/compare-section.tsx"
+        },
+        {
+          "path": "compare/compare-toolbar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/compare/compare-toolbar.tsx"
+        },
+        {
+          "path": "compare/diff-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/compare/diff-parts.tsx"
+        },
+        {
+          "path": "compare/diff.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/compare/diff.ts"
+        },
+        {
+          "path": "compare/text-diff.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/compare/text-diff.tsx"
+        },
+        {
+          "path": "compare/wiki-compare.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/compare/wiki-compare.tsx"
+        },
+        {
+          "path": "compare/compare-types.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/compare/compare-types.ts"
+        },
+        {
+          "path": "compare/markdown-body.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/compare/markdown-body.ts"
+        },
+        {
+          "path": "compare/sequence.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/compare/sequence.ts"
         }
       ],
       "docs": "Edit only data.json to change the wiki page content. Keep components, schema and icons unchanged."

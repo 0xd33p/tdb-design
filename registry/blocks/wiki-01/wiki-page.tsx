@@ -1,5 +1,6 @@
 "use client"
 
+import type { CompareTarget } from "./compare/compare-model"
 import type { WikiPageRecord, WikiPerson, WikiRevisionRecord } from "./schema"
 import type { WikiDraft } from "./use-wiki-page"
 import { WikiEditor } from "./wiki-editor"
@@ -19,6 +20,7 @@ type WikiPageProps = {
   onConflictChange: (value: boolean) => void
   onSave: () => boolean
   onReviewPending?: () => void
+  onCompare?: (target?: CompareTarget) => void
 }
 
 export function WikiPage({
@@ -35,6 +37,7 @@ export function WikiPage({
   onConflictChange,
   onSave,
   onReviewPending,
+  onCompare,
 }: WikiPageProps) {
   return (
     <div
@@ -55,6 +58,7 @@ export function WikiPage({
         onConflictChange={onConflictChange}
         onSave={onSave}
         onReviewPending={onReviewPending}
+        onCompare={onCompare}
       />
       <WikiProperties page={page} people={people} currentUser={currentUser} />
     </div>

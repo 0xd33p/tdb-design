@@ -3,7 +3,7 @@
 import { ClockIcon } from "lucide-react"
 import { useId, type FormEvent } from "react"
 
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 import { MarkdownEditor } from "@/registry/components/markdown-editor/markdown-editor"
+import type { CompareTarget } from "./compare/compare-model"
 import type { WikiPageRecord, WikiPerson, WikiRevisionRecord } from "./schema"
 import type { WikiDraft } from "./use-wiki-page"
 import { WikiHistory } from "./wiki-history"
@@ -29,6 +30,7 @@ type WikiEditorProps = {
   onConflictChange: (value: boolean) => void
   onSave: () => boolean
   onReviewPending?: () => void
+  onCompare?: (target?: CompareTarget) => void
 }
 
 export function WikiEditor({
@@ -45,6 +47,7 @@ export function WikiEditor({
   onConflictChange,
   onSave,
   onReviewPending,
+  onCompare,
 }: WikiEditorProps) {
   const conflictId = useId()
   const avoidSectionId = useId()
@@ -69,15 +72,19 @@ export function WikiEditor({
             <ClockIcon />
             <AlertTitle>A change to this page is waiting for review</AlertTitle>
             <AlertDescription>
-              The content below is the approved version.
+              <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:justify-between">
+                <span>The content below is the approved version.</span>
+                {onReviewPending ? (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={onReviewPending}
+                  >
+                    Review
+                  </Button>
+                ) : null}
+              </div>
             </AlertDescription>
-            {onReviewPending ? (
-              <AlertAction>
-                <Button type="button" variant="outline" onClick={onReviewPending}>
-                  Review
-                </Button>
-              </AlertAction>
-            ) : null}
           </Alert>
         ) : null}
 
@@ -181,6 +188,7 @@ export function WikiEditor({
         revisions={revisions}
         people={people}
         currentUser={currentUser}
+        onCompare={onCompare}
       />
     </div>
   )

@@ -4,11 +4,14 @@ import {
   CircleCheckIcon,
   CircleXIcon,
   ClockIcon,
+  GitCompareArrowsIcon,
 } from "lucide-react"
 import { useId } from "react"
 
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { CREATED_BASE_ID, type CompareTarget } from "./compare/compare-model"
 import type { WikiPerson, WikiRevisionRecord } from "./schema"
 import { WikiRevisionStatusBadge } from "./wiki-badges"
 import { findWikiPerson } from "./wiki-people"
@@ -17,26 +20,39 @@ type WikiHistoryProps = {
   revisions: WikiRevisionRecord[]
   people: WikiPerson[]
   currentUser: WikiPerson
+  onCompare?: (target?: CompareTarget) => void
 }
 
 export function WikiHistory({
   revisions,
   people,
   currentUser,
+  onCompare,
 }: WikiHistoryProps) {
   const headingId = useId()
 
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id={headingId} className="text-base font-semibold">
           History
         </h2>
-        <span className="text-xs text-muted-foreground">
-          {revisions.length === 1
-            ? "1 revision"
-            : `${revisions.length} revisions`}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-muted-foreground">
+            {revisions.length === 1
+              ? "1 revision"
+              : `${revisions.length} revisions`}
+          </span>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={revisions.length === 0}
+            onClick={() => onCompare?.()}
+          >
+            <GitCompareArrowsIcon />
+            Compare
+          </Button>
+        </div>
       </div>
       {revisions.length === 0 ? (
         <p className="text-sm text-muted-foreground">No revisions yet.</p>
@@ -86,6 +102,21 @@ export function WikiHistory({
                     {revision.conflict ? (
                       <Badge variant="outline">Conflict</Badge>
                     ) : null}
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      className="ml-auto"
+                      aria-label={`Changes in ${revision.reason}`}
+                      onClick={() =>
+                        onCompare?.({
+                          baseId: revisions[index + 1]?.id ?? CREATED_BASE_ID,
+                          headId: revision.id,
+                        })
+                      }
+                    >
+                      <GitCompareArrowsIcon />
+                      Changes
+                    </Button>
                   </div>
                 </div>
               </li>

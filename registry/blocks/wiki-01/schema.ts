@@ -48,6 +48,26 @@ const wikiBacklinkSchema = z.object({
   title: z.string(),
 })
 
+const wikiPageTypeSchema = z.enum([
+  "entity",
+  "concept",
+  "source",
+  "analysis",
+  "glossary",
+  "guide",
+])
+
+const wikiScopeSchema = z.enum(["company", "department", "project"])
+
+const wikiSnapshotSchema = z.object({
+  title: z.string(),
+  type: wikiPageTypeSchema,
+  summary: z.string(),
+  scope: wikiScopeSchema,
+  body: z.string(),
+  avoidTerms: z.array(z.string()).optional(),
+})
+
 const wikiRevisionSchema = z.object({
   id: z.string(),
   status: z.enum(["applied", "pending", "rejected"]),
@@ -55,22 +75,16 @@ const wikiRevisionSchema = z.object({
   createdAt: z.string(),
   reason: z.string(),
   conflict: z.boolean().optional(),
+  snapshot: wikiSnapshotSchema,
 })
 
 const wikiPageSchema = z.object({
   id: z.string(),
   slug: z.string(),
   title: z.string(),
-  type: z.enum([
-    "entity",
-    "concept",
-    "source",
-    "analysis",
-    "glossary",
-    "guide",
-  ]),
+  type: wikiPageTypeSchema,
   summary: z.string(),
-  scope: z.enum(["company", "department", "project"]),
+  scope: wikiScopeSchema,
   body: z.string(),
   avoidTerms: z.array(z.string()).optional(),
   updatedAt: z.string(),
@@ -130,6 +144,7 @@ export const wiki01DataSchema = z.object({
 export type Wiki01Data = z.infer<typeof wiki01DataSchema>
 export type WikiPageRecord = Wiki01Data["wiki"]["page"]
 export type WikiRevisionRecord = WikiPageRecord["revisions"][number]
+export type WikiSnapshotRecord = z.infer<typeof wikiSnapshotSchema>
 export type WikiSourceRecord = WikiPageRecord["sources"][number]
 export type WikiBacklinkRecord = WikiPageRecord["backlinks"][number]
 export type WikiPerson = Wiki01Data["wiki"]["people"][number]

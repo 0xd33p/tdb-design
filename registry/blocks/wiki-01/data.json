@@ -132,7 +132,7 @@
       "type": "guide",
       "summary": "When a customer can get a refund and who approves it.",
       "scope": "company",
-      "body": "## Eligibility\n\nA refund is available within **30 days** of purchase for unused plans.\n\n- The request comes from the account owner.\n- The subscription has not renewed in the last 30 days.\n- The invoice is still open or was paid in the current quarter.\n\n## Process\n\n1. Open the billing guide and confirm the invoice.\n2. Send the request to Finance with the account and invoice details.\n3. Finance replies within two business days.\n\n> Renewal exceptions are reviewed by the account manager before the refund is issued.",
+      "body": "## Eligibility\n\nA refund is available within **30 days** of purchase for unused plans.\n\n- The request comes from the account owner.\n- The subscription has not renewed in the last 30 days.\n- The invoice is still open or was paid in the current quarter.\n\n## Process\n\n1. Open the billing guide and confirm the invoice.\n2. Send the request to Finance with the account and invoice details.\n3. Finance replies within two business days.\n\n> Renewal exceptions are reviewed by the account manager before the refund is issued.\n\n## Exceptions\n\n- Annual plans reviewed by Finance may receive a prorated refund.\n- Refunds for unused seats are issued as account credit.\n\nAny other exception needs approval from the account manager.",
       "updatedAt": "18 Dec 2026",
       "createdAt": "12 Nov 2026",
       "createdBy": "maya-johnson",
@@ -172,7 +172,14 @@
           "author": "luyen-bui",
           "createdAt": "2d ago",
           "reason": "Clarify refund window and eligibility",
-          "conflict": false
+          "conflict": false,
+          "snapshot": {
+            "title": "Customer refund policy",
+            "type": "guide",
+            "summary": "When a customer can get a refund and who approves it.",
+            "scope": "company",
+            "body": "## Eligibility\n\nA refund is available within **30 days** of purchase for unused plans.\n\n- The request comes from the account owner.\n- The subscription has not renewed in the last 30 days.\n- The invoice is still open or was paid in the current quarter.\n\n## Process\n\n1. Open the billing guide and confirm the invoice.\n2. Send the request to Finance with the account and invoice details.\n3. Finance replies within two business days.\n\n> Renewal exceptions are reviewed by the account manager before the refund is issued.\n\n## Exceptions\n\n- Annual plans reviewed by Finance may receive a prorated refund.\n- Refunds for unused seats are issued as account credit.\n\nAny other exception needs approval from the account manager."
+          }
         },
         {
           "id": "rev-refund-1",
@@ -180,7 +187,14 @@
           "author": "maya-johnson",
           "createdAt": "1w ago",
           "reason": "Add process steps and Finance source",
-          "conflict": false
+          "conflict": false,
+          "snapshot": {
+            "title": "Customer refund policy",
+            "type": "guide",
+            "summary": "How and when customers can get a refund.",
+            "scope": "company",
+            "body": "## Eligibility\n\nA refund is available within **30 days** of purchase for unused plans.\n\n- The request comes from the account owner.\n- The subscription has not renewed in the last 30 days.\n\n## Process\n\n1. Open the billing guide and confirm the invoice.\n2. Send the request to Finance with the invoice details.\n3. Finance replies within five business days.\n\n## Exceptions\n\n- Annual plans reviewed by Finance may receive a prorated refund.\n- Refunds for unused seats are issued as account credit.\n\nAny other exception needs approval from the account manager."
+          }
         }
       ]
     }
