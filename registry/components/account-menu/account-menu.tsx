@@ -85,6 +85,7 @@ export function AccountMenu({
             type="button"
             variant="ghost"
             aria-label={`${user.name} account menu`}
+            className="hover:bg-transparent focus-visible:bg-transparent aria-expanded:bg-transparent dark:hover:bg-transparent"
           />
         }
       >

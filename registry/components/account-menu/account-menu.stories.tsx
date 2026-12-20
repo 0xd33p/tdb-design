@@ -38,9 +38,25 @@ export const Default = meta.story({
     })
     const avatar = trigger.querySelector('[data-slot="avatar"]')
     expect(avatar?.getBoundingClientRect().height).toBe(32)
+    const probe = document.createElement("span")
+    probe.style.backgroundColor = "transparent"
+    document.body.append(probe)
+    const transparent = getComputedStyle(probe).backgroundColor
+    probe.remove()
+    await userEvent.hover(trigger)
+    await waitFor(() =>
+      expect(getComputedStyle(trigger).backgroundColor).toBe(transparent),
+    )
+    await userEvent.tab()
+    expect(trigger).toHaveFocus()
+    await waitFor(() =>
+      expect(getComputedStyle(trigger).backgroundColor).toBe(transparent),
+    )
     await userEvent.click(trigger)
     const menu = await screen.findByRole("menu")
     await waitFor(() => expect(menu).toBeVisible())
+    expect(trigger).toHaveAttribute("aria-expanded", "true")
+    expect(getComputedStyle(trigger).backgroundColor).toBe(transparent)
     expect(screen.getByText("m@example.com")).toBeVisible()
     await userEvent.click(
       await screen.findByRole("menuitem", { name: "Log out" }),

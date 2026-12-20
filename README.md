@@ -117,6 +117,31 @@ registry/
       types.ts
       defaults.ts
       README.md
+    wiki-01/                       # wiki page with inline editor, properties sidebar, history and revision compare
+      wiki-01.tsx
+      wiki-page.tsx
+      wiki-editor.tsx
+      wiki-properties.tsx
+      wiki-history.tsx
+      wiki-badges.tsx
+      wiki-people.ts
+      use-wiki-page.ts
+      compare/
+        wiki-compare.tsx
+        compare-toolbar.tsx
+        compare-section.tsx
+        compare-model.ts
+        compare-types.ts
+        block-diff.tsx
+        text-diff.tsx
+        diff-parts.tsx
+        diff.ts
+        markdown-body.ts
+        sequence.ts
+      data.json
+      schema.ts
+      icons.tsx
+      README.md
   themes/
     taupe/                         # installable theme tokens
       registry.json
@@ -163,12 +188,22 @@ Block > Application > Notification > Notification List
 Block > Application > Projects > Project List
 Block > Application > Projects > Project Detail
 Block > Application > User Settings Dialog > Account
+Block > Application > Wiki > Wiki page
+Block > Application > Wiki > Pending review
+Block > Application > Wiki > Glossary
+Block > Application > Wiki > Conflict review
+Block > Application > Wiki > Read only
+Block > Application > Wiki > Compare applied revisions
+Block > Application > Wiki > Compare pending change
+Block > Application > Wiki > Compare glossary and properties
+Block > Application > Wiki > Compare with no changes
+Block > Application > Wiki > Open compare from history
 ```
 
 The application blocks share the same workspace sidebar style: brand, search,
 navigation links for Dashboard, Notification, My Issues and Views, plus a flat
-Work group with Issues and Projects links, with the current page active, and
-Settings, Get Help and Search in the secondary group, with the account menu from
+Work group with Issues, Projects, Calendar and Wiki links, with the current page
+active, and Settings, Get Help and Search in the secondary group, with the account menu from
 `user` and `userMenu` in the sidebar footer. `AppSidebar` also accepts `nav` and
 `footer` nodes for an app's existing navigation and footer, and each block
 accepts `sidebar` and `headerActions` props to reuse that shell. Pass
@@ -180,9 +215,9 @@ account menu from `user` and `userMenu` on the right. Inside the frame,
 right.
 The Notification link carries an optional unread count badge; Notification 01
 derives it from unread items and updates or hides it as notifications are read.
-In Storybook, the Dashboard, Notification, Issues, Projects and Calendar sidebar
-links open the matching existing block stories so the pages can be clicked back
-and forth with the same sidebar menu. The blocks share `WorkspaceLayout`, which
+In Storybook, the Dashboard, Notification, Issues, Projects, Calendar and Wiki
+sidebar links open the matching existing block stories so the pages can be
+clicked back and forth with the same sidebar menu. The blocks share `WorkspaceLayout`, which
 locks the sidebar inset to the viewport height on tablet and desktop with a
 fixed site header, a fixed page header inside the frame and a vertically
 scrolling content area; horizontal scrolling stays inside boards, timelines and
@@ -278,6 +313,13 @@ Install the create-issue dialog with its issue components and shadcn UI dependen
 npx shadcn@latest add 0xd33p/tdb-design/create-issue-dialog
 ```
 
+Install the wiki page block with its inline markdown editor, revision form,
+properties sidebar and shadcn UI dependencies:
+
+```bash
+npx shadcn@latest add 0xd33p/tdb-design/wiki-01
+```
+
 Install the markdown editor on its own:
 
 ```bash
@@ -314,8 +356,9 @@ export function DashboardRoute() {
 
 Edit only `src/components/blocks/issues-01/data.json`,
 `src/components/blocks/project-01/data.json`,
-`src/components/blocks/notification-01/data.json` or
-`src/components/blocks/dashboard-01/data.json` to customize each page. Keep
+`src/components/blocks/notification-01/data.json`,
+`src/components/blocks/dashboard-01/data.json` or
+`src/components/blocks/wiki-01/data.json` to customize each page. Keep
 `components/`, `schema.ts` and `icons.tsx` unchanged.
 
 ## Develop
