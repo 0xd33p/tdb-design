@@ -10,7 +10,7 @@ import {
   type SortingState,
 } from "@tanstack/react-table"
 
-import { Toaster } from "@/components/ui/sonner"
+import { Toaster } from "sonner"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { createDataTableColumns } from "./columns"
 import { features } from "./features"
