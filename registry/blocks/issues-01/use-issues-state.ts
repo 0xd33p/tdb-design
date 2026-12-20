@@ -15,6 +15,36 @@ import type { Issues01Data } from "./schema"
 
 export type Issues01View = "list" | "detail"
 
+const sameValue = (left: unknown, right: unknown) =>
+  Array.isArray(left) || Array.isArray(right)
+    ? JSON.stringify(left ?? null) === JSON.stringify(right ?? null)
+    : (left ?? null) === (right ?? null)
+
+export function mergeSyncedIssues(
+  previous: IssueListItem[],
+  server: IssueListItem[],
+  local: IssueListItem[],
+): IssueListItem[] {
+  const previousById = new Map(previous.map((issue) => [issue.id, issue]))
+  const localById = new Map(local.map((issue) => [issue.id, issue]))
+  return server.map((next) => {
+    const before = previousById.get(next.id)
+    const current = localById.get(next.id)
+    if (!before || !current) return next
+    const field = <K extends keyof IssueListItem>(key: K) =>
+      sameValue(before[key], next[key]) ? current[key] : next[key]
+    return {
+      ...next,
+      title: field("title"),
+      status: field("status"),
+      priority: field("priority"),
+      assignee: field("assignee"),
+      labels: field("labels"),
+      dueDate: field("dueDate"),
+    }
+  })
+}
+
 type UseIssuesStateOptions = {
   data: Issues01Data
   defaultView?: Issues01View
@@ -49,7 +79,13 @@ export function useIssuesState({
   )
   if (syncedData !== data) {
     setSyncedData(data)
-    setIssues(data.issueList.issues)
+    setIssues(
+      mergeSyncedIssues(
+        syncedData.issueList.issues,
+        data.issueList.issues,
+        issues,
+      ),
+    )
   }
   const [view, setView] = useState<Issues01View>(
     defaultView ?? (defaultIssueId ? "detail" : "list"),
