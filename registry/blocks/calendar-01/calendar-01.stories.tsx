@@ -624,6 +624,54 @@ export const MobileToolbar = meta.story({
   },
 })
 
+export const MobileRoomBoardScrollbar = meta.story({
+  name: "Mobile room board scrollbar",
+  render: () => <Calendar01 defaultDate={DATE} defaultMode="rooms" />,
+  globals: {
+    viewport: { value: "mobile" },
+  },
+  play: async ({ canvas }) => {
+    const board = canvas.getByTestId("calendar-rooms")
+    await waitFor(() => {
+      const scrollbar = board.querySelector<HTMLElement>(
+        '[data-slot="scroll-area-scrollbar"][data-orientation="horizontal"]',
+      )
+      expect(scrollbar).not.toBeNull()
+      expect(scrollbar?.getBoundingClientRect().height).toBeLessThanOrEqual(12)
+      const thumb = scrollbar?.querySelector<HTMLElement>(
+        '[data-slot="scroll-area-thumb"]',
+      )
+      expect(thumb).not.toBeNull()
+      expect(thumb?.getBoundingClientRect().height).toBeGreaterThan(0)
+      expect(thumb?.getBoundingClientRect().height).toBeLessThanOrEqual(12)
+    })
+  },
+})
+
+export const MobileMonthScrollbar = meta.story({
+  name: "Mobile month scrollbar",
+  render: () => <Calendar01 defaultDate={DATE} defaultMode="month" />,
+  globals: {
+    viewport: { value: "mobile" },
+  },
+  play: async ({ canvas }) => {
+    const board = canvas.getByTestId("calendar-month")
+    await waitFor(() => {
+      const scrollbar = board.querySelector<HTMLElement>(
+        '[data-slot="scroll-area-scrollbar"][data-orientation="horizontal"]',
+      )
+      expect(scrollbar).not.toBeNull()
+      expect(scrollbar?.getBoundingClientRect().height).toBeLessThanOrEqual(12)
+      const thumb = scrollbar?.querySelector<HTMLElement>(
+        '[data-slot="scroll-area-thumb"]',
+      )
+      expect(thumb).not.toBeNull()
+      expect(thumb?.getBoundingClientRect().height).toBeGreaterThan(0)
+      expect(thumb?.getBoundingClientRect().height).toBeLessThanOrEqual(12)
+    })
+  },
+})
+
 export const CustomPageFrame = meta.story({
   name: "Custom page frame",
   render: () => (
