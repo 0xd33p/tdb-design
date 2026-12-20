@@ -73,6 +73,11 @@
         "title": "Calendar",
         "url": "#calendar",
         "icon": "calendar-days"
+      },
+      {
+        "title": "Wiki",
+        "url": "#wiki",
+        "icon": "book-open"
       }
     ]
   },

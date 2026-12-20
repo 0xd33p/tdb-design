@@ -1,0 +1,98 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "wiki-01",
+      "type": "registry:block",
+      "title": "Wiki 01",
+      "description": "Application wiki page block with an inline issue-style title, summary and markdown body editor, revision form with conflict review, properties sidebar with sources and backlinks, and revision history timeline.",
+      "categories": [
+        "application",
+        "wiki"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "zod"
+      ],
+      "registryDependencies": [
+        "alert",
+        "badge",
+        "breadcrumb",
+        "button",
+        "checkbox",
+        "input",
+        "separator",
+        "textarea",
+        "0xd33p/tdb-design/app-sidebar",
+        "0xd33p/tdb-design/markdown-editor",
+        "0xd33p/tdb-design/page-header",
+        "0xd33p/tdb-design/person-avatar",
+        "0xd33p/tdb-design/site-header",
+        "0xd33p/tdb-design/workspace-layout"
+      ],
+      "files": [
+        {
+          "path": "wiki-01.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/wiki-01.tsx"
+        },
+        {
+          "path": "wiki-page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/wiki-page.tsx"
+        },
+        {
+          "path": "wiki-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/wiki-editor.tsx"
+        },
+        {
+          "path": "wiki-properties.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/wiki-properties.tsx"
+        },
+        {
+          "path": "wiki-history.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/wiki-history.tsx"
+        },
+        {
+          "path": "wiki-badges.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/wiki-badges.tsx"
+        },
+        {
+          "path": "wiki-people.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/wiki-people.ts"
+        },
+        {
+          "path": "use-wiki-page.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/use-wiki-page.ts"
+        },
+        {
+          "path": "schema.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/schema.ts"
+        },
+        {
+          "path": "icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/icons.tsx"
+        },
+        {
+          "path": "data.json",
+          "type": "registry:file",
+          "target": "@components/blocks/wiki-01/data.json"
+        },
+        {
+          "path": "README.md",
+          "type": "registry:file",
+          "target": "@components/blocks/wiki-01/README.md"
+        }
+      ],
+      "docs": "Edit only data.json to change the wiki page content. Keep components, schema and icons unchanged."
+    }
+  ]
+}

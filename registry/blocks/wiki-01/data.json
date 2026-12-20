@@ -1,0 +1,188 @@
+{
+  "brand": {
+    "name": "Acme Inc.",
+    "url": "#",
+    "icon": "command"
+  },
+  "user": {
+    "name": "Luyen Bui",
+    "email": "luyen@example.com",
+    "avatar": "/avatars/person-1.webp"
+  },
+  "userMenu": {
+    "items": [
+      {
+        "label": "Account",
+        "icon": "circle-user-round"
+      },
+      {
+        "label": "Billing",
+        "icon": "credit-card"
+      },
+      {
+        "label": "Notifications",
+        "icon": "bell"
+      },
+      {
+        "label": "Log out",
+        "icon": "log-out",
+        "separatorBefore": true
+      }
+    ]
+  },
+  "navMain": {
+    "items": [
+      {
+        "title": "Dashboard",
+        "url": "#dashboard",
+        "icon": "layout-dashboard"
+      },
+      {
+        "title": "Notification",
+        "url": "#notification",
+        "icon": "bell",
+        "badge": 4
+      },
+      {
+        "title": "My Issues",
+        "url": "#my-issues",
+        "icon": "circle-user-round"
+      },
+      {
+        "title": "Views",
+        "url": "#views",
+        "icon": "list"
+      }
+    ]
+  },
+  "navWork": {
+    "label": "Work",
+    "items": [
+      {
+        "title": "Issues",
+        "url": "#issues",
+        "icon": "circle-dot"
+      },
+      {
+        "title": "Projects",
+        "url": "#projects",
+        "icon": "folder"
+      },
+      {
+        "title": "Calendar",
+        "url": "#calendar",
+        "icon": "calendar-days"
+      },
+      {
+        "title": "Wiki",
+        "url": "#wiki",
+        "icon": "book-open",
+        "isActive": true
+      }
+    ]
+  },
+  "navSecondary": {
+    "items": [
+      {
+        "title": "Settings",
+        "url": "#settings",
+        "icon": "settings-2"
+      },
+      {
+        "title": "Get Help",
+        "url": "#help",
+        "icon": "circle-help"
+      },
+      {
+        "title": "Search",
+        "url": "#search",
+        "icon": "search"
+      }
+    ]
+  },
+  "header": {
+    "title": "Wiki",
+    "action": {
+      "label": "New page",
+      "icon": "circle-plus"
+    }
+  },
+  "wiki": {
+    "people": [
+      {
+        "id": "luyen-bui",
+        "name": "Luyen Bui",
+        "avatarUrl": "/avatars/person-1.webp"
+      },
+      {
+        "id": "eddie-lake",
+        "name": "Eddie Lake",
+        "avatarUrl": "/avatars/person-2.webp"
+      },
+      {
+        "id": "maya-johnson",
+        "name": "Maya Johnson",
+        "avatarUrl": "/avatars/person-5.webp"
+      }
+    ],
+    "page": {
+      "id": "page-customer-refund-policy",
+      "slug": "customer-refund-policy",
+      "title": "Customer refund policy",
+      "type": "guide",
+      "summary": "When a customer can get a refund and who approves it.",
+      "scope": "company",
+      "body": "## Eligibility\n\nA refund is available within **30 days** of purchase for unused plans.\n\n- The request comes from the account owner.\n- The subscription has not renewed in the last 30 days.\n- The invoice is still open or was paid in the current quarter.\n\n## Process\n\n1. Open the billing guide and confirm the invoice.\n2. Send the request to Finance with the account and invoice details.\n3. Finance replies within two business days.\n\n> Renewal exceptions are reviewed by the account manager before the refund is issued.",
+      "updatedAt": "18 Dec 2026",
+      "createdAt": "12 Nov 2026",
+      "createdBy": "maya-johnson",
+      "hasPending": false,
+      "openIssueCount": 0,
+      "canUpdate": true,
+      "sources": [
+        {
+          "id": "source-finance-handbook",
+          "title": "Finance handbook 2026",
+          "kind": "document",
+          "scope": "company"
+        },
+        {
+          "id": "source-support-call",
+          "title": "Support call — 14 Nov",
+          "kind": "transcript",
+          "scope": "department"
+        }
+      ],
+      "backlinks": [
+        {
+          "id": "page-billing-guide",
+          "slug": "billing-guide",
+          "title": "Billing guide"
+        },
+        {
+          "id": "page-support-escalation",
+          "slug": "support-escalation",
+          "title": "Support escalation matrix"
+        }
+      ],
+      "revisions": [
+        {
+          "id": "rev-refund-2",
+          "status": "applied",
+          "author": "luyen-bui",
+          "createdAt": "2d ago",
+          "reason": "Clarify refund window and eligibility",
+          "conflict": false
+        },
+        {
+          "id": "rev-refund-1",
+          "status": "applied",
+          "author": "maya-johnson",
+          "createdAt": "1w ago",
+          "reason": "Add process steps and Finance source",
+          "conflict": false
+        }
+      ]
+    }
+  }
+}

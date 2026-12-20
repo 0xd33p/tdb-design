@@ -2,6 +2,7 @@ import {
   CalendarDaysIcon,
   ArchiveIcon,
   BellIcon,
+  BookOpenIcon,
   CheckCheckIcon,
   CircleDotIcon,
   CircleHelpIcon,
@@ -21,6 +22,7 @@ import {
 export const icons = {
   archive: ArchiveIcon,
   bell: BellIcon,
+  "book-open": BookOpenIcon,
   "calendar-days": CalendarDaysIcon,
   "check-check": CheckCheckIcon,
   "circle-dot": CircleDotIcon,
