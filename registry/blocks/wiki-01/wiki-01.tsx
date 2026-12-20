@@ -144,13 +144,16 @@ export function Wiki01({
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href={homeHref ?? "#workspace"}>
+          <BreadcrumbLink
+            className="whitespace-nowrap"
+            href={homeHref ?? "#workspace"}
+          >
             {homeLabel ?? "Workspace"}
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink {...wikiLinkProps}>
+          <BreadcrumbLink className="whitespace-nowrap" {...wikiLinkProps}>
             {data.header.title}
           </BreadcrumbLink>
         </BreadcrumbItem>
@@ -159,6 +162,7 @@ export function Wiki01({
             <BreadcrumbSeparator className="hidden md:block" />
             <BreadcrumbItem className="hidden md:inline-flex">
               <BreadcrumbLink
+                className="whitespace-nowrap"
                 href={wikiHref ?? "#wiki"}
                 onClick={(event) => {
                   event.preventDefault()
@@ -170,14 +174,18 @@ export function Wiki01({
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>{resolvedLabels.compare.heading}</BreadcrumbPage>
+              <BreadcrumbPage className="whitespace-nowrap">
+                {resolvedLabels.compare.heading}
+              </BreadcrumbPage>
             </BreadcrumbItem>
           </>
         ) : (
           <>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>{page.title}</BreadcrumbPage>
+              <BreadcrumbPage className="whitespace-nowrap">
+                {page.title}
+              </BreadcrumbPage>
             </BreadcrumbItem>
           </>
         )}
