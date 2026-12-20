@@ -54,6 +54,8 @@ registry/
       entry-form.tsx
       entry-form-footer.tsx
       entry-title-field.tsx
+      entry-when-fields.tsx
+      entry-option-fields.tsx
       entry-dialog.tsx
       entry-detail-dialog.tsx
       views/

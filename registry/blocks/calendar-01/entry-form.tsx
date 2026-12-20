@@ -24,7 +24,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
+import { MarkdownEditor } from "@/registry/components/markdown-editor/markdown-editor"
 import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
 import {
   type CalendarEntryDraft,
@@ -46,7 +46,9 @@ import {
   EntryFormFooter,
   type EntryFormLayout,
 } from "./entry-form-footer"
+import { EntryOptionFields } from "./entry-option-fields"
 import { EntryTitleField } from "./entry-title-field"
+import { EntryWhenFields } from "./entry-when-fields"
 
 const NO_ROOM = "__no_room__"
 const NO_DEPARTMENT = "__no_department__"
@@ -230,46 +232,68 @@ export function EntryForm({
     ? "grid grid-cols-1 gap-4 sm:grid-cols-2"
     : "grid grid-cols-1 gap-6 sm:grid-cols-2"
 
-  return (
-    <form
-      className={dialogLayout ? "flex flex-col" : "flex flex-col gap-6"}
-      onSubmit={handleSubmit}
-    >
-      {dialogLayout && (
-        <div className="flex flex-col gap-1 px-5 pt-5 pb-3">
-          <div className="flex items-start gap-2">
-            {titleField("draft")}
-            <DialogClose
-              render={
-                <Button type="button" variant="ghost" aria-label="Close" />
-              }
-            >
-              <XIcon />
-            </DialogClose>
-          </div>
-        </div>
-      )}
-      <div
-        className={
-          dialogLayout ? "flex flex-col gap-4 px-5 pb-4" : "contents"
-        }
+  if (dialogLayout) {
+    return (
+      <form
+        className="flex min-h-0 flex-1 flex-col"
+        onSubmit={handleSubmit}
       >
-        {conflictAlert}
-        <FieldGroup className={dialogLayout ? "gap-4" : undefined}>
-          {dialogLayout ? (
-            <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
-              <div className="w-full sm:w-60">{kindField}</div>
-              {allDayField("w-auto pb-1.5")}
+        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 pt-5 pb-4">
+          <div className="flex flex-col gap-1">
+            <div className="flex items-start gap-2">
+              {titleField("draft")}
+              <DialogClose
+                render={
+                  <Button type="button" variant="ghost" aria-label="Close" />
+                }
+              >
+                <XIcon />
+              </DialogClose>
             </div>
-          ) : (
-            <>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                {kindField}
-                {titleField("labeled")}
-              </div>
-              {allDayField()}
-            </>
-          )}
+            <MarkdownEditor
+              value={draft.note}
+              ariaLabel={labels.form.note}
+              placeholder={labels.form.notePlaceholder}
+              minHeightClassName="min-h-28"
+              dragHandle={false}
+              onChange={(value) => update("note", value)}
+            />
+          </div>
+          {conflictAlert}
+          <EntryWhenFields
+            fieldId={fieldId}
+            labels={labels.form}
+            draft={draft}
+            errors={errors}
+            update={update}
+          />
+          <EntryOptionFields
+            fieldId={fieldId}
+            labels={labels}
+            calendar={calendar}
+            draft={draft}
+            errors={errors}
+            update={update}
+          />
+        </div>
+        <EntryFormFooter
+          layout={layout}
+          labels={labels.common}
+          onCancel={onCancel}
+        />
+      </form>
+    )
+  }
+
+  return (
+    <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
+      {conflictAlert}
+      <FieldGroup>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {kindField}
+          {titleField("labeled")}
+        </div>
+        {allDayField()}
 
         {draft.allDay ? (
           <div className={gridClassName}>
@@ -606,18 +630,17 @@ export function EntryForm({
         </Field>
 
         <Field>
-          <FieldLabel htmlFor={fieldId("note")}>
-            {labels.form.note}
-          </FieldLabel>
-          <Textarea
-            id={fieldId("note")}
-            rows={3}
+          <FieldLabel>{labels.form.note}</FieldLabel>
+          <MarkdownEditor
             value={draft.note}
-            onChange={(event) => update("note", event.target.value)}
+            ariaLabel={labels.form.note}
+            placeholder={labels.form.notePlaceholder}
+            minHeightClassName="min-h-28"
+            dragHandle={false}
+            onChange={(value) => update("note", value)}
           />
         </Field>
-        </FieldGroup>
-      </div>
+      </FieldGroup>
       <EntryFormFooter
         layout={layout}
         labels={labels.common}

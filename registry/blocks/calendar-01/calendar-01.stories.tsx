@@ -213,7 +213,7 @@ export const RoomBoardView = meta.story({
       name: "Add calendar entry",
     })
     await waitFor(() => expect(form).toBeVisible())
-    expect(screen.getByRole("combobox", { name: "Room" })).toHaveTextContent(
+    expect(screen.getByRole("button", { name: "Room" })).toHaveTextContent(
       "Phoenix",
     )
     expect(screen.getByLabelText("Start time")).toHaveValue("11:00")
@@ -358,8 +358,17 @@ export const CreateEntry = meta.story({
     const titleField = screen.getByRole("textbox", { name: "Title" })
     expect(titleField).toHaveAttribute("placeholder", "Title")
     expect(getComputedStyle(titleField).borderTopWidth).toBe("0px")
+    expect(screen.getByRole("textbox", { name: "Note" })).toBeVisible()
+    expect(screen.getByRole("button", { name: "Type" })).toBeVisible()
+    expect(screen.getByRole("button", { name: "Room" })).toBeVisible()
+    expect(screen.getByRole("button", { name: "Department" })).toBeVisible()
+    expect(screen.getByRole("button", { name: "Attendees" })).toBeVisible()
+    expect(screen.getByLabelText("Location")).toBeVisible()
+    expect(
+      screen.queryByRole("button", { name: "Project" }),
+    ).toBeNull()
     const cancel = screen.getByRole("button", { name: "Cancel" })
-    expect(cancel.parentElement).toHaveClass("justify-between")
+    expect(cancel.parentElement).toHaveClass("justify-between", "border-t")
     await userEvent.click(screen.getByRole("button", { name: "Close" }))
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     await userEvent.click(
@@ -377,12 +386,12 @@ export const CreateEntry = meta.story({
       screen.getByRole("textbox", { name: /Title/ }),
       "Team lunch",
     )
+    await userEvent.click(screen.getByRole("button", { name: "Type" }))
     await userEvent.click(
-      screen.getByRole("combobox", { name: "Type" }),
+      await screen.findByRole("button", { name: "Guest visit" }),
     )
-    await userEvent.click(
-      await screen.findByRole("option", { name: "Guest visit" }),
-    )
+    await userEvent.click(screen.getByRole("textbox", { name: "Note" }))
+    await userEvent.keyboard("Bring **printed** notes")
     await userEvent.click(screen.getByRole("button", { name: "Save" }))
     await waitFor(() =>
       expect(
@@ -412,6 +421,7 @@ export const CreateEntry = meta.story({
     const detail = await screen.findByRole("dialog", { name: "Team lunch" })
     expect(detail).toHaveTextContent("Elena Park · Acme Corp")
     expect(detail).toHaveTextContent("Guest visit")
+    expect(detail).toHaveTextContent("Bring printed notes")
   },
 })
 
@@ -430,11 +440,9 @@ export const RoomConflict = meta.story({
       screen.getByRole("textbox", { name: /Title/ }),
       "Room clash",
     )
+    await userEvent.click(screen.getByRole("button", { name: "Room" }))
     await userEvent.click(
-      screen.getByRole("combobox", { name: "Room" }),
-    )
-    await userEvent.click(
-      await screen.findByRole("option", { name: "Phoenix · Hanoi" }),
+      await screen.findByRole("button", { name: "Phoenix · Hanoi" }),
     )
     await userEvent.click(screen.getByRole("button", { name: "Save" }))
     const alert = await screen.findByRole("alert")
