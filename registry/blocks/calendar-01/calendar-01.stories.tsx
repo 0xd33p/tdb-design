@@ -369,7 +369,8 @@ export const CreateEntry = meta.story({
     expect(screen.getByLabelText("Location")).toBeVisible()
     expect(screen.queryByRole("button", { name: /^Project:/ })).toBeNull()
     const cancel = screen.getByRole("button", { name: "Cancel" })
-    expect(cancel.parentElement).toHaveClass("justify-between", "border-t")
+    expect(cancel.parentElement).toHaveClass("justify-between")
+    expect(getComputedStyle(cancel.parentElement!).borderTopWidth).toBe("0px")
     await userEvent.click(cancel)
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
 

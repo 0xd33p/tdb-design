@@ -21,7 +21,7 @@ export function EntryFormFooter({
     <DialogFooter
       className={
         dialogLayout
-          ? "m-0 shrink-0 flex-row items-center justify-between gap-3 border-t border-border px-5 py-3 sm:justify-between"
+          ? "shrink-0 flex-row items-center justify-between gap-3 px-5 pt-2 pb-5 sm:justify-between"
           : undefined
       }
     >
