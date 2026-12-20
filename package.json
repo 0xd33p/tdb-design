@@ -11,10 +11,11 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "registry:build": "shadcn build",
+    "registry:build": "shadcn build && bun scripts/fix-registry-imports.ts",
     "check:contract": "bun scripts/check-contract.ts",
     "check:registry": "bun scripts/check-registry.ts",
     "check:presets": "bun scripts/check-ui-presets.ts",
+    "check:consumer-install": "bun scripts/check-consumer-install.ts",
     "test-storybook": "storybook tools test run",
     "check:foundation": "bun scripts/check-foundation.ts"
   },

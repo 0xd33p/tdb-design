@@ -28,6 +28,6 @@ jobs:
       - run: bun run check:registry
       - run: bun run check:presets
       - run: bun run build
-      - run: bun run registry:build
+      - run: bun run check:consumer-install
       - run: bun run test-storybook
       - run: bun run build-storybook
