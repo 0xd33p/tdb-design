@@ -82,8 +82,9 @@ if (components.iconLibrary !== 'lucide') {
 }
 
 const appCss = readFileSync(join(root, 'src/index.css'), 'utf8')
-if (!appCss.includes('@fontsource-variable/inter') || !appCss.includes("'Inter Variable'")) {
-  failures.push('src/index.css: font must be Inter Variable')
+const foundationCss = readFileSync(join(root, 'foundation/tokens.css'), 'utf8')
+if (!appCss.includes('@fontsource-variable/inter') || !foundationCss.includes("'Inter Variable'")) {
+  failures.push('src/index.css and foundation/tokens.css: font must be Inter Variable')
 }
 
 type FunctionModules = Record<PresetName, { read: () => string }>
