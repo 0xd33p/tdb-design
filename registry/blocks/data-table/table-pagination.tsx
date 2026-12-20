@@ -21,6 +21,7 @@ const PAGE_SIZES = [10, 20, 30, 40, 50]
 
 export type TablePaginationProps = {
   labels: DataTableLabels
+  pageSizes?: readonly number[]
   pageIndex: number
   pageSize: number
   pageCount: number
@@ -35,6 +36,7 @@ export type TablePaginationProps = {
 
 export function TablePagination({
   labels,
+  pageSizes = PAGE_SIZES,
   pageIndex,
   pageSize,
   pageCount,
@@ -56,7 +58,7 @@ export function TablePagination({
               onPageSizeChange(Number(value))
             }
           }}
-          items={PAGE_SIZES.map((size) => ({
+          items={pageSizes.map((size) => ({
             label: `${size}`,
             value: `${size}`,
           }))}
@@ -66,7 +68,7 @@ export function TablePagination({
           </SelectTrigger>
           <SelectContent side="top">
             <SelectGroup>
-              {PAGE_SIZES.map((size) => (
+              {pageSizes.map((size) => (
                 <SelectItem key={size} value={`${size}`}>
                   {size}
                 </SelectItem>

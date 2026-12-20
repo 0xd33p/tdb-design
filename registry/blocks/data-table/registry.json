@@ -66,6 +66,11 @@
           "target": "@components/blocks/data-table/schema.ts"
         },
         {
+          "path": "server-data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/data-table/server-data-table.tsx"
+        },
+        {
           "path": "table-cells.tsx",
           "type": "registry:component",
           "target": "@components/blocks/data-table/table-cells.tsx"
