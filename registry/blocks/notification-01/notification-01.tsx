@@ -36,7 +36,10 @@ export type Notification01Props = {
   brandLogo?: ReactNode
   sidebar?: ReactNode
   headerActions?: ReactNode
+  renderSiteHeader?: (breadcrumb: ReactNode) => ReactNode
   renderPage?: (page: { header: ReactNode; content: ReactNode }) => ReactNode
+  homeLabel?: string
+  homeHref?: string
   onNotificationsChange?: (notifications: NotificationItem[]) => void
   onNotificationOpen?: (notification: NotificationItem) => void
 }
@@ -46,7 +49,10 @@ export function Notification01({
   brandLogo,
   sidebar,
   headerActions,
+  renderSiteHeader,
   renderPage,
+  homeLabel,
+  homeHref,
   onNotificationsChange,
   onNotificationOpen,
 }: Notification01Props) {
@@ -212,6 +218,21 @@ export function Notification01({
       onOpen={handleOpen}
     />
   )
+  const breadcrumb = (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href={homeHref ?? "#workspace"}>
+            {homeLabel ?? "Workspace"}
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>{data.header.title}</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
 
   return (
     <WorkspaceLayout
@@ -235,23 +256,15 @@ export function Notification01({
         )
       }
       siteHeader={
-        <SiteHeader
-          breadcrumb={
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>{data.header.title}</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          }
-          user={data.user}
-          userMenu={userMenu}
-        />
+        renderSiteHeader ? (
+          renderSiteHeader(breadcrumb)
+        ) : (
+          <SiteHeader
+            breadcrumb={breadcrumb}
+            user={data.user}
+            userMenu={userMenu}
+          />
+        )
       }
       header={renderPage ? undefined : pageHeader}
     >

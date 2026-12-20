@@ -39,9 +39,12 @@ export type Issues01Props = {
   brandLogo?: ReactNode
   sidebar?: ReactNode
   headerActions?: ReactNode
+  renderSiteHeader?: (breadcrumb: ReactNode) => ReactNode
   renderPage?: (page: { header: ReactNode; content: ReactNode }) => ReactNode
   renderActivity?: (issue: IssueListItem) => ReactNode
   renderDetailActions?: (issue: IssueListItem) => ReactNode
+  homeLabel?: string
+  homeHref?: string
   defaultView?: Issues01View
   defaultIssueId?: string
   onCreateLabel?: IssueLabelCreator
@@ -57,9 +60,12 @@ export function Issues01({
   brandLogo,
   sidebar,
   headerActions,
+  renderSiteHeader,
   renderPage,
   renderActivity,
   renderDetailActions,
+  homeLabel,
+  homeHref,
   defaultView,
   defaultIssueId,
   onCreateLabel,
@@ -189,6 +195,41 @@ export function Issues01({
         onDeleteIssues={onDeleteIssues}
       />
     )
+  const breadcrumb = (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href={homeHref ?? "#workspace"}>
+            {homeLabel ?? "Workspace"}
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          {showingDetail && selectedIssue ? (
+            <BreadcrumbLink
+              href="#issues"
+              onClick={(event) => {
+                event.preventDefault()
+                setView("list")
+              }}
+            >
+              {data.header.title}
+            </BreadcrumbLink>
+          ) : (
+            <BreadcrumbPage>{data.header.title}</BreadcrumbPage>
+          )}
+        </BreadcrumbItem>
+        {showingDetail && selectedIssue ? (
+          <>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{selectedIssue.key}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </>
+        ) : null}
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
 
   return (
     <WorkspaceLayout
@@ -212,43 +253,15 @@ export function Issues01({
         )
       }
       siteHeader={
-        <SiteHeader
-          breadcrumb={
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  {showingDetail && selectedIssue ? (
-                    <BreadcrumbLink
-                      href="#issues"
-                      onClick={(event) => {
-                        event.preventDefault()
-                        setView("list")
-                      }}
-                    >
-                      {data.header.title}
-                    </BreadcrumbLink>
-                  ) : (
-                    <BreadcrumbPage>{data.header.title}</BreadcrumbPage>
-                  )}
-                </BreadcrumbItem>
-                {showingDetail && selectedIssue ? (
-                  <>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                      <BreadcrumbPage>{selectedIssue.key}</BreadcrumbPage>
-                    </BreadcrumbItem>
-                  </>
-                ) : null}
-              </BreadcrumbList>
-            </Breadcrumb>
-          }
-          user={data.user}
-          userMenu={userMenu}
-        />
+        renderSiteHeader ? (
+          renderSiteHeader(breadcrumb)
+        ) : (
+          <SiteHeader
+            breadcrumb={breadcrumb}
+            user={data.user}
+            userMenu={userMenu}
+          />
+        )
       }
       header={renderPage ? undefined : pageHeader}
       dialogs={
