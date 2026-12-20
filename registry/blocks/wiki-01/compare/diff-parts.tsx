@@ -1,8 +1,11 @@
 "use client"
 
+"use client"
+
 import type { ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
+import { useWikiLabels } from "../wiki-labels"
 import type { InlinePart, WikiBlock } from "./diff"
 
 export type DiffSide = "before" | "after"
@@ -28,12 +31,15 @@ function lineSign(kind: LineKind) {
   return " "
 }
 
-function lineLabel(kind: LineKind) {
+function lineLabel(
+  kind: LineKind,
+  labels: ReturnType<typeof useWikiLabels>,
+) {
   if (kind === "removed") {
-    return "Removed: "
+    return labels.compare.removedPrefix
   }
   if (kind === "added") {
-    return "Added: "
+    return labels.compare.addedPrefix
   }
   return ""
 }
@@ -52,6 +58,7 @@ export function DiffLine({
   kind: LineKind
   children: ReactNode
 }) {
+  const labels = useWikiLabels()
   return (
     <div
       className={cn(
@@ -69,7 +76,7 @@ export function DiffLine({
         {lineSign(kind)}
       </span>
       <div className="min-w-0 flex-1 leading-5">
-        <span className="sr-only">{lineLabel(kind)}</span>
+        <span className="sr-only">{lineLabel(kind, labels)}</span>
         {children}
       </div>
     </div>

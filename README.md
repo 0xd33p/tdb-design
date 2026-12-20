@@ -125,6 +125,7 @@ registry/
       wiki-history.tsx
       wiki-badges.tsx
       wiki-people.ts
+      wiki-labels.ts
       use-wiki-page.ts
       compare/
         wiki-compare.tsx
@@ -193,6 +194,8 @@ Block > Application > Wiki > Pending review
 Block > Application > Wiki > Glossary
 Block > Application > Wiki > Conflict review
 Block > Application > Wiki > Read only
+Block > Application > Wiki > View mode
+Block > Application > Wiki > Restore revision
 Block > Application > Wiki > Compare applied revisions
 Block > Application > Wiki > Compare pending change
 Block > Application > Wiki > Compare glossary and properties

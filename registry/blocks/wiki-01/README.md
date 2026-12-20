@@ -42,11 +42,30 @@ banner with a Review action. A pending page shows the banner above the approved
 title and content. Glossary pages show their `Terms to avoid` badges above the
 revision form. The history section lists revisions as a vertical timeline with
 author, reason, relative time, status badge, conflict badge and a `Changes`
-action. Its header has a `Compare` button. `Changes` compares the selected
-revision with the one before it; `Compare` opens the default pair: the pending
-revision against the approved page when one is waiting, otherwise the two latest
-applied revisions. When `wiki.page.canUpdate` is false the editor is read-only
-and the revision form is hidden.
+action. Applied revisions show a restore action when `onRestoreRevision` is
+provided and the page can be updated. Its header has a `Compare` button.
+`Changes` compares the selected revision with the one before it; `Compare` opens
+the default pair: the pending revision against the approved page when one is
+waiting, otherwise the two latest applied revisions. When
+`wiki.page.canUpdate` is false the editor is read-only and the revision form and
+restore action are hidden.
+
+Pass `defaultEditing={false}` to open a page in view mode: the borderless title
+and summary render as text and the body is rendered through `renderBody` (or a
+read-only markdown editor when no renderer is supplied), with an `Edit page`
+button that switches to the inline editor. Cancel resets the draft and returns
+to view mode; a successful save returns to view mode and clears the reason and
+conflict flag. `onSaveRevision` receives the trimmed title, summary, body, reason
+and conflict flag and returns `boolean` or `Promise<boolean>`; returning `false`
+keeps the draft and reason in the editor. Without the callback the block updates
+its local demo state. Pass `onOpenPage` and `onOpenSource` to handle clicks on
+backlinks and source links without leaving the app.
+
+The block accepts `labels` (`WikiLabels` from `wiki-labels.ts`) to translate all
+badges, buttons, placeholders, properties, history and compare copy; the default
+is English. `renderSiteHeader` lets a host wrap the breadcrumb with its own site
+header, and `homeLabel`, `homeHref`, `wikiHref` and `onOpenWiki` drive the
+breadcrumb links `Workspace` and `Wiki`.
 
 The compare view lives under `compare/`. It compares the content snapshots of
 the base and selected revision, keeping metadata, slug, derived sources and
@@ -66,6 +85,9 @@ signs and semantic `del`/`ins` elements, without line-through on prose. A pendin
 selected revision shows the waiting-for-review alert with a Review action, and
 the screen itself stays read-only. Revisions with identical content show a
 `No content changes` state. When `defaultView` is `"compare"` the block opens the
-compare view directly. The block accepts `data`, `defaultView`, `brandLogo`,
-`sidebar`, `headerActions`, `notice`, `onCreatePage` and `onReviewPending`. Do not
-edit the component files when customizing a page.
+compare view directly. The block accepts `data`, `defaultView`, `defaultEditing`,
+`labels`, `brandLogo`, `sidebar`, `headerActions`, `notice`, `renderSiteHeader`,
+`renderBody`, `homeLabel`, `homeHref`, `wikiHref`, `onCreatePage`,
+`onSaveRevision`, `onRestoreRevision`, `onReviewPending`, `onOpenPage`,
+`onOpenSource` and `onOpenWiki`. Do not edit the component files when
+customizing a page.

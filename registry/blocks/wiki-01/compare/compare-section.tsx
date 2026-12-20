@@ -15,20 +15,11 @@ import {
   WikiScopeBadge,
   WikiTypeBadge,
 } from "../wiki-badges"
+import { formatWikiLabel, useWikiLabels } from "../wiki-labels"
 import { BlockDiff } from "./block-diff"
-import type {
-  CompareSection,
-  CompareStatus,
-  PropertyRow,
-} from "./compare-model"
+import type { CompareSection, PropertyRow } from "./compare-model"
 import type { DiffViewMode } from "./diff"
 import { TextDiff } from "./text-diff"
-
-const STATUS_LABEL: Record<CompareStatus, string> = {
-  added: "Added",
-  modified: "Modified",
-  removed: "Removed",
-}
 
 function ChangeCounts({
   additions,
@@ -37,10 +28,14 @@ function ChangeCounts({
   additions: number
   removals: number
 }) {
+  const labels = useWikiLabels()
   return (
     <span
       className="flex shrink-0 items-center gap-1.5 font-mono text-xs"
-      aria-label={`${additions} additions, ${removals} removals`}
+      aria-label={formatWikiLabel(labels.compare.changeCountsAria, {
+        additions,
+        removals,
+      })}
     >
       {additions > 0 ? (
         <span className="rounded-sm bg-success/15 px-1 text-foreground">
@@ -70,6 +65,7 @@ function PropertyBadge({
 }
 
 function PropertyChanges({ rows }: { rows: PropertyRow[] }) {
+  const labels = useWikiLabels()
   return (
     <dl className="flex flex-col divide-y divide-border">
       {rows.map((row) => (
@@ -90,7 +86,9 @@ function PropertyChanges({ rows }: { rows: PropertyRow[] }) {
                   >
                     −
                   </span>
-                  <span className="sr-only">Removed: </span>
+                  <span className="sr-only">
+                    {labels.compare.removedPrefix}
+                  </span>
                   <PropertyBadge property={row.key} value={row.before} />
                 </span>
                 <ArrowRightIcon
@@ -106,7 +104,7 @@ function PropertyChanges({ rows }: { rows: PropertyRow[] }) {
               >
                 +
               </span>
-              <span className="sr-only">Added: </span>
+              <span className="sr-only">{labels.compare.addedPrefix}</span>
               <PropertyBadge property={row.key} value={row.after} />
             </span>
           </dd>
@@ -123,6 +121,7 @@ function TermChip({
   kind: "added" | "removed"
   term: string
 }) {
+  const labels = useWikiLabels()
   return (
     <span
       className={cn(
@@ -134,7 +133,9 @@ function TermChip({
         {kind === "removed" ? "−" : "+"}
       </span>
       <span className="sr-only">
-        {kind === "removed" ? "Removed: " : "Added: "}
+        {kind === "removed"
+          ? labels.compare.removedPrefix
+          : labels.compare.addedPrefix}
       </span>
       <Badge variant="secondary">{term}</Badge>
     </span>
@@ -188,6 +189,7 @@ export function CompareSectionCard({
   section: CompareSection
   mode: DiffViewMode
 }) {
+  const labels = useWikiLabels()
   const headingId = useId()
 
   return (
@@ -205,7 +207,13 @@ export function CompareSectionCard({
           <span id={headingId} className="text-sm font-semibold">
             {section.label}
           </span>
-          <Badge variant="outline">{STATUS_LABEL[section.status]}</Badge>
+          <Badge variant="outline">
+            {section.status === "added"
+              ? labels.compare.added
+              : section.status === "modified"
+                ? labels.compare.modified
+                : labels.compare.removed}
+          </Badge>
           <span className="ml-auto">
             <ChangeCounts
               additions={section.additions}

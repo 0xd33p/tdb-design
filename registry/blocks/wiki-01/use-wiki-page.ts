@@ -1,11 +1,30 @@
 import { useState } from "react"
 
-import type { Wiki01Data, WikiPageRecord, WikiPerson, WikiRevisionRecord } from "./schema"
+import { defaultWikiLabels, type WikiLabels } from "./wiki-labels"
+import type {
+  Wiki01Data,
+  WikiPageRecord,
+  WikiPerson,
+  WikiRevisionRecord,
+} from "./schema"
 
 export type WikiDraft = {
   title: string
   summary: string
   body: string
+}
+
+export type WikiSaveInput = {
+  title: string
+  summary: string
+  body: string
+  reason: string
+  conflict: boolean
+}
+
+type UseWikiPageOptions = {
+  labels?: WikiLabels
+  onSaveRevision?: (input: WikiSaveInput) => boolean | Promise<boolean>
 }
 
 function nextRevisionId(revisions: WikiRevisionRecord[]) {
@@ -16,7 +35,11 @@ function nextRevisionId(revisions: WikiRevisionRecord[]) {
   return `revision-${index}`
 }
 
-export function useWikiPage(data: Wiki01Data) {
+export function useWikiPage(
+  data: Wiki01Data,
+  options: UseWikiPageOptions = {},
+) {
+  const labels = options.labels ?? defaultWikiLabels
   const [page, setPage] = useState<WikiPageRecord>(() => data.wiki.page)
   const [revisions, setRevisions] = useState<WikiRevisionRecord[]>(
     () => data.wiki.page.revisions,
@@ -45,7 +68,17 @@ export function useWikiPage(data: Wiki01Data) {
     setDraft((current) => ({ ...current, ...patch }))
   }
 
-  function saveRevision() {
+  function resetForm() {
+    setDraft({
+      title: page.title,
+      summary: page.summary,
+      body: page.body,
+    })
+    setReason("")
+    setConflict(false)
+  }
+
+  async function saveRevision() {
     if (!canUpdate) {
       return false
     }
@@ -56,11 +89,23 @@ export function useWikiPage(data: Wiki01Data) {
     if (!title || !summary || !body || !nextReason) {
       return false
     }
+    if (options.onSaveRevision) {
+      const saved = await options.onSaveRevision({
+        title,
+        summary,
+        body,
+        reason: nextReason,
+        conflict,
+      })
+      if (saved === false) {
+        return false
+      }
+    }
     const nextRevision: WikiRevisionRecord = {
       id: nextRevisionId(revisions),
       status: conflict ? "pending" : "applied",
       author: currentUser.id,
-      createdAt: "now",
+      createdAt: labels.common.now,
       reason: nextReason,
       conflict,
       snapshot: {
@@ -85,7 +130,7 @@ export function useWikiPage(data: Wiki01Data) {
         title,
         summary,
         body,
-        updatedAt: "Just now",
+        updatedAt: labels.common.justNow,
       }))
       setDraft({ title, summary, body })
     }
@@ -110,5 +155,6 @@ export function useWikiPage(data: Wiki01Data) {
     setReason,
     setConflict,
     saveRevision,
+    resetForm,
   }
 }

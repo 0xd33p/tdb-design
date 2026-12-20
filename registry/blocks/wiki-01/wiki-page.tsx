@@ -1,5 +1,7 @@
 "use client"
 
+import { useState, type ReactNode } from "react"
+
 import type { CompareTarget } from "./compare/compare-model"
 import type { WikiPageRecord, WikiPerson, WikiRevisionRecord } from "./schema"
 import type { WikiDraft } from "./use-wiki-page"
@@ -15,12 +17,18 @@ type WikiPageProps = {
   people: WikiPerson[]
   currentUser: WikiPerson
   canUpdate: boolean
+  defaultEditing: boolean
   onDraftChange: (patch: Partial<WikiDraft>) => void
   onReasonChange: (value: string) => void
   onConflictChange: (value: boolean) => void
-  onSave: () => boolean
+  onResetForm: () => void
+  onSave: () => Promise<boolean>
   onReviewPending?: () => void
   onCompare?: (target?: CompareTarget) => void
+  onRestoreRevision?: (revisionId: string) => void | Promise<void>
+  renderBody?: (body: string) => ReactNode
+  onOpenPage?: (slug: string) => void
+  onOpenSource?: (sourceId: string) => void
 }
 
 export function WikiPage({
@@ -32,13 +40,34 @@ export function WikiPage({
   people,
   currentUser,
   canUpdate,
+  defaultEditing,
   onDraftChange,
   onReasonChange,
   onConflictChange,
+  onResetForm,
   onSave,
   onReviewPending,
   onCompare,
+  onRestoreRevision,
+  renderBody,
+  onOpenPage,
+  onOpenSource,
 }: WikiPageProps) {
+  const [editing, setEditing] = useState(defaultEditing)
+
+  async function handleSave() {
+    const saved = await onSave()
+    if (saved && !defaultEditing) {
+      setEditing(false)
+    }
+    return saved
+  }
+
+  function handleCancel() {
+    onResetForm()
+    setEditing(false)
+  }
+
   return (
     <div
       data-slot="wiki-page"
@@ -53,14 +82,25 @@ export function WikiPage({
         people={people}
         currentUser={currentUser}
         canUpdate={canUpdate}
+        editing={editing}
         onDraftChange={onDraftChange}
         onReasonChange={onReasonChange}
         onConflictChange={onConflictChange}
-        onSave={onSave}
+        onSave={handleSave}
+        onStartEditing={() => setEditing(true)}
+        onCancelEditing={defaultEditing ? undefined : handleCancel}
         onReviewPending={onReviewPending}
         onCompare={onCompare}
+        onRestoreRevision={onRestoreRevision}
+        renderBody={renderBody}
       />
-      <WikiProperties page={page} people={people} currentUser={currentUser} />
+      <WikiProperties
+        page={page}
+        people={people}
+        currentUser={currentUser}
+        onOpenPage={onOpenPage}
+        onOpenSource={onOpenSource}
+      />
     </div>
   )
 }

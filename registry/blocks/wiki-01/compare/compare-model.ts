@@ -1,4 +1,5 @@
 import type { WikiRevisionRecord } from "../schema"
+import { defaultWikiLabels, type WikiLabels } from "../wiki-labels"
 import type {
   BodySection,
   CompareModel,
@@ -21,6 +22,11 @@ export type {
   TermsSection,
   TextSection,
 } from "./compare-types"
+
+export type CompareSectionLabels = Pick<
+  WikiLabels["compare"],
+  "title" | "summary" | "body" | "properties" | "termsToAvoid" | "type" | "scope"
+>
 
 export const CREATED_BASE_ID = "created"
 
@@ -76,6 +82,7 @@ function changedText(
 function changedBody(
   beforeRevision: WikiRevisionRecord | null,
   headRevision: WikiRevisionRecord,
+  label: string,
 ): BodySection | null {
   const before = beforeRevision?.snapshot.body ?? ""
   const after = headRevision.snapshot.body
@@ -87,7 +94,7 @@ function changedBody(
   return {
     kind: "body",
     id: "body",
-    label: "Body",
+    label,
     status: !before.trim() ? "added" : !after.trim() ? "removed" : "modified",
     rows,
     ...stats,
@@ -97,19 +104,20 @@ function changedBody(
 function changedProperties(
   beforeRevision: WikiRevisionRecord | null,
   headRevision: WikiRevisionRecord,
+  labels: CompareSectionLabels,
 ): PropertiesSection | null {
   const before = beforeRevision?.snapshot
   const after = headRevision.snapshot
   const candidates: PropertyRow[] = [
     {
       key: "type",
-      label: "Type",
+      label: labels.type,
       before: before?.type,
       after: after.type,
     },
     {
       key: "scope",
-      label: "Scope",
+      label: labels.scope,
       before: before?.scope,
       after: after.scope,
     },
@@ -122,7 +130,7 @@ function changedProperties(
   return {
     kind: "properties",
     id: "properties",
-    label: "Properties",
+    label: labels.properties,
     status: withBefore === 0 ? "added" : "modified",
     additions: rows.length,
     removals: withBefore,
@@ -133,6 +141,7 @@ function changedProperties(
 function changedTerms(
   beforeRevision: WikiRevisionRecord | null,
   headRevision: WikiRevisionRecord,
+  label: string,
 ): TermsSection | null {
   const before = beforeRevision?.snapshot.avoidTerms ?? []
   const after = headRevision.snapshot.avoidTerms ?? []
@@ -144,7 +153,7 @@ function changedTerms(
   return {
     kind: "terms",
     id: "terms",
-    label: "Terms to avoid",
+    label,
     status:
       before.length === 0
         ? "added"
@@ -173,40 +182,44 @@ export function hasTermsSection(
 export function buildCompareModel(
   beforeRevision: WikiRevisionRecord | null,
   headRevision: WikiRevisionRecord,
+  labels: CompareSectionLabels = defaultWikiLabels.compare,
 ): CompareModel {
   const candidates: Array<{
     label: string
     section: CompareSection | null
   }> = [
     {
-      label: "Title",
+      label: labels.title,
       section: changedText(
         "title",
-        "Title",
+        labels.title,
         beforeRevision?.snapshot.title ?? "",
         headRevision.snapshot.title,
       ),
     },
     {
-      label: "Summary",
+      label: labels.summary,
       section: changedText(
         "summary",
-        "Summary",
+        labels.summary,
         beforeRevision?.snapshot.summary ?? "",
         headRevision.snapshot.summary,
       ),
     },
-    { label: "Body", section: changedBody(beforeRevision, headRevision) },
     {
-      label: "Properties",
-      section: changedProperties(beforeRevision, headRevision),
+      label: labels.body,
+      section: changedBody(beforeRevision, headRevision, labels.body),
+    },
+    {
+      label: labels.properties,
+      section: changedProperties(beforeRevision, headRevision, labels),
     },
   ]
 
   if (hasTermsSection(beforeRevision, headRevision)) {
     candidates.push({
-      label: "Terms to avoid",
-      section: changedTerms(beforeRevision, headRevision),
+      label: labels.termsToAvoid,
+      section: changedTerms(beforeRevision, headRevision, labels.termsToAvoid),
     })
   }
 

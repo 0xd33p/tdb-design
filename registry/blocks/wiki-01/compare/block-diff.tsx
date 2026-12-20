@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { formatWikiLabel, useWikiLabels } from "../wiki-labels"
 import {
   visibleBlockRowIndexes,
   type BlockRow,
@@ -19,8 +20,15 @@ function UnchangedGap({
   indexes: number[]
   renderRow: (index: number) => ReactNode
 }) {
+  const labels = useWikiLabels()
   const [open, setOpen] = useState(false)
-  const label = indexes.length === 1 ? "block" : "blocks"
+  const template = open
+    ? indexes.length === 1
+      ? labels.compare.hideUnchangedOne
+      : labels.compare.hideUnchangedMany
+    : indexes.length === 1
+      ? labels.compare.showUnchangedOne
+      : labels.compare.showUnchangedMany
 
   return (
     <div className="flex flex-col">
@@ -34,9 +42,7 @@ function UnchangedGap({
         <ChevronDownIcon
           className={cn("transition-transform", open && "rotate-180")}
         />
-        {open
-          ? `Hide ${indexes.length} unchanged ${label}`
-          : `Show ${indexes.length} unchanged ${label}`}
+        {formatWikiLabel(template, { count: indexes.length })}
       </Button>
     </div>
   )

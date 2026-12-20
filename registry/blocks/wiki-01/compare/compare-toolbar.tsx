@@ -17,6 +17,7 @@ import {
   ToggleGroupItem,
 } from "@/components/ui/toggle-group"
 import type { WikiPerson, WikiRevisionRecord } from "../schema"
+import { formatWikiLabel, useWikiLabels } from "../wiki-labels"
 import { findWikiPerson } from "../wiki-people"
 import { CREATED_BASE_ID } from "./compare-model"
 import type { DiffViewMode } from "./diff"
@@ -25,8 +26,9 @@ function revisionOptionLabel(
   revision: WikiRevisionRecord,
   people: WikiPerson[],
   currentUser: WikiPerson,
+  fallbackName: string,
 ) {
-  const author = findWikiPerson(people, currentUser, revision.author)
+  const author = findWikiPerson(people, currentUser, revision.author, fallbackName)
   return `${revision.createdAt} · ${author.name} · ${revision.reason}`
 }
 
@@ -34,12 +36,14 @@ function RevisionOptionContent({
   revision,
   people,
   currentUser,
+  fallbackName,
 }: {
   revision: WikiRevisionRecord
   people: WikiPerson[]
   currentUser: WikiPerson
+  fallbackName: string
 }) {
-  const author = findWikiPerson(people, currentUser, revision.author)
+  const author = findWikiPerson(people, currentUser, revision.author, fallbackName)
   return (
     <span className="flex min-w-0 flex-col gap-0.5 whitespace-normal">
       <span className="text-foreground">
@@ -81,23 +85,42 @@ export function CompareToolbar({
   onSwap,
   onModeChange,
 }: CompareToolbarProps) {
+  const labels = useWikiLabels()
   const baseFieldId = useId()
   const headFieldId = useId()
   const baseItems: Record<string, string> = {
-    [CREATED_BASE_ID]: "Created version",
+    [CREATED_BASE_ID]: labels.compare.createdVersion,
     ...Object.fromEntries(
       revisions.map((revision) => [
         revision.id,
-        revisionOptionLabel(revision, people, currentUser),
+        revisionOptionLabel(
+          revision,
+          people,
+          currentUser,
+          labels.common.someone,
+        ),
       ]),
     ),
   }
   const headItems: Record<string, string> = Object.fromEntries(
     revisions.map((revision) => [
       revision.id,
-      revisionOptionLabel(revision, people, currentUser),
+      revisionOptionLabel(
+        revision,
+        people,
+        currentUser,
+        labels.common.someone,
+      ),
     ]),
   )
+  const changedSummary =
+    changedCount === 0
+      ? labels.compare.noSectionsChanged
+      : changedCount === 1
+        ? labels.compare.sectionsChangedOne
+        : formatWikiLabel(labels.compare.sectionsChangedMany, {
+            count: changedCount,
+          })
 
   return (
     <div className="flex flex-col gap-3">
@@ -107,7 +130,7 @@ export function CompareToolbar({
             htmlFor={baseFieldId}
             className="text-xs font-medium text-muted-foreground"
           >
-            Base
+            {labels.compare.base}
           </label>
           <Select
             items={baseItems}
@@ -138,6 +161,7 @@ export function CompareToolbar({
                       revision={revision}
                       people={people}
                       currentUser={currentUser}
+                      fallbackName={labels.common.someone}
                     />
                   </SelectItem>
                 ))}
@@ -153,14 +177,14 @@ export function CompareToolbar({
           onClick={onSwap}
         >
           <ArrowLeftRightIcon />
-          Swap
+          {labels.compare.swap}
         </Button>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <label
             htmlFor={headFieldId}
             className="text-xs font-medium text-muted-foreground"
           >
-            Compare
+            {labels.compare.compare}
           </label>
           <Select
             items={headItems}
@@ -188,6 +212,7 @@ export function CompareToolbar({
                       revision={revision}
                       people={people}
                       currentUser={currentUser}
+                      fallbackName={labels.common.someone}
                     />
                   </SelectItem>
                 ))}
@@ -199,7 +224,7 @@ export function CompareToolbar({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="hidden md:block">
           <ToggleGroup
-            aria-label="Diff view"
+            aria-label={labels.compare.diffView}
             variant="outline"
             value={[mode]}
             onValueChange={(values) => {
@@ -209,33 +234,32 @@ export function CompareToolbar({
               }
             }}
           >
-            <ToggleGroupItem value="split">Split</ToggleGroupItem>
-            <ToggleGroupItem value="unified">Unified</ToggleGroupItem>
+            <ToggleGroupItem value="split">
+              {labels.compare.split}
+            </ToggleGroupItem>
+            <ToggleGroupItem value="unified">
+              {labels.compare.unified}
+            </ToggleGroupItem>
           </ToggleGroup>
         </div>
-        <p
-          className="text-xs text-muted-foreground"
-          aria-live="polite"
-        >
-          <span className="font-medium text-foreground">
-            {changedCount === 0
-              ? "No sections changed"
-              : `${changedCount} ${
-                  changedCount === 1 ? "section" : "sections"
-                } changed`}
-          </span>
+        <p className="text-xs text-muted-foreground" aria-live="polite">
+          <span className="font-medium text-foreground">{changedSummary}</span>
           {changedCount > 0 ? (
             <>
               <span aria-hidden="true"> · </span>
               <span
                 className="rounded-sm bg-success/15 px-1 font-mono text-foreground"
-                aria-label={`${additions} additions`}
+                aria-label={formatWikiLabel(labels.compare.additionsCount, {
+                  count: additions,
+                })}
               >
                 +{additions}
               </span>{" "}
               <span
                 className="rounded-sm bg-destructive/15 px-1 font-mono text-foreground"
-                aria-label={`${removals} removals`}
+                aria-label={formatWikiLabel(labels.compare.removalsCount, {
+                  count: removals,
+                })}
               >
                 −{removals}
               </span>
