@@ -71,3 +71,27 @@ export const Default = meta.story({
     expect(logoutClick).toHaveBeenCalledOnce()
   },
 })
+
+export const Fallback = meta.story({
+  args: {
+    user: { name: "shadcn", email: "m@example.com", avatar: "" },
+    items: [],
+  },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", {
+      name: "shadcn account menu",
+    })
+    await userEvent.click(trigger)
+    const menu = await screen.findByRole("menu")
+    await waitFor(() => expect(menu).toBeVisible())
+    const avatar = menu.querySelector<HTMLElement>('[data-slot="avatar"]')
+    const fallback = menu.querySelector<HTMLElement>(
+      '[data-slot="avatar-fallback"]',
+    )
+    if (!avatar || !fallback) throw new Error("Avatar fallback not found")
+    expect(fallback).toBeVisible()
+    const radius = getComputedStyle(avatar).borderTopLeftRadius
+    expect(getComputedStyle(fallback).borderTopLeftRadius).toBe(radius)
+    expect(getComputedStyle(avatar, "::after").borderTopLeftRadius).toBe(radius)
+  },
+})
