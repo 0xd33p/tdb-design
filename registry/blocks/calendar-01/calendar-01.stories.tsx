@@ -351,6 +351,20 @@ export const CreateEntry = meta.story({
     await userEvent.click(
       canvas.getByRole("button", { name: "Add calendar entry" }),
     )
+    const initialDialog = await screen.findByRole("dialog", {
+      name: "Add calendar entry",
+    })
+    await waitFor(() => expect(initialDialog).toBeVisible())
+    const titleField = screen.getByRole("textbox", { name: "Title" })
+    expect(titleField).toHaveAttribute("placeholder", "Title")
+    expect(getComputedStyle(titleField).borderTopWidth).toBe("0px")
+    const cancel = screen.getByRole("button", { name: "Cancel" })
+    expect(cancel.parentElement).toHaveClass("justify-between")
+    await userEvent.click(screen.getByRole("button", { name: "Close" }))
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Add calendar entry" }),
+    )
     const dialog = await screen.findByRole("dialog", {
       name: "Add calendar entry",
     })

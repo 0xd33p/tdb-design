@@ -1,5 +1,6 @@
 import {
   Dialog,
+  DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
@@ -8,7 +9,6 @@ import { EntryForm } from "./entry-form"
 import type { CalendarEntryDraft, EntryConflict } from "./entry-draft"
 import type { RoomSlot } from "./room-board-utils"
 import type { Calendar01Data, CalendarLabels } from "./schema"
-import { ScrollDialogContent } from "./scroll-dialog-content"
 
 interface EntryDialogProps {
   slot?: RoomSlot
@@ -29,8 +29,11 @@ export function EntryDialog({
 }: EntryDialogProps) {
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <ScrollDialogContent className="sm:max-w-2xl">
-        <DialogHeader>
+      <DialogContent
+        showCloseButton={false}
+        className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto p-0 sm:max-w-3xl"
+      >
+        <DialogHeader className="sr-only">
           <DialogTitle>{labels.add}</DialogTitle>
           <DialogDescription>{labels.addDescription}</DialogDescription>
         </DialogHeader>
@@ -44,10 +47,11 @@ export function EntryDialog({
           referenceDate={referenceDate}
           calendar={calendar}
           labels={labels}
+          layout="dialog"
           onSubmit={onSubmit}
           onSaved={onClose}
         />
-      </ScrollDialogContent>
+      </DialogContent>
     </Dialog>
   )
 }

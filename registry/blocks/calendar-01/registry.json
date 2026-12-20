@@ -119,6 +119,16 @@
           "target": "@components/blocks/calendar-01/entry-draft.ts"
         },
         {
+          "path": "entry-title-field.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/entry-title-field.tsx"
+        },
+        {
+          "path": "entry-form-footer.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/calendar-01/entry-form-footer.tsx"
+        },
+        {
           "path": "entry-form.tsx",
           "type": "registry:component",
           "target": "@components/blocks/calendar-01/entry-form.tsx"
