@@ -46,11 +46,9 @@ function SelectTrigger({
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon
-        render={
-          <ChevronDownIcon className="pointer-events-none size-3.5 text-muted-foreground" />
-        }
-      />
+      <SelectPrimitive.Icon className="pointer-events-none size-3.5 text-muted-foreground">
+        <ChevronDownIcon className="size-3.5" />
+      </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
 }
