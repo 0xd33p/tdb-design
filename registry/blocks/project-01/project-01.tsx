@@ -36,7 +36,10 @@ export type Project01Props = {
   brandLogo?: ReactNode
   sidebar?: ReactNode
   headerActions?: ReactNode
+  renderSiteHeader?: (breadcrumb: ReactNode) => ReactNode
   renderPage?: (page: { header: ReactNode; content: ReactNode }) => ReactNode
+  homeLabel?: string
+  homeHref?: string
   defaultView?: Project01View
   defaultProjectId?: string
   onProjectsChange?: (projects: Project[]) => void
@@ -51,7 +54,10 @@ export function Project01({
   brandLogo,
   sidebar,
   headerActions,
+  renderSiteHeader,
   renderPage,
+  homeLabel,
+  homeHref,
   defaultView,
   defaultProjectId,
   onProjectsChange,
@@ -148,6 +154,41 @@ export function Project01({
       onDeleteProjects={onDeleteProjects}
     />
   )
+  const breadcrumb = (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href={homeHref ?? "#workspace"}>
+            {homeLabel ?? "Workspace"}
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          {detailProject ? (
+            <BreadcrumbLink
+              href="#projects"
+              onClick={(event) => {
+                event.preventDefault()
+                state.setView("list")
+              }}
+            >
+              {data.header.title}
+            </BreadcrumbLink>
+          ) : (
+            <BreadcrumbPage>{data.header.title}</BreadcrumbPage>
+          )}
+        </BreadcrumbItem>
+        {detailProject ? (
+          <>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{detailProject.name}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </>
+        ) : null}
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
 
   return (
     <WorkspaceLayout
@@ -171,43 +212,15 @@ export function Project01({
         )
       }
       siteHeader={
-        <SiteHeader
-          breadcrumb={
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  {detailProject ? (
-                    <BreadcrumbLink
-                      href="#projects"
-                      onClick={(event) => {
-                        event.preventDefault()
-                        state.setView("list")
-                      }}
-                    >
-                      {data.header.title}
-                    </BreadcrumbLink>
-                  ) : (
-                    <BreadcrumbPage>{data.header.title}</BreadcrumbPage>
-                  )}
-                </BreadcrumbItem>
-                {detailProject ? (
-                  <>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                      <BreadcrumbPage>{detailProject.name}</BreadcrumbPage>
-                    </BreadcrumbItem>
-                  </>
-                ) : null}
-              </BreadcrumbList>
-            </Breadcrumb>
-          }
-          user={data.user}
-          userMenu={userMenu}
-        />
+        renderSiteHeader ? (
+          renderSiteHeader(breadcrumb)
+        ) : (
+          <SiteHeader
+            breadcrumb={breadcrumb}
+            user={data.user}
+            userMenu={userMenu}
+          />
+        )
       }
       header={renderPage ? undefined : pageHeader}
       dialogs={

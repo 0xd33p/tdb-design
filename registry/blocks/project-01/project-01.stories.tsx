@@ -355,3 +355,38 @@ export const CustomPageFrame = meta.story({
     expect(content.textContent).not.toBe("")
   },
 })
+
+export const CustomSiteHeader = meta.story({
+  name: "Custom site header",
+  render: () => (
+    <Project01
+      homeLabel="Home"
+      homeHref="#home"
+      renderSiteHeader={(breadcrumb) => (
+        <header
+          data-testid="host-site-header"
+          className="flex h-(--header-height) shrink-0 items-center gap-2 px-4"
+        >
+          {breadcrumb}
+        </header>
+      )}
+    />
+  ),
+  play: async ({ canvas }) => {
+    const header = canvas.getByTestId("host-site-header")
+    expect(header).toBeVisible()
+    expect(
+      header.contains(
+        canvas.getByRole("navigation", { name: "breadcrumb" }),
+      ),
+    ).toBe(true)
+    expect(canvas.getByRole("link", { name: "Home" })).toHaveAttribute(
+      "href",
+      "#home",
+    )
+    expect(canvas.queryByRole("link", { name: "Workspace" })).toBeNull()
+    expect(
+      canvas.queryByRole("button", { name: "Luyen Bui account menu" }),
+    ).toBeNull()
+  },
+})

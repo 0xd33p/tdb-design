@@ -34,9 +34,11 @@ horizontal scrolling; on mobile the page scrolls normally. The sidebar footer an
 header both show the account menu from `user` and `userMenu`; the site header
 also holds the breadcrumb, and the page header inside the frame keeps the page
 title and action. Its sidebar shares the workspace navigation of Dashboard 01
-and Issues 01 with Projects active. `renderPage` receives `{ header, content }`
-so a host can wrap both in its own page frame instead of the block's header and
-scroll area. The block has two pages: `Project List` and `Project Detail`. On desktop, clicking the rail along the sidebar's right edge
+and Issues 01 with Projects active. `renderSiteHeader` lets a host wrap the
+breadcrumb with its own site header, and `homeLabel` and `homeHref` customize the
+`Workspace` breadcrumb link, defaulting to `Workspace` and `#workspace`.
+`renderPage` receives `{ header, content }` so a host can wrap both in its own
+page frame instead of the block's header and scroll area. The block has two pages: `Project List` and `Project Detail`. On desktop, clicking the rail along the sidebar's right edge
 toggles it open or collapsed.
 
 The list mirrors `IssueList`: every visible lifecycle status renders a group
