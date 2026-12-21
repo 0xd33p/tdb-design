@@ -171,7 +171,7 @@
           "status": "applied",
           "author": "luyen-bui",
           "createdAt": "2d ago",
-          "reason": "Clarify refund window and eligibility",
+          "number": 2,
           "conflict": false,
           "snapshot": {
             "title": "Customer refund policy",
@@ -186,7 +186,7 @@
           "status": "applied",
           "author": "maya-johnson",
           "createdAt": "1w ago",
-          "reason": "Add process steps and Finance source",
+          "number": 1,
           "conflict": false,
           "snapshot": {
             "title": "Customer refund policy",

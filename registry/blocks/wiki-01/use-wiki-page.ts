@@ -18,7 +18,6 @@ export type WikiSaveInput = {
   title: string
   summary: string
   body: string
-  reason: string
   conflict: boolean
 }
 
@@ -35,6 +34,28 @@ function nextRevisionId(revisions: WikiRevisionRecord[]) {
   return `revision-${index}`
 }
 
+function nextNumber(revisions: WikiRevisionRecord[]) {
+  return (
+    revisions.reduce(
+      (latest, revision) => Math.max(latest, revision.number ?? 0),
+      0,
+    ) + 1
+  )
+}
+
+function withRevision(
+  revisions: WikiRevisionRecord[],
+  revision: WikiRevisionRecord,
+) {
+  const next = [revision, ...revisions]
+  const applied = next.filter((item) => item.status === "applied")
+  if (applied.length <= 5) {
+    return next
+  }
+  const stale = new Set(applied.slice(5).map((item) => item.id))
+  return next.filter((item) => !stale.has(item.id))
+}
+
 export function useWikiPage(
   data: Wiki01Data,
   options: UseWikiPageOptions = {},
@@ -49,7 +70,6 @@ export function useWikiPage(
     summary: page.summary,
     body: page.body,
   }))
-  const [reason, setReason] = useState("")
   const [conflict, setConflict] = useState(false)
   const currentUser: WikiPerson =
     data.wiki.people.find((person) => person.name === data.user.name) ?? {
@@ -63,19 +83,13 @@ export function useWikiPage(
   )
   const hasPending = Boolean(page.hasPending || pendingRevision)
   const pendingRevisionId = pendingRevision?.id ?? page.pendingRevisionId
+  const isDirty =
+    draft.title.trim() !== page.title ||
+    draft.summary.trim() !== page.summary ||
+    draft.body.trim() !== page.body.trim()
 
   function updateDraft(patch: Partial<WikiDraft>) {
     setDraft((current) => ({ ...current, ...patch }))
-  }
-
-  function resetForm() {
-    setDraft({
-      title: page.title,
-      summary: page.summary,
-      body: page.body,
-    })
-    setReason("")
-    setConflict(false)
   }
 
   async function saveRevision() {
@@ -85,8 +99,7 @@ export function useWikiPage(
     const title = draft.title.trim()
     const summary = draft.summary.trim()
     const body = draft.body.trim()
-    const nextReason = reason.trim()
-    if (!title || !summary || !body || !nextReason) {
+    if (!title || !summary || !body) {
       return false
     }
     if (options.onSaveRevision) {
@@ -94,7 +107,6 @@ export function useWikiPage(
         title,
         summary,
         body,
-        reason: nextReason,
         conflict,
       })
       if (saved === false) {
@@ -106,7 +118,7 @@ export function useWikiPage(
       status: conflict ? "pending" : "applied",
       author: currentUser.id,
       createdAt: labels.common.now,
-      reason: nextReason,
+      number: conflict ? undefined : nextNumber(revisions),
       conflict,
       snapshot: {
         title,
@@ -117,7 +129,7 @@ export function useWikiPage(
         avoidTerms: page.avoidTerms,
       },
     }
-    setRevisions((current) => [nextRevision, ...current])
+    setRevisions((current) => withRevision(current, nextRevision))
     if (conflict) {
       setDraft({
         title: page.title,
@@ -134,7 +146,6 @@ export function useWikiPage(
       }))
       setDraft({ title, summary, body })
     }
-    setReason("")
     setConflict(false)
     return true
   }
@@ -147,14 +158,12 @@ export function useWikiPage(
     },
     revisions,
     draft,
-    reason,
     conflict,
     canUpdate,
     currentUser,
+    isDirty,
     updateDraft,
-    setReason,
     setConflict,
     saveRevision,
-    resetForm,
   }
 }

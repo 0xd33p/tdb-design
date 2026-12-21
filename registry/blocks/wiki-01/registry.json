@@ -5,7 +5,7 @@
       "name": "wiki-01",
       "type": "registry:block",
       "title": "Wiki 01",
-      "description": "Application wiki page block with an inline issue-style editor, properties sidebar, revision history and a revision compare screen with base/compare selectors, split/unified diffs and pending review context.",
+      "description": "Application wiki page block with an always-on inline editor, properties sidebar, numbered revision history and a revision compare screen with base/compare selectors, split/unified diffs and pending review context.",
       "categories": [
         "application",
         "wiki"
@@ -85,6 +85,11 @@
           "target": "@components/blocks/wiki-01/schema.ts"
         },
         {
+          "path": "wiki-revision.ts",
+          "type": "registry:component",
+          "target": "@components/blocks/wiki-01/wiki-revision.ts"
+        },
+        {
           "path": "icons.tsx",
           "type": "registry:component",
           "target": "@components/blocks/wiki-01/icons.tsx"
@@ -155,7 +160,7 @@
           "target": "@components/blocks/wiki-01/compare/sequence.ts"
         }
       ],
-      "docs": "Edit only data.json to change the wiki page content. Keep components, schema and icons unchanged."
+      "docs": "Edit only data.json to change the wiki page content. Keep components, schema and icons unchanged. Numbers applied revisions as v1, v2, ... and shows the save form only when the draft changes."
     }
   ]
 }

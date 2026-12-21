@@ -23,9 +23,7 @@ export type WikiLabels = {
     pendingTitle: string
     pendingDescription: string
     pendingReview: string
-    editPage: string
     savePage: string
-    cancelEdit: string
     titleAria: string
     titlePlaceholder: string
     summaryAria: string
@@ -34,8 +32,6 @@ export type WikiLabels = {
     bodyPlaceholder: string
     bodyHint: string
     termsToAvoid: string
-    reasonAria: string
-    reasonPlaceholder: string
     conflictLabel: string
     conflictHint: string
   }
@@ -59,7 +55,6 @@ export type WikiLabels = {
     revisionCountMany: string
     compare: string
     noRevisions: string
-    edited: string
     changesIn: string
     changesButton: string
     restore: string
@@ -75,7 +70,7 @@ export type WikiLabels = {
     reviewChange: string
     base: string
     compare: string
-    createdVersion: string
+    createdBase: string
     swap: string
     diffView: string
     split: string
@@ -142,11 +137,9 @@ export const defaultWikiLabels: WikiLabels = {
   },
   page: {
     pendingTitle: "A change to this page is waiting for review",
-    pendingDescription: "The content below is the approved version.",
+    pendingDescription: "The content below is the approved revision.",
     pendingReview: "Review",
-    editPage: "Edit page",
     savePage: "Save page",
-    cancelEdit: "Cancel",
     titleAria: "Wiki page title",
     titlePlaceholder: "Page title",
     summaryAria: "Page summary",
@@ -156,11 +149,9 @@ export const defaultWikiLabels: WikiLabels = {
     bodyHint:
       "Link another page with [[slug]] and cite a source with [^src:<id>].",
     termsToAvoid: "Terms to avoid",
-    reasonAria: "Revision reason",
-    reasonPlaceholder: "Why does this page change?",
     conflictLabel: "Mark as a conflict",
     conflictHint:
-      "Every save adds a revision. A conflict waits for a reviewer instead of changing the page.",
+      "A conflict waits for a reviewer instead of changing the page.",
   },
   properties: {
     ariaLabel: "Wiki page properties",
@@ -182,8 +173,7 @@ export const defaultWikiLabels: WikiLabels = {
     revisionCountMany: "{{count}} revisions",
     compare: "Compare",
     noRevisions: "No revisions yet.",
-    edited: "edited",
-    changesIn: "Changes in {{reason}}",
+    changesIn: "Changes in {{revision}}",
     changesButton: "Changes",
     restore: "Restore this revision",
     restoreAria: "Restore this revision from {{date}}",
@@ -200,7 +190,7 @@ export const defaultWikiLabels: WikiLabels = {
     reviewChange: "Review change",
     base: "Base",
     compare: "Compare",
-    createdVersion: "Created version",
+    createdBase: "Before first revision",
     swap: "Swap",
     diffView: "Diff view",
     split: "Split",
@@ -215,7 +205,7 @@ export const defaultWikiLabels: WikiLabels = {
     unchanged: "Unchanged: {{sections}}",
     noContentChangesTitle: "No content changes",
     noContentChangesDescription:
-      "These revisions have the same title, summary, body and properties. The revision reason or review status may differ.",
+      "These revisions have the same title, summary, body and properties. The review status may differ.",
     title: "Title",
     summary: "Summary",
     body: "Body",
