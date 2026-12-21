@@ -85,7 +85,6 @@ function CodeBlockActions({
 function CodeBlockCopyButton({
   value,
   variant = "ghost",
-  size = "icon-xs",
   className,
   onClick,
   ...props
@@ -107,7 +106,6 @@ function CodeBlockCopyButton({
         data-slot="code-block-copy-button"
         data-copied={copied || undefined}
         variant={variant}
-        size={size}
         aria-label={copied ? "Copied" : "Copy"}
         className={cn(
           "hover:bg-foreground/5 dark:hover:bg-foreground/10",

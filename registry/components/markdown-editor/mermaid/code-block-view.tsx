@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react"
+import { useCallback, useId, useRef, useState } from "react"
 import {
   NodeViewContent,
   NodeViewWrapper,
@@ -12,7 +12,6 @@ import { renderMermaidDiagram } from "./render"
 import { CodeBlockToolbar } from "./toolbar"
 
 type DiagramState =
-  | { status: "idle" }
   | { status: "loading" }
   | { status: "ready"; svg: string }
   | { status: "error"; message: string }
@@ -25,6 +24,69 @@ function errorMessage(error: unknown) {
   return "Could not render diagram"
 }
 
+function initialMode(isMermaid: boolean, code: string): "code" | "diagram" {
+  return isMermaid && code.trim() ? "diagram" : "code"
+}
+
+function DiagramPreview({ source, id }: { source: string; id: string }) {
+  const [diagram, setDiagram] = useState<DiagramState>({ status: "loading" })
+  const requestRef = useRef(0)
+
+  const startRender = useCallback(
+    (container: HTMLDivElement | null) => {
+      if (!container) {
+        requestRef.current += 1
+        return
+      }
+      const attempt = requestRef.current + 1
+      requestRef.current = attempt
+      void renderMermaidDiagram(source, `mermaid-${id}-${attempt}`).then(
+        (svg) => {
+          if (requestRef.current === attempt) {
+            setDiagram({ status: "ready", svg })
+          }
+        },
+        (error: unknown) => {
+          if (requestRef.current === attempt) {
+            setDiagram({
+              status: "error",
+              message: errorMessage(error),
+            })
+          }
+        },
+      )
+      return () => {
+        if (requestRef.current === attempt) {
+          requestRef.current += 1
+        }
+      }
+    },
+    [id, source],
+  )
+
+  return (
+    <div ref={startRender} contentEditable={false}>
+      {diagram.status === "ready" ? (
+        <MermaidDiagram svg={diagram.svg} />
+      ) : diagram.status === "error" ? (
+        <div
+          role="alert"
+          className="markdown-editor-code-block-error px-4 py-5 text-xs text-muted-foreground"
+        >
+          {diagram.message}
+        </div>
+      ) : (
+        <div
+          role="status"
+          className="flex min-h-28 items-center justify-center px-4 py-5 text-xs text-muted-foreground"
+        >
+          Rendering diagram...
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function MermaidCodeBlockView({
   node,
   editor,
@@ -34,44 +96,15 @@ export function MermaidCodeBlockView({
   const language =
     typeof node.attrs.language === "string" ? node.attrs.language : ""
   const isMermaid = language === "mermaid" || isMermaidDiagram(code)
-  const [mode, setMode] = useState<"code" | "diagram">("code")
-  const [diagram, setDiagram] = useState<DiagramState>({ status: "idle" })
-  const requestRef = useRef(0)
+  const [mode, setMode] = useState<"code" | "diagram">(() =>
+    initialMode(isMermaid, code),
+  )
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "")
-
-  function showCode() {
-    requestRef.current += 1
-    setMode("code")
-  }
-
-  function showDiagram(attempt: number) {
-    setMode("diagram")
-    setDiagram({ status: "loading" })
-    void renderMermaidDiagram(code, `mermaid-${id}-${attempt}`).then(
-      (svg) => {
-        if (requestRef.current === attempt) {
-          setDiagram({ status: "ready", svg })
-        }
-      },
-      (error: unknown) => {
-        if (requestRef.current === attempt) {
-          setDiagram({ status: "error", message: errorMessage(error) })
-        }
-      },
-    )
-  }
+  const previewing = isMermaid && mode === "diagram"
 
   function togglePreview() {
-    if (mode === "diagram") {
-      showCode()
-      return
-    }
-    const attempt = requestRef.current + 1
-    requestRef.current = attempt
-    showDiagram(attempt)
+    setMode((current) => (current === "diagram" ? "code" : "diagram"))
   }
-
-  const previewing = mode === "diagram"
 
   return (
     <NodeViewWrapper
@@ -97,25 +130,7 @@ export function MermaidCodeBlockView({
           <NodeViewContent<"code"> as="code" style={{ whiteSpace: "pre" }} />
         </pre>
         {previewing ? (
-          <div contentEditable={false}>
-            {diagram.status === "ready" ? (
-              <MermaidDiagram svg={diagram.svg} />
-            ) : diagram.status === "error" ? (
-              <div
-                role="alert"
-                className="markdown-editor-code-block-error px-4 py-5 text-xs text-muted-foreground"
-              >
-                {diagram.message}
-              </div>
-            ) : (
-              <div
-                role="status"
-                className="flex min-h-28 items-center justify-center px-4 py-5 text-xs text-muted-foreground"
-              >
-                Rendering diagram...
-              </div>
-            )}
-          </div>
+          <DiagramPreview key={code} source={code} id={id} />
         ) : null}
       </CodeBlock>
     </NodeViewWrapper>
