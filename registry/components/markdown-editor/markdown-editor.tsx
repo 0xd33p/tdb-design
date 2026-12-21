@@ -145,7 +145,7 @@ export function MarkdownEditor({
             </div>
           </ContextMenuTrigger>
           {editorState.isEmpty && editor.isEditable ? (
-            <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-1.5 text-sm leading-[1.6] text-muted-foreground">
+            <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-1.5 text-sm leading-[1.65] text-muted-foreground">
               {placeholder.includes("/") ? (
                 <>
                   <span>{placeholder.split("/")[0].trim()}</span>

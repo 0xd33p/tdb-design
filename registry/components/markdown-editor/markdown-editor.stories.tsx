@@ -25,7 +25,15 @@ function lastMarkdown(onChange: unknown) {
 export const Default = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const editor = canvas.getByRole("textbox", { name: "Editor" })
+    const placeholder = canvas.getByText("for commands...").parentElement
     await expect(canvas.getByText("for commands...")).toBeVisible()
+    if (!placeholder) {
+      throw new Error("Missing placeholder")
+    }
+    expect(parseFloat(getComputedStyle(placeholder).lineHeight)).toBeCloseTo(
+      14 * 1.65,
+      1,
+    )
     await userEvent.click(editor)
     await userEvent.keyboard("Hello")
     await expect(editor).toHaveTextContent("Hello")
