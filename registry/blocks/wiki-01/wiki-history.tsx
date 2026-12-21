@@ -39,6 +39,17 @@ export function WikiHistory({
   const labels = useWikiLabels()
   const headingId = useId()
   const [restoringId, setRestoringId] = useState<string | null>(null)
+  const applied = revisions
+    .filter((revision) => revision.status === "applied")
+    .sort((left, right) => (right.version ?? 0) - (left.version ?? 0))
+
+  function compareBaseId(revision: WikiRevisionRecord) {
+    if (revision.status !== "applied" || revision.version === undefined) {
+      return applied[0]?.id ?? CREATED_BASE_ID
+    }
+    const index = applied.findIndex((item) => item.id === revision.id)
+    return applied[index + 1]?.id ?? CREATED_BASE_ID
+  }
 
   async function restore(revisionId: string) {
     if (!onRestoreRevision || restoringId) {
@@ -142,7 +153,7 @@ export function WikiHistory({
                       })}
                       onClick={() =>
                         onCompare?.({
-                          baseId: revisions[index + 1]?.id ?? CREATED_BASE_ID,
+                          baseId: compareBaseId(revision),
                           headId: revision.id,
                         })
                       }

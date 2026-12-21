@@ -86,7 +86,7 @@ export function useWikiPage(
   const isDirty =
     draft.title.trim() !== page.title ||
     draft.summary.trim() !== page.summary ||
-    draft.body.trim() !== page.body
+    draft.body.trim() !== page.body.trim()
 
   function updateDraft(patch: Partial<WikiDraft>) {
     setDraft((current) => ({ ...current, ...patch }))

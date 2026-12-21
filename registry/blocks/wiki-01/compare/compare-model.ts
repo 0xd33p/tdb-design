@@ -35,8 +35,7 @@ export function defaultComparePair(revisions: WikiRevisionRecord[]) {
   const applied = revisions.filter((revision) => revision.status === "applied")
 
   if (pending) {
-    const base =
-      applied[0] ?? revisions.find((revision) => revision.id !== pending.id)
+    const base = applied[0]
     return {
       baseId: base?.id ?? CREATED_BASE_ID,
       headId: pending.id,
@@ -47,9 +46,7 @@ export function defaultComparePair(revisions: WikiRevisionRecord[]) {
   if (!head) {
     return { baseId: CREATED_BASE_ID, headId: "" }
   }
-  const base =
-    applied.slice(1)[0] ??
-    revisions.find((revision) => revision.id !== head.id)
+  const base = applied.slice(1)[0]
   return {
     baseId: base?.id ?? CREATED_BASE_ID,
     headId: head.id,
