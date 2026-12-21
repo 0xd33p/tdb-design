@@ -45,14 +45,10 @@ export const ThemeTokens = meta.story({
 
     for (const wrapper of wrappers) {
       const block = wrapper.querySelector<HTMLElement>('[data-slot="code-block"]')
-      const viewButton = wrapper.querySelector<HTMLButtonElement>(
-        'button[aria-label="View diagram"]',
-      )
-      if (!block || !viewButton) {
+      if (!block) {
         throw new Error("Missing code block toolbar")
       }
       await userEvent.hover(block)
-      await userEvent.click(viewButton)
     }
 
     await waitFor(
@@ -93,20 +89,14 @@ export const MindmapTokens = meta.story({
     value: "```mermaid\nmindmap\n  root((Summer Trip))\n    Packing\n      Passport\n    Activities\n      Hiking\n```",
     editable: false,
   },
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas }) => {
     const editor = canvas.getByRole("textbox", { name: "Editor" })
     const wrapper = editor.querySelector<HTMLElement>(
       '[data-slot="markdown-code-block"]',
     )
-    const block = wrapper?.querySelector<HTMLElement>('[data-slot="code-block"]')
-    const viewButton = wrapper?.querySelector<HTMLButtonElement>(
-      'button[aria-label="View diagram"]',
-    )
-    if (!wrapper || !block || !viewButton) {
-      throw new Error("Missing code block toolbar")
+    if (!wrapper) {
+      throw new Error("Missing code block")
     }
-    await userEvent.hover(block)
-    await userEvent.click(viewButton)
     await waitFor(
       () =>
         expect(

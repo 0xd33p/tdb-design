@@ -67,6 +67,30 @@ async function expectDiagram(wrapper: HTMLElement) {
   )
 }
 
+function expectUniformToolbar(
+  copyButton: HTMLElement,
+  diagramButton: HTMLElement,
+  deleteButton: HTMLElement,
+) {
+  const buttons = [copyButton, diagramButton, deleteButton]
+  const boxes = buttons.map((button) => button.getBoundingClientRect())
+  const icons = buttons.map((button) => {
+    const icon = button.querySelector<SVGElement>("svg")
+    if (!icon) {
+      throw new Error("Missing toolbar icon")
+    }
+    return icon.getBoundingClientRect()
+  })
+  for (const box of boxes) {
+    expect(box.width).toBe(boxes[0].width)
+    expect(box.height).toBe(boxes[0].height)
+  }
+  for (const icon of icons) {
+    expect(icon.width).toBe(icons[0].width)
+    expect(icon.height).toBe(icons[0].height)
+  }
+}
+
 export const MermaidAutoDetect = meta.story({
   args: {
     value: `\`\`\`\n${sequence}\n\`\`\``,
@@ -76,15 +100,17 @@ export const MermaidAutoDetect = meta.story({
     await expect(editor).toHaveTextContent("sequenceDiagram")
     const { wrapper, block } = codeBlockParts(editor)
     await userEvent.hover(block)
-    const viewButton = await canvas.findByRole("button", {
-      name: "View diagram",
-    })
-    await userEvent.click(viewButton)
     await expectDiagram(wrapper)
+    expect(wrapper).toHaveAttribute("data-preview", "true")
     const codeButton = await canvas.findByRole("button", {
       name: "Show code",
     })
     await expect(codeButton).toHaveAttribute("aria-pressed", "true")
+    const copyButton = await canvas.findByRole("button", { name: "Copy" })
+    const deleteButton = await canvas.findByRole("button", {
+      name: "Delete code block",
+    })
+    expectUniformToolbar(copyButton, codeButton, deleteButton)
     await userEvent.click(codeButton)
     await waitFor(() =>
       expect(
@@ -126,11 +152,12 @@ export const MermaidPaste = meta.story({
     )
     const { wrapper, block } = codeBlockParts(editor)
     await userEvent.hover(block)
-    const viewButton = await canvas.findByRole("button", {
-      name: "View diagram",
-    })
-    await userEvent.click(viewButton)
     await expectDiagram(wrapper)
+    expect(wrapper).toHaveAttribute("data-preview", "true")
+    const codeButton = await canvas.findByRole("button", {
+      name: "Show code",
+    })
+    await expect(codeButton).toHaveAttribute("aria-pressed", "true")
     await expect(
       wrapper.querySelector('[data-slot="markdown-code-block-diagram"]'),
     ).toHaveTextContent("Web Shop")
@@ -150,10 +177,12 @@ export const MermaidReadOnly = meta.story({
     await expect(
       canvas.queryByRole("button", { name: "Delete code block" }),
     ).toBeNull()
-    await userEvent.click(
-      await canvas.findByRole("button", { name: "View diagram" }),
-    )
     await expectDiagram(wrapper)
+    expect(wrapper).toHaveAttribute("data-preview", "true")
+    const codeButton = await canvas.findByRole("button", {
+      name: "Show code",
+    })
+    await expect(codeButton).toHaveAttribute("aria-pressed", "true")
   },
 })
 
@@ -161,14 +190,10 @@ export const MermaidRenderError = meta.story({
   args: {
     value: "```mermaid\ngraph TD\n  A -->\n```",
   },
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas }) => {
     const editor = canvas.getByRole("textbox", { name: "Editor" })
-    const { wrapper, block } = codeBlockParts(editor)
-    await userEvent.hover(block)
-    const viewButton = await canvas.findByRole("button", {
-      name: "View diagram",
-    })
-    await userEvent.click(viewButton)
+    const { wrapper } = codeBlockParts(editor)
+    expect(wrapper).toHaveAttribute("data-preview", "true")
     const alert = await screen.findByRole("alert", {}, { timeout: 15000 })
     await expect(alert).toBeVisible()
     expect(wrapper).toContainElement(alert)
@@ -188,11 +213,21 @@ export const CodeBlockToolbar = meta.story({
       canvas.queryByRole("button", { name: "View diagram" }),
     ).toBeNull()
     await expect(
+      canvas.queryByRole("button", { name: "Show code" }),
+    ).toBeNull()
+    expect(
+      wrapper.querySelector('[data-slot="markdown-code-block-diagram"]'),
+    ).toBeNull()
+    await expect(
       canvas.getByRole("button", { name: "Copy" }),
     ).toBeInTheDocument()
+    const copyButton = await canvas.findByRole("button", { name: "Copy" })
     const deleteButton = await canvas.findByRole("button", {
       name: "Delete code block",
     })
+    expect(copyButton.getBoundingClientRect().height).toBe(
+      deleteButton.getBoundingClientRect().height,
+    )
     await userEvent.click(deleteButton)
     await waitFor(() => expect(wrapper).not.toBeInTheDocument())
     await waitFor(() =>
