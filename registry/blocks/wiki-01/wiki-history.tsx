@@ -17,6 +17,7 @@ import type { WikiPerson, WikiRevisionRecord } from "./schema"
 import { WikiRevisionStatusBadge } from "./wiki-badges"
 import { formatWikiLabel, useWikiLabels } from "./wiki-labels"
 import { findWikiPerson } from "./wiki-people"
+import { wikiRevisionLabel } from "./wiki-version"
 
 type WikiHistoryProps = {
   revisions: WikiRevisionRecord[]
@@ -97,6 +98,7 @@ export function WikiHistory({
               ) : (
                 <CircleXIcon className="size-4 text-destructive" />
               )
+            const versionLabel = wikiRevisionLabel(revision, labels)
             return (
               <li key={revision.id} className="flex gap-3">
                 <div className="flex shrink-0 flex-col items-center">
@@ -120,9 +122,9 @@ export function WikiHistory({
                     <span className="font-medium text-foreground">
                       {author.name}
                     </span>{" "}
-                    {labels.history.edited}{" "}
-                    <span className="text-foreground">
-                      “{revision.reason}”
+                    ·{" "}
+                    <span className="font-medium text-foreground">
+                      {versionLabel}
                     </span>{" "}
                     · <span>{revision.createdAt}</span>
                   </p>
@@ -136,7 +138,7 @@ export function WikiHistory({
                       variant="ghost"
                       className="ml-auto"
                       aria-label={formatWikiLabel(labels.history.changesIn, {
-                        reason: revision.reason,
+                        version: versionLabel,
                       })}
                       onClick={() =>
                         onCompare?.({

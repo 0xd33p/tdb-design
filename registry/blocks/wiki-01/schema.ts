@@ -73,7 +73,7 @@ const wikiRevisionSchema = z.object({
   status: z.enum(["applied", "pending", "rejected"]),
   author: z.string(),
   createdAt: z.string(),
-  reason: z.string(),
+  version: z.number().int().positive().optional(),
   conflict: z.boolean().optional(),
   snapshot: wikiSnapshotSchema,
 })

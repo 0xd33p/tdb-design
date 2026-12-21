@@ -17,28 +17,33 @@ import {
   ToggleGroupItem,
 } from "@/components/ui/toggle-group"
 import type { WikiPerson, WikiRevisionRecord } from "../schema"
+import type { WikiLabels } from "../wiki-labels"
 import { formatWikiLabel, useWikiLabels } from "../wiki-labels"
 import { findWikiPerson } from "../wiki-people"
+import { wikiRevisionLabel } from "../wiki-version"
 import { CREATED_BASE_ID } from "./compare-model"
 import type { DiffViewMode } from "./diff"
 
 function revisionOptionLabel(
   revision: WikiRevisionRecord,
+  labels: WikiLabels,
   people: WikiPerson[],
   currentUser: WikiPerson,
   fallbackName: string,
 ) {
   const author = findWikiPerson(people, currentUser, revision.author, fallbackName)
-  return `${revision.createdAt} · ${author.name} · ${revision.reason}`
+  return `${wikiRevisionLabel(revision, labels)} · ${revision.createdAt} · ${author.name}`
 }
 
 function RevisionOptionContent({
   revision,
+  labels,
   people,
   currentUser,
   fallbackName,
 }: {
   revision: WikiRevisionRecord
+  labels: WikiLabels
   people: WikiPerson[]
   currentUser: WikiPerson
   fallbackName: string
@@ -47,9 +52,9 @@ function RevisionOptionContent({
   return (
     <span className="flex min-w-0 flex-col gap-0.5 whitespace-normal">
       <span className="text-foreground">
-        {revision.createdAt} · {author.name}
+        {wikiRevisionLabel(revision, labels)} · {author.name}
       </span>
-      <span className="text-muted-foreground">{revision.reason}</span>
+      <span className="text-muted-foreground">{revision.createdAt}</span>
     </span>
   )
 }
@@ -95,6 +100,7 @@ export function CompareToolbar({
         revision.id,
         revisionOptionLabel(
           revision,
+          labels,
           people,
           currentUser,
           labels.common.someone,
@@ -107,6 +113,7 @@ export function CompareToolbar({
       revision.id,
       revisionOptionLabel(
         revision,
+        labels,
         people,
         currentUser,
         labels.common.someone,
@@ -159,6 +166,7 @@ export function CompareToolbar({
                   <SelectItem key={revision.id} value={revision.id}>
                     <RevisionOptionContent
                       revision={revision}
+                      labels={labels}
                       people={people}
                       currentUser={currentUser}
                       fallbackName={labels.common.someone}
@@ -210,6 +218,7 @@ export function CompareToolbar({
                   <SelectItem key={revision.id} value={revision.id}>
                     <RevisionOptionContent
                       revision={revision}
+                      labels={labels}
                       people={people}
                       currentUser={currentUser}
                       fallbackName={labels.common.someone}

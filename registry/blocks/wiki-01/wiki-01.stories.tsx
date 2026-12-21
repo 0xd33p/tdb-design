@@ -109,12 +109,13 @@ export const WikiPage = meta.story({
 
     const history = canvas.getByRole("region", { name: "History" })
     expect(history).toHaveTextContent("2 revisions")
-    expect(history).toHaveTextContent("Clarify refund window and eligibility")
+    expect(history).toHaveTextContent("v1")
+    expect(history).toHaveTextContent("v2")
     expect(history).toHaveTextContent("Applied")
-    expect(canvas.getByRole("button", { name: "Save page" })).toBeDisabled()
+    expect(canvas.queryByRole("button", { name: "Save page" })).toBeNull()
     expect(
-      canvas.getByRole("textbox", { name: "Revision reason" }),
-    ).toBeVisible()
+      canvas.queryByRole("textbox", { name: "Revision reason" }),
+    ).toBeNull()
     expect(
       canvas.queryByText("A change to this page is waiting for review"),
     ).toBeNull()
@@ -126,27 +127,22 @@ export const SaveRevision = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const title = canvas.getByRole("textbox", { name: "Wiki page title" })
     const history = canvas.getByRole("region", { name: "History" })
-    const save = canvas.getByRole("button", { name: "Save page" })
-    expect(save).toBeDisabled()
-    const reason = canvas.getByRole("textbox", { name: "Revision reason" })
-    await userEvent.type(reason, "Update title for clarity")
-    await waitFor(() => expect(save).toBeEnabled())
+    expect(canvas.queryByRole("button", { name: "Save page" })).toBeNull()
     await userEvent.clear(title)
     await userEvent.type(title, "Customer refund policy updated")
+    const save = canvas.getByRole("button", { name: "Save page" })
+    expect(save).toBeEnabled()
     await userEvent.click(save)
-    await waitFor(() =>
-      expect(history).toHaveTextContent("Update title for clarity"),
-    )
+    await waitFor(() => expect(history).toHaveTextContent("v3"))
     expect(args.onSaveRevision).toHaveBeenCalledWith({
       title: "Customer refund policy updated",
       summary: defaultData.wiki.page.summary,
       body: defaultData.wiki.page.body,
-      reason: "Update title for clarity",
       conflict: false,
     })
     expect(history).toHaveTextContent("3 revisions")
-    expect(history).toHaveTextContent("Luyen Bui edited")
-    expect(reason).toHaveValue("")
+    expect(history).toHaveTextContent("Luyen Bui")
+    expect(canvas.queryByRole("button", { name: "Save page" })).toBeNull()
     expect(
       canvas.getByRole("complementary", { name: "Wiki page properties" }),
     ).toHaveTextContent("Just now")
@@ -177,8 +173,7 @@ export const PendingReview = meta.story({
       canvas.getByRole("complementary", { name: "Wiki page properties" }),
     ).toHaveTextContent("Waiting for review")
     const history = canvas.getByRole("region", { name: "History" })
-    expect(history).toHaveTextContent("Maya Johnson edited")
-    expect(history).toHaveTextContent("Update the eligibility section")
+    expect(history).toHaveTextContent("Maya Johnson")
     expect(history).toHaveTextContent("Waiting")
     await userEvent.click(canvas.getByRole("button", { name: "Review" }))
     expect(args.onReviewPending).toHaveBeenCalledWith("rev-pending")
@@ -213,17 +208,13 @@ export const ConflictReview = meta.story({
   name: "Conflict review",
   play: async ({ args, canvas, userEvent }) => {
     const title = canvas.getByRole("textbox", { name: "Wiki page title" })
+    await userEvent.clear(title)
+    await userEvent.type(title, "Draft refund policy")
     const conflict = canvas.getByRole("checkbox", {
       name: "Mark as a conflict",
     })
     await userEvent.click(conflict)
     await expect(conflict).toBeChecked()
-    await userEvent.clear(title)
-    await userEvent.type(title, "Draft refund policy")
-    await userEvent.type(
-      canvas.getByRole("textbox", { name: "Revision reason" }),
-      "Rewrite eligibility section",
-    )
     await userEvent.click(canvas.getByRole("button", { name: "Save page" }))
     await waitFor(() =>
       expect(canvas.getByRole("alert")).toHaveTextContent(
@@ -234,12 +225,10 @@ export const ConflictReview = meta.story({
       title: "Draft refund policy",
       summary: defaultData.wiki.page.summary,
       body: defaultData.wiki.page.body,
-      reason: "Rewrite eligibility section",
       conflict: true,
     })
     expect(title).toHaveValue("Customer refund policy")
     const history = canvas.getByRole("region", { name: "History" })
-    expect(history).toHaveTextContent("Rewrite eligibility section")
     expect(history).toHaveTextContent("Waiting")
     expect(history).toHaveTextContent("Conflict")
     expect(
@@ -267,51 +256,7 @@ export const ReadOnly = meta.story({
     expect(canvas.queryByRole("button", { name: "Save page" })).toBeNull()
     expect(
       canvas.getByRole("region", { name: "History" }),
-    ).toHaveTextContent("Clarify refund window and eligibility")
-  },
-})
-
-export const ViewMode = meta.story({
-  name: "View mode",
-  args: {
-    data: defaultData,
-    defaultEditing: false,
-    renderBody: (body: string) => (
-      <div data-testid="wiki-body-view">{body}</div>
-    ),
-    onOpenPage: fn(),
-    onOpenSource: fn(),
-  },
-  play: async ({ args, canvas, userEvent }) => {
-    expect(
-      canvas.getByRole("heading", { name: "Customer refund policy" }),
-    ).toBeVisible()
-    expect(
-      canvas.queryByRole("textbox", { name: "Wiki page title" }),
-    ).toBeNull()
-    expect(canvas.getByTestId("wiki-body-view")).toHaveTextContent(
-      "Eligibility",
-    )
-    await userEvent.click(canvas.getByRole("button", { name: "Edit page" }))
-    expect(
-      canvas.getByRole("textbox", { name: "Wiki page title" }),
-    ).toHaveValue("Customer refund policy")
-    expect(canvas.getByRole("button", { name: "Cancel" })).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Cancel" }))
-    expect(
-      canvas.queryByRole("textbox", { name: "Wiki page title" }),
-    ).toBeNull()
-    expect(
-      canvas.getByRole("heading", { name: "Customer refund policy" }),
-    ).toBeVisible()
-    await userEvent.click(
-      canvas.getByRole("link", { name: "Finance handbook 2026" }),
-    )
-    expect(args.onOpenSource).toHaveBeenCalledWith("source-finance-handbook")
-    await userEvent.click(
-      canvas.getByRole("link", { name: "Support escalation matrix" }),
-    )
-    expect(args.onOpenPage).toHaveBeenCalledWith("support-escalation")
+    ).toHaveTextContent("v2")
   },
 })
 

@@ -76,18 +76,18 @@ export const CompareApplied = meta.story({
     )
 
     const base = canvas.getByRole("combobox", { name: "Base" })
-    expect(base).toHaveTextContent("1w ago · Maya Johnson")
+    expect(base).toHaveTextContent("v1 · 1w ago · Maya Johnson")
     await userEvent.click(canvas.getByRole("button", { name: "Swap" }))
     await waitFor(() =>
       expect(
         canvas.getByRole("combobox", { name: "Base" }),
-      ).toHaveTextContent("2d ago · Luyen Bui"),
+      ).toHaveTextContent("v2 · 2d ago · Luyen Bui"),
     )
     await userEvent.click(canvas.getByRole("button", { name: "Swap" }))
     await waitFor(() =>
       expect(
         canvas.getByRole("combobox", { name: "Base" }),
-      ).toHaveTextContent("1w ago · Maya Johnson"),
+      ).toHaveTextContent("v1 · 1w ago · Maya Johnson"),
     )
   },
 })
@@ -155,7 +155,7 @@ export const CompareNoChanges = meta.story({
     expect(canvas.getByText("No content changes")).toBeVisible()
     expect(
       canvas.getByText(
-        "These revisions have the same title, summary, body and properties. The revision reason or review status may differ.",
+        "These revisions have the same title, summary, body and properties. The review status may differ.",
       ),
     ).toBeVisible()
     expect(canvas.queryByRole("region", { name: "Body" })).toBeNull()
@@ -171,7 +171,7 @@ export const OpenFromHistory = meta.story({
     const history = canvas.getByRole("region", { name: "History" })
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Changes in Update the eligibility section",
+        name: "Changes in Waiting",
       }),
     )
     await waitFor(() =>

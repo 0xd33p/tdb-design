@@ -11,10 +11,10 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
-import { AppSidebar } from "@/registry/components/app-sidebar/app-sidebar"
-import { PageHeader } from "@/registry/components/page-header/page-header"
-import { SiteHeader } from "@/registry/components/site-header/site-header"
-import { WorkspaceLayout } from "@/registry/components/workspace-layout/workspace-layout"
+import { AppSidebar } from "@/components/app-sidebar/app-sidebar"
+import { PageHeader } from "@/components/page-header/page-header"
+import { SiteHeader } from "@/components/site-header/site-header"
+import { WorkspaceLayout } from "@/components/workspace-layout/workspace-layout"
 import type { CompareTarget } from "./compare/compare-model"
 import { WikiCompare } from "./compare/wiki-compare"
 import rawData from "./data.json"
@@ -39,7 +39,6 @@ export type Wiki01View = "page" | "compare"
 export type Wiki01Props = {
   data?: Wiki01Data
   defaultView?: Wiki01View
-  defaultEditing?: boolean
   labels?: WikiLabels
   brandLogo?: ReactNode
   sidebar?: ReactNode
@@ -47,7 +46,6 @@ export type Wiki01Props = {
   notice?: ReactNode
   renderSiteHeader?: (breadcrumb: ReactNode) => ReactNode
   renderPage?: (page: { header: ReactNode; content: ReactNode }) => ReactNode
-  renderBody?: (body: string) => ReactNode
   homeLabel?: string
   homeHref?: string
   wikiHref?: string
@@ -63,7 +61,6 @@ export type Wiki01Props = {
 export function Wiki01({
   data = defaultData,
   defaultView = "page",
-  defaultEditing = true,
   labels,
   brandLogo,
   sidebar,
@@ -71,7 +68,6 @@ export function Wiki01({
   notice,
   renderSiteHeader,
   renderPage,
-  renderBody,
   homeLabel,
   homeHref,
   wikiHref,
@@ -91,15 +87,13 @@ export function Wiki01({
     page,
     revisions,
     draft,
-    reason,
     conflict,
     canUpdate,
     currentUser,
+    isDirty,
     updateDraft,
-    setReason,
     setConflict,
     saveRevision,
-    resetForm,
   } = useWikiPage(data, { labels: resolvedLabels, onSaveRevision })
   const navMain = data.navMain
     ? { items: data.navMain.items.map((item) => withIcon(item)) }
@@ -174,21 +168,17 @@ export function Wiki01({
           page={page}
           revisions={revisions}
           draft={draft}
-          reason={reason}
           conflict={conflict}
           people={wiki.people}
           currentUser={currentUser}
           canUpdate={canUpdate}
-          defaultEditing={defaultEditing}
+          isDirty={isDirty}
           onDraftChange={updateDraft}
-          onReasonChange={setReason}
           onConflictChange={setConflict}
-          onResetForm={resetForm}
           onSave={saveRevision}
           onReviewPending={() => onReviewPending?.(page.pendingRevisionId)}
           onCompare={openCompare}
           onRestoreRevision={onRestoreRevision}
-          renderBody={renderBody}
           onOpenPage={onOpenPage}
           onOpenSource={onOpenSource}
         />
