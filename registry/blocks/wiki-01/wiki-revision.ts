@@ -5,7 +5,7 @@ export function wikiRevisionLabel(
   revision: WikiRevisionRecord,
   labels: WikiLabels,
 ) {
-  return revision.version
-    ? `v${revision.version}`
+  return revision.number
+    ? `v${revision.number}`
     : labels.common.revisionStatus[revision.status]
 }

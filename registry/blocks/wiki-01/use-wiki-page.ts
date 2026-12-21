@@ -34,10 +34,10 @@ function nextRevisionId(revisions: WikiRevisionRecord[]) {
   return `revision-${index}`
 }
 
-function nextVersion(revisions: WikiRevisionRecord[]) {
+function nextNumber(revisions: WikiRevisionRecord[]) {
   return (
     revisions.reduce(
-      (latest, revision) => Math.max(latest, revision.version ?? 0),
+      (latest, revision) => Math.max(latest, revision.number ?? 0),
       0,
     ) + 1
   )
@@ -118,7 +118,7 @@ export function useWikiPage(
       status: conflict ? "pending" : "applied",
       author: currentUser.id,
       createdAt: labels.common.now,
-      version: conflict ? undefined : nextVersion(revisions),
+      number: conflict ? undefined : nextNumber(revisions),
       conflict,
       snapshot: {
         title,

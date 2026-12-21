@@ -164,7 +164,7 @@ export const PendingReview = meta.story({
       "A change to this page is waiting for review",
     )
     expect(banner).toHaveTextContent(
-      "The content below is the approved version.",
+      "The content below is the approved revision.",
     )
     expect(
       canvas.getByRole("textbox", { name: "Wiki page title" }),

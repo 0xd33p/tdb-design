@@ -5,7 +5,7 @@
       "name": "wiki-01",
       "type": "registry:block",
       "title": "Wiki 01",
-      "description": "Application wiki page block with an always-on inline editor, properties sidebar, versioned revision history and a revision compare screen with base/compare selectors, split/unified diffs and pending review context.",
+      "description": "Application wiki page block with an always-on inline editor, properties sidebar, numbered revision history and a revision compare screen with base/compare selectors, split/unified diffs and pending review context.",
       "categories": [
         "application",
         "wiki"
@@ -85,9 +85,9 @@
           "target": "@components/blocks/wiki-01/schema.ts"
         },
         {
-          "path": "wiki-version.ts",
+          "path": "wiki-revision.ts",
           "type": "registry:component",
-          "target": "@components/blocks/wiki-01/wiki-version.ts"
+          "target": "@components/blocks/wiki-01/wiki-revision.ts"
         },
         {
           "path": "icons.tsx",

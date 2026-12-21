@@ -17,7 +17,7 @@ import type { WikiPerson, WikiRevisionRecord } from "./schema"
 import { WikiRevisionStatusBadge } from "./wiki-badges"
 import { formatWikiLabel, useWikiLabels } from "./wiki-labels"
 import { findWikiPerson } from "./wiki-people"
-import { wikiRevisionLabel } from "./wiki-version"
+import { wikiRevisionLabel } from "./wiki-revision"
 
 type WikiHistoryProps = {
   revisions: WikiRevisionRecord[]
@@ -41,10 +41,10 @@ export function WikiHistory({
   const [restoringId, setRestoringId] = useState<string | null>(null)
   const applied = revisions
     .filter((revision) => revision.status === "applied")
-    .sort((left, right) => (right.version ?? 0) - (left.version ?? 0))
+    .sort((left, right) => (right.number ?? 0) - (left.number ?? 0))
 
   function compareBaseId(revision: WikiRevisionRecord) {
-    if (revision.status !== "applied" || revision.version === undefined) {
+    if (revision.status !== "applied" || revision.number === undefined) {
       return applied[0]?.id ?? CREATED_BASE_ID
     }
     const index = applied.findIndex((item) => item.id === revision.id)
@@ -109,7 +109,7 @@ export function WikiHistory({
               ) : (
                 <CircleXIcon className="size-4 text-destructive" />
               )
-            const versionLabel = wikiRevisionLabel(revision, labels)
+            const revisionLabel = wikiRevisionLabel(revision, labels)
             return (
               <li key={revision.id} className="flex gap-3">
                 <div className="flex shrink-0 flex-col items-center">
@@ -135,7 +135,7 @@ export function WikiHistory({
                     </span>{" "}
                     ·{" "}
                     <span className="font-medium text-foreground">
-                      {versionLabel}
+                      {revisionLabel}
                     </span>{" "}
                     · <span>{revision.createdAt}</span>
                   </p>
@@ -149,7 +149,7 @@ export function WikiHistory({
                       variant="ghost"
                       className="ml-auto"
                       aria-label={formatWikiLabel(labels.history.changesIn, {
-                        version: versionLabel,
+                        revision: revisionLabel,
                       })}
                       onClick={() =>
                         onCompare?.({

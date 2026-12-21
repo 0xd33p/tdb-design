@@ -20,7 +20,7 @@ import type { WikiPerson, WikiRevisionRecord } from "../schema"
 import type { WikiLabels } from "../wiki-labels"
 import { formatWikiLabel, useWikiLabels } from "../wiki-labels"
 import { findWikiPerson } from "../wiki-people"
-import { wikiRevisionLabel } from "../wiki-version"
+import { wikiRevisionLabel } from "../wiki-revision"
 import { CREATED_BASE_ID } from "./compare-model"
 import type { DiffViewMode } from "./diff"
 
@@ -94,7 +94,7 @@ export function CompareToolbar({
   const baseFieldId = useId()
   const headFieldId = useId()
   const baseItems: Record<string, string> = {
-    [CREATED_BASE_ID]: labels.compare.createdVersion,
+    [CREATED_BASE_ID]: labels.compare.createdBase,
     ...Object.fromEntries(
       revisions.map((revision) => [
         revision.id,

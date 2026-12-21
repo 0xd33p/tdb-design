@@ -70,7 +70,7 @@ export type WikiLabels = {
     reviewChange: string
     base: string
     compare: string
-    createdVersion: string
+    createdBase: string
     swap: string
     diffView: string
     split: string
@@ -137,7 +137,7 @@ export const defaultWikiLabels: WikiLabels = {
   },
   page: {
     pendingTitle: "A change to this page is waiting for review",
-    pendingDescription: "The content below is the approved version.",
+    pendingDescription: "The content below is the approved revision.",
     pendingReview: "Review",
     savePage: "Save page",
     titleAria: "Wiki page title",
@@ -173,7 +173,7 @@ export const defaultWikiLabels: WikiLabels = {
     revisionCountMany: "{{count}} revisions",
     compare: "Compare",
     noRevisions: "No revisions yet.",
-    changesIn: "Changes in {{version}}",
+    changesIn: "Changes in {{revision}}",
     changesButton: "Changes",
     restore: "Restore this revision",
     restoreAria: "Restore this revision from {{date}}",
@@ -190,7 +190,7 @@ export const defaultWikiLabels: WikiLabels = {
     reviewChange: "Review change",
     base: "Base",
     compare: "Compare",
-    createdVersion: "Created version",
+    createdBase: "Before first revision",
     swap: "Swap",
     diffView: "Diff view",
     split: "Split",
