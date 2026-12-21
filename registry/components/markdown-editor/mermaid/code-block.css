@@ -1,7 +1,3 @@
-.markdown-editor .ProseMirror .markdown-editor-code-block {
-  margin: 0.75rem 0;
-}
-
 .markdown-editor .ProseMirror .markdown-editor-code-block pre {
   background: transparent;
   border: 0;

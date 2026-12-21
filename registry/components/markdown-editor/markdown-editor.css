@@ -1,7 +1,9 @@
 .markdown-editor .ProseMirror {
+  --markdown-editor-block-gap: 0.75rem;
+  --markdown-editor-list-gap: 0.375rem;
   color: var(--foreground);
   font-size: 0.875rem;
-  line-height: 1.6;
+  line-height: 1.65;
   outline: none;
   user-select: text;
   -webkit-user-select: text;
@@ -9,7 +11,19 @@
 }
 
 .markdown-editor .ProseMirror > * + * {
-  margin-top: 0.6rem;
+  margin-top: var(--markdown-editor-block-gap);
+}
+
+.markdown-editor .ProseMirror :is(h1, h2):not(:first-child) {
+  margin-top: 1.75rem;
+}
+
+.markdown-editor .ProseMirror h3:not(:first-child) {
+  margin-top: 1.25rem;
+}
+
+.markdown-editor .ProseMirror :is(h1, h2, h3) + * {
+  margin-top: 0.5rem;
 }
 
 .markdown-editor .ProseMirror h1 {
@@ -30,10 +44,6 @@
   line-height: 1.4;
 }
 
-.markdown-editor .ProseMirror p {
-  margin: 0;
-}
-
 .markdown-editor .ProseMirror ul,
 .markdown-editor .ProseMirror ol {
   padding-left: 1.25rem;
@@ -47,8 +57,20 @@
   list-style: decimal;
 }
 
+:where(.markdown-editor .ProseMirror p) {
+  margin: 0;
+}
+
 .markdown-editor .ProseMirror li > p {
   margin: 0;
+}
+
+.markdown-editor .ProseMirror li p + p {
+  margin-top: var(--markdown-editor-block-gap);
+}
+
+.markdown-editor .ProseMirror li + li {
+  margin-top: var(--markdown-editor-list-gap);
 }
 
 .markdown-editor .ProseMirror ul[data-type="taskList"] {
@@ -65,7 +87,7 @@
 .markdown-editor .ProseMirror ul[data-type="taskList"] li > label {
   display: flex;
   align-items: center;
-  margin-top: 0.25rem;
+  height: 1.65em;
 }
 
 .markdown-editor .ProseMirror ul[data-type="taskList"] li > label input {
@@ -91,6 +113,10 @@
   color: var(--muted-foreground);
   margin-left: 0;
   padding-left: 0.75rem;
+}
+
+.markdown-editor .ProseMirror :where(blockquote) > * + * {
+  margin-top: var(--markdown-editor-block-gap);
 }
 
 .markdown-editor .ProseMirror code {
@@ -134,18 +160,15 @@
 .markdown-editor .ProseMirror img {
   border-radius: calc(var(--radius) * 1.2);
   display: block;
-  margin: 0.75rem 0;
   max-width: 100%;
 }
 
 .markdown-editor .ProseMirror hr {
   border: 0;
   border-top: 1px solid var(--border);
-  margin: 1rem 0;
 }
 
 .markdown-editor .ProseMirror .tableWrapper {
-  margin: 0.75rem 0;
   overflow-x: auto;
 }
 
@@ -188,8 +211,8 @@
   padding: 0.75rem 0.9rem;
 }
 
-.markdown-editor .ProseMirror [data-type="callout"] > * + * {
-  margin-top: 0.5rem;
+.markdown-editor .ProseMirror :where([data-type="callout"]) > * + * {
+  margin-top: var(--markdown-editor-block-gap);
 }
 
 .markdown-editor .ProseMirror .markdown-editor-collapsible {
@@ -230,7 +253,11 @@
   content: "Section title";
 }
 
-.markdown-editor .ProseMirror .markdown-editor-collapsible > div > * + * {
+.markdown-editor .ProseMirror :where(.markdown-editor-collapsible) > :where(div) > * + * {
+  margin-top: var(--markdown-editor-block-gap);
+}
+
+.markdown-editor .ProseMirror :where(.markdown-editor-collapsible) > :where(div) > .markdown-editor-collapsible-title + * {
   margin-top: 0.5rem;
 }
 
