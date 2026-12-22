@@ -5,13 +5,17 @@ import { PaperclipIcon, SmilePlusIcon, XIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
 import { Separator } from "@/components/ui/separator"
 import { MarkdownEditor } from "@/registry/components/markdown-editor/markdown-editor"
 import { IssueDetailActivity } from "./activity"
 import { IssueDetailProperties } from "./properties"
 import { IssueDetailSubIssues } from "./sub-issues"
 import type { IssueDetailProps } from "./types"
+
+function toSingleLineTitle(value: string) {
+  return value.replace(/\r\n|\r|\n/g, " ")
+}
 
 export type {
   IssueDetailActivityEvent,
@@ -81,14 +85,22 @@ export function IssueDetail({
     >
       <div className="flex min-w-0 flex-col gap-5">
         <div className="flex flex-col gap-2">
-          <Input
+          <Textarea
             name="title"
             aria-label="Issue title"
             placeholder="Issue title"
             autoComplete="off"
-            value={title}
-            onChange={(event) => onTitleChange?.(event.target.value)}
-            className="h-auto border-0 bg-transparent px-0 text-2xl font-semibold tracking-tight shadow-none focus-visible:ring-0 md:text-2xl dark:bg-transparent"
+            rows={1}
+            value={toSingleLineTitle(title)}
+            onChange={(event) =>
+              onTitleChange?.(toSingleLineTitle(event.target.value))
+            }
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+                event.preventDefault()
+              }
+            }}
+            className="min-h-0 resize-none overflow-hidden break-words border-0 bg-transparent px-0 py-0.5 text-2xl font-semibold tracking-tight shadow-none focus-visible:ring-0 md:text-2xl dark:bg-transparent"
           />
 
           <div className="flex flex-col gap-1">

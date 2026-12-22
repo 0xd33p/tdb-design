@@ -21,8 +21,8 @@
         "0xd33p/tdb-design/sub-issues-card",
         "badge",
         "button",
-        "input",
-        "separator"
+        "separator",
+        "textarea"
       ],
       "files": [
         {
