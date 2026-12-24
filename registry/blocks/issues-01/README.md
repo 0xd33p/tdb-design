@@ -43,8 +43,11 @@ the detail page; the `Issues` breadcrumb returns to the list.
 
 On the list page, each status group's add button opens the dialog with that
 status preselected, submitted issues are appended to the list, status groups
-collapse from the chevron on each header, row checkboxes select multiple issues
-with a floating selection bar to clear or delete them, and the search field
+collapse from the chevron on each header, and `defaultCollapsedStatuses` lets the
+host choose status groups that start collapsed; a group matching the active
+single-status filter always starts expanded, and dropping an issue onto a
+collapsed group still moves it to that status. Row checkboxes select multiple
+issues with a floating selection bar to clear or delete them, and the search field
 filters by issue key or title. On the toolbar right, outline filter and display
 view buttons show icon and label on tablet and desktop and icon only on mobile.
 The filter menu groups status, assignee and agent

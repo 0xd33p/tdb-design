@@ -20,6 +20,7 @@ export type IssueListItem = {
 export type IssueListProps = {
   issues: IssueListItem[]
   statuses: IssueOption[]
+  defaultCollapsedStatuses?: string[]
   priorities?: IssueOption[]
   labelOptions?: IssueOption[]
   people?: IssuePerson[]

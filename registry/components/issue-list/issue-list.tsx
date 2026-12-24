@@ -38,6 +38,7 @@ const defaultSelectionLabels = {
 export function IssueList({
   issues: initialIssues,
   statuses,
+  defaultCollapsedStatuses = [],
   priorities = [],
   labelOptions = [],
   people = [],
@@ -243,6 +244,9 @@ export function IssueList({
               key={group.status.value}
               status={group.status}
               issues={group.issues}
+              defaultCollapsed={defaultCollapsedStatuses.includes(
+                group.status.value,
+              )}
               priorities={priorities}
               labelOptions={labelOptions}
               people={people}

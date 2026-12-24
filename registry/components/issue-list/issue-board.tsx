@@ -26,7 +26,10 @@ import type { IssueListItem, IssueListProps } from "./types"
 
 type IssueBoardProps = Omit<
   IssueListProps,
-  "onSelectionChange" | "onDeleteIssues" | "selectionLabels"
+  | "defaultCollapsedStatuses"
+  | "onSelectionChange"
+  | "onDeleteIssues"
+  | "selectionLabels"
 >
 
 export function IssueBoard({
