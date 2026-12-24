@@ -19,6 +19,7 @@ import type { IssueListItem } from "./types"
 type IssueStatusGroupProps = {
   status: IssueOption
   issues: IssueListItem[]
+  defaultCollapsed?: boolean
   priorities: IssueOption[]
   labelOptions: IssueOption[]
   people: IssuePerson[]
@@ -31,6 +32,7 @@ type IssueStatusGroupProps = {
 export function IssueStatusGroup({
   status,
   issues,
+  defaultCollapsed = false,
   priorities,
   labelOptions,
   people,
@@ -41,7 +43,7 @@ export function IssueStatusGroup({
 }: IssueStatusGroupProps) {
   const headingId = useId()
   const listId = useId()
-  const [collapsed, setCollapsed] = useState(false)
+  const [collapsed, setCollapsed] = useState(defaultCollapsed)
   const { setNodeRef, isOver } = useDroppable({
     id: statusDroppableId(status.value),
   })

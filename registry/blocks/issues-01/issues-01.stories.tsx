@@ -451,6 +451,48 @@ export const FilterByStatus = meta.story({
   },
 })
 
+export const FilterCollapsedStatus = meta.story({
+  name: "Filter collapsed status",
+  render: () => <Issues01 defaultCollapsedStatuses={["done", "canceled"]} />,
+  play: async ({ canvas, userEvent }) => {
+    expect(
+      canvas.getByRole("button", { name: "Expand Done" }),
+    ).toHaveAttribute("aria-expanded", "false")
+    expect(canvas.getByRole("region", { name: "Done" })).not.toHaveTextContent(
+      "Add reusable person avatars",
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    )
+    await userEvent.click(await screen.findByRole("button", { name: "Status" }))
+    await userEvent.click(await screen.findByRole("button", { name: /^Done/ }))
+    await waitFor(() => {
+      expect(canvas.queryByRole("region", { name: "Backlog" })).toBeNull()
+      expect(canvas.getByRole("region", { name: "Done" })).toBeVisible()
+    })
+    expect(
+      canvas.getByRole("button", { name: "Collapse Done" }),
+    ).toHaveAttribute("aria-expanded", "true")
+    expect(canvas.getByRole("region", { name: "Done" })).toHaveTextContent(
+      "Add reusable person avatars",
+    )
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    )
+    await userEvent.click(await screen.findByRole("button", { name: "Status" }))
+    await userEvent.click(await screen.findByRole("button", { name: /^Done/ }))
+    await waitFor(() =>
+      expect(canvas.getByRole("region", { name: "Backlog" })).toBeVisible(),
+    )
+    expect(
+      canvas.getByRole("button", { name: "Expand Done" }),
+    ).toHaveAttribute("aria-expanded", "false")
+    expect(
+      canvas.getByRole("button", { name: "Expand Canceled" }),
+    ).toHaveAttribute("aria-expanded", "false")
+  },
+})
+
 export const ClearFilters = meta.story({
   name: "Clear all filters",
   render: () => <Issues01 />,

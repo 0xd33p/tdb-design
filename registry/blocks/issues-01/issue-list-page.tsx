@@ -14,6 +14,7 @@ type IssueListPageProps = {
   visibleIssues: IssueListItem[]
   visibleStatuses: Issues01Data["issueList"]["statuses"]
   issueList: Issues01Data["issueList"]
+  defaultCollapsedStatuses?: string[]
   statusFilter: string | null
   assigneeFilter: string | null
   searchQuery: string
@@ -37,6 +38,7 @@ export function IssueListPage({
   visibleIssues,
   visibleStatuses,
   issueList,
+  defaultCollapsedStatuses,
   statusFilter,
   assigneeFilter,
   searchQuery,
@@ -54,6 +56,11 @@ export function IssueListPage({
   onSelectionChange,
   onDeleteIssues,
 }: IssueListPageProps) {
+  const collapsedStatuses =
+    statusFilter === null
+      ? defaultCollapsedStatuses
+      : defaultCollapsedStatuses?.filter((status) => status !== statusFilter)
+
   return (
     <div className="@container/main flex flex-1 flex-col gap-4 p-4 md:gap-6 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -107,6 +114,7 @@ export function IssueListPage({
           key={`${statusFilter ?? "all"}:${assigneeFilter ?? "all"}:${searchQuery}`}
           issues={visibleIssues}
           statuses={visibleStatuses}
+          defaultCollapsedStatuses={collapsedStatuses}
           priorities={issueList.priorities}
           labelOptions={issueList.labelOptions}
           people={issueList.people}

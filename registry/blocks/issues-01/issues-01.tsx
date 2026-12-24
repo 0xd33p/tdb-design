@@ -47,6 +47,7 @@ export type Issues01Props = {
   homeHref?: string
   defaultView?: Issues01View
   defaultIssueId?: string
+  defaultCollapsedStatuses?: string[]
   onCreateLabel?: IssueLabelCreator
   onIssuesChange?: (issues: IssueListItem[]) => void
   onStatusChange?: (issue: IssueListItem, status: string) => void
@@ -68,6 +69,7 @@ export function Issues01({
   homeHref,
   defaultView,
   defaultIssueId,
+  defaultCollapsedStatuses,
   onCreateLabel,
   onIssuesChange,
   onStatusChange,
@@ -177,6 +179,7 @@ export function Issues01({
         visibleIssues={visibleIssues}
         visibleStatuses={visibleStatuses}
         issueList={issueList}
+        defaultCollapsedStatuses={defaultCollapsedStatuses}
         statusFilter={statusFilter}
         assigneeFilter={assigneeFilter}
         searchQuery={searchQuery}

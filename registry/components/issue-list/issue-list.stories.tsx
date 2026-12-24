@@ -28,6 +28,18 @@ const labelOptions: IssueOption[] = [
   { value: "improvement", label: "Improvement", color: "muted" },
 ]
 
+const canceledStatus: IssueOption = { value: "canceled", label: "Canceled" }
+
+const canceledIssue: IssueListItem = {
+  id: "DIN-090",
+  key: "DIN-090",
+  title: "Replace sidebar icons with outlined set",
+  status: "canceled",
+  priority: "low",
+  assignee: null,
+  labels: ["improvement"],
+}
+
 const issues: IssueListItem[] = [
   {
     id: "DIN-112",
@@ -105,6 +117,11 @@ export const Default = meta.story({
     expect(
       canvas.getByRole("region", { name: "In Progress" }),
     ).toHaveTextContent("Refine issue list drag interactions")
+    for (const label of ["Backlog", "Todo", "In Progress", "Done"]) {
+      expect(
+        canvas.getByRole("button", { name: `Collapse ${label}` }),
+      ).toHaveAttribute("aria-expanded", "true")
+    }
     expect(await canvas.findAllByAltText("Luyen Bui")).toHaveLength(2)
     await userEvent.click(
       canvas.getByRole("button", { name: "Add issue to Backlog" }),
@@ -190,6 +207,83 @@ export const CollapseGroup = meta.story({
     await userEvent.click(toggle)
     expect(toggle).toHaveAttribute("aria-expanded", "true")
     expect(canvas.getByRole("region", { name: "Backlog" })).toHaveTextContent(
+      "Plan Q3 roadmap review",
+    )
+  },
+})
+
+export const DefaultCollapsed = meta.story({
+  args: {
+    issues: [...issues, canceledIssue],
+    statuses: [...statuses, canceledStatus],
+    defaultCollapsedStatuses: ["done", "canceled"],
+  },
+  play: async ({ canvas }) => {
+    expect(
+      canvas.getByRole("button", { name: "Expand Done" }),
+    ).toHaveAttribute("aria-expanded", "false")
+    expect(
+      canvas.getByRole("button", { name: "Expand Canceled" }),
+    ).toHaveAttribute("aria-expanded", "false")
+    for (const label of ["Backlog", "Todo", "In Progress"]) {
+      expect(
+        canvas.getByRole("button", { name: `Collapse ${label}` }),
+      ).toHaveAttribute("aria-expanded", "true")
+    }
+    expect(canvas.getByRole("region", { name: "Done" })).not.toHaveTextContent(
+      "Add reusable person avatars",
+    )
+    expect(
+      canvas.getByRole("region", { name: "Canceled" }),
+    ).not.toHaveTextContent("Replace sidebar icons with outlined set")
+  },
+})
+
+export const ExpandDefaultCollapsedGroup = meta.story({
+  args: {
+    issues: [...issues, canceledIssue],
+    statuses: [...statuses, canceledStatus],
+    defaultCollapsedStatuses: ["done", "canceled"],
+  },
+  play: async ({ canvas, userEvent }) => {
+    const doneToggle = canvas.getByRole("button", { name: "Expand Done" })
+    expect(doneToggle).toHaveAttribute("aria-expanded", "false")
+    await userEvent.click(doneToggle)
+    expect(doneToggle).toHaveAttribute("aria-expanded", "true")
+    expect(doneToggle).toHaveAccessibleName("Collapse Done")
+    expect(canvas.getByRole("region", { name: "Done" })).toHaveTextContent(
+      "Add reusable person avatars",
+    )
+    expect(
+      canvas.getByRole("checkbox", { name: "Select DIN-096" }),
+    ).toBeVisible()
+  },
+})
+
+export const MoveToCollapsedGroup = meta.story({
+  args: { defaultCollapsedStatuses: ["done"] },
+  play: async ({ args, canvas }) => {
+    const doneToggle = canvas.getByRole("button", { name: "Expand Done" })
+    expect(doneToggle).toHaveAttribute("aria-expanded", "false")
+    const source = canvas.getByText("Plan Q3 roadmap review")
+    const target = canvas.getByRole("region", { name: "Done" })
+    dragWithMouse(source, target)
+    await waitFor(() => {
+      expect(
+        canvas.getByRole("region", { name: "Backlog" }),
+      ).not.toHaveTextContent("Plan Q3 roadmap review")
+      expect(canvas.getByRole("region", { name: "Done" })).toHaveTextContent(
+        "Done2",
+      )
+    })
+    await expect(args.onStatusChange).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "DIN-112", status: "done" }),
+      "done",
+    )
+    expect(
+      canvas.getByRole("button", { name: "Expand Done" }),
+    ).toHaveAttribute("aria-expanded", "false")
+    expect(canvas.getByRole("region", { name: "Done" })).not.toHaveTextContent(
       "Plan Q3 roadmap review",
     )
   },
