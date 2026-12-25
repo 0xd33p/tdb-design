@@ -43,12 +43,22 @@ const issuePersonSchema = z.object({
   kind: z.enum(["person", "bot"]).optional(),
 })
 
+const issueAttachmentSchema = z.object({
+  id: z.string(),
+  filename: z.string(),
+  size: z.number().optional(),
+  src: z.string().optional(),
+  contentType: z.string().nullable().optional(),
+})
+
 const issueCommentSchema = z.object({
   id: z.string(),
   author: z.string(),
   body: z.string(),
   createdAt: z.string(),
-  attachments: z.array(z.string()).optional(),
+  attachments: z
+    .array(z.union([z.string(), issueAttachmentSchema]))
+    .optional(),
 })
 
 const issueSubIssueSchema = z.object({
@@ -78,6 +88,13 @@ const issueActivityEventSchema = z.discriminatedUnion("type", [
     actor: z.string().nullable(),
     from: z.string(),
     to: z.string(),
+    createdAt: z.string(),
+  }),
+  z.object({
+    id: z.string(),
+    type: z.literal("attachment"),
+    actor: z.string().nullable(),
+    attachment: issueAttachmentSchema,
     createdAt: z.string(),
   }),
 ])

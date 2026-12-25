@@ -21,6 +21,7 @@ type IssueDetailPageProps = {
   onIssueChange: (patch: Partial<IssueListItem>) => void
   onDetailChange: (patch: Partial<IssueDetailState>) => void
   onStatusChange?: (issue: IssueListItem, status: string) => void
+  onOpenAttachment?: (id: string) => void
 }
 
 export function IssueDetailPage({
@@ -34,6 +35,7 @@ export function IssueDetailPage({
   onIssueChange,
   onDetailChange,
   onStatusChange,
+  onOpenAttachment,
 }: IssueDetailPageProps) {
   return (
     <IssueDetail
@@ -90,6 +92,7 @@ export function IssueDetailPage({
       onSubIssuesChange={(subIssues) => onDetailChange({ subIssues })}
       onCommentsChange={(comments) => onDetailChange({ comments })}
       onSubscribedChange={(subscribed) => onDetailChange({ subscribed })}
+      onOpenAttachment={onOpenAttachment}
     />
   )
 }

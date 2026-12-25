@@ -14,6 +14,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "0xd33p/tdb-design/attachment-grid",
         "0xd33p/tdb-design/issue-metadata",
         "0xd33p/tdb-design/markdown-editor",
         "0xd33p/tdb-design/person-avatar",
@@ -39,6 +40,16 @@
           "path": "activity-timeline.tsx",
           "type": "registry:component",
           "target": "@components/issue-detail/activity-timeline.tsx"
+        },
+        {
+          "path": "comment-attachments.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-detail/comment-attachments.tsx"
+        },
+        {
+          "path": "pending-files.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-detail/pending-files.tsx"
         },
         {
           "path": "properties.tsx",

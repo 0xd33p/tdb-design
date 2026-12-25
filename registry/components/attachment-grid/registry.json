@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "attachment-grid",
+      "type": "registry:component",
+      "title": "Attachment Grid",
+      "description": "Image thumbnail grid and file cards with sizes and optional open, download and delete callbacks.",
+      "categories": [
+        "application"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "is-image-attachment.ts",
+          "type": "registry:component",
+          "target": "@components/attachment-grid/is-image-attachment.ts"
+        },
+        {
+          "path": "attachment-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/attachment-grid/attachment-grid.tsx"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:component",
+          "target": "@components/attachment-grid/types.ts"
+        }
+      ]
+    }
+  ]
+}

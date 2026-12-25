@@ -54,6 +54,7 @@ export type Issues01Props = {
   onSelectionChange?: (selectedIds: string[]) => void
   onDeleteIssues?: (issues: IssueListItem[]) => void
   onIssueOpen?: (issue: IssueListItem) => void
+  onOpenAttachment?: (id: string) => void
 }
 
 export function Issues01({
@@ -76,6 +77,7 @@ export function Issues01({
   onSelectionChange,
   onDeleteIssues,
   onIssueOpen,
+  onOpenAttachment,
 }: Issues01Props) {
   const { issueList } = data
   const {
@@ -173,6 +175,7 @@ export function Issues01({
           onIssueChange={(patch) => updateIssue(selectedIssue.id, patch)}
           onDetailChange={(patch) => updateDetail(selectedIssue.id, patch)}
           onStatusChange={onStatusChange}
+          onOpenAttachment={onOpenAttachment}
         />
       </div>
     ) : (

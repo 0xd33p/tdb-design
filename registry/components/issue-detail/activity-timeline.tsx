@@ -1,9 +1,10 @@
 "use client"
 
-import { CircleDotIcon } from "lucide-react"
+import { CircleDotIcon, PaperclipIcon } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { isImageAttachment } from "@/registry/components/attachment-grid/is-image-attachment"
 import {
   PriorityIcon,
   StatusIcon,
@@ -22,6 +23,7 @@ type IssueDetailActivityTimelineProps = {
   priorities: IssueOption[]
   createdBy: string | null
   createdAt: string
+  onOpenAttachment?: (id: string) => void
 }
 
 function personName(people: IssuePerson[], id: string | null) {
@@ -35,6 +37,7 @@ export function IssueDetailActivityTimeline({
   priorities,
   createdBy,
   createdAt,
+  onOpenAttachment,
 }: IssueDetailActivityTimelineProps) {
   const timeline: IssueDetailActivityEvent[] =
     events.length > 0
@@ -51,6 +54,8 @@ export function IssueDetailActivityTimeline({
                 <PriorityIcon value={event.priority} />
               ) : event.type === "status" ? (
                 <StatusIcon value={event.to} />
+              ) : event.type === "attachment" ? (
+                <PaperclipIcon />
               ) : (
                 <CircleDotIcon className="text-foreground" />
               )}
@@ -86,6 +91,26 @@ export function IssueDetailActivityTimeline({
                 <span className="text-foreground">
                   {optionLabel(statuses, event.to, event.to)}
                 </span>
+              </>
+            ) : event.type === "attachment" ? (
+              <>
+                attached{" "}
+                {onOpenAttachment &&
+                isImageAttachment(event.attachment) ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenAttachment(event.attachment.id)
+                    }
+                    className="rounded-sm font-medium text-foreground underline decoration-dotted underline-offset-2 outline-none hover:decoration-solid focus-visible:ring-2 focus-visible:ring-ring/50"
+                  >
+                    {event.attachment.filename}
+                  </button>
+                ) : (
+                  <span className="text-foreground">
+                    {event.attachment.filename}
+                  </span>
+                )}
               </>
             ) : (
               "created"

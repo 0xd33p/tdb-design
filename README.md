@@ -13,6 +13,7 @@ registry/
   components/                      # reusable composite components
     account-menu/                  # avatar menu shared by sidebar user and site header
     app-sidebar/
+    attachment-grid/               # image thumbnail grid and file cards with optional actions
     chart-area-interactive/
     display-options-menu/          # List, Board and Timeline display layout dropdown
     issue-detail/                  # issue detail page with markdown description and comments, vertical activity timeline, sub-issue editor and properties sidebar
@@ -20,6 +21,7 @@ registry/
     issue-form/
     issue-list/                    # collapsible status list with multi-select and kanban board with drag-and-drop
     issue-metadata/
+    image-lightbox/                # full-screen image viewer with keyboard, swipe and focus return
     markdown-editor/               # WYSIWYG markdown editor with slash commands, drag handles and floating toolbar
     nav-documents/
     nav-flat/

@@ -34,7 +34,8 @@ wrap the breadcrumb with its own site header, and `homeLabel` and `homeHref`
 customize the `Workspace` breadcrumb link, defaulting to `Workspace` and
 `#workspace`. `renderPage` receives `{ header, content }` so a host can wrap both
 in its own page frame instead of the block's header and scroll area. `renderActivity` replaces the detail
-activity section with host content, and `renderDetailActions` adds host actions
+activity section with host content, `onOpenAttachment(id)` enables image attachment
+activity links and comment thumbnails, and `renderDetailActions` adds host actions
 to the page header while a detail is open. The block has two pages: `Issue List` and
 `Issue Detail`. On desktop, clicking the rail along the
 sidebar's right edge toggles it open or collapsed. The `New issue` action opens

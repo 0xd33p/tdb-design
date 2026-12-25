@@ -4,6 +4,7 @@ import preview from "../../../.storybook/preview"
 import { demoPeople } from "../../../.storybook/demo-people"
 import type { IssueOption } from "@/registry/components/issue-metadata/types"
 import { IssueDetail } from "./issue-detail"
+import type { IssueDetailProps } from "./types"
 
 const statuses: IssueOption[] = [
   { value: "backlog", label: "Backlog" },
@@ -430,6 +431,95 @@ export const CustomActivity = meta.story({
   play: async ({ canvas }) => {
     expect(canvas.getByTestId("custom-activity")).toBeVisible()
     expect(canvas.queryByRole("region", { name: "Activity" })).toBeNull()
+  },
+})
+
+const attachmentEvents: IssueDetailProps["events"] = [
+  {
+    id: "event-created",
+    type: "created",
+    actor: "luyen-bui",
+    createdAt: "2d ago",
+  },
+  {
+    id: "event-attachment",
+    type: "attachment",
+    actor: "luyen-bui",
+    attachment: {
+      id: "attachment-1",
+      filename: "evidence-1440.png",
+      size: 184320,
+      src: "/avatars/person-1.webp",
+      contentType: "image/png",
+    },
+    createdAt: "5min ago",
+  },
+]
+
+const attachmentComments: IssueDetailProps["comments"] = [
+  {
+    id: "comment-attachment",
+    author: "eddie-lake",
+    body: "Phone evidence is attached.",
+    createdAt: "1d ago",
+    attachments: [
+      {
+        id: "attachment-2",
+        filename: "evidence-390.png",
+        size: 128000,
+        src: "/avatars/person-2.webp",
+        contentType: "image/png",
+      },
+      {
+        id: "attachment-3",
+        filename: "report.pdf",
+        size: 524288,
+        contentType: "application/pdf",
+      },
+    ],
+  },
+]
+
+export const AttachmentActivity = meta.story({
+  name: "Attachment activity",
+  args: {
+    events: attachmentEvents,
+    comments: attachmentComments,
+    onOpenAttachment: fn(),
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "evidence-1440.png" }),
+    )
+    await expect(args.onOpenAttachment).toHaveBeenCalledWith("attachment-1")
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Open evidence-390.png" }),
+    )
+    await expect(args.onOpenAttachment).toHaveBeenCalledWith("attachment-2")
+    await expect(canvas.getByText("report.pdf")).toBeVisible()
+    await expect(
+      canvas.queryByRole("button", { name: "Open report.pdf" }),
+    ).toBeNull()
+  },
+})
+
+export const AttachmentActivityWithoutCallback = meta.story({
+  name: "Attachment activity without callback",
+  args: {
+    events: attachmentEvents,
+    comments: attachmentComments,
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("evidence-1440.png")).toBeVisible()
+    await expect(
+      canvas.queryByRole("button", { name: "evidence-1440.png" }),
+    ).toBeNull()
+    await expect(
+      canvas.getByText("evidence-390.png, report.pdf"),
+    ).toBeVisible()
+    await expect(
+      canvas.queryByRole("button", { name: "Open evidence-390.png" }),
+    ).toBeNull()
   },
 })
 

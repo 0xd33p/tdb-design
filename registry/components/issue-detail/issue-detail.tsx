@@ -19,6 +19,7 @@ function toSingleLineTitle(value: string) {
 
 export type {
   IssueDetailActivityEvent,
+  IssueDetailAttachment,
   IssueDetailComment,
   IssueDetailProps,
 } from "./types"
@@ -66,6 +67,7 @@ export function IssueDetail({
   onSubIssuesChange,
   onCommentsChange,
   onSubscribedChange,
+  onOpenAttachment,
 }: IssueDetailProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [reactionActive, setReactionActive] = useState(false)
@@ -216,6 +218,7 @@ export function IssueDetail({
             priorities={priorities}
             onCommentsChange={onCommentsChange}
             onSubscribedChange={onSubscribedChange}
+            onOpenAttachment={onOpenAttachment}
           />
         )}
       </div>

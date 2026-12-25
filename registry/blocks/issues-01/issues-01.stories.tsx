@@ -1,4 +1,4 @@
-import { expect, screen, waitFor } from "storybook/test"
+import { expect, fn, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
 import {
@@ -23,6 +23,56 @@ const departmentData = issues01DataSchema.parse({
       ...issue,
       department: issue.id === "DIN-101" ? "design" : "engineering",
     })),
+  },
+})
+
+const attachmentData = issues01DataSchema.parse({
+  ...rawData,
+  issueList: {
+    ...rawData.issueList,
+    issues: rawData.issueList.issues.map((issue) =>
+      issue.id === "DIN-101"
+        ? {
+            ...issue,
+            detail: {
+              ...issue.detail,
+              events: [
+                ...(issue.detail?.events ?? []),
+                {
+                  id: "event-attachment",
+                  type: "attachment",
+                  actor: "luyen-bui",
+                  attachment: {
+                    id: "attachment-1",
+                    filename: "evidence-1440.png",
+                    size: 184320,
+                    src: "/avatars/person-1.webp",
+                    contentType: "image/png",
+                  },
+                  createdAt: "5min ago",
+                },
+              ],
+              comments: [
+                {
+                  id: "comment-attachment",
+                  author: "eddie-lake",
+                  body: "Phone evidence is attached.",
+                  createdAt: "1d ago",
+                  attachments: [
+                    {
+                      id: "attachment-2",
+                      filename: "evidence-390.png",
+                      size: 128000,
+                      src: "/avatars/person-2.webp",
+                      contentType: "image/png",
+                    },
+                  ],
+                },
+              ],
+            },
+          }
+        : issue,
+    ),
   },
 })
 
@@ -768,6 +818,31 @@ export const CustomDetailSlots = meta.story({
       canvas.getByRole("button", { name: "Host action DIN-101" }),
     ).toBeVisible()
     expect(canvas.queryByRole("region", { name: "Activity" })).toBeNull()
+  },
+})
+
+export const OpenAttachment = meta.story({
+  name: "Open attachment",
+  args: {
+    onOpenAttachment: fn(),
+  },
+  render: (args) => (
+    <Issues01
+      data={attachmentData}
+      defaultView="detail"
+      defaultIssueId="DIN-101"
+      onOpenAttachment={args.onOpenAttachment}
+    />
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "evidence-1440.png" }),
+    )
+    await expect(args.onOpenAttachment).toHaveBeenCalledWith("attachment-1")
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Open evidence-390.png" }),
+    )
+    await expect(args.onOpenAttachment).toHaveBeenCalledWith("attachment-2")
   },
 })
 
