@@ -14,6 +14,7 @@ import {
   PickerSearch,
 } from "./issue-menu"
 import { labelDotClassName } from "../label-colors"
+import { normalizeSearchText } from "../search"
 import type { IssueLabelCreator, IssueOption } from "../types"
 
 type LabelGroup = {
@@ -48,9 +49,9 @@ export function LabelsPicker({
     .map((value) => options.find((option) => option.value === value))
     .filter((option): option is IssueOption => Boolean(option))
   const trimmed = query.trim()
-  const normalized = trimmed.toLowerCase()
+  const normalized = normalizeSearchText(query)
   const filtered = options.filter((option) =>
-    option.label.toLowerCase().includes(normalized),
+    normalizeSearchText(option.label).includes(normalized),
   )
   const groups = filtered.reduce<LabelGroup[]>((result, option) => {
     const name = option.group ?? "Workspace labels"

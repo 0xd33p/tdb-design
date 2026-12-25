@@ -5,7 +5,7 @@
       "name": "issue-filter-menu",
       "type": "registry:component",
       "title": "Issue Filter Menu",
-      "description": "Filter icon with a popup search field, status, assignee and agent lists showing issue counts, and a Clear filters action when filters are active.",
+      "description": "Filter icon with a popup search field, status, assignee, agent and department lists showing issue counts, searchable scrollable option lists with keyboard navigation, and a Clear filters action when filters are active.",
       "categories": [
         "application",
         "issue"
@@ -24,6 +24,26 @@
           "path": "issue-filter-menu.tsx",
           "type": "registry:component",
           "target": "@components/issue-filter-menu/issue-filter-menu.tsx"
+        },
+        {
+          "path": "filter-category-list.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-filter-menu/filter-category-list.tsx"
+        },
+        {
+          "path": "format-issue-count.ts",
+          "type": "registry:component",
+          "target": "@components/issue-filter-menu/format-issue-count.ts"
+        },
+        {
+          "path": "filter-option-list.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-filter-menu/filter-option-list.tsx"
+        },
+        {
+          "path": "filter-status-list.tsx",
+          "type": "registry:component",
+          "target": "@components/issue-filter-menu/filter-status-list.tsx"
         }
       ]
     }

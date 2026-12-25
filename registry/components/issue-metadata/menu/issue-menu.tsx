@@ -14,17 +14,24 @@ type IssuePickerProps = {
   trigger: ReactElement
   children: (close: () => void) => ReactNode
   width?: string
+  onOpenChange?: (open: boolean) => void
 }
 
 export function IssuePicker({
   trigger,
   children,
   width,
+  onOpenChange,
 }: IssuePickerProps) {
   const [open, setOpen] = useState(false)
 
+  function handleOpenChange(nextOpen: boolean) {
+    setOpen(nextOpen)
+    onOpenChange?.(nextOpen)
+  }
+
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger render={trigger} />
       <PopoverContent align="start" sideOffset={6} className={width}>
         {children(() => setOpen(false))}

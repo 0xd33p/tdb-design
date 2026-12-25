@@ -29,6 +29,7 @@ export function IssueDetail({
   status,
   priority = "none",
   assignee = null,
+  department = null,
   labels = [],
   project = "",
   milestone = null,
@@ -47,6 +48,7 @@ export function IssueDetail({
   projects,
   labelOptions,
   milestones = [],
+  departments,
   people,
   teamName,
   onCreateLabel,
@@ -55,6 +57,7 @@ export function IssueDetail({
   onStatusChange,
   onPriorityChange,
   onAssigneeChange,
+  onDepartmentChange,
   onLabelsChange,
   onProjectChange,
   onMilestoneChange,
@@ -221,6 +224,7 @@ export function IssueDetail({
         status={status}
         priority={priority ?? "none"}
         assignee={assignee}
+        department={department}
         labels={labels}
         project={project ?? ""}
         milestone={milestone}
@@ -230,12 +234,14 @@ export function IssueDetail({
         projects={projects}
         labelOptions={labelOptions}
         milestones={milestones}
+        departments={departments}
         people={people}
         teamName={teamName}
         onCreateLabel={onCreateLabel}
         onStatusChange={(value) => onStatusChange?.(value)}
         onPriorityChange={(value) => onPriorityChange?.(value)}
         onAssigneeChange={(value) => onAssigneeChange?.(value)}
+        onDepartmentChange={onDepartmentChange}
         onLabelsChange={(value) => onLabelsChange?.(value)}
         onProjectChange={(value) => onProjectChange?.(value)}
         onMilestoneChange={(value) => onMilestoneChange?.(value)}

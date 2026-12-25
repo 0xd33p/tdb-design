@@ -10,8 +10,8 @@ project.
 - `navMain`, `navWork`, `navSecondary`: sidebar navigation, flat Work links and
   actions
 - `header`: page header title and right-side action button
-- `issueList`: statuses, priorities, projects, labels, people and issues grouped
-  by status
+- `issueList`: statuses, priorities, projects, labels, people, optional
+  departments and issues grouped by status
 - `issueList.issues[].detail`: detail page fields, including activity events,
   sub-issues and comments
 
@@ -50,9 +50,12 @@ collapsed group still moves it to that status. Row checkboxes select multiple
 issues with a floating selection bar to clear or delete them, and the search field
 filters by issue key or title. On the toolbar right, outline filter and display
 view buttons show icon and label on tablet and desktop and icon only on mobile.
-The filter menu groups status, assignee and agent
-filters, and its Clear filters action clears the status, assignee and search
-filters together. The display options menu switches the same filtered issues
+The filter menu groups status, assignee, agent and
+optional department filters, with searchable scrollable lists and keyboard
+selection for assignee, agent and department; its Clear filters action clears
+the status, assignee, department and search filters together. When
+`issueList.departments` is provided, the create dialog and detail properties
+also let the user choose or clear a department. The display options menu switches the same filtered issues
 between the status list and a horizontal kanban board. Board columns share the status order with counts and add buttons,
 cards show priority, key, title, labels, assignee and due date, drag between
 columns or reorder within a column; board cards do not include selection checkboxes.

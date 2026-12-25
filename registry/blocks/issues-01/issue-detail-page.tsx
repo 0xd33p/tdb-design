@@ -43,6 +43,7 @@ export function IssueDetailPage({
       status={issue.status}
       priority={issue.priority ?? "none"}
       assignee={issue.assignee ?? null}
+      department={issue.department ?? null}
       labels={issue.labels ?? []}
       project={detail.project}
       milestone={detail.milestone}
@@ -61,6 +62,7 @@ export function IssueDetailPage({
       projects={issueList.projects}
       labelOptions={issueList.labelOptions}
       milestones={issueList.milestones}
+      departments={issueList.departments}
       people={issueList.people}
       teamName={teamName}
       onCreateLabel={onCreateLabel}
@@ -76,6 +78,7 @@ export function IssueDetailPage({
         })
       }
       onAssigneeChange={(assignee) => onIssueChange({ assignee })}
+      onDepartmentChange={(department) => onIssueChange({ department })}
       onLabelsChange={(labels) => onIssueChange({ labels })}
       onProjectChange={(project) => onDetailChange({ project })}
       onMilestoneChange={(milestone) => onDetailChange({ milestone })}

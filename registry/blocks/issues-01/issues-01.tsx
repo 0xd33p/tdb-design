@@ -89,6 +89,7 @@ export function Issues01({
     setCreateStatus,
     statusFilter,
     assigneeFilter,
+    departmentFilter,
     searchQuery,
     searchKey,
     listLayout,
@@ -96,6 +97,7 @@ export function Issues01({
     visibleStatuses,
     handleStatusFilterChange,
     handleAssigneeFilterChange,
+    handleDepartmentFilterChange,
     handleSearchQueryChange,
     handleClearFilters,
     handleListLayoutChange,
@@ -182,11 +184,13 @@ export function Issues01({
         defaultCollapsedStatuses={defaultCollapsedStatuses}
         statusFilter={statusFilter}
         assigneeFilter={assigneeFilter}
+        departmentFilter={departmentFilter}
         searchQuery={searchQuery}
         searchKey={searchKey}
         listLayout={listLayout}
         onStatusFilterChange={handleStatusFilterChange}
         onAssigneeFilterChange={handleAssigneeFilterChange}
+        onDepartmentFilterChange={handleDepartmentFilterChange}
         onSearchQueryChange={handleSearchQueryChange}
         onClearFilters={handleClearFilters}
         onListLayoutChange={handleListLayoutChange}
@@ -280,6 +284,7 @@ export function Issues01({
             priorities={issueList.priorities}
             projects={issueList.projects}
             labelOptions={issueList.labelOptions}
+            departments={issueList.departments}
             people={issueList.people}
             teamName={data.brand.name}
             issueKey={nextIssueKey(issues)}

@@ -149,3 +149,58 @@ export const SubIssueOptions = meta.story({
     await expect(menu).not.toHaveTextContent("Add sub-issue")
   },
 })
+
+export const WithDepartment = meta.story({
+  name: "With department",
+  args: {
+    departments: [
+      { value: "design", label: "Design" },
+      { value: "engineering", label: "Engineering" },
+      { value: "nhan-su", label: "Phòng Nhân sự" },
+    ],
+    department: "design",
+    onDepartmentChange: fn(),
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Design" }))
+    const search = await screen.findByRole("textbox", {
+      name: "Set department",
+    })
+    await waitFor(() => expect(search).toBeVisible())
+    await userEvent.type(search, "nhan")
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: /Phòng Nhân sự/ }),
+      ).toBeVisible(),
+    )
+    expect(screen.queryByRole("button", { name: "Engineering" })).toBeNull()
+    await userEvent.clear(search)
+    await userEvent.type(search, "khong-co")
+    await waitFor(() =>
+      expect(screen.getByText("No departments found.")).toBeVisible(),
+    )
+    await userEvent.clear(search)
+    await userEvent.type(search, "nhan")
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Set department" }),
+      ).toBeNull(),
+    )
+    await userEvent.click(canvas.getByRole("button", { name: "Design" }))
+    const reopened = await screen.findByRole("textbox", {
+      name: "Set department",
+    })
+    await expect(reopened).toHaveValue("")
+    await userEvent.type(reopened, "nhan")
+    await userEvent.click(
+      await screen.findByRole("button", { name: /Phòng Nhân sự/ }),
+    )
+    await expect(args.onDepartmentChange).toHaveBeenCalledWith("nhan-su")
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Set department" }),
+      ).toBeNull(),
+    )
+  },
+})

@@ -14,6 +14,7 @@ export type IssueDraft = {
   status: string
   priority: string | null
   assignee: string | null
+  department: string | null
   project: string | null
   labels: string[]
   attachments: File[]
@@ -34,6 +35,7 @@ export type CreateIssueDialogProps = {
   priorities?: IssueOption[]
   projects?: IssueOption[]
   labelOptions?: IssueOption[]
+  departments?: IssueOption[]
   people?: IssuePerson[]
   teamName?: string
   issueKey?: string
@@ -41,6 +43,7 @@ export type CreateIssueDialogProps = {
   defaultStatus?: string
   defaultPriority?: string
   defaultAssignee?: string | null
+  defaultDepartment?: string | null
   defaultProject?: string
   defaultLabels?: string[]
   defaultCreateMore?: boolean

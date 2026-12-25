@@ -117,6 +117,33 @@ export const Default = meta.story({
   },
 })
 
+export const WithDepartment = meta.story({
+  name: "With department",
+  args: {
+    departments: [
+      { value: "design", label: "Design" },
+      { value: "engineering", label: "Engineering" },
+    ],
+    onDepartmentChange: fn(),
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Department" }))
+    const search = await screen.findByRole("textbox", {
+      name: "Set department",
+    })
+    await waitFor(() => expect(search).toBeVisible())
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Engineering" }),
+    )
+    await expect(args.onDepartmentChange).toHaveBeenCalledWith("engineering")
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Set department" }),
+      ).toBeNull(),
+    )
+  },
+})
+
 export const AddLink = meta.story({
   args: { links: [] },
   play: async ({ args, canvas, userEvent }) => {

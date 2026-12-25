@@ -13,20 +13,9 @@ import {
 } from "./issue-menu"
 import { NoAssigneeIcon, ProjectIcon } from "../issue-icons"
 import { optionLabel } from "./option-label"
+import { pickerTriggerProps, type PickerVariant } from "./picker-trigger"
+import { normalizeSearchText } from "../search"
 import type { IssueOption, IssuePerson } from "../types"
-
-type PickerVariant = "pill" | "row"
-
-function pickerTriggerProps(variant: PickerVariant) {
-  return variant === "row"
-    ? {
-        variant: "ghost" as const,
-        className: "w-fit max-w-full justify-start",
-      }
-    : {
-        variant: "outline" as const,
-      }
-}
 
 export function AssigneePicker({
   assignee,
@@ -40,12 +29,12 @@ export function AssigneePicker({
   onChange: (value: string | null) => void
 }) {
   const [query, setQuery] = useState("")
-  const normalized = query.trim().toLowerCase()
+  const normalized = normalizeSearchText(query)
   const person = people.find((candidate) => candidate.id === assignee)
   const filteredPeople = people.filter((candidate) =>
-    candidate.name.toLowerCase().includes(normalized),
+    normalizeSearchText(candidate.name).includes(normalized),
   )
-  const showNoAssignee = "no assignee".includes(normalized)
+  const showNoAssignee = normalizeSearchText("no assignee").includes(normalized)
 
   return (
     <IssuePicker
@@ -177,11 +166,11 @@ export function MilestonePicker({
   onChange: (value: string | null) => void
 }) {
   const [query, setQuery] = useState("")
-  const normalized = query.trim().toLowerCase()
+  const normalized = normalizeSearchText(query)
   const filtered = milestones.filter((option) =>
-    option.label.toLowerCase().includes(normalized),
+    normalizeSearchText(option.label).includes(normalized),
   )
-  const showNoMilestone = "no milestone".includes(normalized)
+  const showNoMilestone = normalizeSearchText("no milestone").includes(normalized)
 
   return (
     <IssuePicker

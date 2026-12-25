@@ -13,6 +13,7 @@ export type IssueListItem = {
   status: string
   priority?: string | null
   assignee?: string | null
+  department?: string | null
   labels?: string[]
   dueDate?: string | null
 }

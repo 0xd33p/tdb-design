@@ -39,6 +39,7 @@ export function mergeSyncedIssues(
       status: field("status"),
       priority: field("priority"),
       assignee: field("assignee"),
+      department: field("department"),
       labels: field("labels"),
       dueDate: field("dueDate"),
     }
@@ -96,6 +97,7 @@ export function useIssuesState({
   const [createStatus, setCreateStatus] = useState<string | null>(null)
   const [statusFilter, setStatusFilter] = useState<string | null>(null)
   const [assigneeFilter, setAssigneeFilter] = useState<string | null>(null)
+  const [departmentFilter, setDepartmentFilter] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
   const [searchKey, setSearchKey] = useState(0)
   const [listLayout, setListLayout] = useState<IssueListLayout>("list")
@@ -112,6 +114,7 @@ export function useIssuesState({
     (issue) =>
       (statusFilter === null || issue.status === statusFilter) &&
       (assigneeFilter === null || issue.assignee === assigneeFilter) &&
+      (departmentFilter === null || issue.department === departmentFilter) &&
       (normalizedSearch === "" ||
         issue.title.toLowerCase().includes(normalizedSearch) ||
         issue.key.toLowerCase().includes(normalizedSearch)),
@@ -131,6 +134,11 @@ export function useIssuesState({
     onSelectionChange?.([])
   }
 
+  function handleDepartmentFilterChange(value: string | null) {
+    setDepartmentFilter(value)
+    onSelectionChange?.([])
+  }
+
   function handleSearchQueryChange(value: string) {
     setSearchQuery(value)
     onSelectionChange?.([])
@@ -139,6 +147,7 @@ export function useIssuesState({
   function handleClearFilters() {
     setStatusFilter(null)
     setAssigneeFilter(null)
+    setDepartmentFilter(null)
     setSearchQuery("")
     setSearchKey((current) => current + 1)
     onSelectionChange?.([])
@@ -153,6 +162,7 @@ export function useIssuesState({
     if (
       statusFilter === null &&
       assigneeFilter === null &&
+      departmentFilter === null &&
       normalizedSearch === ""
     ) {
       setIssues(nextVisibleIssues)
@@ -217,6 +227,7 @@ export function useIssuesState({
     setCreateStatus,
     statusFilter,
     assigneeFilter,
+    departmentFilter,
     searchQuery,
     searchKey,
     listLayout,
@@ -224,6 +235,7 @@ export function useIssuesState({
     visibleStatuses,
     handleStatusFilterChange,
     handleAssigneeFilterChange,
+    handleDepartmentFilterChange,
     handleSearchQueryChange,
     handleClearFilters,
     handleListLayoutChange,

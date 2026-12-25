@@ -42,6 +42,11 @@ const labelOptions: IssueOption[] = [
 
 const milestones: IssueOption[] = [{ value: "q1", label: "Q1" }]
 
+const departments: IssueOption[] = [
+  { value: "design", label: "Design" },
+  { value: "engineering", label: "Engineering" },
+]
+
 const yesterday = new Date()
 yesterday.setDate(yesterday.getDate() - 1)
 
@@ -425,5 +430,43 @@ export const CustomActivity = meta.story({
   play: async ({ canvas }) => {
     expect(canvas.getByTestId("custom-activity")).toBeVisible()
     expect(canvas.queryByRole("region", { name: "Activity" })).toBeNull()
+  },
+})
+
+export const Department = meta.story({
+  args: {
+    department: "design",
+    departments,
+    onDepartmentChange: fn(),
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Design" }))
+    const search = await screen.findByRole("textbox", {
+      name: "Set department",
+    })
+    await waitFor(() => expect(search).toBeVisible())
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Engineering" }),
+    )
+    await expect(args.onDepartmentChange).toHaveBeenCalledWith("engineering")
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Set department" }),
+      ).toBeNull(),
+    )
+    await userEvent.click(canvas.getByRole("button", { name: "Design" }))
+    const clearSearch = await screen.findByRole("textbox", {
+      name: "Set department",
+    })
+    await waitFor(() => expect(clearSearch).toBeVisible())
+    await userEvent.click(
+      await screen.findByRole("button", { name: "No department" }),
+    )
+    await expect(args.onDepartmentChange).toHaveBeenCalledWith(null)
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Set department" }),
+      ).toBeNull(),
+    )
   },
 })

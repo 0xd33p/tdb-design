@@ -8,6 +8,23 @@ import {
 import { dragWithMouse } from "../../../.storybook/pointer-drag"
 import { expectToolbarControlHeights } from "../../../.storybook/toolbar"
 import { Issues01 } from "./issues-01"
+import rawData from "./data.json"
+import { issues01DataSchema } from "./schema"
+
+const departmentData = issues01DataSchema.parse({
+  ...rawData,
+  issueList: {
+    ...rawData.issueList,
+    departments: [
+      { value: "design", label: "Design" },
+      { value: "engineering", label: "Engineering" },
+    ],
+    issues: rawData.issueList.issues.map((issue) => ({
+      ...issue,
+      department: issue.id === "DIN-101" ? "design" : "engineering",
+    })),
+  },
+})
 
 const meta = preview.meta({
   title: "Block/Application/Issues",
@@ -817,5 +834,96 @@ export const CustomSiteHeader = meta.story({
     expect(
       canvas.queryByRole("button", { name: "Luyen Bui account menu" }),
     ).toBeNull()
+  },
+})
+
+export const DepartmentFlow = meta.story({
+  name: "Department flow",
+  render: () => <Issues01 data={departmentData} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Department" }),
+    )
+    const design = await screen.findByRole("button", { name: /^Design/ })
+    await waitFor(() => expect(design).toHaveTextContent("1 issue"))
+    await userEvent.click(design)
+    await waitFor(() => {
+      expect(
+        canvas.getByRole("region", { name: "Backlog" }),
+      ).not.toHaveTextContent("Plan Q3 roadmap review")
+      expect(
+        canvas.getByRole("region", { name: "In Progress" }),
+      ).toHaveTextContent("Refine issue list drag interactions")
+    })
+    expect(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    ).toHaveAttribute("data-active", "true")
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Clear filters" }),
+    )
+    await waitFor(() =>
+      expect(canvas.getByRole("region", { name: "Backlog" })).toBeVisible(),
+    )
+
+    await userEvent.click(canvas.getByRole("button", { name: "New issue" }))
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Department" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Design" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Set department" }),
+      ).toBeNull(),
+    )
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Issue title" }),
+      "Department issue",
+    )
+    await userEvent.click(
+      screen.getByRole("button", { name: "Create Issue" }),
+    )
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("region", { name: "Backlog" }),
+      ).toHaveTextContent("Department issue"),
+    )
+
+    await userEvent.click(
+      canvas.getByRole("button", {
+        name: "Refine issue list drag interactions",
+      }),
+    )
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("button", { name: "Design" }),
+      ).toBeVisible(),
+    )
+    await userEvent.click(canvas.getByRole("button", { name: "Design" }))
+    const search = await screen.findByRole("textbox", {
+      name: "Set department",
+    })
+    await waitFor(() => expect(search).toBeVisible())
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Engineering" }),
+    )
+    await waitFor(() =>
+      expect(
+        canvas.getByRole("button", { name: "Engineering" }),
+      ).toBeVisible(),
+    )
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Set department" }),
+      ).toBeNull(),
+    )
   },
 })

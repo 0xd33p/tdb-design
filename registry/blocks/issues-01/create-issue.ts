@@ -33,6 +33,7 @@ export function issueDraftToListItem(
     status: draft.status,
     priority: draft.priority,
     assignee: draft.assignee,
+    department: draft.department,
     labels: draft.labels,
     dueDate: draft.dueDate ? formatDueDate(draft.dueDate) : null,
   }
