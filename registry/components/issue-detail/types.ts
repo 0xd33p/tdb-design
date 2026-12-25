@@ -7,6 +7,14 @@ import type {
 } from "@/registry/components/issue-metadata/types"
 import type { SubIssueListItem } from "@/registry/components/sub-issues-card/types"
 
+export type IssueDetailAttachment = {
+  id: string
+  filename: string
+  size?: number
+  src?: string
+  contentType?: string | null
+}
+
 export type IssueDetailActivityEvent =
   | {
       id: string
@@ -29,13 +37,20 @@ export type IssueDetailActivityEvent =
       to: string
       createdAt: string
     }
+  | {
+      id: string
+      type: "attachment"
+      actor: string | null
+      attachment: IssueDetailAttachment
+      createdAt: string
+    }
 
 export type IssueDetailComment = {
   id: string
   author: string
   body: string
   createdAt: string
-  attachments?: string[]
+  attachments?: Array<string | IssueDetailAttachment>
 }
 
 export type IssueDetailProps = {
@@ -81,4 +96,5 @@ export type IssueDetailProps = {
   onSubIssuesChange?: (value: SubIssueListItem[]) => void
   onCommentsChange?: (value: IssueDetailComment[]) => void
   onSubscribedChange?: (value: boolean) => void
+  onOpenAttachment?: (id: string) => void
 }

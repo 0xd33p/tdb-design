@@ -5,8 +5,10 @@
   "include": [
     "registry/components/account-menu/registry.json",
     "registry/components/app-sidebar/registry.json",
+    "registry/components/attachment-grid/registry.json",
     "registry/components/chart-area-interactive/registry.json",
     "registry/components/display-options-menu/registry.json",
+    "registry/components/image-lightbox/registry.json",
     "registry/components/issue-detail/registry.json",
     "registry/components/issue-filter-menu/registry.json",
     "registry/components/issue-form/registry.json",

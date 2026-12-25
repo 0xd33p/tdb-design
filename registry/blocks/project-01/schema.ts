@@ -67,6 +67,14 @@ const projectIssueSchema = z.object({
   milestone: z.string().nullable().optional(),
 })
 
+const projectAttachmentSchema = z.object({
+  id: z.string(),
+  filename: z.string(),
+  size: z.number().optional(),
+  src: z.string().optional(),
+  contentType: z.string().nullable().optional(),
+})
+
 const projectEventSchema = z.discriminatedUnion("type", [
   z.object({
     id: z.string(),
@@ -89,6 +97,13 @@ const projectEventSchema = z.discriminatedUnion("type", [
     to: z.string(),
     createdAt: z.string(),
   }),
+  z.object({
+    id: z.string(),
+    type: z.literal("attachment"),
+    actor: z.string().nullable(),
+    attachment: projectAttachmentSchema,
+    createdAt: z.string(),
+  }),
 ])
 
 const projectCommentSchema = z.object({
@@ -96,7 +111,9 @@ const projectCommentSchema = z.object({
   author: z.string(),
   body: z.string(),
   createdAt: z.string(),
-  attachments: z.array(z.string()).optional(),
+  attachments: z
+    .array(z.union([z.string(), projectAttachmentSchema]))
+    .optional(),
 })
 
 const projectSchema = z.object({

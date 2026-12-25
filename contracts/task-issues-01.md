@@ -111,11 +111,11 @@ the API shape. Map it as follows.
 | `milestone` | `TaskPublic.milestone_id` or null; matches `milestones[].value` |
 | `dueDate` | `TaskPublic.due_date` parsed by the block (the API also has `start_date`, `start_time` and `due_time`) |
 | `subIssues` | `TaskPublic.sub_issues`: `{id: numeric suffix of key, title, status, assignee: assignee_id}`. `SubIssuePublic` has no `description`, `priority`, `project`, `labels` or `dueDate`; fetch a subtask detail for those optional block fields |
-| `comments` | `GET /tasks/{task_id}/comments`: `{id, author: author_id, body, createdAt: created_at formatted, attachments: attachments[].filename}`. Ensure `author_id` exists in `people`; comment authors default to `person` because `CommentPublic` has no kind |
-| `events` | Derive from `GET /tasks/{task_id}/activity` change items: `created` → type `created`; `priority_changed` → type `priority` with `priority = data.to`; `status_changed` → type `status` with `from = data.from`, `to = data.to`. Set `actor = actor.id` and `createdAt = created_at`. Other change kinds are VCC extras outside the block's event union |
+| `comments` | `GET /tasks/{task_id}/comments`: `{id, author: author_id, body, createdAt: created_at formatted, attachments: attachments[].filename}` or attachment objects `{id, filename, size, src, contentType}` when rendering thumbnails. Ensure `author_id` exists in `people`; comment authors default to `person` because `CommentPublic` has no kind |
+| `events` | Derive from `GET /tasks/{task_id}/activity` change items: `created` → type `created`; `priority_changed` → type `priority` with `priority = data.to`; `status_changed` → type `status` with `from = data.from`, `to = data.to`; `attachment_added` → type `attachment` with `attachment = data.attachment` plus `src` and `size` resolved by the host. Set `actor = actor.id` and `createdAt = created_at`. Other change kinds are VCC extras outside the block's event union |
 | `createdBy` | `TaskPublic.creator_id`; ensure the creator is in `people` using `creator_name`, `creator_avatar_url` and `kind: "person"` |
 | `createdAt` | Display string formatted from `TaskPublic.created_at` |
-| `attachments` | `GET /tasks/{task_id}/attachments` returns `AttachmentPublic` metadata. The block's `attachments` prop is a local `File[]` picker state; use `filename` for display and `GET /attachments/{id}/download` for content |
+| `attachments` | `GET /tasks/{task_id}/attachments` returns `AttachmentPublic` metadata. The block's `attachments` prop is a local `File[]` picker state; use `filename` for display and `GET /attachments/{id}/download` for content. Pass `onOpenAttachment(id)` to `Issues01` (or `IssueDetail`) to make image attachment activity filenames and comment image thumbnails openable; omit it to keep the plain text activity UI |
 | `subscribed` | Not stored by the API yet |
 
 ### VCC extras and absent fields

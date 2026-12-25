@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "items": [
+    {
+      "name": "image-lightbox",
+      "type": "registry:component",
+      "title": "Image Lightbox",
+      "description": "Full-screen image viewer with filename, size, counter, download callback, keyboard and swipe navigation, loading and error states, and focus restoration.",
+      "categories": [
+        "application"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "image-lightbox.tsx",
+          "type": "registry:component",
+          "target": "@components/image-lightbox/image-lightbox.tsx"
+        },
+        {
+          "path": "lightbox-image.tsx",
+          "type": "registry:component",
+          "target": "@components/image-lightbox/lightbox-image.tsx"
+        },
+        {
+          "path": "file-size.ts",
+          "type": "registry:component",
+          "target": "@components/image-lightbox/file-size.ts"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:component",
+          "target": "@components/image-lightbox/types.ts"
+        }
+      ]
+    }
+  ]
+}

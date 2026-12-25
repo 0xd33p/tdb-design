@@ -1,9 +1,8 @@
 "use client"
 
 import { useId, useRef, useState, type ChangeEvent, type FormEvent } from "react"
-import { ArrowUpIcon, PaperclipIcon, XIcon } from "lucide-react"
+import { ArrowUpIcon, PaperclipIcon } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import {
@@ -16,6 +15,8 @@ import type {
 } from "@/registry/components/issue-metadata/types"
 import { PersonAvatar } from "@/registry/components/person-avatar/person-avatar"
 import { IssueDetailActivityTimeline } from "./activity-timeline"
+import { IssueDetailCommentAttachments } from "./comment-attachments"
+import { IssueDetailPendingFiles } from "./pending-files"
 import type {
   IssueDetailActivityEvent,
   IssueDetailComment,
@@ -33,6 +34,7 @@ type IssueDetailActivityProps = {
   priorities: IssueOption[]
   onCommentsChange?: (value: IssueDetailComment[]) => void
   onSubscribedChange?: (value: boolean) => void
+  onOpenAttachment?: (id: string) => void
 }
 
 export function IssueDetailActivity({
@@ -47,6 +49,7 @@ export function IssueDetailActivity({
   priorities,
   onCommentsChange,
   onSubscribedChange,
+  onOpenAttachment,
 }: IssueDetailActivityProps) {
   const headingId = useId()
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -120,6 +123,7 @@ export function IssueDetailActivity({
         priorities={priorities}
         createdBy={createdBy}
         createdAt={createdAt}
+        onOpenAttachment={onOpenAttachment}
       />
 
       {comments.length > 0 ? (
@@ -154,9 +158,11 @@ export function IssueDetailActivity({
                   {item.body}
                 </p>
                 {item.attachments?.length ? (
-                  <p className="text-xs text-muted-foreground">
-                    {item.attachments.join(", ")}
-                  </p>
+                  <IssueDetailCommentAttachments
+                    commentId={item.id}
+                    attachments={item.attachments}
+                    onOpenAttachment={onOpenAttachment}
+                  />
                 ) : null}
               </div>
             )
@@ -165,33 +171,14 @@ export function IssueDetailActivity({
       ) : null}
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-2">
-        {pendingFiles.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5">
-            {pendingFiles.map((file, index) => (
-              <Badge
-                key={`${file.name}-${index}`}
-                variant="secondary"
-                className="h-6 gap-1 pr-0.5"
-              >
-                <PaperclipIcon />
-                {file.name}
-                <Button
-                  type="button"
-                  variant="ghost"
-                  className="size-4"
-                  aria-label={`Remove ${file.name}`}
-                  onClick={() =>
-                    setPendingFiles((current) =>
-                      current.filter((_, itemIndex) => itemIndex !== index),
-                    )
-                  }
-                >
-                  <XIcon />
-                </Button>
-              </Badge>
-            ))}
-          </div>
-        ) : null}
+        <IssueDetailPendingFiles
+          files={pendingFiles}
+          onRemove={(index) =>
+            setPendingFiles((current) =>
+              current.filter((_, itemIndex) => itemIndex !== index),
+            )
+          }
+        />
         <div className="flex items-start gap-2 rounded-xl border border-border bg-muted/40 p-2">
           {currentUser ? (
             <span className="flex h-7 shrink-0 items-center">
