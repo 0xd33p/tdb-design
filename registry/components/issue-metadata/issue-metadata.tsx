@@ -7,6 +7,7 @@ import { formatDueDate } from "./dates"
 import { IssueMoreMenu } from "./menu/issue-more-menu"
 import { LabelsPicker } from "./menu/labels-picker"
 import { AssigneePicker, ProjectPicker } from "./menu/assignee-project-pickers"
+import { DepartmentPicker } from "./menu/department-picker"
 import { PriorityPicker, StatusPicker } from "./menu/status-priority-pickers"
 import type {
   IssueLabelCreator,
@@ -18,6 +19,7 @@ type IssueMetadataProps = {
   status: string
   priority: string
   assignee: string | null
+  department?: string | null
   project: string
   labels: string[]
   dueDate: Date | null
@@ -27,12 +29,14 @@ type IssueMetadataProps = {
   priorities: IssueOption[]
   projects: IssueOption[]
   labelOptions: IssueOption[]
+  departments?: IssueOption[]
   people: IssuePerson[]
   teamName: string
   onCreateLabel?: IssueLabelCreator
   onStatusChange: (value: string) => void
   onPriorityChange: (value: string) => void
   onAssigneeChange: (value: string | null) => void
+  onDepartmentChange?: (value: string | null) => void
   onProjectChange: (value: string) => void
   onLabelsChange: (value: string[]) => void
   onDueDateChange: (value: Date | null) => void
@@ -45,6 +49,7 @@ export function IssueMetadata({
   status,
   priority,
   assignee,
+  department = null,
   project,
   labels,
   dueDate,
@@ -54,12 +59,14 @@ export function IssueMetadata({
   priorities,
   projects,
   labelOptions,
+  departments,
   people,
   teamName,
   onCreateLabel,
   onStatusChange,
   onPriorityChange,
   onAssigneeChange,
+  onDepartmentChange,
   onProjectChange,
   onLabelsChange,
   onDueDateChange,
@@ -84,6 +91,13 @@ export function IssueMetadata({
         people={people}
         onChange={onAssigneeChange}
       />
+      {departments && departments.length > 0 && onDepartmentChange ? (
+        <DepartmentPicker
+          department={department}
+          departments={departments}
+          onChange={onDepartmentChange}
+        />
+      ) : null}
       <ProjectPicker
         teamName={teamName}
         project={project}

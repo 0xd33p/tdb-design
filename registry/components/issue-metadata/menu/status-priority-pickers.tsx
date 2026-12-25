@@ -11,20 +11,9 @@ import {
   PickerSearch,
 } from "./issue-menu"
 import { optionLabel } from "./option-label"
+import { pickerTriggerProps, type PickerVariant } from "./picker-trigger"
+import { normalizeSearchText } from "../search"
 import type { IssueOption } from "../types"
-
-type PickerVariant = "pill" | "row"
-
-function pickerTriggerProps(variant: PickerVariant) {
-  return variant === "row"
-    ? {
-        variant: "ghost" as const,
-        className: "w-fit max-w-full justify-start",
-      }
-    : {
-        variant: "outline" as const,
-      }
-}
 
 export function StatusPicker({
   status,
@@ -38,9 +27,9 @@ export function StatusPicker({
   onChange: (value: string) => void
 }) {
   const [query, setQuery] = useState("")
-  const normalized = query.trim().toLowerCase()
+  const normalized = normalizeSearchText(query)
   const filtered = statuses.filter((option) =>
-    option.label.toLowerCase().includes(normalized),
+    normalizeSearchText(option.label).includes(normalized),
   )
 
   return (
@@ -100,9 +89,9 @@ export function PriorityPicker({
 }) {
   const [query, setQuery] = useState("")
   const current = priority || "none"
-  const normalized = query.trim().toLowerCase()
+  const normalized = normalizeSearchText(query)
   const filtered = priorities.filter((option) =>
-    option.label.toLowerCase().includes(normalized),
+    normalizeSearchText(option.label).includes(normalized),
   )
   const hasPriority = current !== "none"
 

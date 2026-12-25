@@ -2,8 +2,14 @@ import { expect, fn, screen, waitFor } from "storybook/test"
 
 import preview from "../../../.storybook/preview"
 import { demoPeople } from "../../../.storybook/demo-people"
-import type { IssueOption } from "@/registry/components/issue-metadata/types"
-import { IssueFilterMenu } from "./issue-filter-menu"
+import type {
+  IssueOption,
+  IssuePerson,
+} from "@/registry/components/issue-metadata/types"
+import {
+  IssueFilterMenu,
+  type IssueFilterMenuItem,
+} from "./issue-filter-menu"
 
 const statuses: IssueOption[] = [
   { value: "backlog", label: "Backlog" },
@@ -19,6 +25,52 @@ const issues = [
   { status: "done", assignee: "emily-whalen" },
 ]
 
+const manyPeople: IssuePerson[] = [
+  {
+    id: "nguyen-van-an",
+    name: "Nguyễn Văn An",
+    avatarUrl: "/avatars/person-1.webp",
+  },
+  {
+    id: "nguyen-thi-binh",
+    name: "Nguyễn Thị Bình",
+    avatarUrl: "/avatars/person-2.webp",
+  },
+  ...Array.from({ length: 30 }, (_, index) => ({
+    id: `person-${index + 1}`,
+    name: `Team Member ${index + 1}`,
+    avatarUrl: `/avatars/person-${(index % 7) + 1}.webp`,
+  })),
+]
+
+const manyAgents: IssuePerson[] = Array.from({ length: 12 }, (_, index) => ({
+  id: `agent-${index + 1}`,
+  name: `Agent ${index + 1}`,
+  kind: "bot" as const,
+}))
+
+const manyDepartments: IssueOption[] = [
+  { value: "design", label: "Design" },
+  { value: "engineering", label: "Engineering" },
+  { value: "product", label: "Product" },
+  { value: "marketing", label: "Marketing" },
+  { value: "sales", label: "Sales" },
+  { value: "support", label: "Support" },
+  { value: "finance", label: "Finance" },
+  { value: "people", label: "People" },
+  { value: "operations", label: "Operations" },
+  { value: "legal", label: "Legal" },
+  { value: "research", label: "Research" },
+  { value: "nhan-su", label: "Phòng Nhân sự" },
+]
+
+const manyIssues: IssueFilterMenuItem[] = [
+  { status: "backlog", assignee: "nguyen-van-an", department: "design" },
+  { status: "todo", assignee: "nguyen-thi-binh", department: "design" },
+  { status: "in-progress", assignee: "person-1", department: "engineering" },
+  { status: "done", assignee: "agent-1", department: "engineering" },
+]
+
 const meta = preview.meta({
   title: "Component/Application/Issue Filter Menu",
   component: IssueFilterMenu,
@@ -30,6 +82,7 @@ const meta = preview.meta({
     assigneeFilter: null,
     onStatusFilterChange: fn(),
     onAssigneeFilterChange: fn(),
+    onDepartmentFilterChange: fn(),
   },
 })
 
@@ -129,5 +182,173 @@ export const MobileIconOnly = meta.story({
       "absolute",
     )
     expect(trigger.getBoundingClientRect().width).toBeLessThanOrEqual(40)
+  },
+})
+
+export const SearchLongLists = meta.story({
+  name: "Search long lists",
+  args: {
+    people: [...manyPeople, ...manyAgents],
+    departments: manyDepartments,
+    issues: manyIssues,
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Assignee" }),
+    )
+    const peopleSearch = await screen.findByRole("textbox", {
+      name: "Search people",
+    })
+    await expect(peopleSearch).toHaveFocus()
+    const list = document.querySelector<HTMLElement>(
+      '[data-slot="issue-filter-options"]',
+    )
+    expect(list).not.toBeNull()
+    if (list) {
+      expect(getComputedStyle(list).overflowY).toBe("auto")
+      expect(list.getBoundingClientRect().height).toBeLessThanOrEqual(256)
+      expect(list.scrollHeight).toBeGreaterThan(list.clientHeight)
+    }
+    await userEvent.type(peopleSearch, "nguyen")
+    await waitFor(() => {
+      expect(
+        screen.getByRole("button", { name: /Nguyễn Văn An/ }),
+      ).toBeVisible()
+      expect(
+        screen.getByRole("button", { name: /Nguyễn Thị Bình/ }),
+      ).toBeVisible()
+    })
+    expect(
+      screen.queryByRole("button", { name: /Team Member 1/ }),
+    ).toBeNull()
+    await userEvent.clear(peopleSearch)
+    await userEvent.type(peopleSearch, "khong-co-ai")
+    await waitFor(() =>
+      expect(screen.getByText("No people found.")).toBeVisible(),
+    )
+    await userEvent.clear(peopleSearch)
+    await userEvent.type(peopleSearch, "nguyen")
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}{ArrowUp}{Enter}")
+    await expect(args.onAssigneeFilterChange).toHaveBeenCalledWith(
+      "nguyen-van-an",
+    )
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Search people" }),
+      ).toBeNull(),
+    )
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    )
+    await userEvent.click(await screen.findByRole("button", { name: "Agent" }))
+    const agentSearch = await screen.findByRole("textbox", {
+      name: "Search agents",
+    })
+    await expect(agentSearch).toHaveFocus()
+    await userEvent.type(agentSearch, "agent 12")
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Agent 12/ })).toBeVisible(),
+    )
+    expect(screen.queryByRole("button", { name: /Agent 1\b/ })).toBeNull()
+    await userEvent.keyboard("{ArrowDown}{Enter}")
+    await expect(args.onAssigneeFilterChange).toHaveBeenCalledWith("agent-12")
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Search agents" }),
+      ).toBeNull(),
+    )
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Department" }),
+    )
+    const departmentSearch = await screen.findByRole("textbox", {
+      name: "Search departments",
+    })
+    await expect(departmentSearch).toHaveFocus()
+    await userEvent.type(departmentSearch, "nhan")
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: /Phòng Nhân sự/ }),
+      ).toBeVisible(),
+    )
+    expect(screen.queryByRole("button", { name: /^Design/ })).toBeNull()
+    await userEvent.keyboard("{ArrowDown}{Enter}")
+    await expect(args.onDepartmentFilterChange).toHaveBeenCalledWith("nhan-su")
+  },
+})
+
+export const DepartmentFilter = meta.story({
+  name: "Filter by department",
+  args: {
+    departments: manyDepartments,
+    issues: manyIssues,
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Department" }),
+    )
+    const design = await screen.findByRole("button", { name: /^Design/ })
+    await waitFor(() => expect(design).toBeVisible())
+    expect(design).toHaveTextContent("2 issues")
+    await userEvent.click(design)
+    await expect(args.onDepartmentFilterChange).toHaveBeenCalledWith("design")
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Search departments" }),
+      ).toBeNull(),
+    )
+  },
+})
+
+export const ToggleDepartment = meta.story({
+  name: "Toggle department selection",
+  args: {
+    departments: manyDepartments,
+    issues: manyIssues,
+    departmentFilter: "design",
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Filter issues" }),
+    )
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Department" }),
+    )
+    const design = await screen.findByRole("button", { name: /^Design/ })
+    expect(design).toHaveAttribute("aria-pressed", "true")
+    await userEvent.click(design)
+    await expect(args.onDepartmentFilterChange).toHaveBeenCalledWith(null)
+  },
+})
+
+export const ClearDepartmentFilters = meta.story({
+  name: "Clear filters with department",
+  args: {
+    departments: manyDepartments,
+    issues: manyIssues,
+    statusFilter: "todo",
+    assigneeFilter: "nguyen-thi-binh",
+    departmentFilter: "design",
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "Filter issues" })
+    expect(trigger).toHaveAttribute("data-active", "true")
+    await userEvent.click(trigger)
+    const clear = await screen.findByRole("button", { name: "Clear filters" })
+    await waitFor(() => expect(clear).toBeVisible())
+    await userEvent.click(clear)
+    await expect(args.onStatusFilterChange).toHaveBeenCalledWith(null)
+    await expect(args.onAssigneeFilterChange).toHaveBeenCalledWith(null)
+    await expect(args.onDepartmentFilterChange).toHaveBeenCalledWith(null)
   },
 })

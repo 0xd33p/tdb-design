@@ -9,6 +9,7 @@ import {
   MilestonePicker,
   ProjectPicker,
 } from "@/registry/components/issue-metadata/menu/assignee-project-pickers"
+import { DepartmentPicker } from "@/registry/components/issue-metadata/menu/department-picker"
 import { DueDatePicker } from "@/registry/components/issue-metadata/menu/due-date-picker"
 import { LabelsPicker } from "@/registry/components/issue-metadata/menu/labels-picker"
 import type {
@@ -21,6 +22,7 @@ type IssueDetailPropertiesProps = {
   status: string
   priority: string
   assignee: string | null
+  department: string | null
   labels: string[]
   project: string
   milestone: string | null
@@ -30,12 +32,14 @@ type IssueDetailPropertiesProps = {
   projects: IssueOption[]
   labelOptions: IssueOption[]
   milestones: IssueOption[]
+  departments?: IssueOption[]
   people: IssuePerson[]
   teamName: string
   onCreateLabel?: IssueLabelCreator
   onStatusChange: (value: string) => void
   onPriorityChange: (value: string) => void
   onAssigneeChange: (value: string | null) => void
+  onDepartmentChange?: (value: string | null) => void
   onLabelsChange: (value: string[]) => void
   onProjectChange: (value: string) => void
   onMilestoneChange: (value: string | null) => void
@@ -46,6 +50,7 @@ export function IssueDetailProperties({
   status,
   priority,
   assignee,
+  department,
   labels,
   project,
   milestone,
@@ -55,12 +60,14 @@ export function IssueDetailProperties({
   projects,
   labelOptions,
   milestones,
+  departments,
   people,
   teamName,
   onCreateLabel,
   onStatusChange,
   onPriorityChange,
   onAssigneeChange,
+  onDepartmentChange,
   onLabelsChange,
   onProjectChange,
   onMilestoneChange,
@@ -113,6 +120,14 @@ export function IssueDetailProperties({
             variant="row"
             onChange={onAssigneeChange}
           />
+          {departments && departments.length > 0 && onDepartmentChange ? (
+            <DepartmentPicker
+              department={department}
+              departments={departments}
+              variant="row"
+              onChange={onDepartmentChange}
+            />
+          ) : null}
           <DueDatePicker dueDate={dueDate} onChange={onDueDateChange} />
         </div>
       </section>

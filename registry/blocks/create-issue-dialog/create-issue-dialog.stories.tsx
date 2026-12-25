@@ -4,7 +4,14 @@ import { PlusIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import preview from "../../../.storybook/preview"
 import { demoPeople } from "../../../.storybook/demo-people"
+import type { IssueOption } from "@/registry/components/issue-metadata/types"
 import { CreateIssueDialog } from "./create-issue-dialog"
+
+const departments: IssueOption[] = [
+  { value: "design", label: "Design" },
+  { value: "engineering", label: "Engineering" },
+  { value: "product", label: "Product" },
+]
 
 const meta = preview.meta({
   title: "Block/Application/Create Issue Dialog",
@@ -401,5 +408,85 @@ export const WithTrigger = meta.story({
     await waitFor(() => expect(screen.getByRole("dialog")).toBeVisible())
     await userEvent.click(screen.getByRole("button", { name: "Close" }))
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+  },
+})
+
+export const WithDepartment = meta.story({
+  name: "With department",
+  args: { defaultOpen: true, departments },
+  play: async ({ args, userEvent }) => {
+    await userEvent.click(screen.getByRole("button", { name: "Department" }))
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Design" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Set department" }),
+      ).toBeNull(),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Design", expanded: false }),
+      ).toBeVisible(),
+    )
+    await userEvent.click(screen.getByRole("button", { name: "Design" }))
+    await userEvent.click(
+      await screen.findByRole("button", { name: "No department" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Set department" }),
+      ).toBeNull(),
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Department", expanded: false }),
+      ).toBeVisible(),
+    )
+    await userEvent.click(screen.getByRole("button", { name: "Department" }))
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Design" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Set department" }),
+      ).toBeNull(),
+    )
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Issue title" }),
+      "Department design audit",
+    )
+    await userEvent.click(screen.getByRole("switch", { name: "Create more" }))
+    await userEvent.click(
+      screen.getByRole("button", { name: "Create Issue" }),
+    )
+    await expect(args.onSubmit).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        title: "Department design audit",
+        department: "design",
+      }),
+    )
+    await userEvent.click(screen.getByRole("button", { name: "Design" }))
+    await userEvent.click(
+      await screen.findByRole("button", { name: "No department" }),
+    )
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("textbox", { name: "Set department" }),
+      ).toBeNull(),
+    )
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Issue title" }),
+      "Unassigned department issue",
+    )
+    await userEvent.click(
+      screen.getByRole("button", { name: "Create Issue" }),
+    )
+    await expect(args.onSubmit).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        title: "Unassigned department issue",
+        department: null,
+      }),
+    )
   },
 })

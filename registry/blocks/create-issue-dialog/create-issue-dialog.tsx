@@ -38,6 +38,7 @@ export function CreateIssueDialog({
   priorities = defaultPriorities,
   projects = defaultProjects,
   labelOptions = defaultLabelOptions,
+  departments,
   people = defaultPeople,
   teamName = defaultTeamName,
   issueKey = "DIN-3",
@@ -45,6 +46,7 @@ export function CreateIssueDialog({
   defaultStatus = "backlog",
   defaultPriority = "none",
   defaultAssignee = null,
+  defaultDepartment = null,
   defaultProject = "",
   defaultLabels = [],
   defaultCreateMore = false,
@@ -55,6 +57,9 @@ export function CreateIssueDialog({
   const [status, setStatus] = useState(defaultStatus)
   const [priority, setPriority] = useState(defaultPriority)
   const [assignee, setAssignee] = useState<string | null>(defaultAssignee)
+  const [department, setDepartment] = useState<string | null>(
+    defaultDepartment,
+  )
   const [project, setProject] = useState(defaultProject)
   const [labels, setLabels] = useState(defaultLabels)
   const [dueDate, setDueDate] = useState<Date | null>(null)
@@ -121,6 +126,7 @@ export function CreateIssueDialog({
       status,
       priority: priority === "none" || priority === "" ? null : priority,
       assignee,
+      department,
       project: project || null,
       labels,
       attachments,
@@ -167,6 +173,7 @@ export function CreateIssueDialog({
             status={status}
             priority={priority}
             assignee={assignee}
+            department={department}
             project={project}
             labels={labels}
             dueDate={dueDate}
@@ -175,6 +182,7 @@ export function CreateIssueDialog({
             priorities={priorities}
             projects={projects}
             labelOptions={labelOptions}
+            departments={departments}
             people={people}
             teamName={teamName}
             onCreateLabel={onCreateLabel}
@@ -189,6 +197,7 @@ export function CreateIssueDialog({
             onStatusChange={setStatus}
             onPriorityChange={setPriority}
             onAssigneeChange={setAssignee}
+            onDepartmentChange={setDepartment}
             onProjectChange={setProject}
             onLabelsChange={setLabels}
             onDueDateChange={setDueDate}

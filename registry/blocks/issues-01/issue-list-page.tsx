@@ -17,11 +17,13 @@ type IssueListPageProps = {
   defaultCollapsedStatuses?: string[]
   statusFilter: string | null
   assigneeFilter: string | null
+  departmentFilter: string | null
   searchQuery: string
   searchKey: number
   listLayout: IssueListLayout
   onStatusFilterChange: (value: string | null) => void
   onAssigneeFilterChange: (value: string | null) => void
+  onDepartmentFilterChange: (value: string | null) => void
   onSearchQueryChange: (value: string) => void
   onClearFilters: () => void
   onListLayoutChange: (value: IssueListLayout) => void
@@ -41,11 +43,13 @@ export function IssueListPage({
   defaultCollapsedStatuses,
   statusFilter,
   assigneeFilter,
+  departmentFilter,
   searchQuery,
   searchKey,
   listLayout,
   onStatusFilterChange,
   onAssigneeFilterChange,
+  onDepartmentFilterChange,
   onSearchQueryChange,
   onClearFilters,
   onListLayoutChange,
@@ -77,17 +81,21 @@ export function IssueListPage({
         <div className="flex items-center gap-1">
           <IssueFilterMenu
             statuses={issueList.statuses}
+            departments={issueList.departments}
             people={issueList.people}
             issues={issues}
             statusFilter={statusFilter}
             assigneeFilter={assigneeFilter}
+            departmentFilter={departmentFilter}
             hasActiveFilters={
               statusFilter !== null ||
               assigneeFilter !== null ||
+              departmentFilter !== null ||
               searchQuery.trim() !== ""
             }
             onStatusFilterChange={onStatusFilterChange}
             onAssigneeFilterChange={onAssigneeFilterChange}
+            onDepartmentFilterChange={onDepartmentFilterChange}
             onClearFilters={onClearFilters}
           />
           <DisplayOptionsMenu
@@ -98,7 +106,7 @@ export function IssueListPage({
       </div>
       {listLayout === "board" ? (
         <IssueBoard
-          key={`${statusFilter ?? "all"}:${assigneeFilter ?? "all"}:${searchQuery}`}
+          key={`${statusFilter ?? "all"}:${assigneeFilter ?? "all"}:${departmentFilter ?? "all"}:${searchQuery}`}
           issues={visibleIssues}
           statuses={visibleStatuses}
           priorities={issueList.priorities}
@@ -111,7 +119,7 @@ export function IssueListPage({
         />
       ) : (
         <IssueList
-          key={`${statusFilter ?? "all"}:${assigneeFilter ?? "all"}:${searchQuery}`}
+          key={`${statusFilter ?? "all"}:${assigneeFilter ?? "all"}:${departmentFilter ?? "all"}:${searchQuery}`}
           issues={visibleIssues}
           statuses={visibleStatuses}
           defaultCollapsedStatuses={collapsedStatuses}

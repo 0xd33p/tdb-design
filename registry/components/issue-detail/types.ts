@@ -44,6 +44,7 @@ export type IssueDetailProps = {
   status: string
   priority?: string | null
   assignee?: string | null
+  department?: string | null
   labels?: string[]
   project?: string | null
   milestone?: string | null
@@ -62,6 +63,7 @@ export type IssueDetailProps = {
   projects: IssueOption[]
   labelOptions: IssueOption[]
   milestones?: IssueOption[]
+  departments?: IssueOption[]
   people: IssuePerson[]
   teamName: string
   onCreateLabel?: IssueLabelCreator
@@ -70,6 +72,7 @@ export type IssueDetailProps = {
   onStatusChange?: (value: string) => void
   onPriorityChange?: (value: string) => void
   onAssigneeChange?: (value: string | null) => void
+  onDepartmentChange?: (value: string | null) => void
   onLabelsChange?: (value: string[]) => void
   onProjectChange?: (value: string) => void
   onMilestoneChange?: (value: string | null) => void

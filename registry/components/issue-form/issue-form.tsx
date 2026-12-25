@@ -20,6 +20,7 @@ export type IssueFormProps = {
   status: string
   priority: string
   assignee: string | null
+  department?: string | null
   project: string
   labels: string[]
   dueDate: Date | null
@@ -28,6 +29,7 @@ export type IssueFormProps = {
   priorities: IssueOption[]
   projects: IssueOption[]
   labelOptions: IssueOption[]
+  departments?: IssueOption[]
   people: IssuePerson[]
   teamName: string
   onCreateLabel?: IssueLabelCreator
@@ -42,6 +44,7 @@ export type IssueFormProps = {
   onStatusChange: (value: string) => void
   onPriorityChange: (value: string) => void
   onAssigneeChange: (value: string | null) => void
+  onDepartmentChange?: (value: string | null) => void
   onProjectChange: (value: string) => void
   onLabelsChange: (value: string[]) => void
   onDueDateChange: (value: Date | null) => void
@@ -63,6 +66,7 @@ export function IssueForm({
   status,
   priority,
   assignee,
+  department = null,
   project,
   labels,
   dueDate,
@@ -71,6 +75,7 @@ export function IssueForm({
   priorities,
   projects,
   labelOptions,
+  departments,
   people,
   teamName,
   onCreateLabel,
@@ -85,6 +90,7 @@ export function IssueForm({
   onStatusChange,
   onPriorityChange,
   onAssigneeChange,
+  onDepartmentChange,
   onProjectChange,
   onLabelsChange,
   onDueDateChange,
@@ -123,6 +129,7 @@ export function IssueForm({
           status={status}
           priority={priority}
           assignee={assignee}
+          department={department}
           project={project}
           labels={labels}
           dueDate={dueDate}
@@ -131,12 +138,14 @@ export function IssueForm({
           priorities={priorities}
           projects={projects}
           labelOptions={labelOptions}
+          departments={departments}
           people={people}
           teamName={teamName}
           onCreateLabel={onCreateLabel}
           onStatusChange={onStatusChange}
           onPriorityChange={onPriorityChange}
           onAssigneeChange={onAssigneeChange}
+          onDepartmentChange={onDepartmentChange}
           onProjectChange={onProjectChange}
           onLabelsChange={onLabelsChange}
           onDueDateChange={onDueDateChange}

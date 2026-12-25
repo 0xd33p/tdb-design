@@ -1,10 +1,8 @@
 import { useState } from "react"
 import {
   BotIcon,
-  CheckIcon,
+  Building2Icon,
   ChevronLeftIcon,
-  ChevronRightIcon,
-  CircleDashedIcon,
   ListFilterIcon,
   UserRoundIcon,
   XIcon,
@@ -17,44 +15,52 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { StatusIcon } from "@/registry/components/issue-metadata/issue-icons"
+import { normalizeSearchText } from "@/registry/components/issue-metadata/search"
 import type {
   IssueOption,
   IssuePerson,
 } from "@/registry/components/issue-metadata/types"
+import {
+  FilterCategoryList,
+  type FilterCategory,
+  type FilterCategoryOption,
+} from "./filter-category-list"
+import { FilterOptionList } from "./filter-option-list"
+import { FilterStatusList } from "./filter-status-list"
 
 export type IssueFilterMenuItem = {
   status: string
   assignee?: string | null
+  department?: string | null
 }
 
 export type IssueFilterMenuProps = {
   statuses: IssueOption[]
+  departments?: IssueOption[]
   people: IssuePerson[]
   issues: IssueFilterMenuItem[]
   statusFilter: string | null
   assigneeFilter: string | null
+  departmentFilter?: string | null
   hasActiveFilters?: boolean
   onStatusFilterChange: (status: string | null) => void
   onAssigneeFilterChange: (assignee: string | null) => void
+  onDepartmentFilterChange?: (department: string | null) => void
   onClearFilters?: () => void
-}
-
-type FilterCategory = "status" | "assignee" | "agent"
-
-function formatIssueCount(count: number) {
-  return `${count} ${count === 1 ? "issue" : "issues"}`
 }
 
 export function IssueFilterMenu({
   statuses,
+  departments,
   people,
   issues,
   statusFilter,
   assigneeFilter,
+  departmentFilter = null,
   hasActiveFilters: hasActiveFiltersProp,
   onStatusFilterChange,
   onAssigneeFilterChange,
+  onDepartmentFilterChange,
   onClearFilters,
 }: IssueFilterMenuProps) {
   const [open, setOpen] = useState(false)
@@ -62,20 +68,30 @@ export function IssueFilterMenu({
   const [activeCategory, setActiveCategory] = useState<FilterCategory | null>(
     null,
   )
-  const normalizedQuery = query.trim().toLowerCase()
+  const normalizedQuery = normalizeSearchText(query)
   const assignees = people.filter((person) => person.kind !== "bot")
   const agents = people.filter((person) => person.kind === "bot")
   const hasActiveFilters =
     hasActiveFiltersProp ??
-    (statusFilter !== null || assigneeFilter !== null)
-  const categoryOptions: { value: FilterCategory; label: string }[] = [
+    (statusFilter !== null ||
+      assigneeFilter !== null ||
+      departmentFilter !== null)
+  const categoryOptions: FilterCategoryOption[] = [
     { value: "status", label: "Status" },
     { value: "assignee", label: "Assignee" },
     { value: "agent", label: "Agent" },
+    ...(departments &&
+    departments.length > 0 &&
+    onDepartmentFilterChange
+      ? [{ value: "department" as const, label: "Department" }]
+      : []),
   ]
   const categories = categoryOptions.filter((category) =>
-    category.label.toLowerCase().includes(normalizedQuery),
+    normalizeSearchText(category.label).includes(normalizedQuery),
   )
+  const activeCategoryLabel = categoryOptions.find(
+    (category) => category.value === activeCategory,
+  )?.label
 
   function countByStatus(value: string) {
     return issues.filter((issue) => issue.status === value).length
@@ -83,6 +99,10 @@ export function IssueFilterMenu({
 
   function countByAssignee(value: string) {
     return issues.filter((issue) => issue.assignee === value).length
+  }
+
+  function countByDepartment(value: string) {
+    return issues.filter((issue) => issue.department === value).length
   }
 
   function handleOpenChange(nextOpen: boolean) {
@@ -108,12 +128,18 @@ export function IssueFilterMenu({
     handleOpenChange(false)
   }
 
+  function selectDepartment(value: string) {
+    onDepartmentFilterChange?.(departmentFilter === value ? null : value)
+    handleOpenChange(false)
+  }
+
   function handleClearFilters() {
     if (onClearFilters) {
       onClearFilters()
     } else {
       onStatusFilterChange(null)
       onAssigneeFilterChange(null)
+      onDepartmentFilterChange?.(null)
     }
     handleOpenChange(false)
   }
@@ -151,32 +177,10 @@ export function IssueFilterMenu({
               </span>
             </div>
             <div className="flex flex-col">
-              {categories.map((category) => {
-                const Icon =
-                  category.value === "status"
-                    ? CircleDashedIcon
-                    : category.value === "assignee"
-                      ? UserRoundIcon
-                      : BotIcon
-                return (
-                  <Button
-                    key={category.value}
-                    type="button"
-                    variant="ghost"
-                    className="w-full justify-start"
-                    onClick={() => handleCategoryChange(category.value)}
-                  >
-                    <Icon className="text-muted-foreground" />
-                    <span>{category.label}</span>
-                    <ChevronRightIcon className="ml-auto text-muted-foreground" />
-                  </Button>
-                )
-              })}
-              {categories.length === 0 ? (
-                <div className="py-2 text-center text-muted-foreground">
-                  No filters found.
-                </div>
-              ) : null}
+              <FilterCategoryList
+                categories={categories}
+                onSelect={handleCategoryChange}
+              />
             </div>
           </>
         ) : (
@@ -190,94 +194,65 @@ export function IssueFilterMenu({
               >
                 <ChevronLeftIcon />
               </Button>
-              <span className="font-medium">
-                {categories.find(
-                  (category) => category.value === activeCategory,
-                )?.label ??
-                  (activeCategory === "status"
-                    ? "Status"
-                    : activeCategory === "assignee"
-                      ? "Assignee"
-                      : "Agent")}
-              </span>
+              <span className="font-medium">{activeCategoryLabel}</span>
             </div>
-            {activeCategory === "status"
-              ? statuses.map((status) => {
-                  const selected = statusFilter === status.value
-                  return (
-                    <Button
-                      key={status.value}
-                      type="button"
-                      variant="ghost"
-                      aria-pressed={selected}
-                      className="w-full justify-start"
-                      onClick={() => selectStatus(status.value)}
-                    >
-                      <StatusIcon value={status.value} />
-                      <span>{status.label}</span>
-                      <span className="ml-auto text-muted-foreground tabular-nums">
-                        {formatIssueCount(countByStatus(status.value))}
-                      </span>
-                      {selected ? (
-                        <CheckIcon className="shrink-0" />
-                      ) : null}
-                    </Button>
-                  )
-                })
-              : null}
-            {activeCategory === "assignee"
-              ? assignees.map((person) => {
-                  const selected = assigneeFilter === person.id
-                  return (
-                    <Button
-                      key={person.id}
-                      type="button"
-                      variant="ghost"
-                      aria-pressed={selected}
-                      className="w-full justify-start"
-                      onClick={() => selectAssignee(person.id)}
-                    >
-                      <UserRoundIcon className="text-muted-foreground" />
-                      <span className="truncate">{person.name}</span>
-                      <span className="ml-auto text-muted-foreground tabular-nums">
-                        {formatIssueCount(countByAssignee(person.id))}
-                      </span>
-                      {selected ? (
-                        <CheckIcon className="shrink-0" />
-                      ) : null}
-                    </Button>
-                  )
-                })
-              : null}
+            {activeCategory === "status" ? (
+              <FilterStatusList
+                options={statuses.map((status) => ({
+                  value: status.value,
+                  label: status.label,
+                  count: countByStatus(status.value),
+                  selected: statusFilter === status.value,
+                }))}
+                onSelect={selectStatus}
+              />
+            ) : null}
+            {activeCategory === "assignee" ? (
+              <FilterOptionList
+                ariaLabel="Search people"
+                placeholder="Search people..."
+                emptyMessage="No people found."
+                options={assignees.map((person) => ({
+                  value: person.id,
+                  label: person.name,
+                  icon: <UserRoundIcon className="text-muted-foreground" />,
+                  count: countByAssignee(person.id),
+                  selected: assigneeFilter === person.id,
+                }))}
+                onSelect={selectAssignee}
+              />
+            ) : null}
             {activeCategory === "agent" ? (
-              agents.length > 0 ? (
-                agents.map((agent) => {
-                  const selected = assigneeFilter === agent.id
-                  return (
-                    <Button
-                      key={agent.id}
-                      type="button"
-                      variant="ghost"
-                      aria-pressed={selected}
-                      className="w-full justify-start"
-                      onClick={() => selectAssignee(agent.id)}
-                    >
-                      <BotIcon className="text-muted-foreground" />
-                      <span className="truncate">{agent.name}</span>
-                      <span className="ml-auto text-muted-foreground tabular-nums">
-                        {formatIssueCount(countByAssignee(agent.id))}
-                      </span>
-                      {selected ? (
-                        <CheckIcon className="shrink-0" />
-                      ) : null}
-                    </Button>
-                  )
-                })
-              ) : (
-                <div className="py-2 text-center text-muted-foreground">
-                  No agents
-                </div>
-              )
+              <FilterOptionList
+                ariaLabel="Search agents"
+                placeholder="Search agents..."
+                emptyMessage={
+                  agents.length === 0 ? "No agents" : "No agents found."
+                }
+                options={agents.map((agent) => ({
+                  value: agent.id,
+                  label: agent.name,
+                  icon: <BotIcon className="text-muted-foreground" />,
+                  count: countByAssignee(agent.id),
+                  selected: assigneeFilter === agent.id,
+                }))}
+                onSelect={selectAssignee}
+              />
+            ) : null}
+            {activeCategory === "department" ? (
+              <FilterOptionList
+                ariaLabel="Search departments"
+                placeholder="Search departments..."
+                emptyMessage="No departments found."
+                options={(departments ?? []).map((department) => ({
+                  value: department.value,
+                  label: department.label,
+                  icon: <Building2Icon className="text-muted-foreground" />,
+                  count: countByDepartment(department.value),
+                  selected: departmentFilter === department.value,
+                }))}
+                onSelect={selectDepartment}
+              />
             ) : null}
           </div>
         )}
